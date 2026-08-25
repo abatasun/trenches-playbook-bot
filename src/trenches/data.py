@@ -1,0 +1,123 @@
+"""Data adapters — satu-satunya modul yang boleh akses API eksternal.
+
+Isolasi sumber data (aturan user): machine murni, gak pernah tahu soal HTTP.
+Adapter ini mengubah respons API menjadi `MarketSnapshot`.
+
+- GeckoTerminal: public API, gratis, tanpa key (sudah dites HTTP 200 + data real).
+- Birdeye: butuh key (env `BIRDEYE_API_KEY`); tanpa key -> field holders/concentration None.
+"""
+from __future__ import annotations
+
+import json
+import os
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from typing import Optional
+
+from .machine import MarketSnapshot
+from .config import TrenchesConfig
+
+
+class DataSourceError(RuntimeError):
+    pass
+
+
+class RateLimitError(DataSourceError):
+    """HTTP 429 — rate limit, layak retry dengan backoff."""
+
+
+def _http_json(url: str, timeout: int = 20, headers: Optional[dict] = None) -> dict:
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (trenches-playbook-bot)"})
+    if headers:
+        for k, v in headers.items():
+            req.add_header(k, v)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            raise RateLimitError(f"GET {url}: HTTP 429 (rate limit)") from e
+        raise DataSourceError(f"GET {url}: HTTP {e.code}") from e
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+        raise DataSourceError(f"GET {url}: {e}") from e
+
+
+# ──────────────────────────────────────────────
+# GeckoTerminal
+# ──────────────────────────────────────────────
+def gecko_trending_pools(cfg: TrenchesConfig, network: str = "solana", limit: int = 20) -> list[MarketSnapshot]:
+    """Trending pools Solana -> snapshots (harga, volume h24, liquidity)."""
+    url = f"{cfg.geckoterminal_base}/networks/{network}/trending_pools?page=1"
+    payload = _http_json(url)
+    out: list[MarketSnapshot] = []
+    for pool in payload.get("data", [])[:limit]:
+        a = pool.get("attributes", {})
+        price = float(a.get("base_token_price_usd") or 0)
+        liq = float(a.get("reserve_in_usd") or 0)
+        vol = float((a.get("volume_usd") or {}).get("h24") or 0)
+        # pool_created_at (ISO8601) -> epoch utk filter umur token
+        created = a.get("pool_created_at") or ""
+        ts = 0.0
+        if created:
+            try:
+                ts = datetime.fromisoformat(created.replace("Z", "+00:00")).timestamp()
+            except ValueError:
+                ts = 0.0
+        if price <= 0 or liq <= 0:
+            continue
+        out.append(MarketSnapshot(ts=ts, price_usd=price, volume_usd=vol, liquidity_usd=liq))
+    return out
+
+
+def gecko_pool_snapshot(cfg: TrenchesConfig, pool_address: str, network: str = "solana") -> MarketSnapshot:
+    """Snapshot satu pool tertentu (verification layer)."""
+    url = f"{cfg.geckoterminal_base}/networks/{network}/pools/{pool_address}"
+    payload = _http_json(url)
+    pool = payload["data"]
+    a = pool["attributes"]
+    return MarketSnapshot(
+        ts=0.0,  # pemanggil mengisi ts (time of fetch)
+        price_usd=float(a.get("base_token_price_usd") or 0),
+        volume_usd=float((a.get("volume_usd") or {}).get("h24") or 0),
+        liquidity_usd=float(a.get("reserve_in_usd") or 0),
+    )
+
+
+# ──────────────────────────────────────────────
+# Birdeye (holder data — butuh API key)
+# ──────────────────────────────────────────────
+def _birdeye_key() -> Optional[str]:
+    return os.environ.get("BIRDEYE_API_KEY") or None
+
+
+def birdeye_token_overview(cfg: TrenchesConfig, token_address: str) -> MarketSnapshot:
+    """Token overview + holder data dari Birdeye.
+
+    Tanpa key -> DataSourceError. Holder fields opsional.
+    """
+    key = _birdeye_key()
+    if not key:
+        raise DataSourceError("BIRDEYE_API_KEY tidak diset — skip holder layer")
+    url = f"{cfg.birdeye_base}/defi/token_overview?address={urllib.parse.quote(token_address)}"
+    payload = _http_json(url, headers={"X-API-KEY": key, "accept": "application/json"})
+    d = payload.get("data") or {}
+    return MarketSnapshot(
+        ts=0.0,
+        price_usd=float(d.get("price") or 0),
+        volume_usd=float(d.get("volume24h") or 0),
+        liquidity_usd=float(d.get("liquidity") or 0),
+        holders=int(d.get("holder") or 0),
+        top10_concentration=float(d.get("top10HolderPercent") or 0) if d.get("top10HolderPercent") else None,
+    )
+
+
+def birdeye_token_holders(cfg: TrenchesConfig, token_address: str, limit: int = 10) -> list[dict]:
+    """Top holders (utk cek top-10 concentration / dev wallet)."""
+    key = _birdeye_key()
+    if not key:
+        raise DataSourceError("BIRDEYE_API_KEY tidak diset — skip holder layer")
+    url = f"{cfg.birdeye_base}/defi/token_holders?address={urllib.parse.quote(token_address)}&limit={limit}"
+    payload = _http_json(url, headers={"X-API-KEY": key, "accept": "application/json"})
+    return payload.get("data", {}).get("holders", [])

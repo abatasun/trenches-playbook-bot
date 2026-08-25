@@ -1,0 +1,363 @@
+"""Trenches Playbook — State Machine untuk Post-Pump Reclaim.
+
+PURE — no I/O, no side effects, no look-ahead.
+Semua state tersimpan di instance. step(snapshot) -> list[Event].
+"""
+from __future__ import annotations
+
+import math
+import statistics
+from dataclasses import dataclass, field
+from enum import Enum, auto
+from typing import Optional
+
+from .config import TrenchesConfig, MachineMetrics
+
+
+# ──────────────────────────────────────────────
+# Normalised market data snapshot (pure data)
+# ──────────────────────────────────────────────
+@dataclass(frozen=True)
+class MarketSnapshot:
+    ts: float              # epoch seconds
+    price_usd: float
+    volume_usd: float      # rolling (e.g. 5m) volume
+    liquidity_usd: float
+    holders: int | None = None
+    top10_concentration: float | None = None
+
+
+# ──────────────────────────────────────────────
+# Events yang dihasilkan machine
+# ──────────────────────────────────────────────
+class EventKind(Enum):
+    NOTE = auto()          # state transition / log
+    BUY_TRANCHE = auto()   # eksekusi beli tranche
+    SELL_TP = auto()       # take-profit
+    SELL_SL = auto()       # stop-loss
+    SELL_TIME = auto()     # time-stop
+    SELL_FULL = auto()     # exit total (death spiral detected)
+
+
+@dataclass
+class Event:
+    kind: EventKind
+    ts: float
+    price_usd: float
+    label: str = ""
+    tranche: int = 0       # 1-3 untuk BUY_TRANCHE
+    close_frac: float = 0.0  # fraction of position to close (SELL_*)
+    msg: str = ""
+
+
+# ──────────────────────────────────────────────
+# MachineState (finite state machine)
+# ──────────────────────────────────────────────
+class MachineState(Enum):
+    INIT = auto()          # belum qualify
+    WATCHING = auto()      # qualify, nunggu pump
+    PUMPED = auto()        # pump terdeteksi
+    RETRACING = auto()     # retrace dari peak
+    ABSORBED = auto()      # sell pressure terserap
+    RECLAIMED = auto()     # price reclaim level
+    ACTIVE = auto()        # punya posisi, manage TP/SL
+    EXITED = auto()        # posisi tertutup
+    DEAD = auto()          # token mati (death spiral / liquidity hilang)
+
+
+# ──────────────────────────────────────────────
+# PostPumpReclaimMachine — per-token state machine
+# ──────────────────────────────────────────────
+class PostPumpReclaimMachine:
+    """Pure state machine untuk satu token.
+
+    Panggil step(snapshot) setiap ada data baru.
+    Mengembalikan list[Event] — events yang harus dieksekusi.
+    """
+
+    def __init__(self, token_address: str, config: TrenchesConfig):
+        self.token = token_address
+        self.cfg = config
+        self.state = MachineState.INIT
+        self.metrics = MachineMetrics()
+
+        # rolling window
+        self._snapshots: list[MarketSnapshot] = []
+        self._baseline_price: float = 0.0   # price saat qualify
+        self._peak_price: float = 0.0
+        self._peak_ts: float = 0.0
+        self._low_after_peak: float = math.inf  # lowest price selama retrace
+        self._no_new_low_streak: int = 0
+        self._reclaim_level: float = 0.0
+        self._reclaim_streak: int = 0
+        self._dead_bars: int = 0
+
+        # entry state
+        self._entries: list[float] = []      # entry prices
+        self._avg_entry: float = 0.0
+        self._total_eth: float = 0.0
+        self._tp_tiers_used: set[int] = set()
+        self._sl_triggered: bool = False
+        self._time_stop_triggered: bool = False
+        self._active_bars: int = 0
+        self._pump_volume_avg: float = 0.0
+
+    # ── public API ──
+
+    @property
+    def is_active(self) -> bool:
+        return self.state == MachineState.ACTIVE
+
+    @property
+    def is_terminal(self) -> bool:
+        return self.state in (MachineState.EXITED, MachineState.DEAD)
+
+    def step(self, snap: MarketSnapshot) -> list[Event]:
+        """Proses satu snapshot. Pure — tidak ada I/O."""
+        events: list[Event] = []
+        self._snapshots.append(snap)
+
+        if self.is_terminal:
+            return events
+
+        # --- death spiral check (setiap state) ---
+        check = self._check_death(snap, events)
+        if check:
+            return events
+
+        # --- state transitions ---
+        if self.state == MachineState.INIT:
+            self._try_qualify(snap, events)
+        elif self.state == MachineState.WATCHING:
+            self._try_pump(snap, events)
+        elif self.state == MachineState.PUMPED:
+            self._try_retrace(snap, events)
+        elif self.state == MachineState.RETRACING:
+            self._try_absorb(snap, events)
+        elif self.state == MachineState.ABSORBED:
+            self._try_reclaim(snap, events)
+        elif self.state == MachineState.RECLAIMED:
+            self._try_entry(snap, events)
+        elif self.state == MachineState.ACTIVE:
+            self._manage_risk(snap, events)
+
+        return events
+
+    # ── internal transitions ──
+
+    def _transition(self, new_state: MachineState, reason: str):
+        old = self.state
+        self.state = new_state
+        self.metrics.transitions.append(f"{old.name} -> {new_state.name}: {reason}")
+
+    def _check_death(self, snap: MarketSnapshot, events: list[Event]) -> bool:
+        """Kembali True jika token mati (state -> DEAD).
+
+        Token yang belum qualify (INIT) TIDAK bisa "mati" — dia cuma gak lolos.
+        """
+        if self.state == MachineState.INIT:
+            return False
+
+        was_active = self.state == MachineState.ACTIVE
+
+        # liquidity == 0 = "tidak diketahui" (data historis candlefeed) — BUKAN mati.
+        # Hanya trigger kalau nilainya positif (diketahui) dan di bawah ambang.
+        if snap.liquidity_usd > 0 and snap.liquidity_usd < self.cfg.dead_liquidity_usd:
+            self._transition(MachineState.DEAD, f"liquidity {snap.liquidity_usd:.0f} < {self.cfg.dead_liquidity_usd}")
+            if was_active:
+                events.append(Event(EventKind.SELL_FULL, snap.ts, snap.price_usd, msg="DEATH: liquidity gone"))
+            return True
+        if snap.volume_usd < self.cfg.dead_volume_usd:
+            self._dead_bars += 1
+            if self._dead_bars >= self.cfg.dead_volume_bars:
+                self._transition(MachineState.DEAD, f"volume collapsed {self._dead_bars}x")
+                if was_active:
+                    events.append(Event(EventKind.SELL_FULL, snap.ts, snap.price_usd, msg="DEATH: volume collapse"))
+                return True
+        else:
+            self._dead_bars = 0
+
+        # death spiral — price terus turun > max drawdown
+        if self._peak_price > 0:
+            dd = (self._peak_price - snap.price_usd) / self._peak_price * 100
+            if dd > self.cfg.max_drawdown_pct:
+                self._transition(MachineState.DEAD, f"price drawdown {dd:.0f}% > {self.cfg.max_drawdown_pct}%")
+                if was_active:
+                    events.append(Event(EventKind.SELL_FULL, snap.ts, snap.price_usd, msg="DEATH: drawdown"))
+                return True
+        return False
+
+    def _try_qualify(self, snap: MarketSnapshot, events: list[Event]):
+        """INIT -> WATCHING (lolos gate: liquidity, volume, holders)."""
+        # liquidity 0 = unknown (data historis) -> lewati gate liquidity
+        if snap.liquidity_usd > 0 and snap.liquidity_usd < self.cfg.min_liquidity_usd:
+            return
+        if snap.volume_usd < self.cfg.min_volume_usd:
+            return
+        if self._snapshots and len(self._snapshots) > 1:
+            age = snap.ts - self._snapshots[0].ts
+            if age > self.cfg.max_token_age_s:
+                return
+
+        self._baseline_price = snap.price_usd
+        self._peak_price = snap.price_usd
+        self._transition(MachineState.WATCHING, "qualify gate passed")
+        self.metrics.notes.append(f"baseline=${snap.price_usd:.4f} liq=${snap.liquidity_usd:.0f}")
+
+    def _try_pump(self, snap: MarketSnapshot, events: list[Event]):
+        """WATCHING -> PUMPED: price naik >= pump_pct, volume naik."""
+        price_change = (snap.price_usd - self._baseline_price) / self._baseline_price * 100
+        if price_change < self.cfg.pump_pct:
+            return
+
+        # volume check: MEDIAN volume sebelum pump (robust thd bar ramp yang
+        # meng-inflate mean — pakai mean bikin gate 2x nyaris tak pernah lolos)
+        pre_pump_vols = [s.volume_usd for s in self._snapshots[:-1]]
+        if pre_pump_vols:
+            pre_pump_vol = statistics.median(pre_pump_vols)
+            if snap.volume_usd < pre_pump_vol * self.cfg.pump_volume_mult:
+                return
+
+        self._peak_price = snap.price_usd
+        self._peak_ts = snap.ts
+        self._pump_volume_avg = (pre_pump_vol + snap.volume_usd) / 2
+        self._transition(MachineState.PUMPED, f"pump {price_change:.0f}% -> ${snap.price_usd:.4f}")
+
+    def _try_retrace(self, snap: MarketSnapshot, events: list[Event]):
+        """PUMPED -> RETRACING: price turun >= retrace_pct dari peak."""
+        if snap.price_usd >= self._peak_price:
+            self._peak_price = snap.price_usd  # higher high
+            return
+
+        drawdown = (self._peak_price - snap.price_usd) / self._peak_price * 100
+        if drawdown >= self.cfg.retrace_pct:
+            self._low_after_peak = snap.price_usd
+            self._transition(MachineState.RETRACING, f"retrace {drawdown:.0f}% -> ${snap.price_usd:.4f}")
+
+    def _try_absorb(self, snap: MarketSnapshot, events: list[Event]):
+        """RETRACING -> ABSORBED: tidak ada new low, volume kontrak."""
+        # update low
+        if snap.price_usd < self._low_after_peak:
+            self._low_after_peak = snap.price_usd
+            self._no_new_low_streak = 0
+            self.metrics.new_low_count += 1
+            self._transition(MachineState.RETRACING, f"new low ${snap.price_usd:.4f} (streak reset)")
+            return
+
+        # no new low → increment streak
+        self._no_new_low_streak += 1
+
+        # volume contracting check
+        vol_ratio = snap.volume_usd / max(self._pump_volume_avg, 1)
+        volume_ok = vol_ratio <= self.cfg.volume_contract_mult
+
+        if self._no_new_low_streak >= self.cfg.absorb_bars and volume_ok:
+            self._reclaim_level = self._baseline_price
+            self._transition(MachineState.ABSORBED,
+                             f"no new low {self._no_new_low_streak}x, vol ratio {vol_ratio:.2f}")
+
+    def _try_reclaim(self, snap: MarketSnapshot, events: list[Event]):
+        """ABSORBED -> RECLAIMED: price kembali di atas reclaim_level."""
+        if snap.price_usd >= self._reclaim_level:
+            self._reclaim_streak += 1
+            if self._reclaim_streak >= self.cfg.reclaim_confirm_bars:
+                self._transition(MachineState.RECLAIMED,
+                                 f"reclaim ${snap.price_usd:.4f} >= ${self._reclaim_level:.4f}")
+                events.append(Event(EventKind.NOTE, snap.ts, snap.price_usd,
+                                    label="RECLAIM", msg=f"reclaim at ${snap.price_usd:.4f}"))
+        else:
+            self._reclaim_streak = 0
+
+    def _try_entry(self, snap: MarketSnapshot, events: list[Event]):
+        """RECLAIMED -> ACTIVE: ENTRY_1 (reclaim confirmation).
+
+        Entry 2/3 opsional — dicek di state ACTIVE (retest & momentum).
+        """
+        if len(self._entries) == 0:
+            self._entry_tranche(1, snap, events)
+            self._transition(MachineState.ACTIVE, "entry 1 — managing TP/SL")
+
+    def _try_additional_entry(self, snap: MarketSnapshot, events: list[Event]):
+        """Di state ACTIVE: tambah posisi kalau setup muncul.
+
+        ENTRY_2 (retest) — pullback ke retest level lalu bounce.
+        ENTRY_3 (momentum expansion) — new high di atas peak pump.
+        Opsional: kalau gak muncul, posisi tetap dikelola TP/SL.
+        """
+        if len(self._entries) >= 3:
+            return
+
+        if len(self._entries) == 1:
+            # ENTRY_2: retest level = level reclaim / entry 1 (mana yang lebih tinggi)
+            retest_level = max(self._reclaim_level, self._entries[0])
+            diff_pct = abs(snap.price_usd - retest_level) / retest_level * 100
+            if diff_pct <= self.cfg.retest_range_pct and self._detect_bounce(snap):
+                self._entry_tranche(2, snap, events)
+            return
+
+        if len(self._entries) == 2 and self.cfg.entry3_new_high:
+            # ENTRY_3: price > peak pump (new high)
+            if snap.price_usd > self._peak_price:
+                self._entry_tranche(3, snap, events)
+
+    def _detect_bounce(self, snap: MarketSnapshot) -> bool:
+        """Deteksi bounce sederhana: price naik dari terendah 2 snapshots terakhir."""
+        if len(self._snapshots) < 3:
+            return False
+        recent = self._snapshots[-3:]
+        low_idx = min(range(len(recent)), key=lambda i: recent[i].price_usd)
+        if low_idx == len(recent) - 2:  # low di bar sebelumnya
+            return recent[-1].price_usd > recent[-2].price_usd
+        return False
+
+    def _entry_tranche(self, n: int, snap: MarketSnapshot, events: list[Event]):
+        """Tambahkan entry tranche."""
+        self._entries.append(snap.price_usd)
+        self._avg_entry = sum(self._entries) / len(self._entries)
+        events.append(Event(EventKind.BUY_TRANCHE, snap.ts, snap.price_usd,
+                            tranche=n, close_frac=self.cfg.alloc_frac[n - 1],
+                            msg=f"ENTRY_{n} @ ${snap.price_usd:.4f}"))
+        self.metrics.notes.append(f"ENTRY_{n} @ ${snap.price_usd:.4f}")
+
+    # ── risk management (ACTIVE state) ──
+
+    def _manage_risk(self, snap: MarketSnapshot, events: list[Event]):
+        """Entry tambahan dulu, lalu TP/SL/time-stop loop-guarded."""
+        self._try_additional_entry(snap, events)
+
+        # stop loss (loop guard: sekali per cycle)
+        if not self._sl_triggered:
+            dd = (self._avg_entry - snap.price_usd) / self._avg_entry * 100
+            if dd > self.cfg.sl_pct:
+                self._sl_triggered = True
+                events.append(Event(EventKind.SELL_SL, snap.ts, snap.price_usd,
+                                    close_frac=1.0, msg=f"SL @ ${snap.price_usd:.4f} (dd {dd:.0f}%)"))
+                self._exit()
+                return
+
+        # TP tiers (loop guard: setiap tier sekali)
+        gain = (snap.price_usd - self._avg_entry) / self._avg_entry * 100
+        for tier, pct, frac in [
+            (1, self.cfg.tp1_pct, self.cfg.tp1_close_frac),
+            (2, self.cfg.tp2_pct, self.cfg.tp2_close_frac),
+            (3, self.cfg.tp3_pct, 1.0),
+        ]:
+            if tier not in self._tp_tiers_used and gain >= pct:
+                self._tp_tiers_used.add(tier)
+                events.append(Event(EventKind.SELL_TP, snap.ts, snap.price_usd,
+                                    close_frac=frac, msg=f"TP_{tier} @ ${snap.price_usd:.4f} (+{gain:.0f}%)"))
+                if tier == 3:
+                    self._exit()
+                    return
+
+        # time stop (loop guard: sekali)
+        if not self._time_stop_triggered:
+            self._active_bars += 1
+            if self._active_bars >= self.cfg.max_holding_polls:
+                self._time_stop_triggered = True
+                events.append(Event(EventKind.SELL_TIME, snap.ts, snap.price_usd,
+                                    close_frac=1.0, msg=f"TIME STOP @ ${snap.price_usd:.4f}"))
+                self._exit()
+
+    def _exit(self):
+        self._transition(MachineState.EXITED, "position closed")

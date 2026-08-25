@@ -1,0 +1,252 @@
+"""Pytest untuk PostPumpReclaimMachine — deterministic fixtures.
+
+Aturan user: fixtures deterministik, no look-ahead, bukti PASS/FAIL.
+"""
+from __future__ import annotations
+
+import pytest
+
+from trenches.config import TrenchesConfig
+from trenches.machine import (
+    PostPumpReclaimMachine,
+    MarketSnapshot,
+    MachineState,
+    EventKind,
+)
+from trenches.paper import PaperExecutor, CostModel
+from trenches.backtest import replay
+
+BASE = 1_700_000_000.0
+STEP = 300.0
+
+
+def mk(price: float, vol: float, liq: float = 50_000, holders: int | None = None) -> MarketSnapshot:
+    global BASE
+    s = MarketSnapshot(ts=BASE, price_usd=price, volume_usd=vol, liquidity_usd=liq, holders=holders)
+    BASE += STEP
+    return s
+
+
+def reset_ts():
+    global BASE
+    BASE = 1_700_000_000.0
+
+
+@pytest.fixture(autouse=True)
+def _reset():
+    reset_ts()
+    yield
+
+
+def build_machine(cfg: TrenchesConfig | None = None, token: str = "T1") -> PostPumpReclaimMachine:
+    return PostPumpReclaimMachine(token, cfg or TrenchesConfig())
+
+
+def healthy_pump_series() -> list[MarketSnapshot]:
+    """Pump -> retrace -> absorb -> reclaim -> entry 1/2/3 -> TP1/TP2/TP3."""
+    series = [
+        mk(1.00, 8_000), mk(1.10, 9_000), mk(1.40, 30_000), mk(1.90, 35_000), mk(2.10, 40_000),  # pump
+        mk(1.85, 25_000), mk(1.60, 18_000), mk(1.42, 12_000), mk(1.36, 9_000),                    # retrace -35%
+        mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000), mk(1.41, 3_800),  # absorb
+        mk(1.60, 7_000), mk(1.62, 8_000),                                                            # reclaim (2 bars)
+        mk(2.15, 15_000),                                                                           # ENTRY_1
+        mk(2.10, 12_000), mk(2.18, 13_000),                                                         # retest -> ENTRY_2
+        mk(2.60, 20_000),                                                                           # new high -> ENTRY_3 (avg ~2.31)
+        mk(3.30, 25_000),                                                                           # +42.8% -> TP1
+        mk(4.20, 30_000),                                                                           # +81.8% -> TP2
+        mk(5.90, 35_000),                                                                           # +155% -> TP3 -> EXITED
+    ]
+    return series
+
+
+# ──────────────────────────────
+# tests
+# ──────────────────────────────
+class TestTransitions:
+    def test_qualify_gate_blocks_low_liquidity(self):
+        m = build_machine()
+        m.step(mk(1.00, 8_000, liq=1_000))  # liq < 5k
+        assert m.state == MachineState.INIT
+
+    def test_qualify_then_pump(self):
+        m = build_machine()
+        for s in [mk(1.00, 8_000), mk(1.10, 9_000), mk(2.10, 30_000)]:
+            m.step(s)
+        assert m.state == MachineState.PUMPED
+        assert "WATCHING -> PUMPED" in m.metrics.transitions[-1]
+
+    def test_pump_requires_volume(self):
+        # price naik 2x tapi volume tidak naik -> tetap WATCHING
+        m = build_machine()
+        m.step(mk(1.00, 8_000))
+        m.step(mk(2.10, 3_000))  # volume turun, bukan naik
+        assert m.state == MachineState.WATCHING
+
+    def test_retrace_then_absorb(self):
+        m = build_machine()
+        series = [
+            mk(1.00, 8_000), mk(1.10, 9_000), mk(1.40, 30_000), mk(1.90, 35_000), mk(2.10, 40_000),
+            mk(1.85, 25_000), mk(1.60, 18_000), mk(1.42, 12_000), mk(1.36, 9_000),
+            mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000), mk(1.41, 3_800),
+        ]
+        for s in series:
+            m.step(s)
+        assert m.state == MachineState.ABSORBED
+
+    def test_reclaim_to_entry(self):
+        m = build_machine()
+        for s in healthy_pump_series()[:18]:  # sampai reclaim + 2 bars
+            m.step(s)
+        # reclaim terjadi: 1.60 >= baseline 1.00
+        assert m.state == MachineState.RECLAIMED or m.state == MachineState.ACTIVE
+        assert len(m._entries) >= 1
+
+    def test_full_cycle_entries_1_2_3(self):
+        m = build_machine()
+        for s in healthy_pump_series()[:21]:
+            m.step(s)
+        assert m.state == MachineState.ACTIVE
+        assert len(m._entries) == 3
+
+
+class TestDeath:
+    def test_death_spiral_no_entry(self):
+        m = build_machine()
+        series = [
+            mk(1.00, 20_000), mk(1.20, 22_000), mk(1.60, 45_000), mk(2.00, 50_000),
+            mk(1.80, 15_000), mk(1.50, 12_000), mk(1.20, 9_000), mk(0.90, 7_000), mk(0.60, 6_000), mk(0.40, 5_000),
+        ]
+        for s in series:
+            m.step(s)
+        assert m.state == MachineState.DEAD
+        assert len(m._entries) == 0
+
+    def test_liquidity_gone_dead(self):
+        m = build_machine()
+        for s in [mk(1.00, 8_000), mk(1.10, 9_000), mk(1.40, 30_000)]:
+            m.step(s)
+        m.step(mk(1.45, 10_000, liq=500))  # liquidity < 3k
+        assert m.state == MachineState.DEAD
+
+
+class TestRisk:
+    def test_tp_fires_once_per_tier(self):
+        m = build_machine()
+        events = []
+        for s in healthy_pump_series()[:23]:  # sampai TP2 (bar 22 = 4.20)
+            events += m.step(s)
+        buys = [e for e in events if e.kind == EventKind.BUY_TRANCHE]
+        tps = [e for e in events if e.kind == EventKind.SELL_TP]
+        assert len(buys) == 3
+        assert len(tps) == 2  # TP1 + TP2 (TP3 di bar berikutnya: 5.90)
+
+    def test_tp3_exits(self):
+        m = build_machine()
+        events = []
+        for s in healthy_pump_series():
+            events += m.step(s)
+        assert m.state == MachineState.EXITED
+        tps = [e for e in events if e.kind == EventKind.SELL_TP]
+        assert len(tps) == 3
+
+    def test_sl_loop_guard(self):
+        # masuk posisi, lalu harga jatuh -40%: SL fire SEKALI
+        cfg = TrenchesConfig.from_settings()
+        m = build_machine(cfg)
+        series = healthy_pump_series()[:21]  # sampe ACTIVE (3 entries)
+        for s in series:
+            m.step(s)
+        assert m.state == MachineState.ACTIVE
+        # crash: avg entry ~1.61, -40% = ~0.97
+        for p in [1.50, 1.30, 1.10, 0.95, 0.90, 0.85]:
+            m.step(mk(p, 15_000))
+        assert m.state == MachineState.EXITED
+        assert m._sl_triggered is True
+
+    def test_time_stop(self):
+        cfg = TrenchesConfig.from_settings(max_holding_polls=5)
+        m = build_machine(cfg)
+        series = healthy_pump_series()[:21]
+        for s in series:
+            m.step(s)
+        assert m.state == MachineState.ACTIVE
+        # harga sideways selama 10 bars -> time stop
+        for _ in range(10):
+            m.step(mk(1.62, 5_000))
+        assert m.state == MachineState.EXITED
+        assert m._time_stop_triggered is True
+
+
+class TestStressExit:
+    """Loop guards di bawah chop — TP/SL fire sekali, bukan tiap bar."""
+
+    def test_chop_tp_zone_fires_once(self):
+        from trenches.scenarios import s7_chop_tp_zone
+        cfg = TrenchesConfig()
+        m = build_machine(cfg)
+        events = []
+        for s in s7_chop_tp_zone():
+            events += m.step(s)
+        tps = [e for e in events if e.kind == EventKind.SELL_TP]
+        assert len(tps) == 1  # TP1 sekali, sisanya chop gak nge-fire ulang
+
+    def test_chop_sl_zone_fires_once(self):
+        from trenches.scenarios import s8_chop_sl_zone
+        cfg = TrenchesConfig()
+        m = build_machine(cfg)
+        events = []
+        for s in s8_chop_sl_zone():
+            events += m.step(s)
+        sls = [e for e in events if e.kind == EventKind.SELL_SL]
+        assert len(sls) == 1  # SL sekali, lalu EXITED
+        assert m.state == MachineState.EXITED
+
+    def test_tp2_then_crash_sl_remaining(self):
+        from trenches.scenarios import s9_tp2_then_crash
+        cfg = TrenchesConfig()
+        m = build_machine(cfg)
+        events = []
+        for s in s9_tp2_then_crash():
+            events += m.step(s)
+        tps = [e for e in events if e.kind == EventKind.SELL_TP]
+        sls = [e for e in events if e.kind == EventKind.SELL_SL]
+        assert len(tps) == 2     # TP1 + TP2
+        assert len(sls) == 1     # SL sisa posisi
+        assert m.state == MachineState.EXITED
+
+
+class TestPaper:
+    def test_cost_model_roundtrip(self):
+        cost = CostModel()
+        units, gross = cost.buy_units(100.0, 1.00)
+        usd_net, _ = cost.sell_usd(units, 1.00)
+        # round-trip harus rugi karena fee + slippage + gas
+        assert usd_net < 100.0
+
+    def test_replay_pump_reclaim_profitable(self):
+        from trenches_cli import synthetic_pump_reclaim_fixture
+        cfg = TrenchesConfig.from_settings(capital_usd=1_000.0)
+        res = replay("FIX", synthetic_pump_reclaim_fixture(), cfg)
+        assert res.paper["realized_pnl_usd"] > 0
+        assert res.final_state == "EXITED"
+
+    def test_replay_death_no_trade(self):
+        from trenches_cli import synthetic_death_fixture
+        cfg = TrenchesConfig.from_settings(capital_usd=1_000.0)
+        res = replay("FIX2", synthetic_death_fixture(), cfg)
+        assert res.paper["trade_count"] == 0
+        assert res.final_state == "DEAD"
+
+    def test_no_lookahead_state_is_causal(self):
+        """State pada step k hanya bergantung pada snapshot <= k.
+
+        Bukti: jalankan sampai bar 18 (belum ada reclaim bar kedua),
+        harusnya BELUM masuk ACTIVE — reclaim butuh 2 konfirmasi.
+        """
+        series = healthy_pump_series()
+        m = build_machine()
+        for s in series[:16]:  # hanya sampai 1 bar reclaim (1.60) — belum konfirmasi ke-2
+            m.step(s)
+        # belum 2 bar reclaim -> belum RECLAIMED
+        assert m.state != MachineState.RECLAIMED
+        assert m.state == MachineState.ABSORBED
