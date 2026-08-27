@@ -45,24 +45,22 @@ SLEEP_S = 6.0  # antar panggilan API (rate limit ~10/min)
 
 
 def _sleep():
-    time.sleep(SLEEP_S)
+    # Live runner hanya fetch 1 snapshot per pool per cycle (cache OHLCV dari
+    # collect). Rate limit ~10/min -> sleep 2s antar pool cukup aman.
+    time.sleep(2.0)
 
 
 def _fetch_ohlcv(cfg: TrenchesConfig, pool: str) -> list[MarketSnapshot]:
-    """Ambil OHLCV historis pool. Cache ke data/pools/<pool>.csv kalau belum ada."""
+    """Ambil OHLCV historis pool. HANYA dari cache data/pools/<pool>.csv.
+
+    Kalau belum ada cache -> return [] (skip). JANGAN fetch fresh di sini —
+    rate limit Gecko ~10/min tidak cukup untuk fetch 20 pool tiap cycle.
+    Populate cache via tools/collect.py (dengan filter kandidat reclaim).
+    """
     csv_path = POOLS_DIR / f"{pool}.csv"
     if csv_path.exists():
         return load_ohlcv_csv(csv_path)
-    url = f"{cfg.geckoterminal_base}/networks/solana/pools/{pool}/ohlcv/hour?aggregate=1&limit=1000"
-    payload = _http_json(url)
-    ohlcv = payload["data"]["attributes"]["ohlcv_list"]
-    POOLS_DIR.mkdir(parents=True, exist_ok=True)
-    with open(csv_path, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["ts", "open", "high", "low", "close", "volume_usd"])
-        for row in sorted(ohlcv, key=lambda r: r[0]):
-            w.writerow(row)
-    return load_ohlcv_csv(csv_path)
+    return []
 
 
 def _wallet_data(cfg: TrenchesConfig, pool: str) -> dict:
@@ -246,38 +244,52 @@ class LivePaperRunner:
         except (DataSourceError, RateLimitError) as e:
             print(f"  [skip] {pool[:12]} {str(e)[:60]}")
 
+    def _cached_pools(self) -> list[str]:
+        """Daftar pool yang punya cache CSV (eligible — sudah di-filter saat collect)."""
+        if not POOLS_DIR.exists():
+            return []
+        return [p.stem for p in sorted(POOLS_DIR.glob("*.csv"))]
+
     def run_forever(self):
-        print(f"Live Paper Runner — poll {self.interval_s}s | max_pools={self.max_pools}")
+        print(f"Live Paper Runner — poll {self.interval_s}s | track {self.max_pools} pool")
         print(f"Capital: ${self.cfg.capital_usd:,.0f} | wallet={'ON' if os.environ.get('BIRDEYE_API_KEY') else 'OFF'} "
               f"| gmgn={'ON' if os.environ.get('GMGN_API_KEY') else 'OFF'}")
+        print("Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.")
         print("Ctrl+C untuk stop.\n")
         while True:
             cycle_start = time.time()
-            try:
-                payload = _http_json(f"{self.cfg.geckoterminal_base}/networks/solana/trending_pools?page=1")
-                pool_ids = [p["id"].split("_")[-1] for p in payload["data"][: self.max_pools]]
-                for pool in pool_ids:
-                    self._process_pool(pool)
-                    time.sleep(2)
-                eq = self.executor.equity(self._last_price())
-                print(f"[{time.strftime('%H:%M:%S')}] cycle done | pools={len(self.machines)} "
-                      f"| equity=${eq:,.2f} | pnl=${self.executor.realized_pnl:,.2f}")
-            except (DataSourceError, RateLimitError) as e:
-                print(f"[{time.strftime('%H:%M:%S')}] cycle error: {e}")
+            pool_ids = self._cached_pools()[: self.max_pools]
+            processed = 0
+            for pool in pool_ids:
+                self._process_pool(pool)
+                processed += 1
+                time.sleep(2)
+            eq = self.executor.equity(self._last_price())
+            print(f"[{time.strftime('%H:%M:%S')}] cycle done | processed={processed}/{len(pool_ids)} "
+                  f"| pools={len(self.machines)} | equity=${eq:,.2f} | pnl=${self.executor.realized_pnl:,.2f}")
             elapsed = time.time() - cycle_start
             if elapsed < self.interval_s:
                 time.sleep(self.interval_s - elapsed)
 
     def _last_price(self) -> float:
-        # pakai harga pool terakhir yang diproses (approx utk equity)
+        """Mark-to-market pakai snapshot live per pool (bukan cache basi).
+
+        Kalau gagal fetch, fallback ke cache CSV terakhir.
+        """
+        total_value = 0.0
         try:
-            for pool in list(self.machines.keys()):
-                snaps = _fetch_ohlcv(self.cfg, pool)
-                if snaps:
-                    return snaps[-1].price_usd
+            for pool in list(self.executor.positions.keys()):
+                snap = gecko_pool_snapshot(self.cfg, pool)
+                _sleep()
+                if snap.price_usd > 0:
+                    total_value += self.executor.positions[pool].units * snap.price_usd
+                else:
+                    snaps = _fetch_ohlcv(self.cfg, pool)
+                    if snaps:
+                        total_value += self.executor.positions[pool].units * snaps[-1].price_usd
         except Exception:
             pass
-        return 0.0
+        return total_value
 
 
 def main() -> int:
