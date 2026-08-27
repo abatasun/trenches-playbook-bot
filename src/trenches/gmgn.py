@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -55,15 +56,35 @@ class GmgnSecurity:
     raw: dict = field(default_factory=dict)  # full response utk debugging
 
 
+def _gmgn_cmd() -> list[str]:
+    """Resolve perintah gmgn-cli (Windows butuh .cmd).
+
+    Returns list prefix: ['gmgn-cli'] atau ['C:\\...\\npm\\gmgn-cli.cmd'].
+    """
+    exe = shutil.which("gmgn-cli")
+    if exe:
+        return [exe]
+    # Windows fallback: npm global .cmd
+    cand = Path(os.environ.get("APPDATA", "")) / "npm" / "gmgn-cli.cmd"
+    if cand.exists():
+        return [str(cand)]
+    return ["gmgn-cli"]
+
+
 def _gmgn_available() -> bool:
-    """Cek apakah gmgn-cli terinstall dan API key tersedia."""
+    """Cek apakah gmgn-cli terinstall dan API key tersedia.
+
+    Key bisa via env var GMGN_API_KEY ATAU config file gmgn-cli
+    (~/.config/gmgn/.env — hasil `gmgn-cli config --apply <key>`).
+    """
+    gmgn_config = Path.home() / ".config" / "gmgn" / ".env"
     key = os.environ.get("GMGN_API_KEY")
-    if not key:
+    if not key and not gmgn_config.exists():
         return False
     # Quick check — coba gmgn-cli config --check
     try:
         r = subprocess.run(
-            ["gmgn-cli", "config", "--check"],
+            [*_gmgn_cmd(), "config", "--check"],
             capture_output=True, text=True, timeout=10,
         )
         return r.returncode == 0
@@ -81,7 +102,7 @@ def gmgn_security(token_address: str, chain: str = "sol") -> GmgnSecurity:
 
     try:
         r = subprocess.run(
-            ["gmgn-cli", "token", "security", "--chain", chain, "--address", token_address],
+            [*_gmgn_cmd(), "token", "security", "--chain", chain, "--address", token_address],
             capture_output=True, text=True, timeout=30,
         )
         if r.returncode != 0:

@@ -8,8 +8,10 @@ from trenches import gmgn as gmgn_mod
 
 
 def test_gmgn_requires_key(monkeypatch):
-    """Tanpa GMGN_API_KEY -> _gmgn_available False -> GmgnSecurity kosong (gate lewati)."""
+    """Tanpa GMGN_API_KEY DAN tanpa config file -> _gmgn_available False (gate lewati)."""
     monkeypatch.delenv("GMGN_API_KEY", raising=False)
+    # mock path config file gmgn-cli jadi tidak ada
+    monkeypatch.setattr(gmgn_mod.Path, "home", lambda: gmgn_mod.Path("/nonexistent_home"))
     assert gmgn_mod._gmgn_available() is False
     s = gmgn_mod.gmgn_security("TOKEN")
     assert s.rug_ratio is None

@@ -82,8 +82,9 @@ def _wallet_data(cfg: TrenchesConfig, pool: str) -> dict:
 
 
 def _gmgn_data(cfg: TrenchesConfig, pool: str) -> dict | None:
-    """GMGN security. Tanpa key/CLI -> None (gate dilewati)."""
-    if not os.environ.get("GMGN_API_KEY"):
+    """GMGN security. Aktif kalau key ada (env var ATAU config gmgn-cli)."""
+    gmgn_config = Path.home() / ".config" / "gmgn" / ".env"
+    if not os.environ.get("GMGN_API_KEY") and not gmgn_config.exists():
         return None
     try:
         token = gecko_pool_token_address(cfg, pool)
