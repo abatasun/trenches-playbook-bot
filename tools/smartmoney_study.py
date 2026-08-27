@@ -127,7 +127,6 @@ def evaluate_pending(min_age_s: int = 3600) -> None:
     if not rows:
         print(f"Belum ada snapshot cukup tua (>= {min_age_s}s).")
         return
-
     avg_ret = sum(r["ret_pct"] for r in rows) / len(rows)
     wins = sum(1 for r in rows if r["ret_pct"] > 0)
     base = baseline_return(min_age_s)
