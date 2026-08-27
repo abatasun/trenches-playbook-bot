@@ -210,7 +210,7 @@ class TestRiskChecklist:
         m.step(MarketSnapshot(ts=last_ts + 300, price_usd=2.15, volume_usd=15_000, liquidity_usd=4_000))
         m.step(MarketSnapshot(ts=last_ts + 600, price_usd=2.18, volume_usd=15_000, liquidity_usd=4_000))
         assert len(m._entries) == 0
-        assert any("checklist" in t.lower() for t in m.metrics.transitions)
+        assert any("risk filter" in t.lower() for t in m.metrics.transitions)
 
     def test_high_checklist_threshold_blocks(self):
         """min_checklist_score tinggi (4) -> entry butuh semua item lolos."""
@@ -220,6 +220,71 @@ class TestRiskChecklist:
             m.step(s)
         m.step(mk(2.15, 15_000))
         # healthy fixture biasanya score 4/4 — cek entry tetap jalan
+        assert m.state == MachineState.ACTIVE
+        assert len(m._entries) == 1
+
+
+class TestWalletLayer:
+    """Playbook bab 9-10 + @bandosei wallet tracking: hard gate kalau data tersedia."""
+
+    def _healthy(self):
+        return [
+            mk(1.00, 8_000), mk(1.10, 9_000), mk(1.40, 30_000), mk(1.90, 35_000), mk(2.10, 40_000),
+            mk(1.85, 25_000), mk(1.60, 18_000), mk(1.42, 12_000), mk(1.36, 9_000),
+            mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000), mk(1.41, 3_800),
+            mk(1.60, 7_000), mk(1.62, 8_000),
+        ]
+
+    def test_wallet_data_none_not_blocked(self):
+        """Tanpa data wallet (holders=None) -> gate dilewati, entry tetap jalan."""
+        cfg = TrenchesConfig.from_settings(min_checklist_score=2)
+        m = build_machine(cfg)
+        for s in self._healthy():
+            m.step(s)
+        m.step(mk(2.15, 15_000))  # holders=None default
+        assert m.state == MachineState.ACTIVE
+        assert len(m._entries) == 1
+
+    def test_low_holders_blocked(self):
+        """Data wallet tersedia & holders < min -> HARD BLOCK (tidak entry)."""
+        cfg = TrenchesConfig.from_settings(min_checklist_score=2)
+        m = build_machine(cfg)
+        for s in self._healthy():
+            m.step(s)
+        # reclaim bar dengan holders rendah
+        last_ts = m._snapshots[-1].ts
+        m.step(MarketSnapshot(ts=last_ts + 300, price_usd=2.15, volume_usd=15_000,
+                              liquidity_usd=50_000, holders=12, top10_concentration=60.0))
+        m.step(MarketSnapshot(ts=last_ts + 600, price_usd=2.18, volume_usd=15_000,
+                              liquidity_usd=50_000, holders=12, top10_concentration=60.0))
+        assert len(m._entries) == 0
+        assert any("wallet_blocked=True" in t for t in m.metrics.transitions)
+
+    def test_high_concentration_blocked(self):
+        """top-10 concentration > 50% -> HARD BLOCK."""
+        cfg = TrenchesConfig.from_settings(min_checklist_score=2)
+        m = build_machine(cfg)
+        for s in self._healthy():
+            m.step(s)
+        last_ts = m._snapshots[-1].ts
+        m.step(MarketSnapshot(ts=last_ts + 300, price_usd=2.15, volume_usd=15_000,
+                              liquidity_usd=50_000, holders=200, top10_concentration=88.0))
+        m.step(MarketSnapshot(ts=last_ts + 600, price_usd=2.18, volume_usd=15_000,
+                              liquidity_usd=50_000, holders=200, top10_concentration=88.0))
+        assert len(m._entries) == 0
+        assert any("wallet_blocked=True" in t for t in m.metrics.transitions)
+
+    def test_good_wallet_not_blocked(self):
+        """holders cukup + konsentrasi rendah -> entry jalan."""
+        cfg = TrenchesConfig.from_settings(min_checklist_score=2)
+        m = build_machine(cfg)
+        for s in self._healthy():
+            m.step(s)
+        last_ts = m._snapshots[-1].ts
+        m.step(MarketSnapshot(ts=last_ts + 300, price_usd=2.15, volume_usd=15_000,
+                              liquidity_usd=50_000, holders=500, top10_concentration=22.0))
+        m.step(MarketSnapshot(ts=last_ts + 600, price_usd=2.18, volume_usd=15_000,
+                              liquidity_usd=50_000, holders=500, top10_concentration=22.0))
         assert m.state == MachineState.ACTIVE
         assert len(m._entries) == 1
 

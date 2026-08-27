@@ -14,7 +14,16 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Optional
+
+# Load .env (BIRDEYE_API_KEY dll) — opsional, jangan crash kalau tidak ada
+try:
+    from dotenv import load_dotenv
+    _ENV_PATH = Path(__file__).resolve().parent.parent.parent / ".env"
+    load_dotenv(_ENV_PATH, override=False)
+except Exception:  # pragma: no cover — dotenv optional
+    pass
 
 from .machine import MarketSnapshot
 from .config import TrenchesConfig

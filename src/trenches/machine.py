@@ -306,16 +306,34 @@ class PostPumpReclaimMachine:
 
         Playbook bab 15: sebelum buy, token harus lolos checklist. Kalau
         skor < min_checklist_score -> jangan paksa entry (tetap WATCHING/ABSORBED).
+        Wallet layer (bab 9-10): kalau data tersedia dan jelek -> HARD BLOCK.
         """
         if len(self._entries) == 0:
             score, reasons = self._risk_checklist(snap)
-            self.metrics.notes.append(f"CHECKLIST score={score}/4 ({','.join(reasons) or 'none'})")
-            if score < self.cfg.min_checklist_score:
+            wallet_blocked = self._wallet_blocked(snap, reasons)
+            self.metrics.notes.append(
+                f"CHECKLIST score={score}/4 ({','.join(reasons) or 'none'})"
+                + (" WALLET-BLOCKED" if wallet_blocked else ""))
+            if wallet_blocked or score < self.cfg.min_checklist_score:
                 self._transition(MachineState.ABSORBED,
-                                 f"risk checklist {score}/{self.cfg.min_checklist_score} gagal — skip entry")
+                                 f"risk filter gagal (score {score}/4, wallet_blocked={wallet_blocked}) — skip entry")
                 return
             self._entry_tranche(1, snap, events)
             self._transition(MachineState.ACTIVE, f"entry 1 — managing TP/SL (checklist {score}/4)")
+
+    def _wallet_blocked(self, snap: MarketSnapshot, reasons: list[str]) -> bool:
+        """Hard gate wallet layer: hanya aktif kalau data tersedia (Birdeye).
+
+        - holders < min_holders        -> BLOCK (supply terlalu terkonsentrasi)
+        - top10_concentration > max    -> BLOCK (top-10 kuasai supply)
+        Kalau data None (belum ada API key) -> TIDAK block (gate dilewati).
+        """
+        blocked = False
+        if snap.holders is not None and snap.holders < self.cfg.min_holders:
+            blocked = True
+        if snap.top10_concentration is not None and snap.top10_concentration > self.cfg.max_top10_concentration_pct:
+            blocked = True
+        return blocked
 
     def _risk_checklist(self, snap: MarketSnapshot) -> tuple[int, list[str]]:
         """Risk filter (playbook bab 15) — item yang bisa diverifikasi dari OHLCV + liquidity.
@@ -325,7 +343,10 @@ class PostPumpReclaimMachine:
         2. Volume rebound (reclaim volume > median absorb * reclaim_volume_mult)
         3. Price di atas reclaim + buffer (structure)
         4. Drawdown dari peak belum ekstrem (< max_drawdown_pct)
-        Wallet/holder layer (top-10, dev, bundle) butuh Birdeye — TIDAK di sini.
+        5. (wallet) holders >= min_holders — hanya jika data tersedia (Birdeye)
+        6. (wallet) top-10 concentration <= max — hanya jika data tersedia
+        Wallet layer (top-10, dev, bundle) butuh Birdeye — kalau data None,
+        item 5-6 dilewati dan TIDAK memblokir entry.
         """
         reasons: list[str] = []
         score = 0
@@ -363,6 +384,26 @@ class PostPumpReclaimMachine:
                 reasons.append(f"dd_{dd:.0f}%")
             else:
                 reasons.append(f"dd_{dd:.0f}%")
+
+        # 5. holders (wallet layer — hanya jika data tersedia)
+        if snap.holders is not None:
+            if snap.holders >= self.cfg.min_holders:
+                score += 1
+                reasons.append(f"holders={snap.holders}")
+            else:
+                reasons.append(f"holders={snap.holders}<{self.cfg.min_holders}")
+        else:
+            reasons.append("holders=na")
+
+        # 6. top-10 concentration (wallet layer — hanya jika data tersedia)
+        if snap.top10_concentration is not None:
+            if snap.top10_concentration <= self.cfg.max_top10_concentration_pct:
+                score += 1
+                reasons.append(f"top10={snap.top10_concentration:.0f}%")
+            else:
+                reasons.append(f"top10={snap.top10_concentration:.0f}%>")
+        else:
+            reasons.append("top10=na")
 
         return score, reasons
 

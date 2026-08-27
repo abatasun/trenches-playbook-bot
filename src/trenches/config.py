@@ -50,6 +50,12 @@ class TrenchesConfig:
     # Entry ditolak jika skor < min_checklist_score.
     min_checklist_score: int = 2             # dari maks 4 item — playbook: "kalau 2-3 lolos, jangan paksa"
 
+    # --- Wallet layer (playbook bab 9-10 + @bandosei wallet tracking) ---
+    # Hanya aktif kalau data tersedia (Birdeye API key). Kalau data None
+    # (belum ada key) -> gate di-lewati, TIDAK memblokir entry.
+    # min_holders (di atas) dipakai ulang di checklist wallet.
+    max_top10_concentration_pct: float = 50.0  # top-10 wallet hold < 50% supply = ok
+
     # --- Risk management (ACTIVE) ---
     sl_pct: float = 35.0                     # stop loss dari avg entry (volatilitas memecoin)
     tp1_pct: float = 40.0                    # TP1: jual 40% posisi
