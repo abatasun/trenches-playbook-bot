@@ -21,7 +21,7 @@ echo [Trenches] GMGN:    %GMGN_API_KEY:0=%-OFF
 echo.
 
 REM Pakai venv dari eth-usdc-base-bot (repo ini tidak punya .venv sendiri)
-..\eth-usdc-base-bot\.venv\Scripts\python.exe tools\live_paper.py --interval 900 --max-pools 100 --capital 1000
+..\eth-usdc-base-bot\.venv\Scripts\python.exe tools\live_paper.py --interval 900 --max-pools 20 --capital 1000
 
 echo.
 echo [Trenches] Runner berhenti. (exit code %ERRORLEVEL%)

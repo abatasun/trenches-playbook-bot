@@ -222,14 +222,22 @@ class LivePaperRunner:
                         return
 
             # step snapshot terkini + wallet/gmgn layer (HANYA bar baru, bukan replay)
+            # OPTIMASI RATE LIMIT: wallet/gmgn hanya dipanggil saat machine sudah
+            # dekat entry (PUMPED/RETRACING/ABSORBED/RECLAIMED). Pool yang masih
+            # INIT/WATCHING tidak butuh data wallet — hemat ~80% panggilan API.
             kwargs = {}
-            wl = _wallet_data(self.cfg, pool)
-            gm = _gmgn_data(self.cfg, pool)
-            if wl:
-                kwargs.update(holders=wl.get("holders"),
-                              top10_concentration=wl.get("top10_concentration"))
-            if gm:
-                kwargs["gmgn_security"] = gm
+            near_entry = machine.state in (
+                MachineState.PUMPED, MachineState.RETRACING,
+                MachineState.ABSORBED, MachineState.RECLAIMED,
+            )
+            if near_entry:
+                wl = _wallet_data(self.cfg, pool)
+                gm = _gmgn_data(self.cfg, pool)
+                if wl:
+                    kwargs.update(holders=wl.get("holders"),
+                                  top10_concentration=wl.get("top10_concentration"))
+                if gm:
+                    kwargs["gmgn_security"] = gm
 
             if kwargs:
                 snap_now = MarketSnapshot(
@@ -271,7 +279,7 @@ class LivePaperRunner:
     def run_forever(self):
         print(f"Live Paper Runner — poll {self.interval_s}s | track {self.max_pools} pool")
         print(f"Capital: ${self.cfg.capital_usd:,.0f} | wallet={'ON' if os.environ.get('BIRDEYE_API_KEY') else 'OFF'} "
-              f"| gmgn={'ON' if os.environ.get('GMGN_API_KEY') else 'OFF'}")
+              f"| gmgn={'ON' if (os.environ.get('GMGN_API_KEY') or (Path.home() / '.config' / 'gmgn' / '.env').exists()) else 'OFF'}")
         print("Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.")
         print("Ctrl+C untuk stop.\n")
         while True:
