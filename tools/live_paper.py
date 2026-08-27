@@ -264,7 +264,7 @@ class LivePaperRunner:
                 self._process_pool(pool)
                 processed += 1
                 time.sleep(2)
-            eq = self.executor.equity(self._last_price())
+            eq = self._equity_live()
             print(f"[{time.strftime('%H:%M:%S')}] cycle done | processed={processed}/{len(pool_ids)} "
                   f"| pools={len(self.machines)} | equity=${eq:,.2f} | pnl=${self.executor.realized_pnl:,.2f}")
             elapsed = time.time() - cycle_start
@@ -272,24 +272,46 @@ class LivePaperRunner:
                 time.sleep(self.interval_s - elapsed)
 
     def _last_price(self) -> float:
-        """Mark-to-market pakai snapshot live per pool (bukan cache basi).
+        """Harga rata-rata posisi terbuka utk mark-to-market sederhana.
 
-        Kalau gagal fetch, fallback ke cache CSV terakhir.
+        Bukan total nilai — equity() butuh harga, lalu mengalikan units.
         """
-        total_value = 0.0
         try:
+            prices = []
             for pool in list(self.executor.positions.keys()):
                 snap = gecko_pool_snapshot(self.cfg, pool)
                 _sleep()
                 if snap.price_usd > 0:
-                    total_value += self.executor.positions[pool].units * snap.price_usd
+                    prices.append(snap.price_usd)
                 else:
                     snaps = _fetch_ohlcv(self.cfg, pool)
                     if snaps:
-                        total_value += self.executor.positions[pool].units * snaps[-1].price_usd
+                        prices.append(snaps[-1].price_usd)
+            if prices:
+                return sum(prices) / len(prices)
         except Exception:
             pass
-        return total_value
+        return 0.0
+
+    def _equity_live(self) -> float:
+        """Equity mark-to-market live: capital + Σ(units × harga live per posisi).
+
+        Lebih akurat daripada equity(harga_rata2) — tiap posisi dinilai di
+        harga pool-nya sendiri.
+        """
+        value = self.executor.capital
+        for pool, pos in self.executor.positions.items():
+            try:
+                snap = gecko_pool_snapshot(self.cfg, pool)
+                _sleep()
+                px = snap.price_usd
+                if px <= 0:
+                    snaps = _fetch_ohlcv(self.cfg, pool)
+                    px = snaps[-1].price_usd if snaps else pos.avg_entry
+                value += pos.units * (px if px > 0 else pos.avg_entry)
+            except Exception:
+                value += pos.units * pos.avg_entry
+        return value
 
 
 def main() -> int:
