@@ -26,7 +26,7 @@ class TrenchesConfig:
     retrace_pct: float = 30.0                # turun >= 30% dari peak
 
     # --- Absorption (RETRACING -> ABSORBED) ---
-    absorb_bars: int = 6                     # N poll tanpa new low
+    absorb_bars: int = 8                     # N poll tanpa new low
     max_drawdown_pct: float = 70.0           # kalau udah -70% dari peak = bukan dip sehat
     volume_contract_mult: float = 0.6        # volume absorb <= 60% volume saat pump
 
@@ -36,8 +36,8 @@ class TrenchesConfig:
     dist_reject_bars: int = 3                # N bar no-new-low dgn volume tinggi -> distribution
 
     # --- Reclaim (ABSORBED -> RECLAIMED) — playbook: reclaim harus rebound volume + di atas baseline ---
-    reclaim_confirm_bars: int = 2            # perlu 2 poll berturut di atas level
-    reclaim_volume_mult: float = 1.5         # volume reclaim >= 1.5x median volume retrace (rebound)
+    reclaim_confirm_bars: int = 3            # perlu 3 poll berturut di atas level
+    reclaim_volume_mult: float = 2.0         # volume reclaim >= 2x median volume retrace (rebound kuat)
     reclaim_buffer_pct: float = 1.0          # reclaim harus > baseline + 1% (bukan sekadar sentuh)
 
     # --- Entry tranches (3 tahap, bukan all-in) ---

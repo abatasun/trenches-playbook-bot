@@ -42,13 +42,13 @@ def synthetic_pump_reclaim_fixture() -> list[MarketSnapshot]:
     snapshots.append(snap(1.42, 12_000))
     snapshots.append(snap(1.36, 9_000))
 
-    # phase 3: absorption (no new low, volume kontrak)
-    for p in [1.38, 1.37, 1.39, 1.38, 1.40, 1.41]:
+    # phase 3: absorption (no new low, volume kontrak) — 8 bars
+    for p in [1.38, 1.37, 1.39, 1.38, 1.40, 1.41, 1.39, 1.40]:
         snapshots.append(snap(p, 5_000))
 
-    # phase 4: reclaim -> entry 1 (volume REBOUND di atas median absorb)
-    snapshots.append(snap(1.60, 10_000))
-    snapshots.append(snap(1.55, 11_000))
+    # phase 4: reclaim -> entry 1 (volume REBOUND, 3 bars konfirmasi)
+    snapshots.append(snap(1.60, 11_000))
+    snapshots.append(snap(1.55, 11_500))
     snapshots.append(snap(1.62, 12_000))
 
     # entry 2: retest + bounce

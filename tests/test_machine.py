@@ -47,8 +47,9 @@ def healthy_pump_series() -> list[MarketSnapshot]:
     series = [
         mk(1.00, 8_000), mk(1.10, 9_000), mk(1.40, 30_000), mk(1.90, 35_000), mk(2.10, 40_000),  # pump
         mk(1.85, 25_000), mk(1.60, 18_000), mk(1.42, 12_000), mk(1.36, 9_000),                    # retrace -35%
-        mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000), mk(1.41, 3_800),  # absorb
-        mk(1.60, 7_000), mk(1.62, 8_000),                                                            # reclaim (2 bars)
+        mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000),
+        mk(1.41, 3_800), mk(1.39, 3_600), mk(1.40, 3_400),                                        # absorb (8 bars)
+        mk(1.60, 10_000), mk(1.62, 10_500), mk(1.64, 11_000),                                      # reclaim (3 bars, vol reb)
         mk(2.15, 15_000),                                                                           # ENTRY_1
         mk(2.10, 12_000), mk(2.18, 13_000),                                                         # retest -> ENTRY_2
         mk(2.60, 20_000),                                                                           # new high -> ENTRY_3 (avg ~2.31)
@@ -87,7 +88,8 @@ class TestTransitions:
         series = [
             mk(1.00, 8_000), mk(1.10, 9_000), mk(1.40, 30_000), mk(1.90, 35_000), mk(2.10, 40_000),
             mk(1.85, 25_000), mk(1.60, 18_000), mk(1.42, 12_000), mk(1.36, 9_000),
-            mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000), mk(1.41, 3_800),
+            mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000),
+            mk(1.41, 3_800), mk(1.39, 3_600), mk(1.40, 3_400),
         ]
         for s in series:
             m.step(s)
@@ -95,7 +97,7 @@ class TestTransitions:
 
     def test_reclaim_to_entry(self):
         m = build_machine()
-        for s in healthy_pump_series()[:18]:  # sampai reclaim + 2 bars
+        for s in healthy_pump_series()[:21]:  # sampai reclaim + entry 1
             m.step(s)
         # reclaim terjadi: 1.60 >= baseline 1.00
         assert m.state == MachineState.RECLAIMED or m.state == MachineState.ACTIVE
@@ -103,7 +105,7 @@ class TestTransitions:
 
     def test_full_cycle_entries_1_2_3(self):
         m = build_machine()
-        for s in healthy_pump_series()[:21]:
+        for s in healthy_pump_series()[:24]:
             m.step(s)
         assert m.state == MachineState.ACTIVE
         assert len(m._entries) == 3
@@ -150,15 +152,16 @@ class TestDistribution:
         series = [
             mk(1.00, 8_000), mk(1.10, 9_000), mk(1.40, 30_000), mk(1.90, 35_000), mk(2.10, 40_000),
             mk(1.85, 32_000), mk(1.60, 28_000), mk(1.42, 25_000), mk(1.36, 22_000),
-            # no-new-low, volume tinggi terus (6 bar -> absorb_bars)
+            # no-new-low, volume tinggi terus (8 bar -> absorb_bars)
             mk(1.38, 26_000), mk(1.37, 25_000), mk(1.39, 24_000),
             mk(1.38, 23_000), mk(1.40, 22_000), mk(1.41, 22_000),
+            mk(1.39, 22_000), mk(1.40, 22_000),
         ]
         for s in series:
             m.step(s)
-        # 6 bar no-new-low volume tinggi -> dist_bars=1 (belum cukup reject=2)
+        # 8 bar no-new-low volume tinggi -> dist_bars=1 (belum cukup reject=2)
         assert m.state == MachineState.RETRACING
-        m.step(mk(1.39, 22_000))  # reject bar 2
+        m.step(mk(1.39, 21_000))  # reject bar 2
         assert m.state == MachineState.DISTRIBUTING
 
     def test_healthy_pullback_not_distribution(self):
@@ -167,7 +170,8 @@ class TestDistribution:
         series = [
             mk(1.00, 8_000), mk(1.10, 9_000), mk(1.40, 30_000), mk(1.90, 35_000), mk(2.10, 40_000),
             mk(1.85, 25_000), mk(1.60, 18_000), mk(1.42, 12_000), mk(1.36, 9_000),
-            mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000), mk(1.41, 3_800),
+            mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000),
+            mk(1.41, 3_800), mk(1.39, 3_600), mk(1.40, 3_400),
         ]
         for s in series:
             m.step(s)
@@ -181,8 +185,9 @@ class TestRiskChecklist:
         return [
             mk(1.00, 8_000), mk(1.10, 9_000), mk(1.40, 30_000), mk(1.90, 35_000), mk(2.10, 40_000),
             mk(1.85, 25_000), mk(1.60, 18_000), mk(1.42, 12_000), mk(1.36, 9_000),
-            mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000), mk(1.41, 3_800),
-            mk(1.60, 7_000), mk(1.62, 8_000),
+            mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000),
+            mk(1.41, 3_800), mk(1.39, 3_600), mk(1.40, 3_400),
+            mk(1.60, 10_000), mk(1.62, 10_500), mk(1.64, 11_000),
         ]
 
     def test_healthy_passes_checklist(self):
@@ -231,8 +236,9 @@ class TestWalletLayer:
         return [
             mk(1.00, 8_000), mk(1.10, 9_000), mk(1.40, 30_000), mk(1.90, 35_000), mk(2.10, 40_000),
             mk(1.85, 25_000), mk(1.60, 18_000), mk(1.42, 12_000), mk(1.36, 9_000),
-            mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000), mk(1.41, 3_800),
-            mk(1.60, 7_000), mk(1.62, 8_000),
+            mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000),
+            mk(1.41, 3_800), mk(1.39, 3_600), mk(1.40, 3_400),
+            mk(1.60, 10_000), mk(1.62, 10_500), mk(1.64, 11_000),
         ]
 
     def test_wallet_data_none_not_blocked(self):
@@ -326,8 +332,9 @@ class TestGmgnSecurity:
         return [
             mk(1.00, 8_000), mk(1.10, 9_000), mk(1.40, 30_000), mk(1.90, 35_000), mk(2.10, 40_000),
             mk(1.85, 25_000), mk(1.60, 18_000), mk(1.42, 12_000), mk(1.36, 9_000),
-            mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000), mk(1.41, 3_800),
-            mk(1.60, 7_000), mk(1.62, 8_000),
+            mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000),
+            mk(1.41, 3_800), mk(1.39, 3_600), mk(1.40, 3_400),
+            mk(1.60, 10_000), mk(1.62, 10_500), mk(1.64, 11_000),
         ]
 
     def test_no_gmgn_data_not_blocked(self):
@@ -390,7 +397,7 @@ class TestRisk:
     def test_tp_fires_once_per_tier(self):
         m = build_machine()
         events = []
-        for s in healthy_pump_series()[:23]:  # sampai TP2 (bar 22 = 4.20)
+        for s in healthy_pump_series()[:26]:  # sampai TP2 (bar 25 = 4.20)
             events += m.step(s)
         buys = [e for e in events if e.kind == EventKind.BUY_TRANCHE]
         tps = [e for e in events if e.kind == EventKind.SELL_TP]
@@ -410,7 +417,7 @@ class TestRisk:
         # masuk posisi, lalu harga jatuh -40%: SL fire SEKALI
         cfg = TrenchesConfig.from_settings()
         m = build_machine(cfg)
-        series = healthy_pump_series()[:21]  # sampe ACTIVE (3 entries)
+        series = healthy_pump_series()[:24]  # sampe ACTIVE (3 entries)
         for s in series:
             m.step(s)
         assert m.state == MachineState.ACTIVE
@@ -423,7 +430,7 @@ class TestRisk:
     def test_time_stop(self):
         cfg = TrenchesConfig.from_settings(max_holding_polls=5)
         m = build_machine(cfg)
-        series = healthy_pump_series()[:21]
+        series = healthy_pump_series()[:24]
         for s in series:
             m.step(s)
         assert m.state == MachineState.ACTIVE
@@ -498,12 +505,12 @@ class TestPaper:
         """State pada step k hanya bergantung pada snapshot <= k.
 
         Bukti: jalankan sampai bar 18 (belum ada reclaim bar kedua),
-        harusnya BELUM masuk ACTIVE — reclaim butuh 2 konfirmasi.
+        harusnya BELUM masuk RECLAIMED — reclaim butuh 3 konfirmasi.
         """
         series = healthy_pump_series()
         m = build_machine()
-        for s in series[:16]:  # hanya sampai 1 bar reclaim (1.60) — belum konfirmasi ke-2
+        for s in series[:18]:  # 1 bar reclaim (1.60) dari 3 yang dibutuhkan
             m.step(s)
-        # belum 2 bar reclaim -> belum RECLAIMED
+        # belum 3 bar reclaim -> belum RECLAIMED
         assert m.state != MachineState.RECLAIMED
         assert m.state == MachineState.ABSORBED
