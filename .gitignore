@@ -13,6 +13,7 @@ htmlcov/
 # Data — hasil collect (bisa di-regenerate)
 data/pools/*.csv
 !data/pools/.gitkeep
+data/pools_noneligible/
 
 # Live runner state & journal (bisa di-regenerate)
 logs/live_state/

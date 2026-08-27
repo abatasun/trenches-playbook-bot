@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import csv
 import os
+import statistics
 import sys
 import time
 from pathlib import Path
@@ -64,8 +65,48 @@ def save_pool(pool: str, ohlcv: list[list], extra: dict) -> Path:
     return path
 
 
-def collect_one(cfg: TrenchesConfig, pool: str, tf: str = "hour", agg: int = 1) -> dict:
-    """Collect satu pool -> {path, rows, extra_meta}. Throttled + backoff."""
+def _is_reclaim_candidate(ohlcv: list[list], min_pump_pct: float = 100.0,
+                          min_volume_usd: float = 2_000.0) -> tuple[bool, dict]:
+    """Filter Post-Pump Reclaim eligibility (playbook Step 1-2).
+
+    Kandidat valid = yang:
+      1. Pernah PUMP >= min_pump_pct dari harga awal (proof of demand)
+      2. Lalu RETRACE (ada penurunan setelah peak)
+      3. Bukan stable coin (volume memadai)
+
+    Returns (eligible, meta). ohlcv = [[ts,o,h,l,c,vol]...] ascending.
+    """
+    if not ohlcv:
+        return False, {}
+    closes = [r[4] for r in ohlcv]
+    vols = [r[5] for r in ohlcv]
+    start = closes[0]
+    if start <= 0:
+        return False, {}
+    peak = max(closes)
+    peak_idx = closes.index(peak)
+    pump_pct = (peak - start) / start * 100
+    # retrace setelah peak
+    has_retrace = peak_idx < len(closes) - 3 and closes[-1] < peak * 0.8
+    # volume
+    median_vol = statistics.median(vols) if vols else 0
+    meta = {
+        "pump_pct": pump_pct,
+        "peak": peak,
+        "retrace": has_retrace,
+        "median_vol": median_vol,
+    }
+    eligible = pump_pct >= min_pump_pct and has_retrace and median_vol >= min_volume_usd
+    return eligible, meta
+
+
+def collect_one(cfg: TrenchesConfig, pool: str, tf: str = "hour", agg: int = 1,
+                filter_candidate: bool = True) -> dict:
+    """Collect satu pool -> {path, rows, extra_meta}. Throttled + backoff.
+
+    Kalau filter_candidate True dan pool TIDAK eligible sebagai kandidat
+    Post-Pump Reclaim -> file TIDAK disimpan (return path=None).
+    """
     url = f"{cfg.geckoterminal_base}/networks/solana/pools/{pool}"
     payload = _get_with_backoff(url)
     a = payload["data"]["attributes"]
@@ -73,17 +114,31 @@ def collect_one(cfg: TrenchesConfig, pool: str, tf: str = "hour", agg: int = 1) 
     time.sleep(SLEEP_S)
     ohlcv = fetch_ohlcv(cfg, pool, tf, agg)
     time.sleep(SLEEP_S)
+
+    eligible, meta = _is_reclaim_candidate(ohlcv)
+    if filter_candidate and not eligible:
+        return {"pool": pool, "rows": len(ohlcv), "path": None,
+                "price": float(a.get("base_token_price_usd") or 0),
+                "liquidity": snap_liq, "eligible": False, "meta": meta}
+
     path = save_pool(pool, ohlcv, {})
     return {"pool": pool, "rows": len(ohlcv), "path": str(path),
-            "price": float(a.get("base_token_price_usd") or 0), "liquidity": snap_liq}
+            "price": float(a.get("base_token_price_usd") or 0),
+            "liquidity": snap_liq, "eligible": True, "meta": meta}
 
 
-def collect_many(cfg: TrenchesConfig, pools: list[str], tf: str = "hour", agg: int = 1) -> list[dict]:
+def collect_many(cfg: TrenchesConfig, pools: list[str], tf: str = "hour", agg: int = 1,
+                 filter_candidate: bool = True) -> list[dict]:
     from trenches.data import RateLimitError
     out = []
     for pool in pools:
         try:
-            res = collect_one(cfg, pool, tf, agg)
+            res = collect_one(cfg, pool, tf, agg, filter_candidate)
+            if filter_candidate and not res.get("eligible"):
+                m = res.get("meta", {})
+                print(f"  FILTER {pool[:12]}... pump={m.get('pump_pct', 0):.0f}% "
+                      f"retrace={m.get('retrace')} vol=${m.get('median_vol', 0):,.0f} — bukan kandidat reclaim")
+                continue
             out.append(res)
             print(f"  OK {pool[:12]}... rows={res['rows']} liq=${res['liquidity']:,.0f} -> {res['path']}")
         except RateLimitError as e:
@@ -102,6 +157,8 @@ def main() -> int:
     parser.add_argument("--n-trending", type=int, default=10, help="jumlah pool trending kalau --pools kosong")
     parser.add_argument("--tf", default="hour", choices=["hour", "minute", "day"])
     parser.add_argument("--agg", type=int, default=1)
+    parser.add_argument("--no-filter", action="store_true",
+                        help="nonaktifkan filter kandidat Post-Pump Reclaim (simpan semua pool)")
     args = parser.parse_args()
 
     cfg = TrenchesConfig()
@@ -115,7 +172,7 @@ def main() -> int:
         pools = [p["id"].split("_")[-1] for p in payload["data"][: args.n_trending]]
         print(f"  {len(pools)} pool ditemukan.")
 
-    results = collect_many(cfg, pools, args.tf, args.agg)
+    results = collect_many(cfg, pools, args.tf, args.agg, filter_candidate=not args.no_filter)
     print(f"\nSelesai: {len(results)} pool tersimpan di {OUT_DIR}")
     return 0
 
