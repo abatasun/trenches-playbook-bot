@@ -14,6 +14,10 @@ htmlcov/
 data/pools/*.csv
 !data/pools/.gitkeep
 
+# Live runner state & journal (bisa di-regenerate)
+logs/live_state/
+logs/live_journal.csv
+
 # Env / secrets
 .env
 .env.*
