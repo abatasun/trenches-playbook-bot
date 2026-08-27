@@ -258,7 +258,7 @@ class TestWalletLayer:
         m.step(MarketSnapshot(ts=last_ts + 600, price_usd=2.18, volume_usd=15_000,
                               liquidity_usd=50_000, holders=12, top10_concentration=60.0))
         assert len(m._entries) == 0
-        assert any("wallet_blocked=True" in t for t in m.metrics.transitions)
+        assert any("wallet=True" in t for t in m.metrics.transitions)
 
     def test_high_concentration_blocked(self):
         """top-10 concentration > 50% -> HARD BLOCK."""
@@ -272,7 +272,7 @@ class TestWalletLayer:
         m.step(MarketSnapshot(ts=last_ts + 600, price_usd=2.18, volume_usd=15_000,
                               liquidity_usd=50_000, holders=200, top10_concentration=88.0))
         assert len(m._entries) == 0
-        assert any("wallet_blocked=True" in t for t in m.metrics.transitions)
+        assert any("wallet=True" in t for t in m.metrics.transitions)
 
     def test_good_wallet_not_blocked(self):
         """holders cukup + konsentrasi rendah -> entry jalan."""
@@ -317,6 +317,73 @@ class TestWalletLayer:
             m.step(s)
         assert m.state != MachineState.DEAD
         assert m.state == MachineState.RETRACING or m.state == MachineState.PUMPED
+
+
+class TestGmgnSecurity:
+    """GMGN hard-stop: honeypot/rug/sell_tax/top10 -> entry diblokir."""
+
+    def _healthy(self):
+        return [
+            mk(1.00, 8_000), mk(1.10, 9_000), mk(1.40, 30_000), mk(1.90, 35_000), mk(2.10, 40_000),
+            mk(1.85, 25_000), mk(1.60, 18_000), mk(1.42, 12_000), mk(1.36, 9_000),
+            mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000), mk(1.41, 3_800),
+            mk(1.60, 7_000), mk(1.62, 8_000),
+        ]
+
+    def test_no_gmgn_data_not_blocked(self):
+        """Tanpa data gmgn (None) -> gate dilewati, entry jalan."""
+        cfg = TrenchesConfig()
+        m = build_machine(cfg)
+        for s in self._healthy():
+            m.step(s)
+        m.step(mk(2.15, 15_000))  # gmgn_security=None default
+        assert m.state == MachineState.ACTIVE
+        assert len(m._entries) == 1
+
+    def test_honeypot_blocked(self):
+        cfg = TrenchesConfig()
+        m = build_machine(cfg)
+        for s in self._healthy():
+            m.step(s)
+        last_ts = m._snapshots[-1].ts
+        g = {"is_honeypot": True}
+        m.step(MarketSnapshot(ts=last_ts + 300, price_usd=2.15, volume_usd=15_000,
+                              liquidity_usd=50_000, gmgn_security=g))
+        m.step(MarketSnapshot(ts=last_ts + 600, price_usd=2.18, volume_usd=15_000,
+                              liquidity_usd=50_000, gmgn_security=g))
+        assert len(m._entries) == 0
+        assert any("gmgn=True" in t for t in m.metrics.transitions)
+
+    def test_high_rug_ratio_blocked(self):
+        cfg = TrenchesConfig()
+        m = build_machine(cfg)
+        for s in self._healthy():
+            m.step(s)
+        last_ts = m._snapshots[-1].ts
+        g = {"rug_ratio": 0.45}  # > 0.3
+        m.step(MarketSnapshot(ts=last_ts + 300, price_usd=2.15, volume_usd=15_000,
+                              liquidity_usd=50_000, gmgn_security=g))
+        m.step(MarketSnapshot(ts=last_ts + 600, price_usd=2.18, volume_usd=15_000,
+                              liquidity_usd=50_000, gmgn_security=g))
+        assert len(m._entries) == 0
+        assert any("gmgn=True" in t for t in m.metrics.transitions)
+
+    def test_clean_security_not_blocked(self):
+        """Security bersih (rug kecil, renounced) -> entry jalan."""
+        cfg = TrenchesConfig()
+        m = build_machine(cfg)
+        for s in self._healthy():
+            m.step(s)
+        last_ts = m._snapshots[-1].ts
+        g = {"rug_ratio": 0.05, "sell_tax": 0.01, "top10_holder_rate": 0.3,
+             "renounced_mint": True, "renounced_freeze": True,
+             "smart_degen_count": 3, "bundler_rate": 0.1, "rat_trader_rate": 0.2}
+        m.step(MarketSnapshot(ts=last_ts + 300, price_usd=2.15, volume_usd=15_000,
+                              liquidity_usd=50_000, gmgn_security=g))
+        m.step(MarketSnapshot(ts=last_ts + 600, price_usd=2.18, volume_usd=15_000,
+                              liquidity_usd=50_000, gmgn_security=g))
+        assert m.state == MachineState.ACTIVE
+        assert len(m._entries) == 1
 
 
 class TestRisk:

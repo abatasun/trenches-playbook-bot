@@ -25,6 +25,10 @@ class MarketSnapshot:
     liquidity_usd: float
     holders: int | None = None
     top10_concentration: float | None = None
+    # GMGN security layer (di-supply dari luar oleh scan/gmgn.py — machine tetap pure)
+    gmgn_security: dict | None = None  # {is_honeypot, rug_ratio, sell_tax, top10_holder_rate,
+    #                                   renounced_mint, renounced_freeze, smart_degen_count,
+    #                                   bundler_rate, rat_trader_rate}
 
 
 # ──────────────────────────────────────────────
@@ -328,12 +332,15 @@ class PostPumpReclaimMachine:
         if len(self._entries) == 0:
             score, reasons = self._risk_checklist(snap)
             wallet_blocked = self._wallet_blocked(snap, reasons)
+            gmgn_blocked = self._gmgn_blocked(snap, reasons)
             self.metrics.notes.append(
                 f"CHECKLIST score={score}/4 ({','.join(reasons) or 'none'})"
-                + (" WALLET-BLOCKED" if wallet_blocked else ""))
-            if wallet_blocked or score < self.cfg.min_checklist_score:
+                + (" WALLET-BLOCKED" if wallet_blocked else "")
+                + (" GMGN-BLOCKED" if gmgn_blocked else ""))
+            if wallet_blocked or gmgn_blocked or score < self.cfg.min_checklist_score:
                 self._transition(MachineState.ABSORBED,
-                                 f"risk filter gagal (score {score}/4, wallet_blocked={wallet_blocked}) — skip entry")
+                                 f"risk filter gagal (score {score}/4, wallet={wallet_blocked}, "
+                                 f"gmgn={gmgn_blocked}) — skip entry")
                 return
             self._entry_tranche(1, snap, events)
             self._transition(MachineState.ACTIVE, f"entry 1 — managing TP/SL (checklist {score}/4)")
@@ -350,6 +357,50 @@ class PostPumpReclaimMachine:
             blocked = True
         if snap.top10_concentration is not None and snap.top10_concentration > self.cfg.max_top10_concentration_pct:
             blocked = True
+        return blocked
+
+    def _gmgn_blocked(self, snap: MarketSnapshot, reasons: list[str]) -> bool:
+        """GMGN security hard-stop (docs): discard token kalau trigger.
+
+        Data di-supply dari luar (scan) sbg dict di snap.gmgn_security.
+        Field None / dict None -> gate di-lewati (TIDAK block).
+        """
+        g = snap.gmgn_security
+        if not g:
+            return False
+        blocked = False
+        # honeypot
+        if g.get("is_honeypot") is True:
+            blocked = True
+            reasons.append("honeypot")
+        # rug_ratio
+        if g.get("rug_ratio") is not None and g["rug_ratio"] > self.cfg.gmgn_max_rug_ratio:
+            blocked = True
+            reasons.append(f"rug={g['rug_ratio']:.2f}")
+        # sell_tax
+        if g.get("sell_tax") is not None and g["sell_tax"] > self.cfg.gmgn_max_sell_tax:
+            blocked = True
+            reasons.append(f"sell_tax={g['sell_tax']:.2f}")
+        # top10_holder_rate
+        if g.get("top10_holder_rate") is not None and g["top10_holder_rate"] > self.cfg.gmgn_max_top10_rate:
+            blocked = True
+            reasons.append(f"top10={g['top10_holder_rate']:.2f}")
+        # renounced (SOL) — false = creator bisa mint/freeze = block
+        if g.get("renounced_mint") is False:
+            blocked = True
+            reasons.append("not_renounced_mint")
+        if g.get("renounced_freeze") is False:
+            blocked = True
+            reasons.append("not_renounced_freeze")
+        # bundler / insider — hanya blokir kalau ambang diaktifkan (< 1.0)
+        if g.get("bundler_rate") is not None and self.cfg.gmgn_max_bundler_rate < 1.0 \
+                and g["bundler_rate"] > self.cfg.gmgn_max_bundler_rate:
+            blocked = True
+            reasons.append(f"bundler={g['bundler_rate']:.2f}")
+        if g.get("rat_trader_rate") is not None and self.cfg.gmgn_max_insider_rate < 1.0 \
+                and g["rat_trader_rate"] > self.cfg.gmgn_max_insider_rate:
+            blocked = True
+            reasons.append(f"insider={g['rat_trader_rate']:.2f}")
         return blocked
 
     def _risk_checklist(self, snap: MarketSnapshot) -> tuple[int, list[str]]:

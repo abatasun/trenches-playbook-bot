@@ -57,6 +57,16 @@ class TrenchesConfig:
     max_top10_concentration_pct: float = 50.0  # top-10 wallet hold < 50% supply = ok
     max_holder_drop_pct: float = 25.0        # holders turun > 25% dari peak saat retrace = distribusi (block)
 
+    # --- GMGN security hard-stop (docs: discard token kalau trigger) ---
+    # Data disuplai dari luar (scan/gmgn.py) sbg field di MarketSnapshot —
+    # machine tetap pure. Kalau field None -> gate di-lewati.
+    gmgn_max_rug_ratio: float = 0.3          # rug_ratio > 0.3 = discard
+    gmgn_max_sell_tax: float = 0.10          # sell_tax > 0.10 = discard
+    gmgn_max_top10_rate: float = 0.6         # top_10_holder_rate > 0.6 = discard
+    gmgn_min_smart_degens: int = 0           # smart_degen_count; 0 = nonaktif (jangan wajibkan)
+    gmgn_max_bundler_rate: float = 1.0       # bundler_rate; 1.0 = nonaktif (jangan wajibkan)
+    gmgn_max_insider_rate: float = 1.0       # rat_trader_rate; 1.0 = nonaktif
+
     # --- Risk management (ACTIVE) ---
     sl_pct: float = 35.0                     # stop loss dari avg entry (volatilitas memecoin)
     tp1_pct: float = 40.0                    # TP1: jual 40% posisi

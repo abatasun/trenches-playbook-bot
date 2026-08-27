@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from trenches.config import TrenchesConfig
 from trenches.machine import PostPumpReclaimMachine, MachineState, EventKind
 from trenches.candlefeed import load_ohlcv_csv, attach_snapshot_liquidity
+from trenches.gmgn import gmgn_security, GmgnSecurity
 from trenches.data import (
     _http_json, DataSourceError, RateLimitError,
     gecko_trending_pools, gecko_pool_snapshot, gecko_pool_token_address,
@@ -89,6 +90,34 @@ def wallet_snapshot(cfg: TrenchesConfig, pool: str) -> dict:
         return {"available": False, "reason": str(e)}
 
 
+def gmgn_security_snapshot(cfg: TrenchesConfig, pool: str) -> dict:
+    """Ambil GMGN security layer (butuh gmgn-cli + GMGN_API_KEY). Returns {} kalau tidak."""
+    try:
+        token = gecko_pool_token_address(cfg, pool)
+        _sleep()
+        if not token:
+            return {"available": False, "reason": "token address not found"}
+        s: GmgnSecurity = gmgn_security(token)
+        _sleep()
+        return {
+            "available": True,
+            "token": token,
+            "security": {
+                "is_honeypot": s.is_honeypot,
+                "rug_ratio": s.rug_ratio,
+                "sell_tax": s.sell_tax,
+                "top10_holder_rate": s.top10_holder_rate,
+                "renounced_mint": s.renounced_mint,
+                "renounced_freeze": s.renounced_freeze,
+                "smart_degen_count": s.smart_degen_count,
+                "bundler_rate": s.bundler_rate,
+                "rat_trader_rate": s.rat_trader_rate,
+            },
+        }
+    except (DataSourceError, RateLimitError) as e:
+        return {"available": False, "reason": str(e)}
+
+
 def scan(cfg: TrenchesConfig, limit: int) -> int:
     try:
         payload = _http_json(f"{cfg.geckoterminal_base}/networks/solana/trending_pools?page=1")
@@ -107,29 +136,46 @@ def scan(cfg: TrenchesConfig, limit: int) -> int:
             snap_now = gecko_pool_snapshot(cfg, pool_id)
             _sleep()
             wl = wallet_snapshot(cfg, pool_id)
+            _sleep()
+            gm = gmgn_security_snapshot(cfg, pool_id)
 
             # replay history, lalu evaluasi state terkini dgn wallet layer
             machine = PostPumpReclaimMachine(pool_id, cfg)
             for s in snaps:
                 machine.step(s)
-            # bar terkini + wallet
+            # bar terkini + wallet + gmgn
+            kwargs = {}
             if wl.get("available"):
+                kwargs.update(
+                    holders=wl.get("holders"),
+                    top10_concentration=wl.get("top10_concentration"),
+                )
+            if gm.get("available"):
+                kwargs["gmgn_security"] = gm["security"]
+            if kwargs:
                 snap_now = snap_now.__class__(
                     ts=snap_now.ts or (snaps[-1].ts + 300 if snaps else 0),
                     price_usd=snap_now.price_usd,
                     volume_usd=snap_now.volume_usd,
                     liquidity_usd=snap_now.liquidity_usd,
-                    holders=wl.get("holders"),
-                    top10_concentration=wl.get("top10_concentration"),
+                    **kwargs,
                 )
             machine.step(snap_now)
 
             buys = sum(1 for e in machine.metrics.transitions if "entry" in e.lower())
-            blocked = any("wallet_blocked" in t for t in machine.metrics.transitions)
-            wallet_txt = (f"h={wl.get('holders')} t10={wl.get('top10_concentration')}"
-                          if wl.get("available") else "off/na")
+            blocked = any("wallet=True" in t or "gmgn=True" in t for t in machine.metrics.transitions)
+            parts = []
+            if wl.get("available"):
+                parts.append(f"h={wl.get('holders')} t10={wl.get('top10_concentration')}")
+            else:
+                parts.append("wallet=off")
+            if gm.get("available"):
+                g = gm["security"]
+                parts.append(f"rug={g.get('rug_ratio')}")
+            else:
+                parts.append("gmgn=off")
             print(f"  {pool_id[:14]:<14} {machine.state.name:<12} {buys:<4} "
-                  f"{'BLOCK' if blocked else '-':<6} {wallet_txt:<18}")
+                  f"{'BLOCK' if blocked else '-':<6} {','.join(parts):<18}")
         except (DataSourceError, RateLimitError) as e:
             print(f"  {pool_id[:14]:<14} ERROR {e}")
         time.sleep(SLEEP_S)
