@@ -94,6 +94,21 @@ def gecko_pool_snapshot(cfg: TrenchesConfig, pool_address: str, network: str = "
     )
 
 
+def gecko_pool_token_address(cfg: TrenchesConfig, pool_address: str, network: str = "solana") -> Optional[str]:
+    """Ambil base-token address dari sebuah pool (utk query Birdeye holder layer).
+
+    GeckoTerminal pool resource menaruh base token di `relationships.base_token.data.id`
+    (format 'solana_<addr>' -> strip prefix). None kalau tidak ditemukan.
+    """
+    url = f"{cfg.geckoterminal_base}/networks/{network}/pools/{pool_address}"
+    payload = _http_json(url)
+    try:
+        rel = payload["data"]["relationships"]["base_token"]["data"]["id"]
+        return rel.split("_", 1)[-1] if "_" in rel else rel
+    except (KeyError, TypeError):
+        return None
+
+
 # ──────────────────────────────────────────────
 # Birdeye (holder data — butuh API key)
 # ──────────────────────────────────────────────
