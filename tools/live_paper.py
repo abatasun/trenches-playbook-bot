@@ -148,6 +148,10 @@ class LivePaperRunner:
             except Exception:
                 pass
 
+    def _was_seeded(self, pool: str) -> bool:
+        """True kalau state pool sudah pernah disimpan (history sudah di-replay)."""
+        return (STATE_DIR / f"{pool}.json").exists()
+
     def _save_state(self, pool: str, machine: PostPumpReclaimMachine):
         STATE_DIR.mkdir(parents=True, exist_ok=True)
         path = STATE_DIR / f"{pool}.json"
@@ -156,6 +160,7 @@ class LivePaperRunner:
             "state": machine.state.name,
             "entries": machine._entries,
             "avg_entry": machine._avg_entry,
+            "seeded": True,
             "ts": time.time(),
         }, indent=2), encoding="utf-8")
 
@@ -196,14 +201,21 @@ class LivePaperRunner:
                 machine = PostPumpReclaimMachine(pool, self.cfg)
                 self.machines[pool] = machine
                 # Replay history SEKALI saat pertama kali (seeding baseline).
-                # Baris yang sudah jadi ENTRY/exit tidak diulang di cycle berikut.
-                for s in snaps:
-                    events = machine.step(s)
-                    for ev in events:
-                        if ev.kind != EventKind.NOTE:
-                            self.executor.apply(pool, ev)
-                            self._journal(ev.ts, pool, ev.kind.name, ev.price_usd,
-                                          0.0, ev.close_frac, ev.msg)
+                # Skip kalau state sudah pernah disimpan (restart aman — tidak
+                # duplikasi journal).
+                if not self._was_seeded(pool):
+                    for s in snaps:
+                        events = machine.step(s)
+                        for ev in events:
+                            if ev.kind != EventKind.NOTE:
+                                self.executor.apply(pool, ev)
+                                if ev.kind == EventKind.BUY_TRANCHE:
+                                    self._journal(ev.ts, pool, ev.kind.name, ev.price_usd,
+                                                  self.executor.capital, ev.close_frac, ev.msg)
+                                elif ev.kind in (EventKind.SELL_TP, EventKind.SELL_SL,
+                                                 EventKind.SELL_TIME, EventKind.SELL_FULL):
+                                    self._journal(ev.ts, pool, ev.kind.name, ev.price_usd,
+                                                  self.executor.realized_pnl, ev.close_frac, ev.msg)
 
             # step snapshot terkini + wallet/gmgn layer (HANYA bar baru, bukan replay)
             kwargs = {}
@@ -227,12 +239,14 @@ class LivePaperRunner:
             for ev in events:
                 if ev.kind != EventKind.NOTE:
                     self.executor.apply(pool, ev)
-                    self._journal(ev.ts, pool, ev.kind.name, ev.price_usd,
-                                  0.0, ev.close_frac, ev.msg)
                     if ev.kind == EventKind.BUY_TRANCHE:
+                        self._journal(ev.ts, pool, ev.kind.name, ev.price_usd,
+                                      self.executor.capital, ev.close_frac, ev.msg)
                         self._notify(f"🟢 {pool[:10]} BUY {ev.msg}")
                     elif ev.kind in (EventKind.SELL_TP, EventKind.SELL_SL,
                                      EventKind.SELL_TIME, EventKind.SELL_FULL):
+                        self._journal(ev.ts, pool, ev.kind.name, ev.price_usd,
+                                      self.executor.realized_pnl, ev.close_frac, ev.msg)
                         self._notify(f"🔴 {pool[:10]} {ev.kind.name} {ev.msg}")
 
             if machine.is_terminal:
