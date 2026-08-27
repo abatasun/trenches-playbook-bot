@@ -59,19 +59,35 @@ def test_birdeye_overview_parses_holders(monkeypatch):
     assert snap.liquidity_usd == 120000
 
 
-def test_birdeye_holders_top10_sum(monkeypatch):
-    """birdeye_token_holders -> list dict; top-10 concentration = sum percent."""
+def test_birdeye_holders_structure(monkeypatch):
+    """birdeye_token_holders -> list dict amount/amount_usd (tanpa percent)."""
     monkeypatch.setenv("BIRDEYE_API_KEY", "fake-key")
-    payload = {"data": {"holders": [
-        {"address": "A", "percent": 12.0},
-        {"address": "B", "percent": 8.0},
-        {"address": "C", "percent": 5.0},
+    payload = {"data": {"items": [
+        {"owner": "A", "amount": 100, "amount_usd": 1000},
+        {"owner": "B", "amount": 50, "amount_usd": 500},
     ]}}
     monkeypatch.setattr(data_mod, "_http_json", lambda *a, **k: payload)
     cfg = TrenchesConfig()
-    holders = data_mod.birdeye_token_holders(cfg, "TOKEN", limit=3)
-    assert len(holders) == 3
-    assert sum(float(h["percent"]) for h in holders) == 25.0
+    holders = data_mod.birdeye_token_holders(cfg, "TOKEN", limit=2)
+    assert len(holders) == 2
+    assert holders[0]["address"] == "A"
+    assert holders[0]["amount"] == 100
+
+
+def test_birdeye_top10_concentration(monkeypatch):
+    """birdeye_top10_concentration -> float dari top10_hold_percent."""
+    monkeypatch.setenv("BIRDEYE_API_KEY", "fake-key")
+    payload = {"data": {"top10_hold_percent": 19.86}}
+    monkeypatch.setattr(data_mod, "_http_json", lambda *a, **k: payload)
+    cfg = TrenchesConfig()
+    assert data_mod.birdeye_top10_concentration(cfg, "TOKEN") == 19.86
+
+
+def test_birdeye_top10_none_without_key(monkeypatch):
+    """Tanpa key -> None (gate dilewati)."""
+    monkeypatch.delenv("BIRDEYE_API_KEY", raising=False)
+    cfg = TrenchesConfig()
+    assert data_mod.birdeye_top10_concentration(cfg, "TOKEN") is None
 
 
 def test_env_loaded_from_dotenv(monkeypatch):

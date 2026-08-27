@@ -33,7 +33,7 @@ from trenches.candlefeed import load_ohlcv_csv
 from trenches.data import (
     _http_json, DataSourceError, RateLimitError,
     gecko_pool_snapshot, gecko_pool_token_address,
-    birdeye_token_overview, birdeye_token_holders,
+    birdeye_token_overview, birdeye_top10_concentration,
 )
 from trenches.gmgn import gmgn_security
 
@@ -74,9 +74,8 @@ def _wallet_data(cfg: TrenchesConfig, pool: str) -> dict:
             return {}
         ov = birdeye_token_overview(cfg, token)
         _sleep()
-        holders = birdeye_token_holders(cfg, token, limit=10)
+        top10 = birdeye_top10_concentration(cfg, token)
         _sleep()
-        top10 = sum(float(h.get("percent") or 0) for h in holders) if holders else None
         return {"holders": ov.holders, "top10_concentration": top10}
     except (DataSourceError, RateLimitError):
         return {}

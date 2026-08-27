@@ -138,10 +138,40 @@ def birdeye_token_overview(cfg: TrenchesConfig, token_address: str) -> MarketSna
 
 
 def birdeye_token_holders(cfg: TrenchesConfig, token_address: str, limit: int = 10) -> list[dict]:
-    """Top holders (utk cek top-10 concentration / dev wallet)."""
+    """Top holders (list dict, utk inspeksi owner wallet).
+
+    Endpoint: /defi/v3/token/holder (mode=wallet). Tiap item punya
+    amount/amount_usd (TANPA field percent per holder — konsentrasi
+    dihitung via birdeye_top10_concentration).
+    """
     key = _birdeye_key()
     if not key:
         raise DataSourceError("BIRDEYE_API_KEY tidak diset — skip holder layer")
-    url = f"{cfg.birdeye_base}/defi/token_holders?address={urllib.parse.quote(token_address)}&limit={limit}"
-    payload = _http_json(url, headers={"X-API-KEY": key, "accept": "application/json"})
-    return payload.get("data", {}).get("holders", [])
+    url = (f"{cfg.birdeye_base}/defi/v3/token/holder"
+           f"?address={urllib.parse.quote(token_address)}&limit={limit}&mode=wallet")
+    payload = _http_json(url, headers={"X-API-KEY": key, "x-chain": "solana",
+                                       "accept": "application/json"})
+    data = payload.get("data", {}) or {}
+    items = data.get("items", []) or []
+    return [{
+        "address": it.get("owner") or "",
+        "amount": float(it.get("amount") or 0),
+        "amount_usd": float(it.get("amount_usd") or 0),
+    } for it in items]
+
+
+def birdeye_top10_concentration(cfg: TrenchesConfig, token_address: str) -> float | None:
+    """Top-10 holder concentration (%). API langsung kembalikan top10_hold_percent.
+
+    None kalau data tidak tersedia (gate dilewati).
+    """
+    key = _birdeye_key()
+    if not key:
+        return None
+    url = (f"{cfg.birdeye_base}/defi/v3/token/holder"
+           f"?address={urllib.parse.quote(token_address)}&limit=10&mode=wallet")
+    payload = _http_json(url, headers={"X-API-KEY": key, "x-chain": "solana",
+                                       "accept": "application/json"})
+    data = payload.get("data", {}) or {}
+    v = data.get("top10_hold_percent") or data.get("top10HoldPercent")
+    return float(v) if v is not None else None
