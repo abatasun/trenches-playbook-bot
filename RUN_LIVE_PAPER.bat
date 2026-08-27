@@ -1,21 +1,27 @@
 @echo off
 REM ============================================================
-REM  Live Paper Runner - Trenches Playbook Bot
-REM  PAPER ONLY - tidak ada order sungguhan
+REM  RUN_LIVE_PAPER.bat - Trenches Playbook Bot (PAPER ONLY)
 REM
-REM  Poll trending pools, jalankan state machine, paper trade,
-REM  kirim alert ke Telegram (kalau TG_TOKEN/TG_CHAT diset).
+REM  Menjalankan live paper runner 24/7.
+REM  PAPER ONLY - tidak ada order sungguhan (safety lock).
 REM
-REM  Config: edit di bawah, atau set env TG_TOKEN / TG_CHAT
+REM  Setup untuk Task Scheduler Windows:
+REM   schtasks /create /tn "TrenchesLivePaper" /tr "%~f0" /sc onlogon /rl highest
 REM ============================================================
 cd /d "%~dp0"
 set PYTHONPATH=%CD%
 
-echo [Trenches] Live Paper Runner starting...
-echo [Trenches] Pastikan BIRDEYE_API_KEY / GMGN_API_KEY di .env untuk wallet+security layer
+REM -- SAFETY LOCK: force paper mode, jangan pernah live ----------
+set TRENCHES_MODE=paper
+
+echo [Trenches] Live Paper Runner starting (24/7)
 echo [Trenches] Mode: PAPER (safety lock - tidak ada order nyata)
+echo [Trenches] Wallet:  %BIRDEYE_API_KEY:0=%-OFF
+echo [Trenches] GMGN:    %GMGN_API_KEY:0=%-OFF
 echo.
 
-REM pakai venv dari eth-usdc-base-bot (repo ini tidak punya .venv sendiri)
+REM Pakai venv dari eth-usdc-base-bot (repo ini tidak punya .venv sendiri)
 ..\eth-usdc-base-bot\.venv\Scripts\python.exe tools\live_paper.py --interval 900 --max-pools 20 --capital 1000
-pause
+
+echo.
+echo [Trenches] Runner berhenti. (exit code %ERRORLEVEL%)
