@@ -151,6 +151,20 @@ def s9_tp2_then_crash() -> list[MarketSnapshot]:
     ])
 
 
+def s10_distribution_after_pump() -> list[MarketSnapshot]:
+    """Type-2 dip (playbook): pump -> retrace -> no-new-low TAPI volume tetap tinggi
+    (repeated rejection / distribusi) -> harus DISTRIBUTING, TIDAK entry."""
+    return _series([
+        # pump
+        (1.00, 8_000), (1.10, 9_000), (1.40, 30_000), (1.90, 35_000), (2.10, 40_000),
+        # retrace -35% (volume masih tinggi)
+        (1.85, 32_000), (1.60, 28_000), (1.42, 25_000), (1.36, 22_000),
+        # no-new-low TAPI volume TETAP TINGGI (tidak kontraksi) -> distribution
+        (1.38, 26_000), (1.37, 25_000), (1.39, 24_000), (1.38, 23_000),
+        (1.40, 22_000), (1.41, 22_000), (1.39, 22_000), (1.40, 22_000),
+    ])
+
+
 SCENARIOS: dict[str, list[MarketSnapshot]] = {
     "s1_win_reclaim": s1_win_reclaim(),
     "s2_death_spiral": s2_death_spiral(),
@@ -161,4 +175,5 @@ SCENARIOS: dict[str, list[MarketSnapshot]] = {
     "s7_chop_tp_zone": s7_chop_tp_zone(),
     "s8_chop_sl_zone": s8_chop_sl_zone(),
     "s9_tp2_then_crash": s9_tp2_then_crash(),
+    "s10_distribution": s10_distribution_after_pump(),
 }

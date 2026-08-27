@@ -38,7 +38,8 @@ def outcome_for(scenario: list, cfg: TrenchesConfig) -> Outcome:
 
 # parameter sweep grid: (nama, default, list variasi)
 # variasi dibuat relatif thd default, di-clamp ke domain valid
-INT_FIELDS = {"absorb_bars", "reclaim_confirm_bars", "dead_volume_bars", "max_holding_polls"}
+INT_FIELDS = {"absorb_bars", "reclaim_confirm_bars", "dead_volume_bars", "max_holding_polls",
+              "dist_reject_bars", "min_checklist_score"}
 
 
 def variations(name: str, default):

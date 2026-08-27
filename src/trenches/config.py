@@ -30,13 +30,25 @@ class TrenchesConfig:
     max_drawdown_pct: float = 70.0           # kalau udah -70% dari peak = bukan dip sehat
     volume_contract_mult: float = 0.6        # volume absorb <= 60% volume saat pump
 
-    # --- Reclaim (ABSORBED -> RECLAIMED) ---
+    # --- Distribution (Type 2 dip) — playbook: volume tinggi + repeated rejection = AVOID ---
+    # Harga berhenti bikin new low TAPI volume TIDAK kontraksi = distribution,
+    # bukan healthy pullback. Setelah N bar volume tinggi -> DEAD (skip entry).
+    dist_reject_bars: int = 3                # N bar no-new-low dgn volume tinggi -> distribution
+
+    # --- Reclaim (ABSORBED -> RECLAIMED) — playbook: reclaim harus rebound volume + di atas baseline ---
     reclaim_confirm_bars: int = 2            # perlu 2 poll berturut di atas level
+    reclaim_volume_mult: float = 1.5         # volume reclaim >= 1.5x median volume retrace (rebound)
+    reclaim_buffer_pct: float = 1.0          # reclaim harus > baseline + 1% (bukan sekadar sentuh)
 
     # --- Entry tranches (3 tahap, bukan all-in) ---
     alloc_frac: tuple[float, float, float] = (0.40, 0.30, 0.30)
     retest_range_pct: float = 5.0            # ENTRY_2: pullback ke reclaim level +/- 5%
     entry3_new_high: bool = True             # ENTRY_3: butuh new high di atas peak pump
+
+    # --- Risk filter checklist (playbook bab 15) sebelum ENTRY_1 ---
+    # Item yang bisa diverifikasi dari OHLCV + liquidity (tanpa wallet data).
+    # Entry ditolak jika skor < min_checklist_score.
+    min_checklist_score: int = 2             # dari maks 4 item — playbook: "kalau 2-3 lolos, jangan paksa"
 
     # --- Risk management (ACTIVE) ---
     sl_pct: float = 35.0                     # stop loss dari avg entry (volatilitas memecoin)

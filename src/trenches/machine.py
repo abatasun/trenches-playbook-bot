@@ -63,6 +63,7 @@ class MachineState(Enum):
     ACTIVE = auto()        # punya posisi, manage TP/SL
     EXITED = auto()        # posisi tertutup
     DEAD = auto()          # token mati (death spiral / liquidity hilang)
+    DISTRIBUTING = auto()  # Type-2 dip: volume tinggi + repeated rejection (AVOID — playbook)
 
 
 # ──────────────────────────────────────────────
@@ -91,6 +92,8 @@ class PostPumpReclaimMachine:
         self._reclaim_level: float = 0.0
         self._reclaim_streak: int = 0
         self._dead_bars: int = 0
+        self._dist_bars: int = 0            # bar volume tinggi tanpa new low (distribution)
+        self._absorb_vols: list[float] = []  # volume saat absorb bars (utk cek rebound reclaim)
 
         # entry state
         self._entries: list[float] = []      # entry prices
@@ -110,7 +113,7 @@ class PostPumpReclaimMachine:
 
     @property
     def is_terminal(self) -> bool:
-        return self.state in (MachineState.EXITED, MachineState.DEAD)
+        return self.state in (MachineState.EXITED, MachineState.DEAD, MachineState.DISTRIBUTING)
 
     def step(self, snap: MarketSnapshot) -> list[Event]:
         """Proses satu snapshot. Pure — tidak ada I/O."""
@@ -235,17 +238,23 @@ class PostPumpReclaimMachine:
             self._transition(MachineState.RETRACING, f"retrace {drawdown:.0f}% -> ${snap.price_usd:.4f}")
 
     def _try_absorb(self, snap: MarketSnapshot, events: list[Event]):
-        """RETRACING -> ABSORBED: tidak ada new low, volume kontrak."""
+        """RETRACING -> ABSORBED: tidak ada new low, volume kontrak.
+
+        Playbook: kalau no-new-low TAPI volume TIDAK kontraksi (tetap tinggi)
+        = DISTRIBUTION (Type-2 dip) — repeated rejection, AVOID.
+        """
         # update low
         if snap.price_usd < self._low_after_peak:
             self._low_after_peak = snap.price_usd
             self._no_new_low_streak = 0
+            self._dist_bars = 0
             self.metrics.new_low_count += 1
             self._transition(MachineState.RETRACING, f"new low ${snap.price_usd:.4f} (streak reset)")
             return
 
         # no new low → increment streak
         self._no_new_low_streak += 1
+        self._absorb_vols.append(snap.volume_usd)
 
         # volume contracting check
         vol_ratio = snap.volume_usd / max(self._pump_volume_avg, 1)
@@ -255,27 +264,107 @@ class PostPumpReclaimMachine:
             self._reclaim_level = self._baseline_price
             self._transition(MachineState.ABSORBED,
                              f"no new low {self._no_new_low_streak}x, vol ratio {vol_ratio:.2f}")
+            return
+
+        # DISTRIBUTION: sudah absorb_bars tanpa new low TAPI volume tetap tinggi
+        # (volume tidak kontraksi) = repeated rejection / distribusi — skip entry.
+        if (not volume_ok and self._no_new_low_streak >= self.cfg.absorb_bars):
+            self._dist_bars += 1
+            if self._dist_bars >= self.cfg.dist_reject_bars:
+                self._transition(MachineState.DISTRIBUTING,
+                                 f"distribution: no new low {self._no_new_low_streak}x "
+                                 f"tapi vol {vol_ratio:.2f}x tinggi (repeated rejection)")
+                self.metrics.notes.append(
+                    f"DISTRIBUTION detected: vol_ratio={vol_ratio:.2f} no_new_low={self._no_new_low_streak}")
 
     def _try_reclaim(self, snap: MarketSnapshot, events: list[Event]):
-        """ABSORBED -> RECLAIMED: price kembali di atas reclaim_level."""
-        if snap.price_usd >= self._reclaim_level:
+        """ABSORBED -> RECLAIMED: price reclaim dengan volume rebound.
+
+        Playbook: reclaim harus = breakout dengan volume naik (bukan sekadar
+        menyentuh level). Tambahan: reclaim harus di atas baseline + buffer.
+        """
+        # reclaim level harus di atas baseline + buffer (bukan sekadar sentuh)
+        target = self._reclaim_level * (1 + self.cfg.reclaim_buffer_pct / 100)
+
+        # volume rebound: reclaim perlu volume > median volume absorb
+        vol_ok = True
+        if self._absorb_vols:
+            vol_ok = snap.volume_usd > statistics.median(self._absorb_vols) * self.cfg.reclaim_volume_mult
+
+        if snap.price_usd >= target and vol_ok:
             self._reclaim_streak += 1
             if self._reclaim_streak >= self.cfg.reclaim_confirm_bars:
                 self._transition(MachineState.RECLAIMED,
-                                 f"reclaim ${snap.price_usd:.4f} >= ${self._reclaim_level:.4f}")
+                                 f"reclaim ${snap.price_usd:.4f} >= ${target:.4f} (vol reb ${vol_ok})")
                 events.append(Event(EventKind.NOTE, snap.ts, snap.price_usd,
                                     label="RECLAIM", msg=f"reclaim at ${snap.price_usd:.4f}"))
         else:
             self._reclaim_streak = 0
 
     def _try_entry(self, snap: MarketSnapshot, events: list[Event]):
-        """RECLAIMED -> ACTIVE: ENTRY_1 (reclaim confirmation).
+        """RECLAIMED -> ACTIVE: ENTRY_1 (reclaim confirmation), tapi lewat risk checklist dulu.
 
-        Entry 2/3 opsional — dicek di state ACTIVE (retest & momentum).
+        Playbook bab 15: sebelum buy, token harus lolos checklist. Kalau
+        skor < min_checklist_score -> jangan paksa entry (tetap WATCHING/ABSORBED).
         """
         if len(self._entries) == 0:
+            score, reasons = self._risk_checklist(snap)
+            self.metrics.notes.append(f"CHECKLIST score={score}/4 ({','.join(reasons) or 'none'})")
+            if score < self.cfg.min_checklist_score:
+                self._transition(MachineState.ABSORBED,
+                                 f"risk checklist {score}/{self.cfg.min_checklist_score} gagal — skip entry")
+                return
             self._entry_tranche(1, snap, events)
-            self._transition(MachineState.ACTIVE, "entry 1 — managing TP/SL")
+            self._transition(MachineState.ACTIVE, f"entry 1 — managing TP/SL (checklist {score}/4)")
+
+    def _risk_checklist(self, snap: MarketSnapshot) -> tuple[int, list[str]]:
+        """Risk filter (playbook bab 15) — item yang bisa diverifikasi dari OHLCV + liquidity.
+
+        Item:
+        1. Liquidity acceptable (jika diketahui; 0 = unknown -> netral/gagal)
+        2. Volume rebound (reclaim volume > median absorb * reclaim_volume_mult)
+        3. Price di atas reclaim + buffer (structure)
+        4. Drawdown dari peak belum ekstrem (< max_drawdown_pct)
+        Wallet/holder layer (top-10, dev, bundle) butuh Birdeye — TIDAK di sini.
+        """
+        reasons: list[str] = []
+        score = 0
+
+        # 1. liquidity
+        if snap.liquidity_usd <= 0:
+            reasons.append("liq=unknown")  # data historis tidak punya liquidity
+        elif snap.liquidity_usd >= self.cfg.min_liquidity_usd:
+            score += 1
+            reasons.append("liq_ok")
+        else:
+            reasons.append(f"liq={snap.liquidity_usd:.0f}")
+
+        # 2. volume rebound
+        if self._absorb_vols:
+            if snap.volume_usd > statistics.median(self._absorb_vols) * self.cfg.reclaim_volume_mult:
+                score += 1
+                reasons.append("vol_rebound")
+            else:
+                reasons.append("vol_lemah")
+
+        # 3. price structure (di atas baseline + buffer)
+        target = self._reclaim_level * (1 + self.cfg.reclaim_buffer_pct / 100)
+        if snap.price_usd >= target:
+            score += 1
+            reasons.append("reclaim_ok")
+        else:
+            reasons.append("blm_reclaim")
+
+        # 4. drawdown belum ekstrem
+        if self._peak_price > 0:
+            dd = (self._peak_price - snap.price_usd) / self._peak_price * 100
+            if dd < self.cfg.max_drawdown_pct:
+                score += 1
+                reasons.append(f"dd_{dd:.0f}%")
+            else:
+                reasons.append(f"dd_{dd:.0f}%")
+
+        return score, reasons
 
     def _try_additional_entry(self, snap: MarketSnapshot, events: list[Event]):
         """Di state ACTIVE: tambah posisi kalau setup muncul.

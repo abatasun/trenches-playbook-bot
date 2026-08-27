@@ -46,10 +46,10 @@ def synthetic_pump_reclaim_fixture() -> list[MarketSnapshot]:
     for p in [1.38, 1.37, 1.39, 1.38, 1.40, 1.41]:
         snapshots.append(snap(p, 5_000))
 
-    # phase 4: reclaim -> entry 1
-    snapshots.append(snap(1.60, 7_000))
-    snapshots.append(snap(1.55, 6_000))
-    snapshots.append(snap(1.62, 8_000))
+    # phase 4: reclaim -> entry 1 (volume REBOUND di atas median absorb)
+    snapshots.append(snap(1.60, 10_000))
+    snapshots.append(snap(1.55, 11_000))
+    snapshots.append(snap(1.62, 12_000))
 
     # entry 2: retest + bounce
     snapshots.append(snap(1.58, 6_000))

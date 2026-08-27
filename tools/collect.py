@@ -23,7 +23,7 @@ from trenches.config import TrenchesConfig
 from trenches.data import _http_json, gecko_trending_pools, gecko_pool_snapshot, DataSourceError
 
 OUT_DIR = Path(__file__).resolve().parent.parent / "data" / "pools"
-SLEEP_S = 5.0  # throttle publik: ~2-3 call/min teramati — jangan agresif
+SLEEP_S = 8.0  # throttle publik: ~10 call/min — jangan agresif (429)
 MAX_RETRY = 4
 
 
@@ -43,8 +43,11 @@ def _get_with_backoff(url: str, timeout: int = 20):
 
 
 def fetch_ohlcv(cfg: TrenchesConfig, pool: str, timeframe: str = "hour",
-                aggregate: int = 1, limit: int = 2000) -> list[list]:
-    """ohlcv_list: [[ts, open, high, low, close, volume], ...] (desc by ts)."""
+                aggregate: int = 1, limit: int = 1000) -> list[list]:
+    """ohlcv_list: [[ts, open, high, low, close, volume], ...] (desc by ts).
+
+    NOTE: API membatasi limit maksimum 1000 (HTTP 400 kalau lebih).
+    """
     url = f"{cfg.geckoterminal_base}/networks/solana/pools/{pool}/ohlcv/{timeframe}?aggregate={aggregate}&limit={limit}"
     payload = _get_with_backoff(url)
     return payload["data"]["attributes"]["ohlcv_list"]

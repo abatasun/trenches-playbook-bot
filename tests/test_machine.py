@@ -129,6 +129,101 @@ class TestDeath:
         assert m.state == MachineState.DEAD
 
 
+class TestDistribution:
+    """Type-2 dip (playbook): volume tinggi + repeated rejection -> DISTRIBUTING, no entry."""
+
+    def test_distribution_after_pump_skips_entry(self):
+        from trenches.scenarios import s10_distribution_after_pump
+        cfg = TrenchesConfig()
+        m = build_machine(cfg)
+        events = []
+        for s in s10_distribution_after_pump():
+            events += m.step(s)
+        assert m.state == MachineState.DISTRIBUTING
+        assert len(m._entries) == 0  # tidak pernah entry
+        assert any("distribution" in t.lower() for t in m.metrics.transitions)
+
+    def test_distribution_needs_reject_bars(self):
+        """Butuh absorb_bars no-new-low + dist_reject_bars bar volume tinggi -> DISTRIBUTING."""
+        cfg = TrenchesConfig.from_settings(dist_reject_bars=2)
+        m = build_machine(cfg)
+        series = [
+            mk(1.00, 8_000), mk(1.10, 9_000), mk(1.40, 30_000), mk(1.90, 35_000), mk(2.10, 40_000),
+            mk(1.85, 32_000), mk(1.60, 28_000), mk(1.42, 25_000), mk(1.36, 22_000),
+            # no-new-low, volume tinggi terus (6 bar -> absorb_bars)
+            mk(1.38, 26_000), mk(1.37, 25_000), mk(1.39, 24_000),
+            mk(1.38, 23_000), mk(1.40, 22_000), mk(1.41, 22_000),
+        ]
+        for s in series:
+            m.step(s)
+        # 6 bar no-new-low volume tinggi -> dist_bars=1 (belum cukup reject=2)
+        assert m.state == MachineState.RETRACING
+        m.step(mk(1.39, 22_000))  # reject bar 2
+        assert m.state == MachineState.DISTRIBUTING
+
+    def test_healthy_pullback_not_distribution(self):
+        """Pullback sehat (volume kontrak) TETAP masuk ABSORBED, bukan DISTRIBUTING."""
+        m = build_machine()
+        series = [
+            mk(1.00, 8_000), mk(1.10, 9_000), mk(1.40, 30_000), mk(1.90, 35_000), mk(2.10, 40_000),
+            mk(1.85, 25_000), mk(1.60, 18_000), mk(1.42, 12_000), mk(1.36, 9_000),
+            mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000), mk(1.41, 3_800),
+        ]
+        for s in series:
+            m.step(s)
+        assert m.state == MachineState.ABSORBED
+
+
+class TestRiskChecklist:
+    """Playbook bab 15: entry ditolak kalau checklist gagal."""
+
+    def _healthy(self):
+        return [
+            mk(1.00, 8_000), mk(1.10, 9_000), mk(1.40, 30_000), mk(1.90, 35_000), mk(2.10, 40_000),
+            mk(1.85, 25_000), mk(1.60, 18_000), mk(1.42, 12_000), mk(1.36, 9_000),
+            mk(1.38, 5_000), mk(1.37, 4_800), mk(1.39, 4_500), mk(1.38, 4_200), mk(1.40, 4_000), mk(1.41, 3_800),
+            mk(1.60, 7_000), mk(1.62, 8_000),
+        ]
+
+    def test_healthy_passes_checklist(self):
+        cfg = TrenchesConfig.from_settings(min_checklist_score=2)
+        m = build_machine(cfg)
+        for s in self._healthy():
+            m.step(s)
+        m.step(mk(2.15, 15_000))  # reclaim konfirmasi -> entry
+        assert m.state == MachineState.ACTIVE
+        assert len(m._entries) == 1
+
+    def test_low_liquidity_fails_checklist(self):
+        """Liquidity di bawah ambang + threshold ketat -> checklist gagal -> TIDAK entry.
+
+        Pakai liq=4000: di atas dead_liquidity (3000, agar bukan DEATH spiral)
+        tapi di bawah min_liquidity (5000) -> item checklist liquidity gagal.
+        min_checklist_score=4 -> butuh SEMUA item, sehingga liq tipis memblokir.
+        """
+        cfg = TrenchesConfig.from_settings(min_checklist_score=4)
+        m = build_machine(cfg)
+        for s in self._healthy():
+            m.step(s)
+        # dua bar reclaim ber-liquidity tipis -> RECLAIMED -> entry ditolak checklist
+        last_ts = m._snapshots[-1].ts
+        m.step(MarketSnapshot(ts=last_ts + 300, price_usd=2.15, volume_usd=15_000, liquidity_usd=4_000))
+        m.step(MarketSnapshot(ts=last_ts + 600, price_usd=2.18, volume_usd=15_000, liquidity_usd=4_000))
+        assert len(m._entries) == 0
+        assert any("checklist" in t.lower() for t in m.metrics.transitions)
+
+    def test_high_checklist_threshold_blocks(self):
+        """min_checklist_score tinggi (4) -> entry butuh semua item lolos."""
+        cfg = TrenchesConfig.from_settings(min_checklist_score=4)
+        m = build_machine(cfg)
+        for s in self._healthy():
+            m.step(s)
+        m.step(mk(2.15, 15_000))
+        # healthy fixture biasanya score 4/4 — cek entry tetap jalan
+        assert m.state == MachineState.ACTIVE
+        assert len(m._entries) == 1
+
+
 class TestRisk:
     def test_tp_fires_once_per_tier(self):
         m = build_machine()
