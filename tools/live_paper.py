@@ -18,6 +18,7 @@ import argparse
 import csv
 import json
 import os
+import statistics
 import sys
 import time
 import urllib.parse
@@ -124,6 +125,59 @@ def _smartmoney_signal(cfg: TrenchesConfig, token_address: str,
     # hanya hitung buy yang terjadi dalam window dari feed terakhir
     buys = info.get("buys", 0)
     return buys
+
+
+def _lads_score(machine, snap_now, smart_money_buys: int | None,
+                wallet_matches: int = 0, wallet_consistent: int = 0) -> float | None:
+    """Liquidity Absorption Divergence Score (konsep mage).
+
+    score = demand*0.30 + liquidity_growth*0.20 + smart_wallet*0.20
+            + runner_history*0.15 - price_response*0.15
+
+    Semakin KECIL price_response terhadap modal yang masuk -> semakin kuat
+    sinyal absorpsi (re-accumulation).
+
+    Observasional — tidak mengubah keputusan. None kalau data kurang.
+    """
+    try:
+        snaps = machine._snapshots
+        if not snaps or len(snaps) < 2:
+            return None
+        # demand: rasio volume bar terakhir vs median volume (naik = demand)
+        vols = [float(s.volume_usd or 0) for s in snaps[-8:]]
+        vols = [v for v in vols if v > 0]
+        if not vols:
+            return None
+        med_vol = float(statistics.median(vols)) or 1
+        demand = min(1.0, sum(vols) / (med_vol * len(vols)))  # ~1 jika flat, >1 jika naik
+
+        # liquidity_growth: liq terakhir vs liq awal (0-1)
+        liq0 = float(snaps[0].liquidity_usd or 0)
+        liq1 = float(snap_now.liquidity_usd or 0)
+        liquidity_growth = min(1.0, (liq1 - liq0) / (liq0 or 1)) if liq0 > 0 else 0.5
+        liquidity_growth = max(0.0, liquidity_growth)
+
+        # smart_wallet: 0-1 dari signal (ada buy smart money / wallet verified)
+        smart_wallet = min(1.0, ((smart_money_buys or 0) > 0) * 0.5 +
+                           (wallet_consistent > 0) * 0.3 + (wallet_matches > 0) * 0.2)
+
+        # runner_history: pernah pump berapa (0-1)
+        pump_pct = getattr(machine, "_peak_pct", 0) or 0
+        runner_history = min(1.0, pump_pct / 2.0)  # pump 200%+ -> 1.0
+
+        # price_response: pergerakan harga 8 bar terakhir (0-1, kecil = absorpsi)
+        prices = [float(s.price_usd or 0) for s in snaps[-8:] if s.price_usd]
+        if len(prices) >= 2:
+            pr = abs(prices[-1] - prices[0]) / (prices[0] or 1)
+        else:
+            pr = 0
+        price_response = min(1.0, pr * 5.0)  # +20% -> 1.0
+
+        score = (demand * 0.30 + liquidity_growth * 0.20 + smart_wallet * 0.20 +
+                 runner_history * 0.15 - price_response * 0.15)
+        return round(score, 3)
+    except Exception:
+        return None
 
 
 def _refresh_smartmoney(runner, chain: str = "sol"):
@@ -275,6 +329,10 @@ class LivePaperRunner:
                 MachineState.PUMPED, MachineState.RETRACING,
                 MachineState.ABSORBED, MachineState.RECLAIMED,
             )
+            # signal utk LADS (observasional)
+            sm_buys = 0
+            wl_matches = 0
+            wl_consistent = 0
             if near_entry:
                 wl = _wallet_data(self.cfg, pool)
                 gm = _gmgn_data(self.cfg, pool)
@@ -293,6 +351,7 @@ class LivePaperRunner:
                         sm = _smartmoney_signal(self.cfg, tok, self._smartmoney_cache,
                                                 self._smartmoney_ts)
                         if sm:
+                            sm_buys = sm
                             print(f"  [SM] {pool[:10]} {sm}x smart-money buy")
                 except Exception:
                     pass
@@ -312,6 +371,8 @@ class LivePaperRunner:
                             matches = cross_check_token(self.cfg, tok2, wv)
                             sc = cross_check_score(matches)
                             if sc["n"] > 0:
+                                wl_matches = sc["n"]
+                                wl_consistent = sc["consistent"]
                                 print(f"  [WALLET] {pool[:10]} {sc['n']} verified "
                                       f"(weighted={sc['weighted']}, consistent={sc['consistent']})")
                 except Exception:
@@ -344,6 +405,16 @@ class LivePaperRunner:
                 self.machines.pop(pool, None)
             else:
                 self._save_state(pool, machine)
+
+            # LADS score (observasional, konsep mage) — log absorpsi/re-accumulation
+            if near_entry:
+                try:
+                    lads = _lads_score(machine, snap_now, sm_buys, wl_matches, wl_consistent)
+                    if lads is not None:
+                        print(f"  [LADS] {pool[:10]} {lads:.2f} "
+                              f"(sm={sm_buys} wl={wl_matches} c={wl_consistent})")
+                except Exception:
+                    pass
 
         except (DataSourceError, RateLimitError) as e:
             print(f"  [skip] {pool[:12]} {str(e)[:60]}")
