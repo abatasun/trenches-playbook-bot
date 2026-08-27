@@ -20,20 +20,32 @@ sys.path.insert(0, str(ROOT / "src"))
 from trenches.config import TrenchesConfig
 from trenches.data import birdeye_token_holders, DataSourceError, RateLimitError
 
-WATCHLIST = ROOT / "data" / "wallet" / "grand_clan.csv"
+WATCHLIST = ROOT / "data" / "wallet" / "master_watchlist_verified.csv"
 TOPHOLDER_LIMIT = 50  # cek top 50 holder
 
 
 def load_grand_wallets() -> dict[str, str]:
-    """Map address -> nama dari watchlist Grand clan."""
+    """Map address -> nama dari watchlist wallet verified (fomoscan).
+
+    Prioritaskan master_watchlist_verified.csv (address benar) —
+    fallback ke grand_clan.csv (address FOMO CSV lama).
+    """
     out = {}
-    if not WATCHLIST.exists():
-        return out
-    with open(WATCHLIST, encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            addr = (r.get("address") or "").strip()
-            if addr:
-                out[addr.lower()] = r.get("name") or r.get("handle_fomo") or addr[:8]
+    if WATCHLIST.exists():
+        with open(WATCHLIST, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                addr = (r.get("solana_address") or "").strip()
+                if addr:
+                    out[addr.lower()] = r.get("handle") or r.get("name") or addr[:8]
+    if not out:
+        # fallback ke grand_clan lama
+        legacy = ROOT / "data" / "wallet" / "grand_clan.csv"
+        if legacy.exists():
+            with open(legacy, encoding="utf-8") as f:
+                for r in csv.DictReader(f):
+                    addr = (r.get("address") or "").strip()
+                    if addr:
+                        out[addr.lower()] = r.get("name") or r.get("handle_fomo") or addr[:8]
     return out
 
 
