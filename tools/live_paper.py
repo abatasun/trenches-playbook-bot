@@ -189,8 +189,15 @@ class LivePaperRunner:
                         f"{units:.6f}", msg])
 
     def _process_pool(self, pool: str) -> None:
-        """Update + step satu pool. Return None."""
+        """Update + step satu pool. Return None. Skip kalau pool sudah terminal."""
         try:
+            # Skip kalau sudah terminal (DEAD/EXITED/DISTRIBUTING) — tidak perlu
+            # fetch snapshot lagi, state tidak akan berubah.
+            machine = self.machines.get(pool)
+            if machine is not None and machine.is_terminal:
+                self.machines.pop(pool, None)
+                return
+
             snaps = _fetch_ohlcv(self.cfg, pool)
             _sleep()
             snap_now = gecko_pool_snapshot(self.cfg, pool)
