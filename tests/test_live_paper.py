@@ -34,10 +34,10 @@ def mock_api(monkeypatch, tmp_path):
     monkeypatch.delenv("BIRDEYE_API_KEY", raising=False)
     monkeypatch.delenv("GMGN_API_KEY", raising=False)
 
-    # redirect dirs ke tmp
-    monkeypatch.setattr(lp, "STATE_DIR", tmp_path / "state")
-    monkeypatch.setattr(lp, "JOURNAL_CSV", tmp_path / "live_journal.csv")
-    monkeypatch.setattr(lp, "POOLS_DIR", tmp_path / "pools")
+    # redirect dirs ke tmp — patch fungsi helper network dirs
+    monkeypatch.setattr(lp, "_state_dir", lambda net="solana": tmp_path / "state")
+    monkeypatch.setattr(lp, "_journal_csv", lambda net="solana": tmp_path / "live_journal.csv")
+    monkeypatch.setattr(lp, "_pools_dir", lambda net="solana": tmp_path / "pools")
     (tmp_path / "state").mkdir(exist_ok=True)
     (tmp_path / "pools").mkdir(exist_ok=True)
 

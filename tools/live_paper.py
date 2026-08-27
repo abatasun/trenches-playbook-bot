@@ -39,10 +39,23 @@ from trenches.data import (
 from trenches.gmgn import gmgn_security
 
 ROOT = Path(__file__).resolve().parent.parent
-POOLS_DIR = ROOT / "data" / "pools"
-STATE_DIR = ROOT / "logs" / "live_state"
-JOURNAL_CSV = ROOT / "logs" / "live_journal.csv"
 SLEEP_S = 6.0  # antar panggilan API (rate limit ~10/min)
+
+# Direktori per-network (solana -> data/pools, robinhood -> data/rh_pools, dst)
+def _pools_dir(network: str = "solana") -> Path:
+    if network == "solana":
+        return ROOT / "data" / "pools"
+    return ROOT / "data" / f"{network}_pools"
+
+def _state_dir(network: str = "solana") -> Path:
+    if network == "solana":
+        return ROOT / "logs" / "live_state"
+    return ROOT / "logs" / f"live_state_{network}"
+
+def _journal_csv(network: str = "solana") -> Path:
+    if network == "solana":
+        return ROOT / "logs" / "live_journal.csv"
+    return ROOT / "logs" / f"live_journal_{network}.csv"
 
 
 def _sleep():
@@ -52,13 +65,13 @@ def _sleep():
 
 
 def _fetch_ohlcv(cfg: TrenchesConfig, pool: str) -> list[MarketSnapshot]:
-    """Ambil OHLCV historis pool. HANYA dari cache data/pools/<pool>.csv.
+    """Ambil OHLCV historis pool. HANYA dari cache data/<net>_pools/<pool>.csv.
 
     Kalau belum ada cache -> return [] (skip). JANGAN fetch fresh di sini —
     rate limit Gecko ~10/min tidak cukup untuk fetch 20 pool tiap cycle.
     Populate cache via tools/collect.py (dengan filter kandidat reclaim).
     """
-    csv_path = POOLS_DIR / f"{pool}.csv"
+    csv_path = _pools_dir(cfg.network) / f"{pool}.csv"
     if csv_path.exists():
         return load_ohlcv_csv(csv_path)
     return []
@@ -69,7 +82,7 @@ def _wallet_data(cfg: TrenchesConfig, pool: str) -> dict:
     if not os.environ.get("BIRDEYE_API_KEY"):
         return {}
     try:
-        token = gecko_pool_token_address(cfg, pool)
+        token = gecko_pool_token_address(cfg, pool, network=cfg.network)
         _sleep()
         if not token:
             return {}
@@ -88,7 +101,7 @@ def _gmgn_data(cfg: TrenchesConfig, pool: str) -> dict | None:
     if not os.environ.get("GMGN_API_KEY") and not gmgn_config.exists():
         return None
     try:
-        token = gecko_pool_token_address(cfg, pool)
+        token = gecko_pool_token_address(cfg, pool, network=cfg.network)
         _sleep()
         if not token:
             return None
@@ -220,22 +233,26 @@ class LivePaperRunner:
         self.machines: dict[str, PostPumpReclaimMachine] = {}
         self._smartmoney_cache: dict[str, dict] = {}  # token_addr -> {buys, last_ts}
         self._smartmoney_ts = 0.0  # kapan terakhir fetch feed
-        STATE_DIR.mkdir(parents=True, exist_ok=True)
-        JOURNAL_CSV.parent.mkdir(parents=True, exist_ok=True)
+        # Direktori per-network (attribute instance — bukan global)
+        self.state_dir = _state_dir(cfg.network)
+        self.journal_csv = _journal_csv(cfg.network)
+        self.pools_dir = _pools_dir(cfg.network)
+        self.state_dir.mkdir(parents=True, exist_ok=True)
+        self.journal_csv.parent.mkdir(parents=True, exist_ok=True)
         self._init_journal()
         self._load_states()
 
     # ── persistence ──
 
     def _init_journal(self):
-        if not JOURNAL_CSV.exists():
-            with open(JOURNAL_CSV, "w", newline="", encoding="utf-8") as f:
+        if not self.journal_csv.exists():
+            with open(self.journal_csv, "w", newline="", encoding="utf-8") as f:
                 w = csv.writer(f)
                 w.writerow(["ts", "token", "kind", "price", "usd", "units", "msg"])
 
     def _load_states(self):
         """Recover state machine dari disk kalau ada (restart aman)."""
-        for path in STATE_DIR.glob("*.json"):
+        for path in self.state_dir.glob("*.json"):
             pool = path.stem
             try:
                 data = json.loads(path.read_text(encoding="utf-8"))
@@ -249,11 +266,11 @@ class LivePaperRunner:
 
     def _was_seeded(self, pool: str) -> bool:
         """True kalau state pool sudah pernah disimpan (history sudah di-replay)."""
-        return (STATE_DIR / f"{pool}.json").exists()
+        return (self.state_dir / f"{pool}.json").exists()
 
     def _save_state(self, pool: str, machine: PostPumpReclaimMachine):
-        STATE_DIR.mkdir(parents=True, exist_ok=True)
-        path = STATE_DIR / f"{pool}.json"
+        self.state_dir.mkdir(parents=True, exist_ok=True)
+        path = self.state_dir / f"{pool}.json"
         path.write_text(json.dumps({
             "token": pool,
             "state": machine.state.name,
@@ -282,7 +299,7 @@ class LivePaperRunner:
 
     def _journal(self, ts: float, token: str, kind: str, price: float,
                  usd: float, units: float, msg: str):
-        with open(JOURNAL_CSV, "a", newline="", encoding="utf-8") as f:
+        with open(self.journal_csv, "a", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow([f"{ts:.0f}", token, kind, f"{price:.8f}", f"{usd:.2f}",
                         f"{units:.6f}", msg])
@@ -299,7 +316,7 @@ class LivePaperRunner:
 
             snaps = _fetch_ohlcv(self.cfg, pool)
             _sleep()
-            snap_now = gecko_pool_snapshot(self.cfg, pool)
+            snap_now = gecko_pool_snapshot(self.cfg, pool, network=self.cfg.network)
             _sleep()
 
             machine = self.machines.get(pool)
@@ -345,7 +362,7 @@ class LivePaperRunner:
                 # dibeli smart money? Tidak mengubah keputusan — hanya log utk
                 # evaluasi apakah signal punya nilai prediktif.
                 try:
-                    tok = gecko_pool_token_address(self.cfg, pool)
+                    tok = gecko_pool_token_address(self.cfg, pool, network=self.cfg.network)
                     _sleep()
                     if tok:
                         sm = _smartmoney_signal(self.cfg, tok, self._smartmoney_cache,
@@ -365,7 +382,7 @@ class LivePaperRunner:
                         wv = load_wallets_with_weight()
                         self._verified_wallets = wv
                     if wv:
-                        tok2 = gecko_pool_token_address(self.cfg, pool)
+                        tok2 = gecko_pool_token_address(self.cfg, pool, network=self.cfg.network)
                         _sleep()
                         if tok2:
                             matches = cross_check_token(self.cfg, tok2, wv)
@@ -421,9 +438,9 @@ class LivePaperRunner:
 
     def _cached_pools(self) -> list[str]:
         """Daftar pool yang punya cache CSV (eligible — sudah di-filter saat collect)."""
-        if not POOLS_DIR.exists():
+        if not self.pools_dir.exists():
             return []
-        return [p.stem for p in sorted(POOLS_DIR.glob("*.csv"))]
+        return [p.stem for p in sorted(self.pools_dir.glob("*.csv"))]
 
     def run_forever(self):
         print(f"Live Paper Runner — poll {self.interval_s}s | track {self.max_pools} pool")
@@ -456,7 +473,7 @@ class LivePaperRunner:
         try:
             prices = []
             for pool in list(self.executor.positions.keys()):
-                snap = gecko_pool_snapshot(self.cfg, pool)
+                snap = gecko_pool_snapshot(self.cfg, pool, network=self.cfg.network)
                 _sleep()
                 if snap.price_usd > 0:
                     prices.append(snap.price_usd)
@@ -479,7 +496,7 @@ class LivePaperRunner:
         value = self.executor.capital
         for pool, pos in self.executor.positions.items():
             try:
-                snap = gecko_pool_snapshot(self.cfg, pool)
+                snap = gecko_pool_snapshot(self.cfg, pool, network=self.cfg.network)
                 _sleep()
                 px = snap.price_usd
                 if px <= 0:
@@ -493,6 +510,7 @@ class LivePaperRunner:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Live paper trading (PAPER ONLY)")
+    parser.add_argument("--network", default="solana", help="geckoterminal network id (solana/robinhood/base)")
     parser.add_argument("--interval", type=float, default=900.0, help="poll interval detik")
     parser.add_argument("--max-pools", type=int, default=20)
     parser.add_argument("--capital", type=float, default=1_000.0)
@@ -500,7 +518,7 @@ def main() -> int:
     parser.add_argument("--telegram-chat", default=os.environ.get("TG_CHAT"))
     args = parser.parse_args()
 
-    cfg = TrenchesConfig.from_settings(capital_usd=args.capital)
+    cfg = TrenchesConfig.from_settings(capital_usd=args.capital, network=args.network)
     runner = LivePaperRunner(
         cfg, interval_s=args.interval, max_pools=args.max_pools,
         telegram_token=args.telegram_token, telegram_chat=args.telegram_chat,

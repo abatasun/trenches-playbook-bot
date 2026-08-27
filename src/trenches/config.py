@@ -12,6 +12,8 @@ from dataclasses import dataclass, field
 
 @dataclass(frozen=True)
 class TrenchesConfig:
+    # --- Network (geckoterminal network id: solana / robinhood / base / dll) ---
+    network: str = "solana"
     # --- Discovery / proof-of-demand gate (dipakai di state WATCHING) ---
     min_liquidity_usd: float = 5_000.0       # pool reserves minimum
     min_volume_usd: float = 2_000.0          # rolling volume minimum utk qualify

@@ -23,9 +23,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from trenches.config import TrenchesConfig
 from trenches.data import _http_json, gecko_trending_pools, gecko_pool_snapshot, DataSourceError
 
-OUT_DIR = Path(__file__).resolve().parent.parent / "data" / "pools"
 SLEEP_S = 8.0  # throttle publik: ~10 call/min — jangan agresif (429)
 MAX_RETRY = 4
+
+
+def _out_dir(network: str = "solana") -> Path:
+    if network == "solana":
+        return Path(__file__).resolve().parent.parent / "data" / "pools"
+    return Path(__file__).resolve().parent.parent / "data" / f"{network}_pools"
 
 
 def _get_with_backoff(url: str, timeout: int = 20):
@@ -49,14 +54,16 @@ def fetch_ohlcv(cfg: TrenchesConfig, pool: str, timeframe: str = "hour",
 
     NOTE: API membatasi limit maksimum 1000 (HTTP 400 kalau lebih).
     """
-    url = f"{cfg.geckoterminal_base}/networks/solana/pools/{pool}/ohlcv/{timeframe}?aggregate={aggregate}&limit={limit}"
+    net = cfg.network if hasattr(cfg, 'network') else 'solana'
+    url = f"{cfg.geckoterminal_base}/networks/{net}/pools/{pool}/ohlcv/{timeframe}?aggregate={aggregate}&limit={limit}"
     payload = _get_with_backoff(url)
     return payload["data"]["attributes"]["ohlcv_list"]
 
 
-def save_pool(pool: str, ohlcv: list[list], extra: dict) -> Path:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    path = OUT_DIR / f"{pool}.csv"
+def save_pool(pool: str, ohlcv: list[list], extra: dict, network: str = "solana") -> Path:
+    out = _out_dir(network)
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / f"{pool}.csv"
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["ts", "open", "high", "low", "close", "volume_usd"])
@@ -107,7 +114,8 @@ def collect_one(cfg: TrenchesConfig, pool: str, tf: str = "hour", agg: int = 1,
     Kalau filter_candidate True dan pool TIDAK eligible sebagai kandidat
     Post-Pump Reclaim -> file TIDAK disimpan (return path=None).
     """
-    url = f"{cfg.geckoterminal_base}/networks/solana/pools/{pool}"
+    net = cfg.network if hasattr(cfg, 'network') else 'solana'
+    url = f"{cfg.geckoterminal_base}/networks/{net}/pools/{pool}"
     payload = _get_with_backoff(url)
     a = payload["data"]["attributes"]
     snap_liq = float(a.get("reserve_in_usd") or 0)
@@ -121,7 +129,7 @@ def collect_one(cfg: TrenchesConfig, pool: str, tf: str = "hour", agg: int = 1,
                 "price": float(a.get("base_token_price_usd") or 0),
                 "liquidity": snap_liq, "eligible": False, "meta": meta}
 
-    path = save_pool(pool, ohlcv, {})
+    path = save_pool(pool, ohlcv, {}, network=net)
     return {"pool": pool, "rows": len(ohlcv), "path": str(path),
             "price": float(a.get("base_token_price_usd") or 0),
             "liquidity": snap_liq, "eligible": True, "meta": meta}
@@ -152,7 +160,8 @@ def collect_many(cfg: TrenchesConfig, pools: list[str], tf: str = "hour", agg: i
 
 def main() -> int:
     import argparse
-    parser = argparse.ArgumentParser(description="Collect historical OHLCV untuk pool Solana")
+    parser = argparse.ArgumentParser(description="Collect historical OHLCV untuk pool")
+    parser.add_argument("--network", default="solana", help="geckoterminal network id (solana/robinhood/base)")
     parser.add_argument("--pools", nargs="*", default=[], help="alamat pool (atau kosong = trending)")
     parser.add_argument("--n-trending", type=int, default=10, help="jumlah pool trending kalau --pools kosong")
     parser.add_argument("--tf", default="hour", choices=["hour", "minute", "day"])
@@ -161,19 +170,21 @@ def main() -> int:
                         help="nonaktifkan filter kandidat Post-Pump Reclaim (simpan semua pool)")
     args = parser.parse_args()
 
-    cfg = TrenchesConfig()
-    print("⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.")
-    print("    Token mati tidak ada historisnya -> backtest overstate edge.\n")
+    cfg = TrenchesConfig.from_settings(network=args.network)
+    out_dir = _out_dir(args.network)
+    print(f"⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.")
+    print(f"    Token mati tidak ada historisnya -> backtest overstate edge.\n")
 
     pools = args.pools
     if not pools:
-        print(f"Mengambil {args.n_trending} pool trending Solana...")
-        payload = _get_with_backoff(f"{cfg.geckoterminal_base}/networks/solana/trending_pools?page=1")
+        print(f"Mengambil {args.n_trending} pool trending {args.network}...")
+        url = f"{cfg.geckoterminal_base}/networks/{args.network}/trending_pools?page=1"
+        payload = _get_with_backoff(url)
         pools = [p["id"].split("_")[-1] for p in payload["data"][: args.n_trending]]
         print(f"  {len(pools)} pool ditemukan.")
 
     results = collect_many(cfg, pools, args.tf, args.agg, filter_candidate=not args.no_filter)
-    print(f"\nSelesai: {len(results)} pool tersimpan di {OUT_DIR}")
+    print(f"\nSelesai: {len(results)} pool tersimpan di {out_dir}")
     return 0
 
 
