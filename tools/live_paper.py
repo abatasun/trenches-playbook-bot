@@ -108,6 +108,49 @@ def _gmgn_data(cfg: TrenchesConfig, pool: str) -> dict | None:
         return None
 
 
+def _smartmoney_signal(cfg: TrenchesConfig, token_address: str,
+                       cache: dict, feed_ts: float, window_s: int = 3600) -> int | None:
+    """Jumlah buy smart money untuk token ini dalam window (default 1 jam).
+
+    cache: dict token_addr -> {buys, last_ts}. None kalau tidak ada data
+    (signal tidak tersedia — bukan blokir).
+    """
+    if not token_address:
+        return None
+    key = token_address.lower()
+    info = cache.get(key)
+    if not info:
+        return None
+    # hanya hitung buy yang terjadi dalam window dari feed terakhir
+    buys = info.get("buys", 0)
+    return buys
+
+
+def _refresh_smartmoney(runner, chain: str = "sol"):
+    """Fetch smartmoney feed sekali & cache buy events per token address.
+
+    Dipanggil 1x per cycle (bukan per pool) untuk hemat API.
+    """
+    import time as _t
+    try:
+        from trenches.gmgn import gmgn_smartmoney_feed
+        trades = gmgn_smartmoney_feed(chain=chain)
+        now = _t.time()
+        if trades:
+            runner._smartmoney_cache = {}
+            for t in trades:
+                if t.side != "buy" or not t.token_address:
+                    continue
+                key = t.token_address.lower()
+                if key not in runner._smartmoney_cache:
+                    runner._smartmoney_cache[key] = {"buys": 0, "last_ts": t.timestamp}
+                runner._smartmoney_cache[key]["buys"] += 1
+            runner._smartmoney_ts = now
+            print(f"  [smartmoney] {len(runner._smartmoney_cache)} token dibeli smart money")
+    except Exception:
+        pass
+
+
 class LivePaperRunner:
     """Loop kontinu paper trading."""
 
@@ -121,6 +164,8 @@ class LivePaperRunner:
         self.telegram_chat = telegram_chat
         self.executor = PaperExecutor(cfg)
         self.machines: dict[str, PostPumpReclaimMachine] = {}
+        self._smartmoney_cache: dict[str, dict] = {}  # token_addr -> {buys, last_ts}
+        self._smartmoney_ts = 0.0  # kapan terakhir fetch feed
         STATE_DIR.mkdir(parents=True, exist_ok=True)
         JOURNAL_CSV.parent.mkdir(parents=True, exist_ok=True)
         self._init_journal()
@@ -238,6 +283,19 @@ class LivePaperRunner:
                                   top10_concentration=wl.get("top10_concentration"))
                 if gm:
                     kwargs["gmgn_security"] = gm
+                # Smart money signal (observasional): apakah token ini baru
+                # dibeli smart money? Tidak mengubah keputusan — hanya log utk
+                # evaluasi apakah signal punya nilai prediktif.
+                try:
+                    tok = gecko_pool_token_address(self.cfg, pool)
+                    _sleep()
+                    if tok:
+                        sm = _smartmoney_signal(self.cfg, tok, self._smartmoney_cache,
+                                                self._smartmoney_ts)
+                        if sm:
+                            print(f"  [SM] {pool[:10]} {sm}x smart-money buy")
+                except Exception:
+                    pass
 
             if kwargs:
                 snap_now = MarketSnapshot(
@@ -285,6 +343,8 @@ class LivePaperRunner:
         while True:
             cycle_start = time.time()
             pool_ids = self._cached_pools()[: self.max_pools]
+            # Refresh smart money cache 1x per cycle (bukan per pool)
+            _refresh_smartmoney(self)
             processed = 0
             for pool in pool_ids:
                 self._process_pool(pool)

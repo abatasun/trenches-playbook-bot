@@ -154,3 +154,48 @@ def gmgn_security(token_address: str, chain: str = "sol") -> GmgnSecurity:
         )
     except (json.JSONDecodeError, subprocess.TimeoutExpired, OSError) as e:
         return GmgnSecurity(raw={"error": str(e)})
+
+
+@dataclass
+class SmartMoneyTrade:
+    """Satu trade smart money dari GMGN feed."""
+    side: str  # buy / sell
+    token_address: str
+    token_symbol: str
+    amount_usd: float
+    timestamp: int
+    maker: str
+
+
+def gmgn_smartmoney_feed(chain: str = "sol", limit: int = 100) -> list[SmartMoneyTrade]:
+    """Ambil trade smart money terbaru dari GMGN.
+
+    Returns list SmartMoneyTrade. Kosong kalau CLI tidak tersedia / gagal.
+    """
+    if not _gmgn_available():
+        return []
+    try:
+        r = subprocess.run(
+            [*_gmgn_cmd(), "track", "smartmoney", "--chain", chain],
+            capture_output=True, text=True, timeout=30,
+        )
+        if r.returncode != 0:
+            return []
+        data = json.loads(r.stdout)
+        lst = data.get("list") or []
+        trades = []
+        for t in lst:
+            if not isinstance(t, dict):
+                continue
+            tok = t.get("base_token") or {}
+            trades.append(SmartMoneyTrade(
+                side=t.get("side", ""),
+                token_address=t.get("base_address", ""),
+                token_symbol=tok.get("symbol", ""),
+                amount_usd=float(t.get("amount_usd") or 0),
+                timestamp=int(t.get("timestamp") or 0),
+                maker=t.get("maker", ""),
+            ))
+        return trades
+    except (json.JSONDecodeError, subprocess.TimeoutExpired, OSError) as e:
+        return []
