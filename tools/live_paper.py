@@ -207,22 +207,19 @@ class LivePaperRunner:
             if machine is None:
                 machine = PostPumpReclaimMachine(pool, self.cfg)
                 self.machines[pool] = machine
-                # Replay history SEKALI saat pertama kali (seeding baseline).
-                # Skip kalau state sudah pernah disimpan (restart aman — tidak
-                # duplikasi journal).
+                # Replay history SEKALI sebagai warm-up (bangun state machine
+                # dari data historis). TIDAK apply ke executor & TIDAK journal —
+                # ini backtest historis, bukan trade live.
                 if not self._was_seeded(pool):
                     for s in snaps:
-                        events = machine.step(s)
-                        for ev in events:
-                            if ev.kind != EventKind.NOTE:
-                                self.executor.apply(pool, ev)
-                                if ev.kind == EventKind.BUY_TRANCHE:
-                                    self._journal(ev.ts, pool, ev.kind.name, ev.price_usd,
-                                                  self.executor.capital, ev.close_frac, ev.msg)
-                                elif ev.kind in (EventKind.SELL_TP, EventKind.SELL_SL,
-                                                 EventKind.SELL_TIME, EventKind.SELL_FULL):
-                                    self._journal(ev.ts, pool, ev.kind.name, ev.price_usd,
-                                                  self.executor.realized_pnl, ev.close_frac, ev.msg)
+                        machine.step(s)
+                    # Setelah warm-up: kalau state sudah terminal ATAU sudah
+                    # ACTIVE (punya posisi dari history), JANGAN track live.
+                    # Bot hanya buka posisi BARU yang terjadi setelah live mulai.
+                    if machine.is_terminal or machine.state == MachineState.ACTIVE:
+                        self.machines.pop(pool, None)
+                        self._save_state(pool, machine)
+                        return
 
             # step snapshot terkini + wallet/gmgn layer (HANYA bar baru, bukan replay)
             kwargs = {}

@@ -91,16 +91,23 @@ def mock_api(monkeypatch, tmp_path):
 
 
 def test_live_paper_seeds_history_once(mock_api, tmp_path):
-    """Seeding history terjadi sekali -> journal tidak duplikat."""
+    """Seeding history terjadi sekali -> journal tidak duplikat.
+
+    Seeding = warm-up machine SAJA (tidak menulis trade backtest ke journal).
+    Journal hanya berisi event dari snapshot LIVE (maks 1 BUY dari mock),
+    bukan rangkaian trade TP/SL dari replay history.
+    """
     cfg = TrenchesConfig.from_settings(capital_usd=1000)
     runner = lp.LivePaperRunner(cfg, interval_s=1, max_pools=1)
     runner._process_pool("TESTPOOL")
     lines1 = tmp_path.joinpath("live_journal.csv").read_text(encoding="utf-8").strip().splitlines()
-    # process lagi (cycle 2) — harusnya TIDAK ada duplikat trade dari replay
+    # Tidak ada SELL_TP/SELL_SL dari replay history (hanya header + maks 1 BUY live)
+    assert all("SELL" not in ln for ln in lines1[1:])
+    assert lines1[0].startswith("ts,")
+    # process lagi (cycle 2) — tetap tidak bertambah (state tersimpan)
     runner._process_pool("TESTPOOL")
     lines2 = tmp_path.joinpath("live_journal.csv").read_text(encoding="utf-8").strip().splitlines()
-    assert len(lines1) == len(lines2)  # tidak bertambah di cycle 2
-    assert lines2[0].startswith("ts,")  # header
+    assert len(lines1) == len(lines2)
 
 
 def test_live_paper_writes_state(mock_api, tmp_path):
