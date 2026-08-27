@@ -1,11 +1,16 @@
-"""Cross-check: apakah wallet Grand clan ikut hold token tertentu.
+"""Cross-check wallet verified + bobot profil perilaku (wallet intelligence).
 
-Pakai Birdeye top holders (sudah ada birdeye_token_holders) dan
-cocokkan dengan watchlist data/wallet/grand_clan.csv.
+Cek apakah wallet verified (fomoscan) ada di top holders token. Setiap
+match diberi BOBOT berdasarkan profil perilaku wallet (dari
+behavior_analysis.csv):
 
-Returns jumlah wallet Grand yang hold token + detail. Ini signal
-"co-occurrence" (konsep mage) — beberapa smart wallet di token yang
-sama sebelum expansion = sinyal kualitas lebih tinggi.
+  KONSISTEN (WR>=50%)  -> bobot 3 (signal kuat)
+  SELEKTIF             -> bobot 2
+  AGRESIF/MOONSHOT     -> bobot 1
+  (tanpa data)         -> bobot 1
+
+Semakin tinggi skor, semakin kuat co-occurrence signal (konsep mage):
+beberapa smart wallet KONSISTEN di token yang sama = sinyal berkualitas.
 """
 from __future__ import annotations
 
@@ -21,42 +26,54 @@ from trenches.config import TrenchesConfig
 from trenches.data import birdeye_token_holders, DataSourceError, RateLimitError
 
 WATCHLIST = ROOT / "data" / "wallet" / "master_watchlist_verified.csv"
-TOPHOLDER_LIMIT = 50  # cek top 50 holder
+BEHAVIOR = ROOT / "data" / "wallet" / "behavior_analysis.csv"
+TOPHOLDER_LIMIT = 50
+
+# bobot profil perilaku
+PROFILE_WEIGHT = {
+    "KONSISTEN": 3,
+    "SELEKTIF": 2,
+    "AGRESIF": 1,
+    "MOONSHOT": 1,
+}
 
 
-def load_grand_wallets() -> dict[str, str]:
-    """Map address -> nama dari watchlist wallet verified (fomoscan).
-
-    Prioritaskan master_watchlist_verified.csv (address benar) —
-    fallback ke grand_clan.csv (address FOMO CSV lama).
-    """
+def load_wallets_with_weight() -> dict[str, dict]:
+    """Map address -> {name, weight, profile} dari watchlist verified + behavior."""
+    # baca behavior profile per handle
+    prof = {}
+    if BEHAVIOR.exists():
+        with open(BEHAVIOR, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                h = (r.get("handle") or "").strip().lower()
+                if h:
+                    prof[h] = r.get("profile", "")
     out = {}
     if WATCHLIST.exists():
         with open(WATCHLIST, encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 addr = (r.get("solana_address") or "").strip()
-                if addr:
-                    out[addr.lower()] = r.get("handle") or r.get("name") or addr[:8]
-    if not out:
-        # fallback ke grand_clan lama
-        legacy = ROOT / "data" / "wallet" / "grand_clan.csv"
-        if legacy.exists():
-            with open(legacy, encoding="utf-8") as f:
-                for r in csv.DictReader(f):
-                    addr = (r.get("address") or "").strip()
-                    if addr:
-                        out[addr.lower()] = r.get("name") or r.get("handle_fomo") or addr[:8]
+                if not addr:
+                    continue
+                handle = (r.get("handle") or "").strip()
+                p = prof.get(handle.lower(), "")
+                weight = 1
+                for key, w in PROFILE_WEIGHT.items():
+                    if key in p:
+                        weight = w
+                        break
+                out[addr.lower()] = {"name": handle or addr[:8], "weight": weight, "profile": p}
     return out
 
 
 def cross_check_token(cfg: TrenchesConfig, token_address: str,
-                      wallets: dict[str, str] | None = None) -> list[dict]:
-    """Cek apakah wallet Grand clan ada di top holders token.
+                      wallets: dict[str, dict] | None = None) -> list[dict]:
+    """Cek wallet verified di top holders token, dengan bobot profil.
 
-    Returns list of {wallet, name, amount_usd}. Kosong = tidak ada match.
+    Returns list of {wallet, name, amount_usd, weight, profile}. Kosong = no match.
     """
     if wallets is None:
-        wallets = load_grand_wallets()
+        wallets = load_wallets_with_weight()
     if not wallets:
         return []
     try:
@@ -67,17 +84,30 @@ def cross_check_token(cfg: TrenchesConfig, token_address: str,
     for h in holders:
         addr = (h.get("address") or "").lower()
         if addr in wallets:
+            w = wallets[addr]
             matches.append({
                 "wallet": addr,
-                "name": wallets[addr],
+                "name": w["name"],
                 "amount_usd": h.get("amount_usd", 0),
+                "weight": w["weight"],
+                "profile": w["profile"],
             })
     return matches
 
 
+def cross_check_score(matches: list[dict]) -> dict:
+    """Hitung skor co-occurrence berbobot dari matches."""
+    if not matches:
+        return {"n": 0, "weighted": 0, "consistent": 0}
+    n = len(matches)
+    weighted = sum(m["weight"] for m in matches)
+    consistent = sum(1 for m in matches if m["weight"] >= 3)
+    return {"n": n, "weighted": weighted, "consistent": consistent}
+
+
 def main() -> int:
     import argparse
-    parser = argparse.ArgumentParser(description="Cross-check token vs Grand clan wallets")
+    parser = argparse.ArgumentParser(description="Cross-check token vs wallet verified (berbobot)")
     parser.add_argument("--token", required=True, help="token address (mint)")
     args = parser.parse_args()
 
@@ -85,16 +115,20 @@ def main() -> int:
     load_dotenv(ROOT / ".env")
 
     cfg = TrenchesConfig()
-    wallets = load_grand_wallets()
-    print(f"Grand clan wallets: {len(wallets)} address")
+    wallets = load_wallets_with_weight()
+    print(f"Wallet verified: {len(wallets)} address (dgn bobot profil)")
     time.sleep(1)
     matches = cross_check_token(cfg, args.token, wallets)
+    score = cross_check_score(matches)
     if matches:
-        print(f"\n✅ {len(matches)} wallet Grand clan hold token ini:")
-        for m in sorted(matches, key=lambda x: -x["amount_usd"]):
-            print(f"  {m['name']:<16} ${m['amount_usd']:>12,.0f}")
+        print(f"\n✅ {score['n']} wallet verified hold token ini | "
+              f"weighted={score['weighted']} | consistent={score['consistent']}")
+        for m in sorted(matches, key=lambda x: -x["weight"]):
+            prof = m["profile"].split("|")[-1].strip() if m["profile"] else "?"
+            print(f"  {m['name']:<16} ${m['amount_usd']:>12,.0f}  "
+                  f"[weight {m['weight']}] {prof}")
     else:
-        print("\n❌ Tidak ada wallet Grand clan di top holders token ini.")
+        print("\n❌ Tidak ada wallet verified di top holders token ini.")
     return 0
 
 

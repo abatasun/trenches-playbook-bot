@@ -296,6 +296,26 @@ class LivePaperRunner:
                             print(f"  [SM] {pool[:10]} {sm}x smart-money buy")
                 except Exception:
                     pass
+                # Wallet verified cross-check (berbobot profil): apakah wallet
+                # KONSISTEN/SELEKTIF dari watchlist verified hold token ini?
+                try:
+                    from tools.grand_crosscheck import (
+                        load_wallets_with_weight, cross_check_token, cross_check_score)
+                    wv = getattr(self, "_verified_wallets", None)
+                    if wv is None:
+                        wv = load_wallets_with_weight()
+                        self._verified_wallets = wv
+                    if wv:
+                        tok2 = gecko_pool_token_address(self.cfg, pool)
+                        _sleep()
+                        if tok2:
+                            matches = cross_check_token(self.cfg, tok2, wv)
+                            sc = cross_check_score(matches)
+                            if sc["n"] > 0:
+                                print(f"  [WALLET] {pool[:10]} {sc['n']} verified "
+                                      f"(weighted={sc['weighted']}, consistent={sc['consistent']})")
+                except Exception:
+                    pass
 
             if kwargs:
                 snap_now = MarketSnapshot(
