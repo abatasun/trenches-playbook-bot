@@ -104,6 +104,7 @@ class PostPumpReclaimMachine:
         self._time_stop_triggered: bool = False
         self._active_bars: int = 0
         self._pump_volume_avg: float = 0.0
+        self._peak_holders: int | None = None  # holder count saat pump (wallet layer)
 
     # ── public API ──
 
@@ -188,6 +189,20 @@ class PostPumpReclaimMachine:
                 if was_active:
                     events.append(Event(EventKind.SELL_FULL, snap.ts, snap.price_usd, msg="DEATH: drawdown"))
                 return True
+
+        # holder collapse — playbook: "holders exit" = death spiral / distribusi.
+        # Hanya aktif kalau data tersedia (Birdeye). Kalau holders turun drastis
+        # dari peak pump -> DEAD (bukan dip sehat).
+        if (self._peak_holders and snap.holders is not None
+                and self._peak_holders > 0):
+            drop = (self._peak_holders - snap.holders) / self._peak_holders * 100
+            if drop > self.cfg.max_holder_drop_pct:
+                self._transition(MachineState.DEAD,
+                                 f"holders collapse {drop:.0f}% ({self._peak_holders}->{snap.holders})")
+                if was_active:
+                    events.append(Event(EventKind.SELL_FULL, snap.ts, snap.price_usd,
+                                        msg="DEATH: holders collapse"))
+                return True
         return False
 
     def _try_qualify(self, snap: MarketSnapshot, events: list[Event]):
@@ -224,6 +239,8 @@ class PostPumpReclaimMachine:
         self._peak_price = snap.price_usd
         self._peak_ts = snap.ts
         self._pump_volume_avg = (pre_pump_vol + snap.volume_usd) / 2
+        if snap.holders is not None:
+            self._peak_holders = snap.holders
         self._transition(MachineState.PUMPED, f"pump {price_change:.0f}% -> ${snap.price_usd:.4f}")
 
     def _try_retrace(self, snap: MarketSnapshot, events: list[Event]):

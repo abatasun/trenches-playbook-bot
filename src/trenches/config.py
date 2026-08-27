@@ -55,6 +55,7 @@ class TrenchesConfig:
     # (belum ada key) -> gate di-lewati, TIDAK memblokir entry.
     # min_holders (di atas) dipakai ulang di checklist wallet.
     max_top10_concentration_pct: float = 50.0  # top-10 wallet hold < 50% supply = ok
+    max_holder_drop_pct: float = 25.0        # holders turun > 25% dari peak saat retrace = distribusi (block)
 
     # --- Risk management (ACTIVE) ---
     sl_pct: float = 35.0                     # stop loss dari avg entry (volatilitas memecoin)

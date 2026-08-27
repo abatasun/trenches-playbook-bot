@@ -288,6 +288,36 @@ class TestWalletLayer:
         assert m.state == MachineState.ACTIVE
         assert len(m._entries) == 1
 
+    def test_holder_collapse_dead(self):
+        """Holders turun drastis dari peak saat retrace -> DEAD (bukan dip sehat)."""
+        cfg = TrenchesConfig.from_settings(max_holder_drop_pct=25.0)
+        m = build_machine(cfg)
+        series = [
+            mk(1.00, 8_000, holders=100), mk(1.10, 9_000, holders=110),
+            mk(1.40, 30_000, holders=180), mk(1.90, 35_000, holders=250), mk(2.10, 40_000, holders=300),
+            # retrace dengan holders turun drastis (300 -> 150 = -50%)
+            mk(1.85, 25_000, holders=200), mk(1.60, 18_000, holders=160), mk(1.42, 12_000, holders=150),
+        ]
+        for s in series:
+            m.step(s)
+        assert m.state == MachineState.DEAD
+        assert any("holders" in t.lower() for t in m.metrics.transitions)
+
+    def test_holder_stable_not_dead(self):
+        """Holders stabil saat retrace -> bukan DEAD (tetap lanjut)."""
+        cfg = TrenchesConfig.from_settings(max_holder_drop_pct=25.0)
+        m = build_machine(cfg)
+        series = [
+            mk(1.00, 8_000, holders=100), mk(1.10, 9_000, holders=110),
+            mk(1.40, 30_000, holders=180), mk(1.90, 35_000, holders=250), mk(2.10, 40_000, holders=300),
+            # retrace tapi holders stabil (300 -> 280 = -7%)
+            mk(1.85, 25_000, holders=290), mk(1.60, 18_000, holders=285), mk(1.42, 12_000, holders=280),
+        ]
+        for s in series:
+            m.step(s)
+        assert m.state != MachineState.DEAD
+        assert m.state == MachineState.RETRACING or m.state == MachineState.PUMPED
+
 
 class TestRisk:
     def test_tp_fires_once_per_tier(self):
