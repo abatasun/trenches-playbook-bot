@@ -60,8 +60,10 @@ def _journal_csv(network: str = "solana") -> Path:
 
 def _sleep():
     # Live runner hanya fetch 1 snapshot per pool per cycle (cache OHLCV dari
-    # collect). Rate limit ~10/min -> sleep 2s antar pool cukup aman.
-    time.sleep(2.0)
+    # collect). Gecko free tier = 30 req/min PER IP — dua runner (SOL+RH) +
+    # collect berbagi kuota. Sleep 4s + stagger antar-jaringan menjaga
+    # gabungan di bawah batas (2s pernah bikin 429 kaskade).
+    time.sleep(4.0)
 
 
 def _fetch_ohlcv(cfg: TrenchesConfig, pool: str) -> list[MarketSnapshot]:
@@ -233,6 +235,8 @@ class LivePaperRunner:
         self.machines: dict[str, PostPumpReclaimMachine] = {}
         self._smartmoney_cache: dict[str, dict] = {}  # token_addr -> {buys, last_ts}
         self._smartmoney_ts = 0.0  # kapan terakhir fetch feed
+        self._rate_limited: set[str] = set()  # pool yang kena 429 cycle lalu
+        self._rr_cursor = 0  # rotasi round-robin pool WATCHING
         # Direktori per-network (attribute instance — bukan global)
         self.state_dir = _state_dir(cfg.network)
         self.journal_csv = _journal_csv(cfg.network)
@@ -451,7 +455,14 @@ class LivePaperRunner:
                 except Exception:
                     pass
 
-        except (DataSourceError, RateLimitError) as e:
+        except RateLimitError:
+            # 429: tandai pool utk retry prioritas cycle berikutnya + tempo
+            # lambat sebentar (jangan buang — dulu pool ini menunggu 15 mnt).
+            self._rate_limited.add(pool)
+            time.sleep(5)
+            print(f"  [429] {pool[:12]} — retry cycle berikutnya")
+        except DataSourceError as e:
+            self._rate_limited.discard(pool)
             print(f"  [skip] {pool[:12]} {str(e)[:60]}")
 
     def _cached_pools(self) -> list[str]:
@@ -459,6 +470,45 @@ class LivePaperRunner:
         if not self.pools_dir.exists():
             return []
         return [p.stem for p in sorted(self.pools_dir.glob("*.csv"))]
+
+    def _prioritized_pools(self) -> list[str]:
+        """Pilih pool utk cycle ini: near-entry WAJIB masuk, sisanya round-robin.
+
+        Dulu: first-20 urut abjad -> 43/63 pool SOL tidak pernah di-step dan
+        pool ABSORBED/RECLAIMED/RETRACING justru sering di luar cap (dibiarkan
+        membusuk). Sekarang:
+          1. Pool dengan state near-entry (PUMPED/RETRACING/ABSORBED/RECLAIMED/
+             ACTIVE) selalu masuk daftar.
+          2. Pool yang kena 429 cycle lalu dapat prioritas (retry cepat).
+          3. Sisa kapasitas diisi pool WATCHING/INIT round-robin (rotasi adil,
+             semua pool akhirnya kebagian).
+        """
+        all_pools = self._cached_pools()
+        if len(all_pools) <= self.max_pools:
+            return all_pools
+
+        def state_of(pool: str) -> str:
+            f = self.state_dir / f"{pool}.json"
+            try:
+                return json.loads(f.read_text(encoding="utf-8")).get("state", "")
+            except Exception:
+                return ""
+
+        near, retry, rest = [], [], []
+        for p in all_pools:
+            st = state_of(p)
+            if st in ("PUMPED", "RETRACING", "ABSORBED", "RECLAIMED", "ACTIVE"):
+                near.append(p)
+            elif p in self._rate_limited:
+                retry.append(p)
+            else:
+                rest.append(p)
+        # round-robin: rotasi titik mulai tiap cycle supaya WATCHING lama kebagian
+        start = self._rr_cursor % max(1, len(rest))
+        self._rr_cursor += 1
+        rest = rest[start:] + rest[:start]
+        picked = near + retry + rest
+        return picked[: self.max_pools]
 
     def run_forever(self):
         print(f"Live Paper Runner — poll {self.interval_s}s | track {self.max_pools} pool")
@@ -468,17 +518,24 @@ class LivePaperRunner:
         print("Ctrl+C untuk stop.\n")
         while True:
             cycle_start = time.time()
-            pool_ids = self._cached_pools()[: self.max_pools]
+            pool_ids = self._prioritized_pools()
             # Refresh smart money cache 1x per cycle (bukan per pool)
             _refresh_smartmoney(self)
             processed = 0
+            # Stagger antar-jaringan: RH start offset +30s supaya request
+            # SOL & RH tidak menabrak di window rate-limit yang sama.
+            stagger = 30.0 if self.cfg.network != "solana" else 0.0
+            if stagger:
+                time.sleep(stagger)
             for pool in pool_ids:
                 self._process_pool(pool)
-                processed += 1
+                if pool not in self._rate_limited:
+                    processed += 1  # tidak kena 429 = benar-benar diproses
                 time.sleep(2)
             eq = self._equity_live()
             print(f"[{time.strftime('%H:%M:%S')}] cycle done | processed={processed}/{len(pool_ids)} "
-                  f"| pools={len(self.machines)} | equity=${eq:,.2f} | pnl=${self.executor.realized_pnl:,.2f}")
+                  f"| pools={len(self.machines)} | rl={len(self._rate_limited)} "
+                  f"| equity=${eq:,.2f} | pnl=${self.executor.realized_pnl:,.2f}")
             elapsed = time.time() - cycle_start
             if elapsed < self.interval_s:
                 time.sleep(self.interval_s - elapsed)
