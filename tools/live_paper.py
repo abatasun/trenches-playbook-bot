@@ -433,6 +433,24 @@ class LivePaperRunner:
                 except Exception:
                     pass
 
+            # KARNE (observasional, checklist rapor 0-12) — laporan terstruktur,
+            # tidak mengubah keputusan. Data = yang sudah di-fetch utk layer lain.
+            if near_entry:
+                try:
+                    from tools.karne import compute_karne, format_karne
+                    prev_h = None
+                    hist = getattr(machine, "_snapshots", [])[:-1]
+                    for s in reversed(hist):
+                        if getattr(s, "holders", None):
+                            prev_h = s.holders
+                            break
+                    k = compute_karne(snap_now, gm, wl,
+                                      holders_now=snap_now.holders,
+                                      holders_prev=prev_h)
+                    print(f"  {format_karne(pool, k)}")
+                except Exception:
+                    pass
+
         except (DataSourceError, RateLimitError) as e:
             print(f"  [skip] {pool[:12]} {str(e)[:60]}")
 
@@ -517,6 +535,25 @@ def main() -> int:
     parser.add_argument("--telegram-token", default=os.environ.get("TG_TOKEN"))
     parser.add_argument("--telegram-chat", default=os.environ.get("TG_CHAT"))
     args = parser.parse_args()
+
+    # Tee stdout -> file log (Task Scheduler jalan tanpa console; tanpa ini
+    # semua print [SM]/[WALLET]/[LADS]/[KARNE] hilang). Append + flush.
+    log_path = Path("logs") / f"live_paper_{args.network}.log"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    log_f = open(log_path, "a", encoding="utf-8", buffering=1)
+
+    class _Tee:
+        def write(self, s):
+            sys.__stdout__.write(s)
+            log_f.write(s)
+
+        def flush(self):
+            sys.__stdout__.flush()
+            log_f.flush()
+
+    sys.stdout = _Tee()
+    print(f"===== live_paper start {time.strftime('%Y-%m-%d %H:%M:%S')} "
+          f"network={args.network} -> {log_path.name} =====")
 
     cfg = TrenchesConfig.from_settings(capital_usd=args.capital, network=args.network)
     runner = LivePaperRunner(
