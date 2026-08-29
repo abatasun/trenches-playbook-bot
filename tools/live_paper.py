@@ -60,10 +60,10 @@ def _journal_csv(network: str = "solana") -> Path:
 
 def _sleep():
     # Live runner hanya fetch 1 snapshot per pool per cycle (cache OHLCV dari
-    # collect). Gecko free tier = 30 req/min PER IP — dua runner (SOL+RH) +
-    # collect berbagi kuota. Sleep 4s + stagger antar-jaringan menjaga
-    # gabungan di bawah batas (2s pernah bikin 429 kaskade).
-    time.sleep(4.0)
+    # collect). Gecko free tier = 30 req/menit PER IP — dua runner (SOL+RH) +
+    # collect berbagi kuota. 4s terbukti masih kurang (429 kaskade 13:05-13:20,
+    # processed=0): 6s x 2 runner = 20 req/mnt + near-entry/collect headroom.
+    time.sleep(6.0)
 
 
 def _fetch_ohlcv(cfg: TrenchesConfig, pool: str) -> list[MarketSnapshot]:
