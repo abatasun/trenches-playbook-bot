@@ -218,6 +218,32 @@ def _apply_market_gate(ev: Event, mcap_24h_pct: float | None,
 
 
 
+# ── K23 fix (03/09, keputusan user pasca-evaluasi B_MOM 22 trade) ──────────
+# Bukti: 8/8 entry B dgn vol_ratio < 1.0 = LOSS (-$1.077; momentum tanpa
+# konfirmasi volume = momentum palsu). mcap < $2.5M = tulang punggung rugpull
+# ($1 x2 -100%, DOGE-1). A/B counterfactual: gate menyelamatkan +$1.208
+# (membuang -$1.310 loss, korban +$102 win PONS). Realized: -$1.323 → -$115.
+B_MIN_MCAP_USD = 5_000_000.0
+B_MIN_VOL_RATIO = 1.0
+
+
+def _apply_b_quality_gate(ev: Event, mcap_usd: float | None,
+                          vol_ratio: float | None) -> Event:
+    """K23 — BUY B_MOMENTUM diblok bila mcap mikro ATAU volume menurun.
+    Pure, testable — dipanggil di loop utama sebelum _apply_liq_gate."""
+    if ev.kind != "BUY" or ev.regime != "B_MOMENTUM":
+        return ev
+    if mcap_usd is not None and mcap_usd < B_MIN_MCAP_USD:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: B quality — mcap ${mcap_usd/1e6:.1f}M "
+                         f"< ${B_MIN_MCAP_USD/1e6:.0f}M (kasus $1 -100% x2)")
+    if vol_ratio is not None and vol_ratio < B_MIN_VOL_RATIO:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: B quality — vol_ratio {vol_ratio:.2f} < 1.0 "
+                         f"(8/8 loss, kasus 0x714442 -38.7% x2)")
+    return ev
+
+
 # ── K13 fix (02/09) — live-SL monitor ──────────────────────────────────────
 # Gap: exit SL bar-based = telat 1-4 jam saat dump cepat (0x714442 -38,7% vs
 # SL -15%; VLR pending di bawah SL). Live px per cycle SUDAH tersedia gratis.
@@ -838,6 +864,16 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         gated9b = _apply_live_dev_gate(ev, st)
                         if gated9b.kind == "NOTE":
                             ev = gated9b
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
+                    # K23 fix: B quality gate (mcap mikro / volume menurun)
+                    if ev.kind == "BUY" and new_regime == "B_MOMENTUM":
+                        _vr = ctx.get("vol_ratio")
+                        gated_bq = _apply_b_quality_gate(ev, st.mcap_usd, _vr)
+                        if gated_bq.kind == "NOTE":
+                            ev = gated_bq
                             is_skip_note = True
                             _last_note[token] = ev.msg
                             if strat.pos is not None:
