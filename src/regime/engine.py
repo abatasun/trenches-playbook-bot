@@ -1,0 +1,923 @@
+"""Regime engine v2 — SATU loop: fetch → update TokenState → classify →
+strategy.on_bar → journal → Telegram. Semua regime, semua token, satu journal."""
+from __future__ import annotations
+
+import json
+import os
+import csv
+import time
+import urllib.request
+from pathlib import Path
+
+from .base import Event
+from .classifier import classify
+from .config import RegimeConfig
+from .state import TokenState, load_token_state, save_token_state, trim_bars
+from .strategies_v2 import EarlyStrategy, PostPumpStrategy
+from .strategies_bd import MomentumStrategy, MigratedStrategy
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+JOURNAL = ROOT / "logs" / "regime_journal.csv"
+
+
+# ---------- journal ----------
+# K6 guard: counter open posisi per token (utk menolak SELL tanpa BUY — phantom).
+_OPEN_BY_TOKEN: dict = {}
+
+
+def _journal_init():
+    global _OPEN_BY_TOKEN
+    if JOURNAL.exists():
+        with open(JOURNAL, encoding="utf-8", errors="ignore") as f:
+            first = f.readline()
+        if "holders_delta" not in first:
+            import shutil
+            shutil.move(str(JOURNAL), str(JOURNAL) + ".old")
+        elif "entry_cost_pct" not in first:
+            # migrasi header: tambah kolom cost + MFE (baris lama tetap valid, kolom kosong)
+            import csv as _csv
+            rows = list(_csv.reader(open(JOURNAL, encoding="utf-8", errors="ignore")))
+            hdr = rows[0] + ["entry_cost_pct", "exit_cost_pct", "bars_to_mfe", "mfe_pct"]
+            with open(JOURNAL, "w", newline="", encoding="utf-8") as f:
+                w = _csv.writer(f)
+                w.writerow(hdr)
+                for r in rows[1:]:
+                    w.writerow(r + ["", "", "", ""])
+        elif "executor_regime" not in first:
+            # migrasi header: tambah executor_regime (biar journal bisa filter
+            # trade yg dieksekusi strategi regime berbeda dari regime label)
+            import csv as _csv
+            rows = list(_csv.reader(open(JOURNAL, encoding="utf-8", errors="ignore")))
+            hdr = rows[0] + ["executor_regime"]
+            with open(JOURNAL, "w", newline="", encoding="utf-8") as f:
+                w = _csv.writer(f)
+                w.writerow(hdr)
+                for r in rows[1:]:
+                    w.writerow(r + [""])
+        # bangun counter open posisi dari journal yg ada (guard K6)
+        _OPEN_BY_TOKEN = {}
+        import csv as _csv2
+        for r in _csv2.DictReader(open(JOURNAL, encoding="utf-8", errors="ignore")):
+            t = r.get("token", "")
+            if r.get("event_kind") == "BUY":
+                _OPEN_BY_TOKEN[t] = _OPEN_BY_TOKEN.get(t, 0) + 1
+            elif r.get("event_kind") == "SELL":
+                _OPEN_BY_TOKEN[t] = _OPEN_BY_TOKEN.get(t, 0) - 1
+    if not JOURNAL.exists():
+        JOURNAL.parent.mkdir(parents=True, exist_ok=True)
+        with open(JOURNAL, "w", newline="", encoding="utf-8") as f:
+            import csv
+            csv.writer(f).writerow(["ts", "token", "symbol", "regime", "event_kind",
+                                    "price", "usd", "outcome_pct", "msg",
+                                    "holders_delta", "lower_high_count", "absorb_bars",
+                                    "retrace_pct", "vol_ratio", "mcap_usd",
+                                    "entry_cost_pct", "exit_cost_pct", "bars_to_mfe", "mfe_pct",
+                                    "executor_regime"])
+
+
+def estimate_cost_pct(usd: float, liquidity_usd: float | None) -> float:
+    """Estimasi all-in cost % (kajian @magersih O2 — cost TIDAK universal):
+    fee pool ~0.3% + price impact ~ usd/liquidity. ESTIMASI, bukan quote aktual."""
+    liq = liquidity_usd or 0
+    impact = (usd / liq * 100) if liq > 0 else 0.0
+    return 0.3 + impact
+
+
+def _apply_liq_gate(ev: Event, liquidity_usd: float, min_liq: float) -> Event:
+    """K7 fix — liquidity gate: BUY saat liq < min_liquidity_usd ditolak
+    (jadi NOTE SKIP, bukan entry). Mencegah zombie pool / token yg mengering
+    setelah masuk tracking (kasus 0xd2638a liq $4K). Pure, testable."""
+    if ev.kind == "BUY" and liquidity_usd < min_liq:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: liquidity ${liquidity_usd:,.0f} < gate ${min_liq:,.0f}")
+    return ev
+
+
+# K9 fix — stale-bars gate (kasus 0x714442 01/09: entry saat bars_4h basi 104,6 jam
+# karena kline fetch gagal → fallback 'pakai bars lama'; keputusan entry dari
+# konteks basi → SL -38,7% dalam 30 menit). Bar 4h + margin 2 jam = 6 jam.
+STALE_BAR_S = 6 * 3600.0
+
+
+def _apply_stale_bar_gate(ev: Event, st, stale_s: float = STALE_BAR_S) -> Event:
+    """K9 fix — BUY diblok bila bar 4h terakhir lebih tua dari stale_s
+    (data kline tidak sehat → tidak boleh entry baru). SELL/NOTE selalu lolos
+    (exit tidak boleh pernah diblok). Tanpa bar sama sekali = blok BUY juga.
+    Pure, testable — dipanggil di loop utama sebelum _apply_liq_gate."""
+    if ev.kind != "BUY":
+        return ev
+    bars = getattr(st, "bars_4h", None)
+    if not bars:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg="SKIP entry: bars_4h kosong (data tidak tersedia)")
+    last_ts = bars[-1][0]
+    age = time.time() - last_ts
+    if age > stale_s:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: bar 4h stale {age/3600:.1f}j > {stale_s/3600:.0f}j "
+                         f"(data kline tidak sehat, kasus 0x714442)")
+    return ev
+
+
+# K9b fix — live-vs-bar deviation gate (kasus 0x714442 23:42: bar fresh <1j
+# tapi close bar $0.0191 vs harga live entry $0.0311 = deviasi +63% — kline
+# tidak sinkron dgn live; peak "48h" self-referencing dari harga live →
+# entry "dekat peak" palsu → SL -38,7% berulang 2x).
+LIVE_BAR_DEV_PCT = 15.0
+
+
+def _apply_live_dev_gate(ev: Event, st, max_dev_pct: float = LIVE_BAR_DEV_PCT) -> Event:
+    """K9b — BUY diblok bila harga live menyimpang >max_dev_pct dari close
+    bar 4h terakhir (kline tidak sinkron dgn live). Pure, testable."""
+    if ev.kind != "BUY":
+        return ev
+    bars = getattr(st, "bars_4h", None)
+    if not bars:
+        return ev  # sudah ditangani stale gate
+    last_close = bars[-1][4]
+    if not last_close or not ev.price:
+        return ev
+    dev = abs(ev.price / last_close - 1) * 100
+    if dev > max_dev_pct:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: harga live deviasi {dev:.0f}% dari close bar 4h "
+                         f"(${ev.price:.6g} vs ${last_close:.6g}) — kline tidak sinkron")
+    return ev
+
+
+# ── K11 fix (02/09, keputusan user pasca-evaluasi K8) ──────────────────────
+# (i) cooldown re-entry D_MIGRATED: token yg baru exit minus tidak boleh entry
+#     lagi selama COOLDOWN_D_S. Bukti: re-entry D round≥2 = 0W/6L avg -17,7%.
+# (ii) market-regime filter: entry BARU semua regime di-pause saat dump
+#     (global mcap 24h < MARKET_DUMP_PCT). Bukti: 15 loss dump hari-2 vs
+#     breakeven hari-1. Nilai market di-fetch per cycle & di-cache.
+COOLDOWN_D_S = 12 * 3600.0      # (i) 12 jam
+MARKET_DUMP_PCT = -3.0          # (ii) ambang dump 24h
+_market_state = {"mcap_24h_pct": None, "fetched_ts": 0.0}
+
+
+def _record_exit_for_cooldown(token16: str, outcome_pct: float, ts: float | None = None):
+    """Catat exit minus utk cooldown re-entry (dipanggil saat SELL dijurnal)."""
+    _RECENT_EXITS[token16] = (ts if ts is not None else time.time(), outcome_pct)
+
+
+_RECENT_EXITS: dict = {}  # token16 -> (ts_exit, outcome_pct)
+
+
+def _apply_cooldown_d_gate(ev: Event, token16: str,
+                           cooldown_s: float = COOLDOWN_D_S) -> Event:
+    """K11(i) — re-entry D_MIGRATED diblok bila token sama exit minus (SL/
+    trailing/trailing-minus) dalam cooldown_s terakhir. Pure, testable.
+    Catatan: hanya regime D — C_POSTPUMP re-entry terbukti profitable (RAM 2x)."""
+    if ev.kind != "BUY" or ev.regime != "D_MIGRATED":
+        return ev
+    rec = _RECENT_EXITS.get(token16)
+    if not rec:
+        return ev
+    ts_exit, out = rec
+    if out >= 0:
+        return ev  # exit profit → boleh re-entry (PONS round-2 +9,2% bukti)
+    age = time.time() - ts_exit
+    if age < cooldown_s:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: re-entry D cooldown {age/3600:.1f}j < {cooldown_s/3600:.0f}j "
+                         f"(exit terakhir {out:+.0f}%, kasus re-entry D 0W/6L)")
+    return ev
+
+
+def _fetch_market_state() -> float | None:
+    """(ii) global mcap 24h change %. Cache 30 menit (hemat kuota)."""
+    now = time.time()
+    if now - _market_state["fetched_ts"] < 1800 and _market_state["mcap_24h_pct"] is not None:
+        return _market_state["mcap_24h_pct"]
+    try:
+        d = _gecko_json("https://api.coingecko.com/api/v3/global")
+        pct = float(d["data"]["market_cap_change_percentage_24h_usd"])
+        _market_state["mcap_24h_pct"] = pct
+        _market_state["fetched_ts"] = now
+        return pct
+    except Exception:
+        return _market_state["mcap_24h_pct"]  # gagal → pakai cache terakhir
+
+
+def _apply_market_gate(ev: Event, mcap_24h_pct: float | None,
+                       dump_pct: float = MARKET_DUMP_PCT) -> Event:
+    """K11(ii) — BUY diblok saat market dump (global mcap 24h < dump_pct).
+    SELL/NOTE selalu lolos. None (data tak tersedia) = lolos (fail-open,
+    jangan matikan bot gara2 API). Pure, testable."""
+    if ev.kind != "BUY":
+        return ev
+    if mcap_24h_pct is None:
+        return ev
+    if mcap_24h_pct < dump_pct:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: market dump (global mcap 24h {mcap_24h_pct:+.1f}% "
+                         f"< {dump_pct}%) — entry baru di-pause")
+    return ev
+
+
+
+
+# ── K13 fix (02/09) — live-SL monitor ──────────────────────────────────────
+# Gap: exit SL bar-based = telat 1-4 jam saat dump cepat (0x714442 -38,7% vs
+# SL -15%; VLR pending di bawah SL). Live px per cycle SUDAH tersedia gratis.
+# Aturan: posisi terbuka + live px <= SL → exit SEKARANG di harga live.
+# Trailing/TP tetap bar-based (scope ketat). Jurnal mencatat harga live asli
+# (bukan harga SL palsu) → realized jujur.
+def _live_sl_exit(st, strat, live_px: float) -> Event | None:
+    """K13 — return SELL event bila live px menembus SL posisi terbuka."""
+    pos = getattr(strat, "pos", None)
+    if pos is None:
+        return None
+    sl = getattr(pos, "sl_px", None)
+    if not sl or not live_px:
+        return None
+    if live_px <= sl:
+        from .base import Event
+        outcome = (live_px / pos.price - 1) * 100 if pos.price else None
+        return Event(kind="SELL", price=live_px, usd=0.0,
+                     regime=strat.regime, outcome_pct=outcome,
+                     msg=f"SL live-check: harga live ${live_px:.6g} ≤ SL ${sl:.6g} "
+                         f"(bar-based telat, K13)")
+    return None
+
+
+def _journal_write(token: str, symbol: str, regime: str, ev: Event,
+                   ctx: dict | None = None):
+    """ctx = snapshot kondisi keputusan (utk evaluasi parameter):
+    holders_delta, lower_high_count, absorb_bars, retrace_pct, vol_ratio, mcap.
+    K6 guard: SELL tanpa BUY terbuka utk token yg sama = DITOLAK (phantom).
+    """
+    import csv
+    _journal_init()
+    ctx = ctx or {}
+    t = token[:16]
+    if ev.kind == "SELL" and _OPEN_BY_TOKEN.get(t, 0) <= 0:
+        print(f"[JOURNAL-GUARD] ⛔ TOLAK SELL tanpa BUY: {symbol} ({t}) — "
+              f"phantom/replay, tidak dijurnal. msg={ev.msg[:60]}")
+        return
+    if ev.kind == "SELL":
+        _OPEN_BY_TOKEN[t] = _OPEN_BY_TOKEN.get(t, 0) - 1
+    elif ev.kind == "BUY":
+        _OPEN_BY_TOKEN[t] = _OPEN_BY_TOKEN.get(t, 0) + 1
+    with open(JOURNAL, "a", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerow([
+                f"{time.time():.0f}", t, symbol, regime, ev.kind,
+                f"{ev.price:.8f}", f"{ev.usd:.2f}",
+                f"{ev.outcome_pct:.2f}" if ev.outcome_pct is not None else "",
+                ev.msg[:100],
+                ctx.get("holders_delta", ""), ctx.get("lower_high_count", ""),
+                ctx.get("absorb_bars", ""), ctx.get("retrace_pct", ""),
+                ctx.get("vol_ratio", ""), ctx.get("mcap_usd", ""),
+                ctx.get("entry_cost_pct", ""), ctx.get("exit_cost_pct", ""),
+                ctx.get("bars_to_mfe", ""), ctx.get("mfe_pct", ""),
+                ev.regime])
+
+
+# ---------- telegram ----------
+def _tg_send(text: str) -> None:
+    try:
+        token = os.environ.get("TELEGRAM_BOT_TOKEN")
+        chat = os.environ.get("TELEGRAM_CHAT_ID")
+        # kredensial live di eth-usdc-base-bot/.env (lesson fleet), trenches .env fallback
+        envs = [ROOT.parent / "eth-usdc-base-bot" / ".env", ROOT / ".env"]
+        for env_path in envs:
+            if (not token or not chat) and env_path.exists():
+                for line in env_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+                    if line.startswith("TELEGRAM_BOT_TOKEN="):
+                        token = line.split("=", 1)[1].strip()
+                    elif line.startswith("TELEGRAM_CHAT_ID="):
+                        chat = line.split("=", 1)[1].strip()
+        if not token or not chat:
+            return
+        data = urllib.parse.urlencode({"chat_id": chat, "text": text}).encode()
+        urllib.request.urlopen(urllib.request.Request(
+            f"https://api.telegram.org/bot{token}/sendMessage", data=data), timeout=10)
+    except Exception:
+        pass
+
+
+
+
+def tok_addr(st, rel: str) -> str:
+    """Alamat token base dari relationship Gecko (format chain_0x.../chain_<addr>)."""
+    if "_" in (rel or ""):
+        return rel.split("_", 1)[1]
+    return (st.token or "").split("_", 1)[-1]
+
+
+def _near_momentum(st) -> bool:
+    """Kandidat momentum = demand hidup kecuali holders belum terbukti.
+    Fetch holders hanya untuk token ini (hemat kuota Birdeye)."""
+    return (st.vol_expanding() and st.liq_rising()
+            and not (st.holders_history and st.holders_rising()))
+
+
+def _fetch_gmgn_info(token_addr: str) -> dict:
+    """Info GMGN (holder_count + launchpad) — kuota terpisah dari Birdeye.
+    Dipakai: fallback holders + flag migrated (PDF bab 3-D)."""
+    try:
+        from trenches.gmgn_enrich import enrich_token
+        info = enrich_token(token_addr, "robinhood", with_holders=False) or {}
+        return {"holders": info.get("holder_count"),
+                "launchpad": info.get("launchpad")}
+    except Exception:
+        return {}
+
+
+def _fetch_holders(token_addr: str, attempts: int = 2) -> int | None:
+    """Holders count via Birdeye. Rate limit Birdeye = HTTP 400 + success:false
+    (lesson: bukan exception level) → backoff 30s antar attempt."""
+    key = None
+    envp = ROOT / ".env"  # BIRDEYE_API_KEY ada di trenches .env
+    for line in open(envp, encoding="utf-8", errors="ignore"):
+        if line.startswith("BIRDEYE_API_KEY="):
+            key = line.split("=", 1)[1].strip()
+    if not key:
+        return None
+    url = (f"https://public-api.birdeye.so/defi/v3/token/holder?"
+           f"address={token_addr}&mode=wallet")
+    for i in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers={
+                "X-API-KEY": key, "x-chain": "robinhood", "Accept": "application/json"})
+            raw = urllib.request.urlopen(req, timeout=15).read()
+            d = json.loads(raw)
+            if d.get("success") is False:
+                time.sleep(30)  # compute units limit — backoff
+                continue
+            data = d.get("data") or {}
+            holders = data.get("totalHolders") or data.get("holders") or 0
+            return int(holders) if holders else None
+        except Exception:
+            time.sleep(10)
+    # Birdeye habis → GMGN (kuota terpisah)
+    return _fetch_gmgn_info(token_addr).get("holders")
+
+
+
+
+def _dexscreener_snapshot(token_addr: str, pool_hint: str | None = None):
+    """Fallback metadata pool saat Gecko 429: harga/mcap/liq/vol via DexScreener
+    (kuota terpisah, sangat murah). Return dict atau None."""
+    try:
+        url = f"https://api.dexscreener.com/latest/dex/tokens/{token_addr}"
+        req = urllib.request.Request(url, headers={"Accept": "application/json",
+                                                   "User-Agent": "Mozilla/5.0"})
+        d = json.loads(urllib.request.urlopen(req, timeout=15).read())
+        pairs = (d.get("pairs") or [])
+        if not pairs:
+            return None
+        # pilih pair terbesar by liquidity (atau match pool_hint)
+        best = None
+        for p_ in pairs:
+            if pool_hint and (p_.get("pairAddress") or "").lower() == pool_hint.lower():
+                best = p_; break
+        best = best or max(pairs, key=lambda p_: float((p_.get("liquidity") or {}).get("usd") or 0))
+        liq = float((best.get("liquidity") or {}).get("usd") or 0)
+        fdv = float(best.get("fdv") or best.get("marketCap") or 0)
+        px = float(best.get("priceUsd") or 0)
+        h24 = float((best.get("volume") or {}).get("h24") or 0)
+        return {"price": px, "mcap": fdv, "liq": liq, "vol24": h24,
+                "pair": best.get("pairAddress"), "dex": best.get("dexId")}
+    except Exception:
+        return None
+
+
+# ---------- data fetch ----------
+def _gecko_json(url: str, timeout: int = 20):
+    req = urllib.request.Request(url, headers={
+        "Accept": "application/json", "User-Agent": "Mozilla/5.0 (regime-engine)"})
+    return json.loads(urllib.request.urlopen(req, timeout=timeout).read())
+
+
+def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
+                      pool: str, prev: TokenState | None) -> TokenState | None:
+    """Fetch snapshot → TokenState. Gecko primary; DexScreener (metadata) +
+    GMGN kline (bars) fallback saat Gecko 429 — kuota IP dibagi semua proses."""
+    pool_created_ts = None
+    px = mcap = liq = 0.0
+    rel = ""
+    # ── 1. Metadata pool: Gecko dulu, DexScreener fallback ──
+    try:
+        pool_data = _gecko_json(
+            f"{cfg.geckoterminal_base}/networks/{cfg.network}/pools/{pool}")["data"]
+        a = pool_data["attributes"]
+        rel = (pool_data.get("relationships", {}).get("base_token", {})
+               .get("data", {}).get("id", "") or "")
+        px = float(a.get("base_token_price_usd") or 0)
+        # K20: pool bisa punya token yg di-track sbg QUOTE (mis. JINQIAN/FAMI dgn FAMI=quote).
+        # Verifikasi base token == token di-track; jika bukan, pakai quote_token_price_usd.
+        _rel_base = (pool_data.get("relationships", {}).get("base_token", {})
+                     .get("data", {}).get("id", "") or "")
+        _rel_base_addr = _rel_base.split("_", 1)[1] if "_" in _rel_base else ""
+        if _rel_base_addr and _rel_base_addr.lower() != token.lower():
+            _qt = float(a.get("quote_token_price_usd") or 0)
+            if _qt > 0:
+                px = _qt  # token di-track adalah QUOTE di pool ini
+        mcap = fdv if fdv > 0 else px * 1e9
+        liq = float(a.get("reserve_in_usd") or 0)
+        pool_created_ts = _parse_ts(a.get("pool_created_at"))
+    except Exception:
+        tok_hint = token if token.startswith("0x") else (pool if pool.startswith("0x") and len(pool) == 40 else token)
+        ds = _dexscreener_snapshot(tok_hint, pool_hint=pool if pool.startswith("0x") else None)
+        if not ds or ds["price"] <= 0:
+            return None
+        px, mcap, liq = ds["price"], ds["mcap"], ds["liq"]
+        pool = ds.get("pair") or pool
+        rel = f"{cfg.network}_{tok_hint}"
+
+    if px <= 0 or mcap <= 0:
+        return None
+
+    # ── 2. Bars 4h: Gecko OHLCV → GMGN kline fallback ──
+    bars = None
+    try:
+        oh = _gecko_json(
+            f"{cfg.geckoterminal_base}/networks/{cfg.network}/pools/{pool}"
+            f"/ohlcv/hour?aggregate=4&limit=100&currency=usd")
+        bars = sorted(oh["data"]["attributes"]["ohlcv_list"])
+    except Exception:
+        try:
+            tok_addr2 = rel.split("_", 1)[1] if "_" in rel else token
+            chain = "sol" if cfg.network == "solana" else cfg.network
+            from trenches.gmgn_kline import gmgn_kline
+            rows_g = gmgn_kline(tok_addr2, chain, resolution="4h", max_candles=100)
+            if rows_g:
+                bars = sorted(rows_g)
+        except Exception:
+            pass
+    if not bars and prev and prev.bars_4h:
+        bars = prev.bars_4h  # pakai bars lama, metadata tetap di-update
+    if not bars:
+        return None
+
+    st = prev or TokenState(token=token, symbol=symbol, pool_address=pool)
+    if not prev or (st.symbol and st.symbol == token[:8]):
+        # K20: resolve symbol ASLI dari token info (discovery kirim token[:8])
+        try:
+            _ti = _gecko_json(
+                f"{cfg.geckoterminal_base}/networks/{cfg.network}/tokens/{token}")["data"]
+            _si = (_ti.get("attributes", {}) or {}).get("symbol")
+            if _si:
+                st.symbol = _si[:12]
+        except Exception:
+            pass
+    st.now_ts = time.time()
+    st._live_px = px  # K13: harga live (base_token_price_usd) utk SL live-check
+    st.pool_created_ts = pool_created_ts or st.pool_created_ts
+    st.mcap_usd = mcap
+    st.liquidity_usd = liq
+    st.bars_4h = trim_bars(bars)
+    # liq history
+    st.liq_history = (st.liq_history or [])[-10:] + [liq]
+    # holders history (PDF bab 24 #2: holders ↑) — kandidat momentum saja (hemat kuota)
+    prev_holders = (prev.holders_history or []) if prev else []
+    if len(prev_holders) < 6 or _near_momentum(st):
+        h = _fetch_holders(tok_addr(st, rel))
+        if h:
+            st.holders = h
+            st.holders_history = (prev_holders or [])[-11:] + [h]
+    # launchpad flag: sekali per token (persist di state) — bukan cuma kandidat momentum
+    if not getattr(st, "launchpad", None):
+        gi = _fetch_gmgn_info(tok_addr(st, rel))
+        st._gmgn_launchpad = gi.get("launchpad")
+    # migrated flag (PDF bab 3-D): token launchpad yang sudah keluar fase early
+    # (umur >72j) berarti sudah gradusi ke pool AMM.
+    try:
+        st.migrated = bool(pool_data.get("attributes", {}).get("migrated_pool"))
+    except Exception:
+        pass
+    # launchpad PERSIST: sekali terdeteksi via GMGN, tersimpan di state selamanya
+    # (fix: dulu flag hilang tiap restart krn hanya di-set kandidat momentum)
+    if not st.launchpad and getattr(st, "_gmgn_launchpad", None):
+        st.launchpad = st._gmgn_launchpad
+    if not st.migrated and st.launchpad:
+        age = st.age_s()
+        if age and age > 72 * 3600:
+            st.migrated = True
+    return st
+
+
+def _parse_ts(s: str | None) -> float | None:
+    if not s:
+        return None
+    try:
+        from datetime import datetime
+        return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+    except Exception:
+        return None
+
+
+# ---------- strategy factory ----------
+def _make_strategy(regime: str, cfg: RegimeConfig, st: TokenState,
+                   capital: float):
+    if regime == "A_EARLY":
+        return EarlyStrategy(cfg, st.token, st.symbol, capital)
+    if regime == "C_POSTPUMP":
+        return PostPumpStrategy(cfg, st.token, st.symbol, capital, mcap_usd=st.mcap_usd)
+    if regime == "B_MOMENTUM":
+        return MomentumStrategy(cfg, st.token, st.symbol, capital)
+    if regime == "D_MIGRATED":
+        return MigratedStrategy(cfg, st.token, st.symbol, capital)
+    return None
+
+
+def _new_strategy_warmed(regime: str, cfg: RegimeConfig, st: TokenState):
+    """Buat strategy FRESH utk regime + WARM-UP REPLAY (lesson trenches):
+    feed SEMUA bar history supaya baseline/peak/pumped terbentuk — tanpa ini
+    strategy butuh 30+ cycle untuk "mengingat" pasar (C tidak pernah entry →
+    bug yang ini). Hanya dipanggil saat TIDAK ada posisi yang di-restore
+    (anti double-buy). Replay = state machine SAJA; event TIDAK dijurnal.
+    K6 fix: replay TIDAK BOLEH membuat posisi — entry hanya dari bar LIVE
+    (bar terakhir) yang dijurnal. Posisi/tranches dari replay di-reset.
+    """
+    s = _make_strategy(regime, cfg, st, cfg.capital_usd)
+    if s is None or not st.bars_4h or regime not in ("A_EARLY", "C_POSTPUMP"):
+        return s
+    from .state import Bar4H as _B
+    for _b in st.bars_4h[:-1]:
+        s.on_bar(_B(*_b))
+    # K6 fix: buang posisi & tranche yang terbentuk selama replay (state machine
+    # SAJA, bukan trade). Baseline/peak/pumped TETAP ter-set utk bar live.
+    s.pos = None
+    if hasattr(s, "tranches"):
+        s.tranches = []
+    return s
+
+
+
+
+def discover_new_pools(cfg, max_new: int = 16) -> list:
+    """Discovery token BARU utk Regime A (PDF bab 3-A): trending pools RH,
+    kandidat = pool muda <72 jam. Return [{token,symbol,pool,age_h}].
+    K10 tahap-1: scan page 1-3 trending (sebelumnya page 1 saja) — perluas
+    mata tanpa mengubah filter.
+    K10 tahap-2 (02/09, pemicu tercapai: discovery n=16>=15; cohort
+    discovery 6W/4L avg +12,5%/token vs statis -14,2%): max_new 8 → 16
+    (sumber terbukti paling sehat; estimasi +2-4 menit/cycle)."""
+    out = []
+    seen_pools: set = set()
+    for _page in (1, 2, 3):
+        if len(out) >= max_new:
+            break
+        try:
+            d = _gecko_json(
+                f"{cfg.geckoterminal_base}/networks/{cfg.network}/trending_pools?page={_page}")
+        except Exception:
+            continue  # satu page gagal (429 dsb) → lanjut page berikutnya
+        for p in d.get("data", [])[:20]:
+            if len(out) >= max_new:
+                break
+            pid = p.get("id") or ""
+            if pid in seen_pools:
+                continue
+            seen_pools.add(pid)
+            a = p.get("attributes", {})
+            rel = (p.get("relationships", {}).get("base_token", {})
+                   .get("data", {}).get("id", "") or "")
+            if "_" not in rel:
+                continue
+            tok = rel.split("_", 1)[1]
+            created = a.get("pool_created_at")
+            age_h = None
+            if created:
+                try:
+                    from datetime import datetime
+                    age_h = (time.time() - datetime.fromisoformat(
+                        created.replace("Z", "+00:00")).timestamp()) / 3600
+                except Exception:
+                    pass
+            if age_h is not None and age_h <= 72:
+                # K20: symbol asli di-resolve dari token info saat fetch pertama;
+                # nama pool "JINQIAN / FAMI" TIDAK menjamin base = nama pertama.
+                out.append({"token": tok,
+                            "symbol": tok[:8],
+                            "pool": pid, "age_h": round(age_h, 1)})
+    return out
+
+
+# ---------- main loop ----------
+def run_forever(cfg: RegimeConfig | None = None) -> int:
+    cfg = cfg or RegimeConfig()
+    _journal_init()
+
+    # universe dari major_dip universe (MAJOR) + collect watchlist MICRO/MID
+    from major_dip.universe import discover_major_pools
+    majors = discover_major_pools(cfg)
+    universe = {u["token"]: {"symbol": u["symbol"], "pool": u["pair"]} for u in majors}
+    # tambahkan watchlist trenches RH (MICRO/MID) dari CSV
+    rh_dir = ROOT / "data" / "robinhood_pools"
+    if rh_dir.exists():
+        for f in rh_dir.glob("*.csv"):
+            tok = f.stem
+            if tok not in universe:
+                universe[tok] = {"symbol": tok[:8], "pool": tok}
+
+    print(f"Regime Engine v2 — {len(universe)} token | capital ${cfg.capital_usd:,.0f}/token")
+    print("PAPER ONLY. Ctrl+C untuk stop.\n")
+
+    strategies: dict[str, object] = {}
+    regimes: dict[str, str] = {}
+    _last_note: dict[str, str] = {}
+
+    _fetch_gap_s = 12.0  # pacing engine 5 req/menit (budget dibagi dgn 2 trenches runners)
+    _discovered: set = set()  # token yang pernah dilihat discovery (anti duplikat)
+    # K14 fix: persistenkan discovery antar-restart — tanpa ini 13 token
+    # discovery (termasuk VLR dgn posisi terbuka) hilang dari universe saat
+    # engine restart → SL/exit tidak pernah diproses (bug 02/09).
+    _disc_file = ROOT / "logs" / "regime_discovery.json"
+    if _disc_file.exists():
+        try:
+            for _tok, _meta in json.loads(_disc_file.read_text(encoding="utf-8")).items():
+                if _tok not in universe:
+                    universe[_tok] = _meta
+                _discovered.add(_tok)
+            print(f"[start] discovery persisten dimuat: {len(_discovered)} token")
+        except Exception as _e:
+            print(f"[start] discovery file corrupt, diabaikan: {_e}")
+    while True:
+        _tok_i = 0  # reset per cycle (bug: counter meluber 50/45, 60/45)
+        # ── DISCOVERY Regime A (PDF bab 3-A): token baru <72j, 1 call/cycle ──
+        for np in discover_new_pools(cfg):
+            if np["token"] in universe or np["token"] in _discovered:
+                continue
+            universe[np["token"]] = {"symbol": np["symbol"], "pool": np["pool"]}
+            _discovered.add(np["token"])
+            # K14: persistenkan
+            try:
+                _persist = {}
+                if _disc_file.exists():
+                    _persist = json.loads(_disc_file.read_text(encoding="utf-8"))
+                _persist[np["token"]] = {"symbol": np["symbol"], "pool": np["pool"]}
+                _disc_file.write_text(json.dumps(_persist, indent=0), encoding="utf-8")
+            except Exception as _e:
+                print(f"[{time.strftime('%H:%M')}] discovery persist gagal: {_e}")
+            print(f"[{time.strftime('%H:%M')}] 🔍 [DISCOVERY] token baru {np['symbol']} "
+                  f"(umur {np['age_h']}j) masuk radar → Regime A kandidat")
+        for token, meta in universe.items():
+            try:
+                prev = load_token_state(token)
+                st = fetch_token_state(cfg, token, meta["symbol"], meta["pool"], prev)
+                if st is None:
+                    print(f"[{time.strftime('%H:%M')}] {meta['symbol']}: fetch gagal — skip")
+                    time.sleep(_fetch_gap_s)
+                    continue
+                time.sleep(_fetch_gap_s)
+
+                new_regime = classify(st, cfg)
+                old_regime = regimes.get(token, new_regime)
+
+                # regime change → handover eksplisit (K4 fix)
+                if token in strategies and strategies[token] is not None and old_regime != new_regime:
+                    from regime.base import ExitOnlyStrategy
+                    if getattr(strategies[token], "pos", None) is not None:
+                        # posisi TERBUKA: tidak di-re-interpretasi oleh strategi regime
+                        # baru (param SL/TP/trail FROZEN dari entry). Dipindah ke
+                        # ExitOnlyStrategy sampai exit — fix K4 (sebelumnya strategy
+                        # lama tetap hidup & entry dgn param regime lama).
+                        old = strategies[token]
+                        ex = ExitOnlyStrategy(cfg, token, meta["symbol"], cfg.capital_usd)
+                        ex.pos = old.pos
+                        ex.regime = new_regime
+                        strategies[token] = ex
+                        print(f"[{time.strftime('%H:%M')}] 🔀 [state] posisi {meta['symbol']} "
+                              f"({old_regime}→{new_regime}) dibawa exit-only (param asal dipertahankan)")
+                    else:
+                        # tanpa posisi: strategy FRESH utk regime baru + warm-up replay
+                        strategies[token] = _new_strategy_warmed(new_regime, cfg, st)
+                    _tg_send(f"🔀 [REGIME] {meta['symbol']}: {old_regime} → {new_regime}")
+                    _journal_write(token, meta["symbol"], new_regime,
+                                   Event(kind="NOTE", price=st.bars_4h[-1][4],
+                                         msg=f"regime change {old_regime}→{new_regime}"))
+                regimes[token] = new_regime
+
+                # strategy instance per token (persist antar cycle via pos di memory)
+                if token not in strategies or strategies[token] is None:
+                    strat_new = None
+                    # posisi yang di-restore → ExitOnlyStrategy (param asal frozen),
+                    # TIDAK di-re-interpretasi oleh strategi regime saat ini (K5 fix:
+                    # restore B trailing pos ke PostPump → TypeError tp_px None).
+                    if getattr(st, "strategy_pos", None):
+                        from regime.base import ExitOnlyStrategy, OpenPosition
+                        try:
+                            _sp = st.strategy_pos
+                            # K22 fix — sanitizer restore: field None (hasil crash sebelum
+                            # persist / state korup) → default aman, bukan crash tiap cycle
+                            # (kasus 0xbf3bb8: '>=' float vs None berulang).
+                            if _sp.get("sl_px") is None:
+                                _sp["sl_px"] = float(_sp.get("price") or 0) * 0.85
+                            if _sp.get("trail_peak") is None:
+                                _sp["trail_peak"] = float(_sp.get("price") or 0)
+                            if _sp.get("bars") is None:
+                                _sp["bars"] = 0
+                            if _sp.get("max_bars") is None:
+                                _sp["max_bars"] = 42
+                            if _sp.get("mfe_pct") is None:
+                                _sp["mfe_pct"] = 0.0
+                            if _sp.get("mfe_bars") is None:
+                                _sp["mfe_bars"] = 0
+                            strat_new = ExitOnlyStrategy(cfg, st.token, st.symbol, cfg.capital_usd)
+                            strat_new.pos = OpenPosition(**_sp)
+                            strat_new.regime = st.strategy_regime or new_regime
+                            print(f"[{time.strftime('%H:%M')}] [state] posisi {meta['symbol']} di-restore "
+                                  f"(entry ${strat_new.pos.price:.6f}, {st.strategy_regime})")
+                        except Exception as e:
+                            print(f"[{time.strftime('%H:%M')}] [state] gagal restore pos {meta['symbol']}: {e}")
+                            strat_new = None
+                    else:
+                        # fresh strategy utk regime + WARM-UP REPLAY (lesson trenches)
+                        strat_new = _new_strategy_warmed(new_regime, cfg, st)
+                        # K22 fix — anti double-entry: journal menunjukkan BUY belum
+                        # tertutup SELL (posisi masih hidup menurut pembukuan, tapi
+                        # strategy_pos hilang dr state — kasus FAMI 03/09: BUY dobel,
+                        # posisi pertama leak $1.000). Jangan entry sampai seimbang.
+                        try:
+                            with open(JOURNAL, encoding="utf-8-sig", errors="ignore") as _fj:
+                                _pev = [rj for rj in csv.DictReader(_fj)
+                                        if rj.get("token") == token[:16]
+                                        and rj.get("event_kind") in ("BUY", "SELL")]
+                            _nb = sum(1 for rj in _pev if rj["event_kind"] == "BUY")
+                            _ns = sum(1 for rj in _pev if rj["event_kind"] == "SELL")
+                            if _nb > _ns:
+                                print(f"[{time.strftime('%H:%M')}] [K22] {meta['symbol']}: journal "
+                                      f"unbalanced ({_nb} BUY vs {_ns} SELL) — entry fresh DITAHAN "
+                                      f"(posisi lama belum tertutup, anti double-entry)")
+                                strat_new = None
+                        except Exception:
+                            pass  # journal tidak terbaca → jangan blok entry
+                    strategies[token] = strat_new
+                strat = strategies[token]
+                if strat is None:
+                    continue
+
+                # feed bar terakhir (bar tertutup terbaru) — keputusan live yang dijurnal
+                if not st.bars_4h:
+                    continue
+                from .state import Bar4H
+                _last_bar = st.bars_4h[-1]
+                if any(v is None for v in _last_bar[:5]):
+                    continue  # bar korup (field None dari fetch) — skip, jangan crash
+                bar = Bar4H(*_last_bar)
+                ev = strat.on_bar(bar)
+
+                # K13: live-SL monitor — live px menembus SL → exit sekarang
+                if ev is None and strat.pos is not None and getattr(st, "_live_px", None):
+                    ev_sl = _live_sl_exit(st, strat, st._live_px)
+                    if ev_sl is not None:
+                        ev = ev_sl
+                        strat.pos = None
+                # K13b: SELL bar-based → ganti harga jurnal dgn harga LIVE asli.
+                # outcome dihitung ulang vs entry price asli (pos.price sebelum reset).
+                if ev and ev.kind == "SELL" and getattr(st, "_live_px", None):
+                    try:
+                        _entry_px = (strat.pos.price if getattr(strat, "pos", None)
+                                     else None)
+                        # entry asli: state strategy_pos → fallback journal BUY terakhir
+                        # (ev.price = harga exit, BUKAN entry — tidak boleh dipakai)
+                        if _entry_px is None and st.strategy_pos:
+                            _entry_px = st.strategy_pos.get("price")
+                        if _entry_px is None:
+                            try:
+                                with open(JOURNAL, encoding="utf-8-sig", errors="ignore") as _fj:
+                                    _pj = [rj for rj in csv.DictReader(_fj)
+                                           if rj.get("token") == st.token[:16]
+                                           and rj.get("event_kind") == "BUY"]
+                                if _pj:
+                                    _entry_px = float(_pj[-1]["price"])
+                            except Exception:
+                                pass
+                        if _entry_px and st._live_px:
+                            ev.price = st._live_px
+                            ev.outcome_pct = (st._live_px / _entry_px - 1) * 100
+                    except Exception:
+                        pass
+
+                if ev:
+                    # anti-spam: NOTE SKIP entry hanya journal (tanpa Telegram) + dedup per token
+                    is_skip_note = (ev.kind == "NOTE" and "SKIP entry" in ev.msg)
+                    if is_skip_note:
+                        if _last_note.get(token) == ev.msg:
+                            time.sleep(_fetch_gap_s)
+                            continue  # duplikat persis → abaikan total
+                        _last_note[token] = ev.msg
+                    usd = ev.usd if ev.kind == "SELL" else (cfg.capital_usd if ev.kind == "BUY" else 0)
+                    # konteks evaluasi parameter (holders delta + vol ratio dari TokenState)
+                    hh = st.holders_history or []
+                    h_delta = (hh[-1] - hh[-3]) if len(hh) >= 3 else None
+                    ctx = dict(getattr(ev, "ctx", {}) or {})
+                    if h_delta is not None:
+                        ctx["holders_delta"] = h_delta
+                    if len(st.bars_4h) >= 9:
+                        rec = [b[5] for b in st.bars_4h[-3:]]
+                        pri = [b[5] for b in st.bars_4h[-9:-3]]
+                        if pri and sum(pri):
+                            ctx["vol_ratio"] = round(sum(rec) / len(rec) / (sum(pri) / len(pri)), 2)
+                    ctx.setdefault("mcap_usd", round(st.mcap_usd))
+                    # all-in cost estimasi (kajian O2): entry saat BUY, exit saat SELL
+                    if ev.kind == "BUY":
+                        ec = estimate_cost_pct(cfg.capital_usd, st.liquidity_usd)
+                        ctx["entry_cost_pct"] = round(ec, 2)
+                        if strat.pos is not None:
+                            strat.pos.entry_cost_pct = ec
+                    elif ev.kind == "SELL":
+                        xc = estimate_cost_pct(
+                            cfg.capital_usd * (1 + ev.outcome_pct / 100), st.liquidity_usd)
+                        ctx["exit_cost_pct"] = round(xc, 2)
+                    # K9 fix: bar 4h stale → tolak entry baru (data tidak sehat)
+                    if ev.kind == "BUY":
+                        gated9 = _apply_stale_bar_gate(ev, st)
+                        if gated9.kind == "NOTE":
+                            ev = gated9
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
+                    # K9b fix: harga live vs bar deviasi besar → kline tidak sinkron
+                    if ev.kind == "BUY":
+                        gated9b = _apply_live_dev_gate(ev, st)
+                        if gated9b.kind == "NOTE":
+                            ev = gated9b
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
+                    # K11(ii) fix: market dump → pause entry baru semua regime
+                    if ev.kind == "BUY":
+                        gated_mkt = _apply_market_gate(ev, _fetch_market_state())
+                        if gated_mkt.kind == "NOTE":
+                            ev = gated_mkt
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
+                    # K11(i) fix: re-entry D cooldown pasca-exit minus
+                    if ev.kind == "BUY":
+                        gated_cd = _apply_cooldown_d_gate(ev, token[:16])
+                        if gated_cd.kind == "NOTE":
+                            ev = gated_cd
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
+                    # K7 fix: liquidity < min → tolak entry (zombie pool prevention)
+                    if ev.kind == "BUY":
+                        gated = _apply_liq_gate(ev, st.liquidity_usd, cfg.min_liquidity_usd)
+                        if gated.kind == "NOTE":
+                            ev = gated
+                            is_skip_note = True
+                            _last_note[token] = ev.msg  # dedup antar-cycle (anti spam NOTE)
+                            # batalkan posisi yg sudah dibuat strategi (entry tidak jadi)
+                            if strat.pos is not None:
+                                strat.pos = None
+                    ev.ctx = ctx
+                    _journal_write(token, meta["symbol"], new_regime, ev, ctx=ctx)
+                    # K11(i): catat exit utk cooldown re-entry D
+                    if ev.kind == "SELL" and ev.outcome_pct is not None:
+                        _record_exit_for_cooldown(token[:16], ev.outcome_pct)
+                    emoji = "🟢" if ev.kind == "BUY" else ("🔴" if ev.kind == "SELL" else "ℹ️")
+                    if not is_skip_note:  # SKIP entry = journal only, tanpa Telegram
+                        _tg_send(f"{emoji} [{new_regime}] {ev.kind} {meta['symbol']} @ ${ev.price:.6f} | "
+                                 f"{ev.msg}")
+                    print(f"[{time.strftime('%H:%M')}] {emoji} [{new_regime}] {ev.kind} "
+                          f"{meta['symbol']} @ ${ev.price:.6f} | {ev.msg}")
+
+                # persist posisi strategy (anti-hilang saat restart — lesson trenches)
+                strat_obj = strategies.get(token)
+                if strat_obj is not None and getattr(strat_obj, "pos", None):
+                    from dataclasses import asdict
+                    st.strategy_pos = asdict(strat_obj.pos)
+                    st.strategy_regime = strat_obj.regime
+                elif strat_obj is not None:
+                    st.strategy_pos = None
+                    # ExitOnlyStrategy sudah selesai (pos ditutup) → reset agar cycle
+                    # berikutnya dibuat strategy fresh utk regime sekarang (K4 fix:
+                    # jangan biarkan ExitOnly menganggur selamanya tanpa entry baru).
+                    from regime.base import ExitOnlyStrategy as _EX
+                    if isinstance(strat_obj, _EX):
+                        strategies[token] = None
+                save_token_state(st)
+                _tok_i += 1
+                if _tok_i % 10 == 0:
+                    print(f"[{time.strftime('%H:%M')}] ... {_tok_i}/{len(universe)} token diproses")
+            except Exception as e:
+                print(f"[{time.strftime('%H:%M')}] {meta.get('symbol','?')}: engine error {str(e)[:80]} — lanjut")
+            time.sleep(_fetch_gap_s)
+        # ringkasan cycle — supaya window console hidup & terpantau (anti "diam")
+        n_ok = sum(1 for t, m in regimes.items())
+        n_pos = sum(1 for s in strategies.values() if s is not None and getattr(s, "pos", None))
+        print(f"[{time.strftime('%H:%M')}] cycle done | tracked={n_ok}/{len(universe)} "
+              f"| posisi terbuka={n_pos} | next tick 60m")
+        # regenerate dashboard tiap akhir cycle (user request 01/09: dashboard selalu fresh)
+        try:
+            import subprocess, sys as _sys
+            _gen = Path(__file__).resolve().parent.parent.parent / "tools" / "regime_dashboard.py"
+            _r = subprocess.run([_sys.executable, str(_gen)], capture_output=True,
+                                text=True, timeout=60)
+            if _r.returncode == 0:
+                print(f"[{time.strftime('%H:%M')}] dashboard regenerated")
+            else:
+                print(f"[{time.strftime('%H:%M')}] dashboard generate gagal: {_r.stderr.strip()[:100]}")
+        except Exception as _e:
+            print(f"[{time.strftime('%H:%M')}] dashboard error: {str(_e)[:80]} — lanjut")
+        time.sleep(3600)  # classifier 60m (strategy bar tetap 4h; pacing 12s × 45 token = 9 menit/cycle)
