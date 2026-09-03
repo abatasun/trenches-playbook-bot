@@ -23,6 +23,20 @@ OUT = ROOT / "logs" / "regime_dashboard.html"
 
 def collect():
     open_pos, closed = [], []
+    # K25 fix: journal BUY terakhir per token (full & truncated) — sumber Age
+    # akurat (sp.ts = open-time bar 4h, meleset 3-4j dari BUY sebenarnya).
+    buy_ts_by_tok = {}
+    if JOURNAL.exists():
+        with open(JOURNAL, encoding="utf-8-sig", errors="ignore") as f:
+            for r in csv.DictReader(f):
+                if r.get("event_kind") == "BUY" and r.get("token") and r.get("ts"):
+                    t16 = r["token"].lower()
+                    try:
+                        ts = int(r["ts"])
+                    except ValueError:
+                        continue
+                    if ts > buy_ts_by_tok.get(t16, 0):
+                        buy_ts_by_tok[t16] = ts
     for f in glob.glob(str(STATE_DIR / "*.json")):
         try:
             st = load_token_state(f.replace(".json", ""))
@@ -32,6 +46,9 @@ def collect():
             continue
         sp = st.strategy_pos
         px = st.bars_4h[-1][4] if st.bars_4h else None
+        tok_l = st.token.lower()
+        # Age akurat: BUY terakhir di journal; fallback bar-open ts
+        opened_ts = buy_ts_by_tok.get(tok_l) or buy_ts_by_tok.get(tok_l[:16]) or sp.get("ts", 0)
         open_pos.append({
             "token": st.token, "symbol": st.symbol or st.token[:8],
             "pool": st.pool_address, "regime": st.strategy_regime,
@@ -40,7 +57,7 @@ def collect():
             "sl": sp["sl_px"], "trail_pct": (sp.get("trail_pct") or 0) * 100,
             "trail_peak": sp.get("trail_peak") or sp["price"],
             "max_bars": sp.get("max_bars", 42), "bars": sp.get("bars", 0),
-            "opened_ts": sp.get("ts", 0),
+            "opened_ts": opened_ts,
         })
     if JOURNAL.exists():
         with open(JOURNAL, encoding="utf-8-sig", errors="ignore") as f:
