@@ -191,6 +191,43 @@ def _apply_cooldown_d_gate(ev: Event, token16: str,
     return ev
 
 
+# ── K26 fix (03/09, keputusan user pasca A/B cap re-entry D) ────────────────
+# Bukti (n=33 D trades): round 1 avg -1.2% (netral), round 2 -9.9% (netral-
+# minus), round >=3 = 3W/6L USD -1.383 (SL -20% / trailing-minus beruntun).
+# Token yang sudah 2x exit dr D lalu di-entry lagi = chase token 2x gagal.
+# A/B counterfactual: cap round<=2 menyelamatkan +$1.383 (realized -2.156 ->
+# -773). Round 2 masih punya win besar (0xcde4d3 +396, 0x88fbd9 +266) ->
+# cap 2, bukan cap 1.
+D_MAX_ENTRIES_PER_TOKEN = 2
+
+
+def _count_d_entries(token16: str) -> int:
+    """K26 — hitung BUY D_MIGRATED lifetime token dari journal."""
+    try:
+        with open(JOURNAL, encoding="utf-8-sig", errors="ignore") as _fj:
+            return sum(1 for rj in csv.DictReader(_fj)
+                       if rj.get("token") == token16
+                       and rj.get("event_kind") == "BUY"
+                       and rj.get("regime") == "D_MIGRATED")
+    except Exception:
+        return 0
+
+
+def _apply_d_entry_cap_gate(ev: Event, token16: str,
+                            max_entries: int = D_MAX_ENTRIES_PER_TOKEN) -> Event:
+    """K26 — BUY D_MIGRATED diblok bila token sudah >=max_entries entry D
+    (round >=3). Pure, testable — dipanggil setelah cooldown gate."""
+    if ev.kind != "BUY" or ev.regime != "D_MIGRATED":
+        return ev
+    n = _count_d_entries(token16)
+    if n >= max_entries:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: D entry cap — {n}x entry D sebelumnya "
+                         f">= {max_entries} (round >=3 = 3W/6L -$1.383, "
+                         f"kasus 0x508ab5/0xcbdfea)")
+    return ev
+
+
 def _fetch_market_state() -> float | None:
     """(ii) global mcap 24h change %. Cache 30 menit (hemat kuota)."""
     now = time.time()
@@ -954,6 +991,15 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         gated_cd = _apply_cooldown_d_gate(ev, token[:16])
                         if gated_cd.kind == "NOTE":
                             ev = gated_cd
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
+                    # K26 fix: D entry cap (round >=3 = -$1.383 beruntun)
+                    if ev.kind == "BUY" and ev.regime == "D_MIGRATED":
+                        gated_dcap = _apply_d_entry_cap_gate(ev, token[:16])
+                        if gated_dcap.kind == "NOTE":
+                            ev = gated_dcap
                             is_skip_note = True
                             _last_note[token] = ev.msg
                             if strat.pos is not None:
