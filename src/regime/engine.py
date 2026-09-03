@@ -131,6 +131,12 @@ def _apply_live_dev_gate(ev: Event, st, max_dev_pct: float = LIVE_BAR_DEV_PCT) -
     bar 4h terakhir (kline tidak sinkron dgn live). Pure, testable."""
     if ev.kind != "BUY":
         return ev
+    # K24: ghost token (bukan base/quote pool) — tidak ada harga live valid,
+    # tidak boleh entry (harga BUY tidak bisa diverifikasi vs live).
+    if getattr(st, "_ghost", False):
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg="SKIP entry: ghost token (bukan base/quote pool, "
+                         "harga live tidak valid) — K24")
     bars = getattr(st, "bars_4h", None)
     if not bars:
         return ev  # sudah ditangani stale gate
@@ -383,31 +389,48 @@ def _fetch_holders(token_addr: str, attempts: int = 2) -> int | None:
 
 
 
-def _dexscreener_snapshot(token_addr: str, pool_hint: str | None = None):
+def _dexscreener_snapshot(token_addr: str, pool_hint: str | None = None,
+                          network: str = "robinhood"):
     """Fallback metadata pool saat Gecko 429: harga/mcap/liq/vol via DexScreener
-    (kuota terpisah, sangat murah). Return dict atau None."""
+    (kuota terpisah, sangat murah). Return dict atau None.
+
+    K24: token RH 64-hex sering 0 pairs via /tokens/{addr} — coba juga
+    endpoint per-pool /pairs/{chain}/{pool} yang terbukti hidup untuk pool yg sama.
+    """
+    snapshots = []
     try:
         url = f"https://api.dexscreener.com/latest/dex/tokens/{token_addr}"
         req = urllib.request.Request(url, headers={"Accept": "application/json",
                                                    "User-Agent": "Mozilla/5.0"})
         d = json.loads(urllib.request.urlopen(req, timeout=15).read())
-        pairs = (d.get("pairs") or [])
-        if not pairs:
-            return None
-        # pilih pair terbesar by liquidity (atau match pool_hint)
-        best = None
-        for p_ in pairs:
-            if pool_hint and (p_.get("pairAddress") or "").lower() == pool_hint.lower():
-                best = p_; break
-        best = best or max(pairs, key=lambda p_: float((p_.get("liquidity") or {}).get("usd") or 0))
-        liq = float((best.get("liquidity") or {}).get("usd") or 0)
-        fdv = float(best.get("fdv") or best.get("marketCap") or 0)
-        px = float(best.get("priceUsd") or 0)
-        h24 = float((best.get("volume") or {}).get("h24") or 0)
-        return {"price": px, "mcap": fdv, "liq": liq, "vol24": h24,
-                "pair": best.get("pairAddress"), "dex": best.get("dexId")}
+        snapshots = list(d.get("pairs") or [])
     except Exception:
+        pass
+    if not snapshots and pool_hint:
+        try:
+            url = (f"https://api.dexscreener.com/latest/dex/pairs/"
+                   f"{network}/{pool_hint}")
+            req = urllib.request.Request(url, headers={
+                "Accept": "application/json", "User-Agent": "Mozilla/5.0"})
+            d = json.loads(urllib.request.urlopen(req, timeout=15).read())
+            if d.get("pair"):
+                snapshots = [d["pair"]]
+        except Exception:
+            pass
+    if not snapshots:
         return None
+    # pilih pair terbesar by liquidity (atau match pool_hint)
+    best = None
+    for p_ in snapshots:
+        if pool_hint and (p_.get("pairAddress") or "").lower() == pool_hint.lower():
+            best = p_; break
+    best = best or max(snapshots, key=lambda p_: float((p_.get("liquidity") or {}).get("usd") or 0))
+    liq = float((best.get("liquidity") or {}).get("usd") or 0)
+    fdv = float(best.get("fdv") or best.get("marketCap") or 0)
+    px = float(best.get("priceUsd") or 0)
+    h24 = float((best.get("volume") or {}).get("h24") or 0)
+    return {"price": px, "mcap": fdv, "liq": liq, "vol24": h24,
+            "pair": best.get("pairAddress"), "dex": best.get("dexId")}
 
 
 # ---------- data fetch ----------
@@ -424,6 +447,7 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
     pool_created_ts = None
     px = mcap = liq = 0.0
     rel = ""
+    _ghost = False  # K24: token bukan base/quote pool (pool-as-token, discovery lama)
     # ── 1. Metadata pool: Gecko dulu, DexScreener fallback ──
     try:
         pool_data = _gecko_json(
@@ -437,26 +461,51 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
         _rel_base = (pool_data.get("relationships", {}).get("base_token", {})
                      .get("data", {}).get("id", "") or "")
         _rel_base_addr = _rel_base.split("_", 1)[1] if "_" in _rel_base else ""
+        _rel_quote = (pool_data.get("relationships", {}).get("quote_token", {})
+                      .get("data", {}).get("id", "") or "")
+        _rel_quote_addr = _rel_quote.split("_", 1)[1] if "_" in _rel_quote else ""
         if _rel_base_addr and _rel_base_addr.lower() != token.lower():
-            _qt = float(a.get("quote_token_price_usd") or 0)
-            if _qt > 0:
-                px = _qt  # token di-track adalah QUOTE di pool ini
-        mcap = fdv if fdv > 0 else px * 1e9
+            if _rel_quote_addr and _rel_quote_addr.lower() == token.lower():
+                _qt = float(a.get("quote_token_price_usd") or 0)
+                if _qt > 0:
+                    px = _qt  # token di-track adalah QUOTE di pool ini
+            else:
+                # K24 ghost-guard: tracked bukan base MAUPUN quote (16 token
+                # pool-as-token, pool_address==token). Harga base/quote ETH dsb
+                # tidak boleh dipakai (px=ETH $2420 → poison P/L & K13).
+                # Harga nanti diambil dari bar close (unit sama dgn entry).
+                _ghost = True
+                px = 0.0
+        # K24 fix: fdv tidak ada di response pool Gecko — pakai fdv_usd
+        # (konsisten dgn path DexScreener yg pakai FDV; fallback market_cap_usd).
+        # Sebelumnya: NameError `fdv` → Gecko sukses pun masuk except → semua
+        # beban ke DexScreener → cascade 429 "fetch gagal".
+        fdv_g = float(a.get("fdv_usd") or 0) or float(a.get("market_cap_usd") or 0)
+        mcap = fdv_g if fdv_g > 0 else px * 1e9
         liq = float(a.get("reserve_in_usd") or 0)
         pool_created_ts = _parse_ts(a.get("pool_created_at"))
     except Exception:
         tok_hint = token if token.startswith("0x") else (pool if pool.startswith("0x") and len(pool) == 40 else token)
-        ds = _dexscreener_snapshot(tok_hint, pool_hint=pool if pool.startswith("0x") else None)
+        ds = _dexscreener_snapshot(tok_hint, pool_hint=pool if pool.startswith("0x") else None,
+                                   network=cfg.network)
         if not ds or ds["price"] <= 0:
             return None
         px, mcap, liq = ds["price"], ds["mcap"], ds["liq"]
         pool = ds.get("pair") or pool
         rel = f"{cfg.network}_{tok_hint}"
 
-    if px <= 0 or mcap <= 0:
+    if _ghost:
+        # K24: ghost token — harga live tidak valid, tapi state tetap dibuat
+        # dgn bars (metrik candle valid, satuan sama). Tanpa bars → None
+        # (dicek setelah fetch bars di bawah).
+        pass
+    elif px <= 0 or mcap <= 0:
         return None
 
-    # ── 2. Bars 4h: Gecko OHLCV → GMGN kline fallback ──
+    # ── 2. Bars 4h: Gecko OHLCV → GMGN kline fallback (K24) ──
+    # K24 bukti 03/09: gmgn-cli MENERIMA 40-hex (PONS OK) tapi MENOLAK 64-hex
+    # ("Invalid --address") — jangan buang waktu untuk token 64-hex; untuk
+    # 64-hex langsung retry Gecko OHLCV (per-pool, terbukti fresh 0.9j).
     bars = None
     try:
         oh = _gecko_json(
@@ -464,15 +513,26 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
             f"/ohlcv/hour?aggregate=4&limit=100&currency=usd")
         bars = sorted(oh["data"]["attributes"]["ohlcv_list"])
     except Exception:
-        try:
-            tok_addr2 = rel.split("_", 1)[1] if "_" in rel else token
-            chain = "sol" if cfg.network == "solana" else cfg.network
-            from trenches.gmgn_kline import gmgn_kline
-            rows_g = gmgn_kline(tok_addr2, chain, resolution="4h", max_candles=100)
-            if rows_g:
-                bars = sorted(rows_g)
-        except Exception:
-            pass
+        tok_addr2 = rel.split("_", 1)[1] if "_" in rel else token
+        if len(tok_addr2) == 42:  # 0x + 40 hex → GMGN bisa handle
+            try:
+                chain = "sol" if cfg.network == "solana" else cfg.network
+                from trenches.gmgn_kline import gmgn_kline
+                rows_g = gmgn_kline(tok_addr2, chain, resolution="4h", max_candles=100)
+                if rows_g:
+                    bars = sorted(rows_g)
+            except Exception:
+                pass
+        else:
+            # 64-hex: retry sekali Gecko OHLCV (rate-limit pertama mungkin transien)
+            try:
+                time.sleep(2.0)
+                oh = _gecko_json(
+                    f"{cfg.geckoterminal_base}/networks/{cfg.network}/pools/{pool}"
+                    f"/ohlcv/hour?aggregate=4&limit=100&currency=usd")
+                bars = sorted(oh["data"]["attributes"]["ohlcv_list"])
+            except Exception:
+                pass
     if not bars and prev and prev.bars_4h:
         bars = prev.bars_4h  # pakai bars lama, metadata tetap di-update
     if not bars:
@@ -490,7 +550,9 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
         except Exception:
             pass
     st.now_ts = time.time()
-    st._live_px = px  # K13: harga live (base_token_price_usd) utk SL live-check
+    st._live_px = (None if _ghost else px)  # K24: ghost → tanpa live px (K13 off)
+    if _ghost:
+        st._ghost = True  # penanda utk loop utama: jangan BUY (tanpa harga live valid)
     st.pool_created_ts = pool_created_ts or st.pool_created_ts
     st.mcap_usd = mcap
     st.liquidity_usd = liq
