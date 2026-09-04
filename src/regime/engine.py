@@ -493,6 +493,7 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
     px = mcap = liq = 0.0
     rel = ""
     _ghost = False  # K24: token bukan base/quote pool (pool-as-token, discovery lama)
+    _unit_mismatch = False  # K29: token-as-quote → bars = satuan BASE pool
     # ── 1. Metadata pool: Gecko dulu, DexScreener fallback ──
     try:
         pool_data = _gecko_json(
