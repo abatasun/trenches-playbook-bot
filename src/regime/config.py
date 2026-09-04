@@ -1,0 +1,62 @@
+"""Regime engine config — SATU bot utuh, parameter per regime (FROZEN)."""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+
+@dataclass(frozen=True)
+class RegimeConfig:
+    network: str = "robinhood"
+
+    # --- universe gate (semua regime) ---
+    min_liquidity_usd: float = 5_000.0
+    min_mcap_usd: float = 50_000_000.0  # utk discover_major_pools (Regime C-MAJOR)
+
+    # --- Regime A: EARLY DISCOVERY (umur <72j & mcap <$5M) — trenches FROZEN ---
+    early_max_age_s: float = 72 * 3600.0
+    early_max_mcap: float = 5_000_000.0
+    early_pump_pct: float = 100.0
+    early_retrace_pct: float = 30.0
+    early_absorb_bars: int = 8
+    early_tp_pct: tuple = (40.0, 80.0, 150.0)
+    early_sl_pct: float = -35.0
+
+    # --- Regime B: MOMENTUM CONTINUATION (prioritas #2 mage, bab 24) ---
+    mom_close_near_peak_pct: float = 90.0     # close > peak*90%
+    mom_vol_expand: float = 1.2              # vol 3 bar > avg*1.2
+    mom_liq_rising_bars: int = 2             # liq naik 2 bar berturut
+    mom_trail_pct: float = 15.0              # trailing stop 15% dari peak-after-entry
+    mom_sl_pct: float = -15.0                # hard SL
+    mom_max_hold_bars: int = 84              # 14 hari (bar 4h)
+
+    # --- Regime C: POST-PUMP (param per kelas mcap; backtest 31/08) ---
+    c_major_mcap: float = 50_000_000.0
+    c_micro_pump: float = 100.0
+    c_micro_retrace: float = 30.0
+    c_micro_tp: float = 40.0
+    c_micro_sl: float = -35.0
+    c_major_pump: float = 30.0
+    c_major_retrace: float = 15.0
+    c_major_tp: float = 15.0
+    c_major_sl: float = -15.0
+    c_absorb_bars: int = 3                   # bar 4h
+    c_max_hold_bars: int = 42                # 7 hari
+    # K30 (04/09): swap exit style — hasil A/B counterfactual MFE:
+    # C: TP+40 fixed -\$1.781 vs trailing 20% +\$3.960 (n=60, MFE-based, discounted)
+    # B: 0 TP hit, trailing saja -\$646 → tambah TP +30% (sim +\$724)
+    # D: TP +40% opsional (sim +\$1.100) — trailing tetap
+    c_trail_pct: float = 20.0              # C trailing 20% dari peak (menggantikan TP-only)
+    c_tp_keep: float = 40.0                # C TP tetap: high >= tp → exit (lompatan cepat)
+    mom_tp_pct: float = 30.0               # B TP +30% fixed (mengunci satu-bar pump)
+    d_tp_pct: float = 40.0                 # D TP +40% fixed (trailing tetap)
+
+    # --- Regime D: MIGRATED (launchpad→AMM, demand bertahan) ---
+    d_demand_hold_bars: int = 3              # close > migration*0.95, vol tidak collapse
+    d_trail_pct: float = 20.0
+    d_sl_pct: float = -20.0
+    d_max_hold_bars: int = 84                # 14 hari
+
+    # --- eksekusi ---
+    capital_usd: float = 1_000.0
+    interval_s: float = 4 * 3600.0           # bar 4h
+    geckoterminal_base: str = "https://api.geckoterminal.com/api/v2"
