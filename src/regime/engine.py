@@ -931,9 +931,19 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                 prev = load_token_state(token)
                 st = fetch_token_state(cfg, token, meta["symbol"], meta["pool"], prev)
                 if st is None:
-                    print(f"[{time.strftime('%H:%M')}] {meta['symbol']}: fetch gagal — skip")
-                    time.sleep(_fetch_gap_s)
-                    continue
+                    # K34: token dgn POSISI TERBUKA tidak boleh di-skip saat fetch
+                    # gagal — kasus 0xd2638a: DEAD sejak 02/09, liq \$4K, 0 pairs
+                    # live → skip tiap cycle → posisi zombie tidak pernah di-exit.
+                    # Fallback: jalankan dgn prev state (bars lama, live px None →
+                    # live-check off, bar-based exit tetap jalan).
+                    if prev is not None and getattr(prev, "strategy_pos", None):
+                        st = prev
+                        print(f"[{time.strftime('%H:%M')}] {meta['symbol']}: fetch gagal "
+                              f"— fallback prev state (posisi terbuka, exit-only)")
+                    else:
+                        print(f"[{time.strftime('%H:%M')}] {meta['symbol']}: fetch gagal — skip")
+                        time.sleep(_fetch_gap_s)
+                        continue
                 time.sleep(_fetch_gap_s)
 
                 new_regime = classify(st, cfg)
