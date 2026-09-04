@@ -885,6 +885,62 @@ def _fetch_smartmoney_flow(chain: str, min_net_usd: float = 300.0,
         return []
 
 
+# ---------- K41: TradeCamel rankings (anonymous session, data 442 trader) ----------
+_TC_SESSION = {"cookie": None, "ts": 0.0}
+
+
+def _tc_get(path: str):
+    """K41 — GET tradecamel.lol API dgn anonymous session (auto-renew)."""
+    import urllib.request as _u
+    now = time.time()
+    if not _TC_SESSION["cookie"] or now - _TC_SESSION["ts"] > 6 * 3600:
+        op = _u.build_opener(_u.HTTPRedirectHandler())
+        r = op.open(_u.Request("https://tradecamel.lol/",
+                               headers={"User-Agent": "Mozilla/5.0 (regime-engine)"}),
+                    timeout=20)
+        _TC_SESSION["cookie"] = (r.headers.get("Set-Cookie") or "").split(";")[0]
+        _TC_SESSION["ts"] = now
+        if not _TC_SESSION["cookie"]:
+            raise OSError("no tc_s session cookie")
+    req = _u.Request(f"https://tradecamel.lol{path}",
+                     headers={"User-Agent": "Mozilla/5.0 (regime-engine)",
+                              "Accept": "application/json",
+                              "Cookie": _TC_SESSION["cookie"]})
+    return json.loads(_u.urlopen(req, timeout=30).read())
+
+
+def _fetch_tc_elite(min_hit_rate: int = 55, min_closed: int = 15,
+                    min_pnl30d: float = 0.0) -> dict:
+    """K41 — elite follow-list dari TradeCamel rankings (442 trader).
+
+    Kriteria: hitRate >= min_hit_rate & closedCount >= min_closed &
+    pnl30d >= min_pnl30d. Return {handle_lower: {hitRate, typical, pnl30d,
+    closedCount, followers, clan}}. Fail-open → {}."""
+    try:
+        data = _tc_get("/api/rankings")
+        rows = data.get("rows") or []
+        out: dict = {}
+        for row in rows:
+            try:
+                handle = (row.get("handle") or "").lower()
+                hr = row.get("hitRate")
+                closed = int(row.get("closedCount") or 0)
+                pnl30 = row.get("pnl30d")
+                if not handle or hr is None or pnl30 is None:
+                    continue
+                if hr < min_hit_rate or closed < min_closed or pnl30 < min_pnl30d:
+                    continue
+                out[handle] = {"hitRate": hr, "typical": row.get("typical"),
+                               "pnl30d": float(pnl30), "closedCount": closed,
+                               "followers": row.get("followers"),
+                               "clan": row.get("clan")}
+            except Exception:
+                continue
+        return out
+    except Exception:
+        return {}
+
+
 # ---------- K40: trader archetype (robinhoodtrenches /api/traders) ----------
 def _fetch_trader_archetypes(min_win_rate: float = 0.50,
                              min_closed: int = 5,
@@ -1421,6 +1477,11 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
             _arch = _fetch_trader_archetypes()
         except Exception:
             _arch = {}
+        # K41: TradeCamel elite follow-list (hitRate>=55, closed>=15, pnl30d>0)
+        try:
+            _tc_elite = _fetch_tc_elite()
+        except Exception:
+            _tc_elite = {}
         try:
             _wt = _fetch_whale_tape_flow()
             _wt_added = 0
@@ -1465,6 +1526,12 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             _arch_tags.append(f"{_a['handle']}:{_a['archetype']}")
                             if _a["archetype"] == "SNIPER" and _a.get("follow"):
                                 _sniper = True
+                        # K41: TradeCamel elite — hitRate>=55 dgn pnl30d positif
+                        _te = _tc_elite.get((_a['handle'] if _a else "").lower())
+                        if _te:
+                            _arch_tags.append(f"{_te['handle'][:10]}:elite "
+                                              f"(hit{_te['hitRate']}%)")
+                            _sniper = True
                     if _arch_tags:
                         _arch_msg = " [" + ", ".join(_arch_tags[:3]) + "]"
                 except Exception:
