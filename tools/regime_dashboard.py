@@ -163,6 +163,8 @@ body{margin:0;background:var(--nn-desktop);background-image:radial-gradient(elli
       <div class="nn-readout"><div class="nn-readout-label">Realized P/L</div><div class="nn-readout-value" id="ro-real">—</div><div class="nn-readout-sub" id="ro-real-sub">—</div></div>
       <div class="nn-readout"><div class="nn-readout-label">Market mcap 24h</div><div class="nn-readout-value" id="ro-mkt">—</div><div class="nn-readout-sub">global, gate K11(ii)</div></div>
       <div class="nn-readout"><div class="nn-readout-label">Equity P/L (total)</div><div class="nn-readout-value" id="ro-eq">—</div><div class="nn-readout-sub" id="ro-eq-sub">realized + unrealized</div></div>
+      <div class="nn-readout"><div class="nn-readout-label">Winrate</div><div class="nn-readout-value" id="ro-wr">—</div><div class="nn-readout-sub" id="ro-wr-sub">—</div></div>
+      <div class="nn-readout"><div class="nn-readout-label">Profit Factor</div><div class="nn-readout-value" id="ro-pf">—</div><div class="nn-readout-sub" id="ro-pf-sub">gross win / gross loss</div></div>
     </div>
     <div class="nn-tabs">
       <button class="nn-tab active" onclick="showTab('open',this)">Open Positions</button>
@@ -253,6 +255,19 @@ function render(){
   rr.textContent = (realSum>=0?'+':'')+'$'+fmt(Math.abs(realSum));
   rr.className = 'nn-readout-value '+(realSum>=0?'':'down');
   document.getElementById('ro-real-sub').textContent = (realSum>=0?'+':'')+realSum.toFixed(0)+' USD · '+wins+'W/'+(DATA.closed.length-wins)+'L';
+  // K39: winrate + profit factor realtime (dari pnl_usd closed)
+  let grossWin=0, grossLoss=0;
+  DATA.closed.forEach(c=>{ const v=(c.pnl_usd||0); if(v>0) grossWin+=v; else grossLoss+=-v; });
+  const wrPct = DATA.closed.length ? wins/DATA.closed.length*100 : 0;
+  const pf = grossLoss>0 ? grossWin/grossLoss : (grossWin>0 ? 99 : 0);
+  const rw = document.getElementById('ro-wr');
+  rw.textContent = wrPct.toFixed(1)+'%';
+  rw.className = 'nn-readout-value '+(wrPct>=45?'':(wrPct>=36?'':'down'));
+  document.getElementById('ro-wr-sub').textContent = wins+'W/'+(DATA.closed.length-wins)+'L dari '+DATA.closed.length+' closed';
+  const rp = document.getElementById('ro-pf');
+  rp.textContent = pf.toFixed(2);
+  rp.className = 'nn-readout-value '+(pf>=1?'':'down');
+  document.getElementById('ro-pf-sub').textContent = pf>=1?'profitable zone':'below 1.0 = losing';
   const eq = realSum + sumFloat*10;
   const re = document.getElementById('ro-eq');
   re.textContent = (eq>=0?'+':'')+eq.toFixed(0)+' USD';
