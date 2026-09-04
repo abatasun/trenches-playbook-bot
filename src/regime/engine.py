@@ -137,6 +137,14 @@ def _apply_live_dev_gate(ev: Event, st, max_dev_pct: float = LIVE_BAR_DEV_PCT) -
         return Event(kind="NOTE", price=ev.price, regime=ev.regime,
                      msg="SKIP entry: ghost token (bukan base/quote pool, "
                          "harga live tidak valid) — K24")
+    # K29: token-as-quote → bars dlm satuan BASE pool (kasus Rabbit: entry
+    # "harga WYFI" 30.000x nilai sebenarnya, SL live-check lintas satuan).
+    # Entry baru diblok; posisi lama tetap exit-only (unit internal konsisten).
+    if getattr(st, "_unit_mismatch", False):
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg="SKIP entry: unit mismatch — token di-track adalah "
+                         "QUOTE pool, bars dlm satuan BASE (kasus Rabbit "
+                         "@ $17.8 = harga WYFI) — K29")
     bars = getattr(st, "bars_4h", None)
     if not bars:
         return ev  # sudah ditangani stale gate
@@ -501,11 +509,14 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
         _rel_quote = (pool_data.get("relationships", {}).get("quote_token", {})
                       .get("data", {}).get("id", "") or "")
         _rel_quote_addr = _rel_quote.split("_", 1)[1] if "_" in _rel_quote else ""
+        _unit_mismatch = False  # K29: token-as-quote → OHLCV bars = satuan BASE
         if _rel_base_addr and _rel_base_addr.lower() != token.lower():
             if _rel_quote_addr and _rel_quote_addr.lower() == token.lower():
                 _qt = float(a.get("quote_token_price_usd") or 0)
                 if _qt > 0:
                     px = _qt  # token di-track adalah QUOTE di pool ini
+                    # K29: OHLCV pool = harga BASE dalam USD, bukan token kita.
+                    _unit_mismatch = True
             else:
                 # K24 ghost-guard: tracked bukan base MAUPUN quote (16 token
                 # pool-as-token, pool_address==token). Harga base/quote ETH dsb
@@ -590,6 +601,9 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
     st._live_px = (None if _ghost else px)  # K24: ghost → tanpa live px (K13 off)
     if _ghost:
         st._ghost = True  # penanda utk loop utama: jangan BUY (tanpa harga live valid)
+    # K29: token-as-quote → bars dlm satuan BASE pool, bukan token kita.
+    # Posisi lama tetap exit-only (unit internal konsisten), BUY baru diblok.
+    st._unit_mismatch = bool(_unit_mismatch)
     st.pool_created_ts = pool_created_ts or st.pool_created_ts
     st.mcap_usd = mcap
     st.liquidity_usd = liq
@@ -887,7 +901,12 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                 ev = strat.on_bar(bar)
 
                 # K13: live-SL monitor — live px menembus SL → exit sekarang
-                if ev is None and strat.pos is not None and getattr(st, "_live_px", None):
+                # K29: unit mismatch (token-as-quote, live px USD vs SL satuan
+                # base) → skip live-SL: lintas satuan tak bisa dibandingkan
+                # (akan never-trigger / false-trigger). Bar-based tetap jalan.
+                if (ev is None and strat.pos is not None
+                        and getattr(st, "_live_px", None)
+                        and not getattr(st, "_unit_mismatch", False)):
                     ev_sl = _live_sl_exit(st, strat, st._live_px)
                     if ev_sl is not None:
                         ev = ev_sl
