@@ -315,20 +315,70 @@ def _apply_b_quality_gate(ev: Event, mcap_usd: float | None,
 # Trailing/TP tetap bar-based (scope ketat). Jurnal mencatat harga live asli
 # (bukan harga SL palsu) → realized jujur.
 def _live_sl_exit(st, strat, live_px: float) -> Event | None:
-    """K13 — return SELL event bila live px menembus SL posisi terbuka."""
+    """K13/K30b — return SELL event bila harga live menembus SL / TP / trailing.
+
+    K30b (04/09): live-TP & live-trailing menambah live-SL (K13). Trigger sama
+    dgn bar-based; hanya WAKTU eksekusi yang dipercepat (0-15 mnt vs 0-4 jam).
+    Anti-spike (keputusan user): TP/trail exit perlu konfirmasi 2 pembacaan
+    berurutan (cycle ±15 mnt) — spike pool tipis sesaat tidak mengeksekusi.
+    SL live-check TIDAK perlu konfirmasi (proteksi rugi = jangan tunda).
+    ctx exit_mode="live" → evaluasi Senin bisa memisahkan live vs bar-exit."""
     pos = getattr(strat, "pos", None)
-    if pos is None:
+    if pos is None or not live_px:
         return None
+    from .base import Event
+
+    def _sell(price, msg):
+        outcome = (price / pos.price - 1) * 100 if pos.price else None
+        ev = Event(kind="SELL", price=price, usd=0.0, regime=strat.regime,
+                   outcome_pct=outcome, msg=msg)
+        ev.ctx = {"exit_mode": "live"}
+        return ev
+
+    # 1. SL live (K13) — tanpa konfirmasi
     sl = getattr(pos, "sl_px", None)
-    if not sl or not live_px:
+    if sl and live_px <= sl:
+        return _sell(live_px, f"SL live-check: harga live ${live_px:.6g} ≤ SL ${sl:.6g} "
+                              f"(bar-based telat, K13)")
+
+    # 2. TP live (K30b) — wajib konfirmasi 2-cycle
+    tp = getattr(pos, "tp_px", None)
+    if tp and live_px >= tp:
+        seen = getattr(st, "_live_tp_confirm", 0)
+        try:
+            st._live_tp_confirm = 1 if seen < 1 else 0
+        except AttributeError:
+            st = dict(st)  # stub dict (test lama) → setattr tak bisa; abaikan
+        if seen >= 1:  # cycle sebelumnya juga sudah >= TP → konfirmasi
+            return _sell(live_px, f"TP live-check (K30b): harga live ${live_px:.6g} "
+                                  f"≥ TP ${tp:.6g} (konfirmasi 2 cycle)")
         return None
-    if live_px <= sl:
-        from .base import Event
-        outcome = (live_px / pos.price - 1) * 100 if pos.price else None
-        return Event(kind="SELL", price=live_px, usd=0.0,
-                     regime=strat.regime, outcome_pct=outcome,
-                     msg=f"SL live-check: harga live ${live_px:.6g} ≤ SL ${sl:.6g} "
-                         f"(bar-based telat, K13)")
+
+    # 3. Trailing live (K30b) — wajib konfirmasi 2-cycle
+    trail = getattr(pos, "trail_pct", None)
+    peak = getattr(pos, "trail_peak", None)
+    if trail and peak:
+        live_peak = max(peak, live_px)
+        pos.trail_peak = live_peak
+        trigger = live_peak * (1 - trail)
+        if live_px < trigger:
+            seen = getattr(st, "_live_trail_confirm", 0)
+            try:
+                st._live_trail_confirm = 1 if seen < 1 else 0
+            except AttributeError:
+                pass
+            if seen >= 1:
+                return _sell(live_px, f"trailing live-check (K30b): ${live_px:.6g} < "
+                                      f"peak-live ${live_peak:.6g} −{trail*100:.0f}% "
+                                      f"(konfirmasi 2 cycle)")
+            return None
+
+    # harga kembali aman → reset konfirmasi
+    try:
+        st._live_tp_confirm = 0
+        st._live_trail_confirm = 0
+    except AttributeError:
+        pass
     return None
 
 
@@ -981,10 +1031,9 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                 bar = Bar4H(*_last_bar)
                 ev = strat.on_bar(bar)
 
-                # K13: live-SL monitor — live px menembus SL → exit sekarang
-                # K29: unit mismatch (token-as-quote, live px USD vs SL satuan
-                # base) → skip live-SL: lintas satuan tak bisa dibandingkan
-                # (akan never-trigger / false-trigger). Bar-based tetap jalan.
+                # K13/K30b: live-exit monitor (SL tanpa konfirmasi; TP/trail
+                # wajib konfirmasi 2 cycle anti-spike). K29: unit mismatch →
+                # skip (lintas satuan).
                 if (ev is None and strat.pos is not None
                         and getattr(st, "_live_px", None)
                         and not getattr(st, "_unit_mismatch", False)):
