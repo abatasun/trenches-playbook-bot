@@ -686,6 +686,7 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
             st.holders = h
             st.holders_history = (prev_holders or [])[-11:] + [h]
     # launchpad flag: sekali per token (persist di state) — bukan cuma kandidat momentum
+    gi = None  # K33b: init agar tidak NameError saat launchpad flag sudah persist
     if not getattr(st, "launchpad", None):
         gi = _fetch_gmgn_info(tok_addr(st, rel))
         st._gmgn_launchpad = gi.get("launchpad")
