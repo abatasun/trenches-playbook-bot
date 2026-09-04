@@ -83,13 +83,26 @@ def estimate_cost_pct(usd: float, liquidity_usd: float | None) -> float:
     return 0.3 + impact
 
 
-def _apply_liq_gate(ev: Event, liquidity_usd: float, min_liq: float) -> Event:
+def _apply_liq_gate(ev: Event, liquidity_usd: float, min_liq: float,
+                    trade_usd: float | None = None,
+                    max_impact_pct: float = 5.0) -> Event:
     """K7 fix — liquidity gate: BUY saat liq < min_liquidity_usd ditolak
     (jadi NOTE SKIP, bukan entry). Mencegah zombie pool / token yg mengering
-    setelah masuk tracking (kasus 0xd2638a liq $4K). Pure, testable."""
-    if ev.kind == "BUY" and liquidity_usd < min_liq:
+    setelah masuk tracking (kasus 0xd2638a liq $4K). Pure, testable.
+    K33: price-impact estimasi (pola trenches.rs) — usd/(2*liq) > cap → tolak
+    (entry $1.000 di pool $50K = impact ~10% → self-move)."""
+    if ev.kind != "BUY":
+        return ev
+    if liquidity_usd < min_liq:
         return Event(kind="NOTE", price=ev.price, regime=ev.regime,
                      msg=f"SKIP entry: liquidity ${liquidity_usd:,.0f} < gate ${min_liq:,.0f}")
+    if trade_usd and liquidity_usd > 0:
+        est_impact = trade_usd / (liquidity_usd * 2) * 100
+        if est_impact > max_impact_pct:
+            return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                         msg=f"SKIP entry: price impact est {est_impact:.1f}% "
+                             f"(${trade_usd:,.0f} di pool ${liquidity_usd:,.0f}) "
+                             f"> cap {max_impact_pct:.0f}% — K33")
     return ev
 
 
@@ -396,8 +409,12 @@ def _fetch_gmgn_info(token_addr: str) -> dict:
     try:
         from trenches.gmgn_enrich import enrich_token
         info = enrich_token(token_addr, "robinhood", with_holders=False) or {}
+        # K33: dev-stats utk journal (creator rug-history — pola RugCheck)
         return {"holders": info.get("holder_count"),
-                "launchpad": info.get("launchpad")}
+                "launchpad": info.get("launchpad"),
+                "dev_launch_count": info.get("dev_launch_count"),
+                "dev_twitter_tokens": info.get("dev_twitter_tokens"),
+                "dev_creator_status": info.get("dev_creator_status")}
     except Exception:
         return {}
 
@@ -622,6 +639,16 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
     if not getattr(st, "launchpad", None):
         gi = _fetch_gmgn_info(tok_addr(st, rel))
         st._gmgn_launchpad = gi.get("launchpad")
+    # K33: dev-stats utk ctx journal BUY (creator rug-history — pola RugCheck).
+    # Ambil sekali per token (persist): dev profil tidak berubah siginifikan.
+    if not getattr(st, "_dev_stats", None):
+        if gi is None:
+            gi = _fetch_gmgn_info(tok_addr(st, rel))
+        _ds = {"dev_launch_count": gi.get("dev_launch_count"),
+               "dev_twitter_tokens": gi.get("dev_twitter_tokens"),
+               "dev_creator_status": gi.get("dev_creator_status")}
+        if any(v is not None for v in _ds.values()):
+            st._dev_stats = _ds
     # migrated flag (PDF bab 3-D): token launchpad yang sudah keluar fase early
     # (umur >72j) berarti sudah gradusi ke pool AMM.
     try:
@@ -1024,6 +1051,19 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         ctx["exit_cost_pct"] = round(xc, 2)
                     # K9 fix: bar 4h stale → tolak entry baru (data tidak sehat)
                     if ev.kind == "BUY":
+                        # K33: dev-stats (creator rug-history) + estimasi price impact
+                        _ds = getattr(st, "_dev_stats", None) or {}
+                        if _ds:
+                            ctx["dev_launch_count"] = _ds.get("dev_launch_count")
+                            ctx["dev_twitter_tokens"] = _ds.get("dev_twitter_tokens")
+                            ctx["dev_creator_status"] = _ds.get("dev_creator_status")
+                        try:
+                            _liq = float(st.liquidity_usd or 0)
+                            if _liq > 0 and float(ev.usd or 0) > 0:
+                                ctx["est_price_impact_pct"] = round(
+                                    float(ev.usd) / (_liq * 2) * 100, 2)
+                        except Exception:
+                            pass
                         gated9 = _apply_stale_bar_gate(ev, st)
                         if gated9.kind == "NOTE":
                             ev = gated9
@@ -1079,7 +1119,8 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                                 strat.pos = None
                     # K7 fix: liquidity < min → tolak entry (zombie pool prevention)
                     if ev.kind == "BUY":
-                        gated = _apply_liq_gate(ev, st.liquidity_usd, cfg.min_liquidity_usd)
+                        gated = _apply_liq_gate(ev, st.liquidity_usd, cfg.min_liquidity_usd,
+                                                trade_usd=float(ev.usd or 0))
                         if gated.kind == "NOTE":
                             ev = gated
                             is_skip_note = True
