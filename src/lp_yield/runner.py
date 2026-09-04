@@ -92,11 +92,17 @@ def tick(state: LPState, snap: dict, cfg: LPConfig) -> tuple[LPState, dict]:
     fee = m.fee_share(pos.usdc_in, snap.get("liquidity_usd", 0),
                       snap.get("volume_24h", 0), cfg.fee_tier,
                       cfg.fee_capture_rate, hours=cfg.interval_s / 3600.0)
+    # K36 bid-bias: single-sided USDG range → fee beli lebih tebal saat dump
+    if getattr(cfg, "bid_bias_mode", False) and price < pos.entry_price_net_usd:
+        fee *= getattr(cfg, "bid_bias_fee_mult", 1.5)
     state.fee_accrued_usd += fee
     state.capital_usdc += fee  # fee masuk sebagai USD (auto-compound sederhana)
 
     # --- IL mark-to-market ---
     il_now = m.impermanent_loss(pos.usdc_in, pos.entry_price_net_usd, price)
+    # K36 bid-bias: menanggung lebih banyak sisi token saat turun
+    if getattr(cfg, "bid_bias_mode", False) and il_now < 0:
+        il_now *= getattr(cfg, "bid_bias_il_mult", 1.25)
     il_period = il_now - state.il_accrued_usd
     state.il_accrued_usd = il_now
 
@@ -217,6 +223,10 @@ def scan_competitor_pools(cfg: LPConfig, active_snap: dict) -> list[dict] | None
         return None
 
 
+def _repo_root():
+    return Path(__file__).resolve().parent.parent.parent
+
+
 def run_forever(cfg: LPConfig | None = None) -> int:
     cfg = cfg or LPConfig()
     state = load_state()
@@ -320,6 +330,22 @@ def run_forever(cfg: LPConfig | None = None) -> int:
                     state.migrate_streak = 0
                     state.migrate_candidate = ""
                     save_state(state)
+            # K36 copy-watch: token SM-discovery (src=smartmoney) dicatat sbg
+            # kandidat copy-farm LP (observasi — belum auto-copy; butuh on-chain
+            # position tracking whale, belum diimplement)
+            try:
+                import json as _json2
+                _disc = _json2.loads((_repo_root() / "logs" / "regime_discovery.json")
+                                     .read_text(encoding="utf-8"))
+                _sm = [t for t, m in _disc.items() if m.get("src") == "smartmoney"]
+                if _sm:
+                    row2 = dict(row)
+                    row2["kind"] = "COPY_WATCH"
+                    row2["msg"] = (f"copy-farm kandidat (whale LP): {len(_sm)} token "
+                                   f"SM-discovery aktif — observasi")
+                    journal(row2)
+            except Exception:
+                pass
             # Telegram alert: kirim tiap tick, prefix per jenis event
             kind = row.get("kind", "TICK")
             emoji = "🔵" if kind == "DEPOSIT" else ("🔄" if kind == "REBALANCE" else ("🛑" if "KILL" in kind else "💵"))

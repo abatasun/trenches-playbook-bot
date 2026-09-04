@@ -35,6 +35,13 @@ class LPConfig:
     migrate_confirm_scans: int = 3
     migrate_cost_pct: float = 0.60
 
+    # K36: copy-farming bid-bias mode (inspirasi unicrit-copy-farming):
+    # single-sided USDG bid range → fee beli lebih tebal saat dump
+    # (multiplier) TAPI IL lebih berat saat turun (multiplier IL).
+    bid_bias_mode: bool = False
+    bid_bias_fee_mult: float = 1.5
+    bid_bias_il_mult: float = 1.25
+
     # Poll
     interval_s: float = 6 * 3600.0
 
