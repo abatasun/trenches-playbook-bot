@@ -250,16 +250,76 @@ def run_forever(cfg: LPConfig | None = None) -> int:
                 print(f"[{time.strftime('%H:%M:%S')}] STOP {kill_reason} (state disimpan)")
                 _tg_send(f"[LP-YIELD] {kill_reason} - bot STOPPED (paper)")
                 return 1
-            # Competitor pool scan (31/08): ada pool NET lain dgn fee share unggul?
+            # Competitor pool scan (31/08) + K35 auto-migrate (inspirasi Krystal):
+            # pool kompetitor unggul >= 50% selama 3 scan berurutan → pindah posisi.
             comp = scan_competitor_pools(cfg, snap)
             if comp:
                 print(f"  [POOL-SCAN] pool NET lain lebih menguntungkan:")
                 for c in comp:
                     print(f"    {c['pair']} liq=${c['liq_usd']:,.0f} vol24=${c['vol24_usd']:,.0f} "
                           f"est share ${c['est_share_usd_day']}/hari (aktif: ${c['active_share_usd_day']}/hari)")
+                # K35: streak tracking — unggul >=50% dgn liq >= \$100K (floor keamanan)
+                best = comp[0]
+                adv = (best["est_share_usd_day"] / max(1.0, best["active_share_usd_day"]) - 1) * 100
+                if adv >= cfg.migrate_advantage_pct and best["liq_usd"] >= 100_000:
+                    state.migrate_streak += 1
+                    state.migrate_candidate = best["pair"]
+                    if state.migrate_streak >= cfg.migrate_confirm_scans:
+                        # cari pool address pair pemenang via dexscreener ulang
+                        import urllib.request as _u
+                        try:
+                            _j = _json.loads(_u.urlopen(_u.Request(
+                                "https://api.dexscreener.com/latest/dex/tokens/"
+                                "0xca9c78dd337a67f6e0077f65f5e9218719d30edf",
+                                headers={"Accept": "application/json"}), timeout=15).read())
+                            _win = None
+                            for _p in (_j.get("pairs") or []):
+                                _liq = float((_p.get("liquidity") or {}).get("usd") or 0)
+                                _ft = float(_p.get("feeTier") or 0) / 10000.0 if _p.get("feeTier") else 0.009
+                                if _liq == best["liq_usd"] and _p.get("chainId") == cfg.network:
+                                    _win = (_p["pairAddress"], _ft)
+                                    break
+                            if _win:
+                                cost = abs(m.position_value(
+                                    state.position.usdc_in,
+                                    state.position.entry_price_net_usd,
+                                    snap["price_net_usd"])) * cfg.migrate_cost_pct / 100.0
+                                state.capital_usdc -= cost
+                                cfg = cfg.from_settings(
+                                    pool_address=_win[0],
+                                    pool_label=best["pair"],
+                                    fee_tier=_win[1])
+                                state.position.entry_price_net_usd = snap["price_net_usd"]
+                                state.position.last_rebalance_ts = snap["ts"]
+                                state.migrate_streak = 0
+                                state.migrate_candidate = ""
+                                row = dict(row)
+                                row["kind"] = "MIGRATE"
+                                row["msg"] = (f"migrate pool → {best['pair']} "
+                                              f"(unggul {adv:.0f}% x{cfg.migrate_confirm_scans} scan, "
+                                              f"cost ${cost:.2f}) — K35")
+                                journal(row)
+                                _tg_send(f"[LP-YIELD] MIGRATE pool → {best['pair']} "
+                                         f"(est +{adv:.0f}% fee share, cost ${cost:.2f})")
+                                print(f"[{time.strftime('%H:%M:%S')}] {row['msg']}")
+                        except Exception as _e:
+                            print(f"  [K35] migrate gagal (fail-open): {str(_e)[:80]}")
+                    else:
+                        print(f"  [K35] streak {state.migrate_streak}/"
+                              f"{cfg.migrate_confirm_scans} (adv {adv:.0f}%)")
+                else:
+                    state.migrate_streak = 0
+                    state.migrate_candidate = ""
                 row.setdefault("msg", "")
                 row["msg"] = (row["msg"] + " " if row["msg"] else "") + "competitor pool unggul terdeteksi"
                 journal(row)
+                save_state(state)
+            else:
+                # tidak ada kompetitor unggul → reset streak
+                if state.migrate_streak:
+                    state.migrate_streak = 0
+                    state.migrate_candidate = ""
+                    save_state(state)
             # Telegram alert: kirim tiap tick, prefix per jenis event
             kind = row.get("kind", "TICK")
             emoji = "🔵" if kind == "DEPOSIT" else ("🔄" if kind == "REBALANCE" else ("🛑" if "KILL" in kind else "💵"))

@@ -33,6 +33,8 @@ class LPState:
     rebalance_count: int = 0
     fee_accrued_usd: float = 0.0
     il_accrued_usd: float = 0.0     # kumulatif IL mark-to-market (negatif = loss)
+    migrate_streak: int = 0         # K35: scan berurutan dgn pool kompetitor unggul
+    migrate_candidate: str = ""     # pair address kandidat terbaik saat ini
 
     def to_dict(self) -> dict:
         return {
@@ -49,6 +51,8 @@ class LPState:
             "updated_ts": self.updated_ts,
             "last_tick_ts": self.last_tick_ts,
             "rebalance_count": self.rebalance_count,
+            "migrate_streak": self.migrate_streak,
+            "migrate_candidate": self.migrate_candidate,
             "fee_accrued_usd": self.fee_accrued_usd,
             "il_accrued_usd": self.il_accrued_usd,
         }
@@ -70,6 +74,8 @@ class LPState:
             updated_ts=float(d.get("updated_ts", 0.0)),
             last_tick_ts=float(d.get("last_tick_ts", 0.0)),
             rebalance_count=int(d.get("rebalance_count", 0)),
+            migrate_streak=int(d.get("migrate_streak", 0)),
+            migrate_candidate=str(d.get("migrate_candidate", "")),
             fee_accrued_usd=float(d.get("fee_accrued_usd", 0.0)),
             il_accrued_usd=float(d.get("il_accrued_usd", 0.0)),
         )
