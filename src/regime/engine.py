@@ -234,6 +234,23 @@ def _count_d_entries(token16: str) -> int:
         return 0
 
 
+def _apply_c_fomo_gate(ev: Event, holders_delta: float | None,
+                        max_fomo_delta: float = 150.0) -> Event:
+    """K37 — C_POSTPUMP fomo-holders gate: lonjakan holders besar (>150/cycle)
+    = FOMO crowd masuk di puncak → entry = ikut beli top. Bukti journal
+    (04/09): Δ>150 → 8 trade -$2.050; sejak K23 → 13 trade -$2.300.
+    Dengan gate: C hari ini +$1.001, sejak K23 +$951. Pure, testable."""
+    if ev.kind != "BUY" or ev.regime != "C_POSTPUMP":
+        return ev
+    if holders_delta is None:
+        return ev  # data tidak ada → fail-open
+    if holders_delta > max_fomo_delta:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: fomo holders Δ{holders_delta:+.0f} "
+                         f"> {max_fomo_delta:.0f} (beli top fomo) — K37")
+    return ev
+
+
 def _apply_d_entry_cap_gate(ev: Event, token16: str,
                             max_entries: int = D_MAX_ENTRIES_PER_TOKEN) -> Event:
     """K26 — BUY D_MIGRATED diblok bila token sudah >=max_entries entry D
@@ -1173,6 +1190,15 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         gated_dcap = _apply_d_entry_cap_gate(ev, token[:16])
                         if gated_dcap.kind == "NOTE":
                             ev = gated_dcap
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
+                    # K37: C fomo-holders gate (Δholders >150 = beli top fomo)
+                    if ev.kind == "BUY":
+                        gated37 = _apply_c_fomo_gate(ev, ctx.get("holders_delta"))
+                        if gated37.kind == "NOTE":
+                            ev = gated37
                             is_skip_note = True
                             _last_note[token] = ev.msg
                             if strat.pos is not None:
