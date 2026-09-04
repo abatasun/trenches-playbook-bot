@@ -1087,6 +1087,11 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             # batalkan posisi yg sudah dibuat strategi (entry tidak jadi)
                             if strat.pos is not None:
                                 strat.pos = None
+                    # K6a: merge strategi-ctx (retrace_pct, mcap_class, absorb) + engine-ctx
+                    # (dulu: menimpa → retrace_pct hilang dari journal)
+                    _merged = dict(getattr(ev, "ctx", {}) or {})
+                    _merged.update(ctx)
+                    ctx = _merged
                     ev.ctx = ctx
                     _journal_write(token, meta["symbol"], new_regime, ev, ctx=ctx)
                     # K11(i): catat exit utk cooldown re-entry D
