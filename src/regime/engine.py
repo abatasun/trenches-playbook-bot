@@ -885,6 +885,67 @@ def _fetch_smartmoney_flow(chain: str, min_net_usd: float = 300.0,
         return []
 
 
+# ---------- K40: trader archetype (robinhoodtrenches /api/traders) ----------
+def _fetch_trader_archetypes(min_win_rate: float = 0.50,
+                             min_closed: int = 5,
+                             min_realized: float = 0.0) -> dict:
+    """K40 — klasifikasi arketipe 108 wallet fomo.family dari /api/traders.
+
+    Return {address_lower: {"handle", "archetype", "win_rate", "realized_pnl",
+                            "follow": bool}}
+    Arketipe:
+      SNIPER       WR>=50%, realized>0, b:s < 3  (entry+exit layak dicopy)
+      AKUMULATOR   b:s >= 3                      (copy ENTRY saja, buang exit)
+      PROFIT_TAKER realized > unrealized         (exit cepat, copy timing)
+    Follow-list: WR >= min_win_rate & closed >= min_closed & realized >= min_realized.
+    Fail-open: error → {}."""
+    try:
+        import urllib.request as _u
+        req = _u.Request("https://robinhoodtrenches.com/api/traders",
+                         headers={"User-Agent": "Mozilla/5.0 (regime-engine)",
+                                  "Accept": "application/json"})
+        traders = json.loads(_u.urlopen(req, timeout=20).read())
+        if not isinstance(traders, list):
+            return {}
+        out: dict = {}
+        for t in traders:
+            try:
+                addr = (t.get("address") or "").lower()
+                if not addr:
+                    continue
+                closed = int(t.get("closed_trades") or 0)
+                wins = int(t.get("wins") or 0)
+                wr = (wins / closed) if closed > 0 else None
+                buys = float(t.get("buys") or 0)
+                sells = float(t.get("sells") or 0)
+                bs = buys / sells if sells > 0 else 99.0
+                realized = float(t.get("realized_pnl") or 0)
+                unreal = float(t.get("unrealized_pnl") or 0)
+                if closed >= 3 and wr is not None and wr >= 0.6 and realized > 0:
+                    arch = "SNIPER"
+                elif bs >= 3.0:
+                    arch = "AKUMULATOR"
+                elif realized > 0 and realized > unreal:
+                    arch = "PROFIT_TAKER"
+                elif closed >= 3 and wr is not None and wr >= 0.5:
+                    arch = "SNIPER"
+                else:
+                    arch = "UNKNOWN"
+                follow = bool(wr is not None and wr >= min_win_rate
+                              and closed >= min_closed and realized >= min_realized)
+                out[addr] = {"handle": t.get("handle") or addr[:10],
+                             "archetype": arch,
+                             "win_rate": wr,
+                             "realized_pnl": realized,
+                             "unrealized_pnl": unreal,
+                             "follow": follow}
+            except Exception:
+                continue
+        return out
+    except Exception:
+        return {}
+
+
 # ---------- K38: whale-tape flow (robinhoodtrenches.com, publik tanpa key) ----------
 def _fetch_whale_tape_flow(min_net_usd: float = 50_000.0,
                            min_wallets: int = 2,
@@ -1355,6 +1416,11 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
         # K38: whale-tape flow (robinhoodtrenches.com — tape fomo.family).
         # Whale accumulate bersama (net-buy besar, sells minim) → radar.
         # 1 call per cycle, publik tanpa key, fail-open.
+        # K40: archetype layer — /api/traders → follow-list + tag arketipe.
+        try:
+            _arch = _fetch_trader_archetypes()
+        except Exception:
+            _arch = {}
         try:
             _wt = _fetch_whale_tape_flow()
             _wt_added = 0
@@ -1377,14 +1443,41 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                                           encoding="utf-8")
                 except Exception:
                     pass
+                # K40: siapa whale yang beli? arketipe menentukan bobot sinyal
+                _arch_tags = []
+                _sniper = False
+                _arch_msg = ""
+                try:
+                    import urllib.request as _uu
+                    _req2 = _uu.Request("https://robinhoodtrenches.com/api/tape",
+                                        headers={"User-Agent": "Mozilla/5.0 (regime-engine)",
+                                                 "Accept": "application/json"})
+                    _tape2 = json.loads(_uu.urlopen(_req2, timeout=20).read())
+                    _now2 = time.time()
+                    _buyers = {(_t2.get("wallet") or "").lower()
+                               for _t2 in _tape2
+                               if (_t2.get("token") or "").lower() == _s["token"]
+                               and _t2.get("side") == "buy"
+                               and _now2 - float(_t2.get("ts") or 0) <= 6 * 3600}
+                    for _wa in _buyers:
+                        _a = _arch.get(_wa)
+                        if _a:
+                            _arch_tags.append(f"{_a['handle']}:{_a['archetype']}")
+                            if _a["archetype"] == "SNIPER" and _a.get("follow"):
+                                _sniper = True
+                    if _arch_tags:
+                        _arch_msg = " [" + ", ".join(_arch_tags[:3]) + "]"
+                except Exception:
+                    pass
+                _sig = "⚡SNIPER" if _sniper else "🐋"
                 _journal_write(_s["token"], _s["symbol"][:8] + "[W]", "DISCOVERY",
                                Event(kind="NOTE", price=0.0,
                                      msg=f"DISCOVERY whale-tape: net-buy "
                                          f"${_s['net_usd']:,} ({_s['wallets']} whale, "
-                                         f"sells ${_s['sells']:,}) — K38"))
-                print(f"[{time.strftime('%H:%M')}] 🐋 [K38] DISCOVERY whale-tape "
+                                         f"sells ${_s['sells']:,}){_arch_msg} — K38/K40"))
+                print(f"[{time.strftime('%H:%M')}] {_sig} [K38/K40] DISCOVERY whale-tape "
                       f"{_s['symbol']}[W] net-buy ${_s['net_usd']:,} "
-                      f"({_s['wallets']} whale) masuk radar")
+                      f"({_s['wallets']} whale){_arch_msg} masuk radar")
             if _wt:
                 print(f"[{time.strftime('%H:%M')}] [K38] whale-tape: {len(_wt)} token "
                       f"lulus filter (added {_wt_added})")
