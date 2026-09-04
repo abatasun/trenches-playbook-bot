@@ -736,6 +736,59 @@ def discover_new_pools(cfg, max_new: int = 16) -> list:
     return out
 
 
+# ---------- K28: smart-money flow discovery (PDF bab B: smart wallets aktif) ----------
+def _fetch_smartmoney_flow(chain: str, min_net_usd: float = 300.0,
+                           min_wallets: int = 2, window_h: int = 6) -> list:
+    """K28 lapis-1 — agregasi net-flow smart money (gmgn-cli) window_h jam.
+    Return [{token, symbol, net_usd, wallets, buy, sell}] terurut net desc.
+    Fail-open: error/CLI tidak ada → [] (jangan ganggu cycle)."""
+    try:
+        import subprocess as _sp
+        _cmd = str(Path(os.environ.get("APPDATA", "")) / "npm" / "gmgn-cli.cmd")
+        r = _sp.run([_cmd if Path(_cmd).exists() else "gmgn-cli",
+                     "track", "smartmoney", "--chain", chain,
+                     "--limit", "200", "--raw"],
+                    capture_output=True, text=True, timeout=90)
+        if r.returncode != 0:
+            return []
+        j = json.loads(r.stdout)
+        lst = j.get("list") if isinstance(j, dict) else j
+        if not lst:
+            return []
+        flow: dict = {}
+        now = time.time()
+        for t in lst:
+            try:
+                if now - int(t.get("timestamp", 0)) > window_h * 3600:
+                    continue
+                addr = (t.get("base_address") or "").lower()
+                if not addr or addr == "0x0000000000000000000000000000000000000000":
+                    continue
+                f = flow.setdefault(addr, {"symbol": "?", "buy": 0.0, "sell": 0.0,
+                                           "wallets": set()})
+                f["symbol"] = (t.get("base_token") or {}).get("symbol") or "?"
+                amt = float(t.get("amount_usd") or 0)
+                if t.get("side") == "buy":
+                    f["buy"] += amt
+                else:
+                    f["sell"] += amt
+                if t.get("maker"):
+                    f["wallets"].add(t["maker"])
+            except Exception:
+                continue
+        out = []
+        for addr, f in flow.items():
+            net = f["buy"] - f["sell"]
+            if net >= min_net_usd and len(f["wallets"]) >= min_wallets:
+                out.append({"token": addr, "symbol": f["symbol"],
+                            "net_usd": round(net), "wallets": len(f["wallets"]),
+                            "buy": round(f["buy"]), "sell": round(f["sell"])})
+        out.sort(key=lambda x: -x["net_usd"])
+        return out
+    except Exception:
+        return []
+
+
 # ---------- main loop ----------
 def run_forever(cfg: RegimeConfig | None = None) -> int:
     cfg = cfg or RegimeConfig()
@@ -1071,6 +1124,48 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
         n_pos = sum(1 for s in strategies.values() if s is not None and getattr(s, "pos", None))
         print(f"[{time.strftime('%H:%M')}] cycle done | tracked={n_ok}/{len(universe)} "
               f"| posisi terbuka={n_pos} | next tick 60m")
+        # K28: smart-money flow discovery — 1 call gmgn-cli per cycle.
+        # Token dgn SM net-buy besar (>= $300, >= 2 wallet, 6j) & belum di
+        # universe → masuk radar (K10: discovery edge +26,7%).
+        # PDF bab B: "smart wallets masih aktif" — dipakai sbg DISCOVERY,
+        # bukan gate keras (PDF: jangan langsung percaya label smart money).
+        try:
+            _sm = _fetch_smartmoney_flow(
+                "sol" if cfg.network == "solana" else cfg.network)
+            _sm_added = 0
+            for _s in _sm[:5]:  # top 5 per cycle
+                if _s["token"] in universe or _s["token"] in _discovered:
+                    continue
+                universe[_s["token"]] = {"symbol": (_s["symbol"][:9] + "[SM]"),
+                                         "pool": _s["token"]}
+                _discovered.add(_s["token"])
+                _sm_added += 1
+                try:
+                    _persist = {}
+                    if _disc_file.exists():
+                        _persist = json.loads(_disc_file.read_text(encoding="utf-8"))
+                    _persist[_s["token"]] = {"symbol": (_s["symbol"][:9] + "[SM]"),
+                                             "pool": _s["token"],
+                                             "src": "smartmoney",
+                                             "net_usd": _s["net_usd"]}
+                    _disc_file.write_text(json.dumps(_persist, indent=0),
+                                          encoding="utf-8")
+                except Exception:
+                    pass
+                _journal_write(_s["token"], _s["symbol"][:9] + "[SM]", "DISCOVERY",
+                               Event(kind="NOTE", price=0.0,
+                                     msg=f"DISCOVERY smart-money: net-buy "
+                                         f"${_s['net_usd']:,} dari "
+                                         f"{_s['wallets']} SM wallet (6j) — K28"))
+                print(f"[{time.strftime('%H:%M')}] 🔍 [K28] DISCOVERY smart-money "
+                      f"{_s['symbol']}[SM] net-buy ${_s['net_usd']:,} "
+                      f"({_s['wallets']} SM wallet/6j) masuk radar")
+            if _sm:
+                print(f"[{time.strftime('%H:%M')}] [K28] SM flow: {len(_sm)} token "
+                      f"lulus filter (added {_sm_added})")
+        except Exception as _e:
+            print(f"[{time.strftime('%H:%M')}] [K28] SM flow gagal (fail-open): "
+                  f"{str(_e)[:80]}")
         # regenerate dashboard tiap akhir cycle (user request 01/09: dashboard selalu fresh)
         try:
             import subprocess, sys as _sys
