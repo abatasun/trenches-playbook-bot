@@ -885,6 +885,59 @@ def _fetch_smartmoney_flow(chain: str, min_net_usd: float = 300.0,
         return []
 
 
+# ---------- K38: whale-tape flow (robinhoodtrenches.com, publik tanpa key) ----------
+def _fetch_whale_tape_flow(min_net_usd: float = 50_000.0,
+                           min_wallets: int = 2,
+                           max_sells: int = 1,
+                           window_h: float = 6.0) -> list:
+    """K38 — agregasi net-flow whale dari tape fomo.family (robinhoodtrenches
+    /api/tape, publik). Token dgn net-buy >= min_net_usd dari >= min_wallets
+    whale berbeda & sells <= max_sells dalam window_h jam → kandidat akumulasi.
+    Return [{token,symbol,net_usd,wallets,buys,sells}] terurut net desc.
+    Fail-open: error → [] (jangan ganggu cycle)."""
+    try:
+        import urllib.request as _u
+        req = _u.Request("https://robinhoodtrenches.com/api/tape",
+                         headers={"User-Agent": "Mozilla/5.0 (regime-engine)",
+                                  "Accept": "application/json"})
+        tape = json.loads(_u.urlopen(req, timeout=20).read())
+        if not isinstance(tape, list) or not tape:
+            return []
+        now = time.time()
+        flow: dict = {}
+        for t in tape:
+            try:
+                ts = float(t.get("ts") or 0)
+                if now - ts > window_h * 3600:
+                    continue
+                addr = (t.get("token") or "").lower()
+                if not addr or addr == "0x0000000000000000000000000000000000000000":
+                    continue
+                f = flow.setdefault(addr, {"symbol": t.get("symbol") or "?",
+                                           "buys": 0.0, "sells": 0.0,
+                                           "wallets": set()})
+                amt = float(t.get("usd") or 0)
+                if t.get("side") == "buy":
+                    f["buys"] += amt
+                else:
+                    f["sells"] += amt
+                if t.get("wallet"):
+                    f["wallets"].add(t["wallet"])
+            except Exception:
+                continue
+        out = []
+        for addr, f in flow.items():
+            net = f["buys"] - f["sells"]
+            if net >= min_net_usd and len(f["wallets"]) >= min_wallets                     and (f["sells"] == 0 or f["buys"] / max(1.0, f["sells"]) >= 4.0):
+                out.append({"token": addr, "symbol": f["symbol"],
+                            "net_usd": round(net), "wallets": len(f["wallets"]),
+                            "buys": round(f["buys"]), "sells": round(f["sells"])})
+        out.sort(key=lambda x: -x["net_usd"])
+        return out
+    except Exception:
+        return []
+
+
 # ---------- main loop ----------
 def run_forever(cfg: RegimeConfig | None = None) -> int:
     cfg = cfg or RegimeConfig()
@@ -1298,6 +1351,45 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                       f"lulus filter (added {_sm_added})")
         except Exception as _e:
             print(f"[{time.strftime('%H:%M')}] [K28] SM flow gagal (fail-open): "
+                  f"{str(_e)[:80]}")
+        # K38: whale-tape flow (robinhoodtrenches.com — tape fomo.family).
+        # Whale accumulate bersama (net-buy besar, sells minim) → radar.
+        # 1 call per cycle, publik tanpa key, fail-open.
+        try:
+            _wt = _fetch_whale_tape_flow()
+            _wt_added = 0
+            for _s in _wt[:5]:
+                if _s["token"] in universe or _s["token"] in _discovered:
+                    continue
+                universe[_s["token"]] = {"symbol": (_s["symbol"][:8] + "[W]"),
+                                         "pool": _s["token"]}
+                _discovered.add(_s["token"])
+                _wt_added += 1
+                try:
+                    _persist = {}
+                    if _disc_file.exists():
+                        _persist = json.loads(_disc_file.read_text(encoding="utf-8"))
+                    _persist[_s["token"]] = {"symbol": _s["symbol"][:8] + "[W]",
+                                             "pool": _s["token"],
+                                             "src": "whale-tape",
+                                             "net_usd": _s["net_usd"]}
+                    _disc_file.write_text(json.dumps(_persist, indent=0),
+                                          encoding="utf-8")
+                except Exception:
+                    pass
+                _journal_write(_s["token"], _s["symbol"][:8] + "[W]", "DISCOVERY",
+                               Event(kind="NOTE", price=0.0,
+                                     msg=f"DISCOVERY whale-tape: net-buy "
+                                         f"${_s['net_usd']:,} ({_s['wallets']} whale, "
+                                         f"sells ${_s['sells']:,}) — K38"))
+                print(f"[{time.strftime('%H:%M')}] 🐋 [K38] DISCOVERY whale-tape "
+                      f"{_s['symbol']}[W] net-buy ${_s['net_usd']:,} "
+                      f"({_s['wallets']} whale) masuk radar")
+            if _wt:
+                print(f"[{time.strftime('%H:%M')}] [K38] whale-tape: {len(_wt)} token "
+                      f"lulus filter (added {_wt_added})")
+        except Exception as _e:
+            print(f"[{time.strftime('%H:%M')}] [K38] whale-tape gagal (fail-open): "
                   f"{str(_e)[:80]}")
         # regenerate dashboard tiap akhir cycle (user request 01/09: dashboard selalu fresh)
         try:
