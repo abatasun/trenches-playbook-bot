@@ -268,9 +268,18 @@ async function fetchLive(){
     try{
       const r=await fetch('https://api.dexscreener.com/latest/dex/tokens/'+addrs.slice(i,i+25).join(','));
       const d=await r.json();
+      // K32: pilih pair LIQUIDITY TERBESAR per token (dulu last-write-wins →
+      // pool junk \$1.3K menimpa pool utama → P/L palsu +836% kasus PIXELCAT)
+      const best={};
       (d.pairs||[]).forEach(p=>{
-        const addr=(p.baseToken||{}).address; const px=parseFloat(p.priceUsd);
-        if(addr&&px){ const key=Object.keys(LIVE).find(k=>k.toLowerCase()===addr.toLowerCase())||addr; LIVE[key]=px; }
+        const addr=((p.baseToken||{}).address||'').toLowerCase();
+        const px=parseFloat(p.priceUsd);
+        const liq=parseFloat(((p.liquidity||{}).usd)||0);
+        if(addr&&px){ if(!best[addr]||liq>best[addr].liq) best[addr]={px,liq}; }
+      });
+      Object.entries(best).forEach(([addr,v])=>{
+        const key=Object.keys(LIVE).find(k=>k.toLowerCase()===addr)||addr;
+        LIVE[key]=v.px;
       });
     }catch(e){console.warn('dexscreener err',e);}
   }
