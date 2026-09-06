@@ -45,7 +45,7 @@ class RegimeConfig:
     # C: TP+40 fixed -\$1.781 vs trailing 20% +\$3.960 (n=60, MFE-based, discounted)
     # B: 0 TP hit, trailing saja -\$646 → tambah TP +30% (sim +\$724)
     # D: TP +40% opsional (sim +\$1.100) — trailing tetap
-    c_trail_pct: float = 20.0              # C trailing 20% dari peak (menggantikan TP-only)
+    c_trail_pct: float = 15.0              # K42: 20→15 (sim 187 trade: C +$502 vs +$292; MFE p50=33 deket trail lama)              # C trailing 20% dari peak (menggantikan TP-only)
     c_tp_keep: float = 40.0                # C TP tetap: high >= tp → exit (lompatan cepat)
     mom_tp_pct: float = 30.0               # B TP +30% fixed (mengunci satu-bar pump)
     d_tp_pct: float = 40.0                 # D TP +40% fixed (trailing tetap)
