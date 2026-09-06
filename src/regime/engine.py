@@ -684,6 +684,15 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
             pass
     st.now_ts = time.time()
     st._live_px = (None if _ghost else px)  # K24: ghost → tanpa live px (K13 off)
+    # K43: unit-sanity — bar price harus 1 skala dgn live px pool.
+    # Kasus RKST: pool RKST/SPCX, bars = harga SPCX ($150) bukan RKST ($0.0077)
+    # → entry 20.000x salah → K13 live-check SL -100% instan.
+    if (not _ghost) and px and px > 0 and st.bars_4h:
+        _last_close = float(st.bars_4h[-1][4] or 0)
+        if _last_close > 0:
+            _ratio = _last_close / px
+            if _ratio > 50.0 or _ratio < 0.02:
+                st._unit_mismatch = True  # K43: blok BUY + skip live-check (pola K29)
     if _ghost:
         st._ghost = True  # penanda utk loop utama: jangan BUY (tanpa harga live valid)
     # K29: token-as-quote → bars dlm satuan BASE pool, bukan token kita.
