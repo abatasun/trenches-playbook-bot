@@ -1099,6 +1099,13 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
 
     _fetch_gap_s = 12.0  # pacing engine 5 req/menit (budget dibagi dgn 2 trenches runners)
     _discovered: set = set()  # token yang pernah dilihat discovery (anti duplikat)
+    # K46-speed: tiered scan state
+    _cycle_no = 0
+    _rot_idx = 0
+    try:
+        _disc_data = json.loads(_disc_file.read_text(encoding="utf-8")) if _disc_file.exists() else {}
+    except Exception:
+        _disc_data = {}
     # K14 fix: persistenkan discovery antar-restart — tanpa ini 13 token
     # discovery (termasuk VLR dgn posisi terbuka) hilang dari universe saat
     # engine restart → SL/exit tidak pernah diproses (bug 02/09).
@@ -1114,6 +1121,11 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
             print(f"[start] discovery file corrupt, diabaikan: {_e}")
     while True:
         _tok_i = 0  # reset per cycle (bug: counter meluber 50/45, 60/45)
+        # K46-speed: refresh disc data (entry baru punya ts utk fast-lane)
+        try:
+            _disc_data = json.loads(_disc_file.read_text(encoding="utf-8")) if _disc_file.exists() else {}
+        except Exception:
+            pass
         # ── DISCOVERY Regime A (PDF bab 3-A): token baru <72j, 1 call/cycle ──
         for np in discover_new_pools(cfg):
             if np["token"] in universe or np["token"] in _discovered:
@@ -1125,13 +1137,38 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                 _persist = {}
                 if _disc_file.exists():
                     _persist = json.loads(_disc_file.read_text(encoding="utf-8"))
-                _persist[np["token"]] = {"symbol": np["symbol"], "pool": np["pool"]}
+                _persist[np["token"]] = {"symbol": np["symbol"], "pool": np["pool"], "ts": time.time()}
                 _disc_file.write_text(json.dumps(_persist, indent=0), encoding="utf-8")
             except Exception as _e:
                 print(f"[{time.strftime('%H:%M')}] discovery persist gagal: {_e}")
             print(f"[{time.strftime('%H:%M')}] 🔍 [DISCOVERY] token baru {np['symbol']} "
                   f"(umur {np['age_h']}j) masuk radar → Regime A kandidat")
+        # K46-speed: TIERED SCAN — FAST lane (posisi terbuka + kandidat baru <24j) tiap
+        # cycle; SLOW lane (token lama tanpa posisi) 1x per 4 cycle (~1 jam). Bars 4h
+        # tidak berubah lebih cepat dari itu — scan per 15 mnt = 9 call buang-buangan.
+        _cycle_no += 1
+        _fast, _slow = [], []
         for token, meta in universe.items():
+            _strat = strategies.get(token)
+            _has_pos = _strat is not None and getattr(_strat, "pos", None) is not None
+            _d = _disc_data.get(token) or {}
+            _age_h = (time.time() - float(_d.get("ts") or 0)) / 3600 if _d.get("ts") else 999.0
+            if _has_pos or _age_h < 24.0:
+                _fast.append((token, meta))
+            else:
+                _slow.append((token, meta))
+        # K46-speed rotasi: cycle-1 per 4 = FULL sweep; sisanya fast + sebagian slow
+        # (rotasi round-robin dgn _rot_idx agar semua slow tetap ter-scan tiap ~1 jam)
+        if _cycle_no % 4 == 1:
+            scan_order = _fast + _slow
+            _rot_idx = 0
+        else:
+            _chunk = _slow[_rot_idx:_rot_idx + max(1, len(_slow) // 3)]
+            _rot_idx = (_rot_idx + len(_chunk)) % max(1, len(_slow)) if _slow else 0
+            scan_order = _fast + _chunk
+        print(f"[{time.strftime('%H:%M')}] scan tiered: fast={len(_fast)} slow={len(_slow)} "
+              f"(proses {len(scan_order)})")
+        for token, meta in scan_order:
             try:
                 prev = load_token_state(token)
                 st = fetch_token_state(cfg, token, meta["symbol"], meta["pool"], prev)
@@ -1468,6 +1505,7 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                     _persist[_s["token"]] = {"symbol": (_s["symbol"][:9] + "[SM]"),
                                              "pool": _s["token"],
                                              "src": "smartmoney",
+                                             "ts": time.time(),
                                              "net_usd": _s["net_usd"]}
                     _disc_file.write_text(json.dumps(_persist, indent=0),
                                           encoding="utf-8")
@@ -1517,6 +1555,7 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                     _persist[_s["token"]] = {"symbol": _s["symbol"][:8] + "[W]",
                                              "pool": _s["token"],
                                              "src": "whale-tape",
+                                             "ts": time.time(),
                                              "net_usd": _s["net_usd"]}
                     _disc_file.write_text(json.dumps(_persist, indent=0),
                                           encoding="utf-8")
