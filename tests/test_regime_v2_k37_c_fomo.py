@@ -25,6 +25,18 @@ def test_fomo_blocked():
     assert out.kind == "NOTE" and "fomo" in out.msg, out
 
 
+def test_dump_blocked():
+    """K44: Δholders -1262 → blok (holders tumpah massal, belum bottom)."""
+    out = engine._apply_c_fomo_gate(_ev(), -1262.0)
+    assert out.kind == "NOTE" and "tumpah" in out.msg, out
+
+
+def test_dump_edge_blocked():
+    """K44: Δ -101 → blok; Δ -100 pas → lolos."""
+    assert engine._apply_c_fomo_gate(_ev(), -101.0).kind == "NOTE"
+    assert engine._apply_c_fomo_gate(_ev(), -100.0).kind == "BUY"
+
+
 def test_normal_passes():
     """Δholders negatif/tenang → lolos (kasus UBIK/HOTDOG win)."""
     assert engine._apply_c_fomo_gate(_ev(), -54.0).kind == "BUY"
@@ -33,8 +45,9 @@ def test_normal_passes():
 
 
 def test_exact_threshold_passes():
-    """Δ = 150 pas → lolos (bukan > cap)."""
-    assert engine._apply_c_fomo_gate(_ev(), 150.0).kind == "BUY"
+    """K44: Δ = 100 pas → lolos (bukan > cap); Δ=150 → blok (K37 lama sudah dinaikkan ke 100)."""
+    assert engine._apply_c_fomo_gate(_ev(), 100.0).kind == "BUY"
+    assert engine._apply_c_fomo_gate(_ev(), 150.0).kind == "NOTE"
 
 
 def test_fail_open_no_data():

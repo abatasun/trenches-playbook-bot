@@ -235,11 +235,16 @@ def _count_d_entries(token16: str) -> int:
 
 
 def _apply_c_fomo_gate(ev: Event, holders_delta: float | None,
-                        max_fomo_delta: float = 150.0) -> Event:
-    """K37 — C_POSTPUMP fomo-holders gate: lonjakan holders besar (>150/cycle)
-    = FOMO crowd masuk di puncak → entry = ikut beli top. Bukti journal
-    (04/09): Δ>150 → 8 trade -$2.050; sejak K23 → 13 trade -$2.300.
-    Dengan gate: C hari ini +$1.001, sejak K23 +$951. Pure, testable."""
+                        max_fomo_delta: float = 100.0,
+                        min_dump_delta: float = -100.0) -> Event:
+    """K37+K44 — C_POSTPUMP holders-band gate: Δholders harus ∈ [-100, +100].
+
+    Sisi atas (K37): Δ>+100 = fomo crowd masuk di puncak → beli top.
+    Sisi bawah (K44 baru): Δ<-100 = holders tumpah massal → token masih
+    jatuh, post-pump belum bottom → jangan tangkap pisau.
+    Bukti journal pasca-K6a (n=68): kept Δ∈[-100,100) WR 45% net +$1.949;
+    blocked net -$3.360; tanpa gate net -$1.411 (gate membalik C jadi profit).
+    Fail-open: data tidak ada → lolos. Pure, testable."""
     if ev.kind != "BUY" or ev.regime != "C_POSTPUMP":
         return ev
     if holders_delta is None:
@@ -247,7 +252,11 @@ def _apply_c_fomo_gate(ev: Event, holders_delta: float | None,
     if holders_delta > max_fomo_delta:
         return Event(kind="NOTE", price=ev.price, regime=ev.regime,
                      msg=f"SKIP entry: fomo holders Δ{holders_delta:+.0f} "
-                         f"> {max_fomo_delta:.0f} (beli top fomo) — K37")
+                         f"> {max_fomo_delta:.0f} (beli top fomo) — K37/K44")
+    if holders_delta < min_dump_delta:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: holders tumpah Δ{holders_delta:+.0f} "
+                         f"< {min_dump_delta:.0f} (belum bottom) — K44")
     return ev
 
 
