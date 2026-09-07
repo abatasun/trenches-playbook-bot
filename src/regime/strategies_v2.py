@@ -170,6 +170,14 @@ class PostPumpStrategy(RegimeStrategy):
             self._update_mfe(bar)
             # K30: trailing 20% dari peak (menggantikan TP-only) — data MFE:
             # 45% trade C sempat >=+40%, 20% di zona +15-40 yang dulu tersia-siakan
+            # K45: cut-loss dini — cek SEBELUM trail (cut -12% lebih dangkal dari trail -15%)
+            if (e.bars >= c.c_cutloss_bars and e.mfe_pct < c.c_cutloss_mfe_pct):
+                cl_px = e.price * (1 - c.c_cutloss_exit_pct / 100)
+                if bar.low <= cl_px:
+                    return self._exit(bar, cl_px,
+                                      f"cut-loss dini {c.c_cutloss_exit_pct:.0f}% "
+                                      f"(MFE {e.mfe_pct:.0f}%<{c.c_cutloss_mfe_pct:.0f}% "
+                                      f"setelah {e.bars} bar) — K45")
             if e.trail_pct:
                 e.trail_peak = max(e.trail_peak, bar.high)
                 trail_px = e.trail_peak * (1 - e.trail_pct)

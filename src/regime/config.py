@@ -41,6 +41,12 @@ class RegimeConfig:
     c_major_sl: float = -15.0
     c_absorb_bars: int = 3                   # bar 4h
     c_max_hold_bars: int = 42                # 7 hari
+    # K45: cut-loss dini — posisi C yang setelah 2 bar belum pernah +10% → exit -12%.
+    # Sim journal: 14 SL "tidak pernah bangun" net -$3.700 (hemat cut dini ~$3.220);
+    # false-positive nyaris nol (1 dari 41 win sempat MFE<10).
+    c_cutloss_bars: int = 2                 # umur minimum sebelum evaluasi
+    c_cutloss_mfe_pct: float = 10.0         # MFE threshold: belum pernah +10%
+    c_cutloss_exit_pct: float = 12.0        # exit di -12% (bukan tunggu SL -35%)
     # K30 (04/09): swap exit style — hasil A/B counterfactual MFE:
     # C: TP+40 fixed -\$1.781 vs trailing 20% +\$3.960 (n=60, MFE-based, discounted)
     # B: 0 TP hit, trailing saja -\$646 → tambah TP +30% (sim +\$724)

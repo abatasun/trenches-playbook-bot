@@ -1,0 +1,74 @@
+# -*- coding: utf-8 -*-
+"""K45 test — cut-loss dini C_POSTPUMP.
+
+Logika: posisi C berumur >= c_cutloss_bars (2 bar) yang MFE-nya belum pernah
+mencapai c_cutloss_mfe_pct (10%) → exit di -12% (bukan menunggu SL -35%).
+Bukti journal: 14 SL C "tidak pernah bangun" net -$3.700 (cut dini hemat
+~$3.220); false-positive nyaris nol (1 dari 41 win sempat MFE<10).
+"""
+import os
+import sys
+import types
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+
+from regime.config import RegimeConfig
+from regime.strategies_v2 import PostPumpStrategy
+
+
+class Bar:
+    def __init__(self, o, h, l, c, vol=1000.0):
+        self.open, self.high, self.low, self.close, self.volume = o, h, l, c, vol
+        self.ts = 0
+
+
+def _mk():
+    cfg = RegimeConfig()
+    s = PostPumpStrategy(cfg, "0xTEST", "TST", 1000.0)
+    entry = 0.0100
+    from regime.base import OpenPosition
+    s.pos = OpenPosition(price=entry, ts=0,
+                         tp_px=entry * (1 + cfg.c_tp_keep / 100),
+                         sl_px=entry * (1 + cfg.c_micro_sl / 100),  # c_micro_sl negatif (-35)
+                         trail_pct=cfg.c_trail_pct / 100, trail_peak=entry,
+                         bars=0, max_bars=cfg.c_max_hold_bars,
+                         mfe_pct=0.0, mfe_bars=0, entry_cost_pct=None)
+    return s, cfg
+
+
+def test_weak_position_cut_early():
+    """2 bar flat (MFE<10%), bar ke-2 low <= -12% → exit cut dini."""
+    s, cfg = _mk()
+    b1 = Bar(0.0100, 0.0105, 0.0098, 0.0099)   # MFE 5% <10
+    out1 = s.on_bar(b1)
+    assert s.pos is not None  # bar1 belum cut (bars=1 < 2)
+    b2 = Bar(0.0099, 0.0099, 0.0086, 0.0087)   # low 0.0086 <= -12% (0.0088)
+    out2 = s.on_bar(b2)
+    assert out2 is not None and "cut-loss" in out2.msg, out2
+    assert s.pos is None
+
+
+def test_strong_position_not_cut():
+    """Bar1 naik ke MFE>=10% → cut dini tidak pernah terpicu."""
+    s, cfg = _mk()
+    b1 = Bar(0.0100, 0.0112, 0.0098, 0.0110)   # MFE 12% >= 10
+    s.on_bar(b1)
+    assert s.pos is not None
+    assert s.pos.mfe_pct >= 10
+    # turun tajam pun tetap lewat jalur SL/trail, bukan cut dini
+    b2 = Bar(0.0110, 0.0110, 0.0080, 0.0081)
+    out2 = s.on_bar(b2)
+    if out2 is not None:
+        assert "cut-loss" not in out2.msg
+
+
+def test_recovery_not_cut():
+    """Bar1 lemah, bar2 rebound MFE>=10 → cut dini tidak jalan (bars>=2, MFE sudah >=10)."""
+    s, cfg = _mk()
+    b1 = Bar(0.0100, 0.0105, 0.0098, 0.0099)   # MFE 5%
+    s.on_bar(b1)
+    b2 = Bar(0.0099, 0.0115, 0.0097, 0.0112)   # MFE jadi 15% >= 10
+    out2 = s.on_bar(b2)
+    # MFE>=10 → tidak cut; boleh TP/trail/None
+    if out2 is not None:
+        assert "cut-loss" not in out2.msg
