@@ -1151,6 +1151,12 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
         for token, meta in universe.items():
             _strat = strategies.get(token)
             _has_pos = _strat is not None and getattr(_strat, "pos", None) is not None
+            # K46b: cycle-1 fallback — state file punya strategy_pos tapi strategi belum
+            # di-restore (restore per-token saat fetch) → tetap FAST lane (proteksi live-exit)
+            if not _has_pos and _cycle_no == 1:
+                _prev0 = load_token_state(token)
+                if _prev0 is not None and getattr(_prev0, "strategy_pos", None):
+                    _has_pos = True
             _d = _disc_data.get(token) or {}
             _age_h = (time.time() - float(_d.get("ts") or 0)) / 3600 if _d.get("ts") else 999.0
             if _has_pos or _age_h < 24.0:
