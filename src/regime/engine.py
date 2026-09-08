@@ -693,24 +693,29 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
             pass
     st.now_ts = time.time()
     st._live_px = (None if _ghost else px)  # K24: ghost → tanpa live px (K13 off)
+    st.pool_created_ts = pool_created_ts or st.pool_created_ts
+    st.mcap_usd = mcap
+    st.liquidity_usd = liq
+    st.bars_4h = trim_bars(bars)
     # K43: unit-sanity — bar price harus 1 skala dgn live px pool.
     # Kasus RKST: pool RKST/SPCX, bars = harga SPCX ($150) bukan RKST ($0.0077)
     # → entry 20.000x salah → K13 live-check SL -100% instan.
+    # K43b (2 bug): (1) cek dulu jalan SEBELUM st.bars_4h di-assign → token
+    # fresh (prev=None) selalu skip; (2) hasilnya ditimpa line
+    # `st._unit_mismatch = bool(_unit_mismatch)` warisan K29 → tak persist.
+    # Keduanya diperbaiki: cek SETELAH bars di-assign + MERGE dgn flag K29.
+    _ratio_bad = False
     if (not _ghost) and px and px > 0 and st.bars_4h:
         _last_close = float(st.bars_4h[-1][4] or 0)
         if _last_close > 0:
             _ratio = _last_close / px
             if _ratio > 50.0 or _ratio < 0.02:
-                st._unit_mismatch = True  # K43: blok BUY + skip live-check (pola K29)
+                _ratio_bad = True  # blok BUY + skip live-check (pola K29)
     if _ghost:
         st._ghost = True  # penanda utk loop utama: jangan BUY (tanpa harga live valid)
     # K29: token-as-quote → bars dlm satuan BASE pool, bukan token kita.
     # Posisi lama tetap exit-only (unit internal konsisten), BUY baru diblok.
-    st._unit_mismatch = bool(_unit_mismatch)
-    st.pool_created_ts = pool_created_ts or st.pool_created_ts
-    st.mcap_usd = mcap
-    st.liquidity_usd = liq
-    st.bars_4h = trim_bars(bars)
+    st._unit_mismatch = bool(_unit_mismatch) or _ratio_bad
     # liq history
     st.liq_history = (st.liq_history or [])[-10:] + [liq]
     # holders history (PDF bab 24 #2: holders ↑) — kandidat momentum saja (hemat kuota)
