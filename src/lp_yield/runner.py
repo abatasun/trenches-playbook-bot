@@ -190,16 +190,22 @@ def _tg_send(text: str) -> None:
 
 
 def scan_competitor_pools(cfg: LPConfig, active_snap: dict) -> list[dict] | None:
-    """Cari pool NET lain (dexscreener) dgn est fee share > pool aktif.
+    """Cari pool NET lain (dexscreener + K48b Krystal Cloud) dgn est fee share > pool aktif.
 
-    Return list {pair, liq, vol24, fee_tier, est_share_usd_day} untuk pool yang
-    unggul >25% dari pool aktif — info utk evaluasi, BUKAN auto-migrate.
+    Return list {pair, liq, vol24, fee_tier, est_share_usd_day, pool_address, ...}
+    untuk pool yang unggul >25% dari pool aktif — info utk evaluasi + K35 migrate.
+    K48b: kandidat di-enrich dgn fee24h REAL Krystal (bukan vol×tier), kandidat
+    Krystal-only ikut ditambahkan, est_active juga dari Krystal bila tersedia
+    (apples-to-apples). Fail-open: Krystal down → hasil dexscreener apa adanya.
     """
     import urllib.request, json as _json
     try:
         url = ("https://api.dexscreener.com/latest/dex/tokens/"
                "0xca9c78dd337a67f6e0077f65f5e9218719d30edf")  # NET token
-        req = urllib.request.Request(url, headers={"Accept": "application/json"})
+        # K48b: UA WAJIB — tanpa UA dexscreener 403 (exception → None palsu
+        # "0 kandidat"; Gecko tahan tanpa UA, dexscreener tidak)
+        req = urllib.request.Request(url, headers={"Accept": "application/json",
+                                                   "User-Agent": "Mozilla/5.0"})
         j = _json.loads(urllib.request.urlopen(req, timeout=15).read())
         pairs = [p for p in (j.get("pairs") or [])
                  if p.get("chainId") == cfg.network and p.get("pairAddress") != cfg.pool_address]
@@ -216,11 +222,90 @@ def scan_competitor_pools(cfg: LPConfig, active_snap: dict) -> list[dict] | None
                 out.append({"pair": f"{p.get('baseToken',{}).get('symbol')}/{p.get('quoteToken',{}).get('symbol')} {ft:.2%}",
                             "liq_usd": liq, "vol24_usd": vol,
                             "est_share_usd_day": round(est, 2),
-                            "active_share_usd_day": round(est_active, 2)})
+                            "active_share_usd_day": round(est_active, 2),
+                            "pool_address": (p.get("pairAddress") or "").lower(),
+                            "fee_tier": ft})
+        # ── K48b: enrich + kandidat Krystal-only (fee24h REAL, fail-open) ──
+        try:
+            from .krystal_api import fetch_pools, pool_metrics
+            kpools = fetch_pools(chain_id=4663, limit=200, sort_by=1)
+            if kpools:
+                _net = "0xca9c78dd337a67f6e0077f65f5e9218719d30edf"
+                by_addr = {}
+                for kp in kpools:
+                    toks = {((kp.get("token0") or {}).get("token") or {}).get("address", "").lower(),
+                            ((kp.get("token1") or {}).get("token") or {}).get("address", "").lower()}
+                    if _net in toks:
+                        km = pool_metrics(kp)
+                        by_addr[km["pool_address"]] = km
+                # est_active dari Krystal bila pool aktif ter-cover (fee real, sumber sama)
+                km_act = by_addr.get(cfg.pool_address.lower())
+                if km_act and km_act["tvl_usd"] > 0 and km_act["fee24h"] > 0:
+                    est_active = km_act["fee24h"] * (cfg.capital_usd / km_act["tvl_usd"])
+                    for c in out:
+                        c["active_share_usd_day"] = round(est_active, 2)
+                # enrich kandidat dexscreener yang match
+                for c in out:
+                    km = by_addr.get(c.get("pool_address", ""))
+                    if km and km["tvl_usd"] > 0 and km["fee24h"] > 0:
+                        c["fee24h_real"] = km["fee24h"]
+                        c["apr24h"] = km["apr24h"]
+                        c["liq_usd"] = km["tvl_usd"]
+                        c["fee_tier"] = km["fee_tier"]
+                        c["est_share_usd_day"] = round(
+                            km["fee24h"] * (cfg.capital_usd / km["tvl_usd"]), 2)
+                # kandidat Krystal-only (tidak ada di dexscreener)
+                seen = {c.get("pool_address") for c in out}
+                for addr, km in by_addr.items():
+                    if addr == cfg.pool_address.lower() or addr in seen:
+                        continue
+                    if km["tvl_usd"] <= 50_000 or km["fee24h"] <= 0:
+                        continue
+                    est = km["fee24h"] * (cfg.capital_usd / km["tvl_usd"])
+                    if est > est_active * 1.25:
+                        out.append({"pair": f"{km['pair']} {km['fee_tier']:.2%}",
+                                    "liq_usd": km["tvl_usd"], "vol24_usd": km["vol24h"],
+                                    "est_share_usd_day": round(est, 2),
+                                    "active_share_usd_day": round(est_active, 2),
+                                    "pool_address": addr, "fee_tier": km["fee_tier"],
+                                    "fee24h_real": km["fee24h"], "apr24h": km["apr24h"],
+                                    "src": "krystal"})
+        except Exception:
+            pass  # fail-open: hasil dexscreener tetap dipakai
+        # K48b: re-filter pasca-enrichment — kandidat yang fee REAL-nya
+        # ternyata TIDAK unggul (est krystal < threshold) dibuang supaya
+        # tidak menyesatkan K35 (dexscreener vol×tier bisa overestimate).
+        out = [c for c in out if c["est_share_usd_day"] > est_active * 1.25]
         out.sort(key=lambda x: -x["est_share_usd_day"])
         return out[:3]
     except Exception:
         return None
+
+
+def _resolve_migrate_target(best: dict) -> tuple[str, float] | None:
+    """K48b: (pool_address, fee_tier) pool pemenang.
+
+    Kandidat K48b punya pool_address+fee_tier langsung (0 network call).
+    Kandidat legacy (tanpa pool_address) → resolve via dexscreener ulang
+    (match by liq — perilaku lama, dipertahankan).
+    """
+    if best.get("pool_address") and best.get("fee_tier"):
+        return (best["pool_address"], float(best["fee_tier"]))
+    import urllib.request, json as _json
+    try:
+        _j = _json.loads(urllib.request.urlopen(urllib.request.Request(
+            "https://api.dexscreener.com/latest/dex/tokens/"
+            "0xca9c78dd337a67f6e0077f65f5e9218719d30edf",
+            headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0"}),
+            timeout=15).read())
+        for _p in (_j.get("pairs") or []):
+            _liq = float((_p.get("liquidity") or {}).get("usd") or 0)
+            if _liq == best["liq_usd"] and _p.get("chainId") == "robinhood":
+                _ft = float(_p.get("feeTier") or 0) / 10000.0 if _p.get("feeTier") else 0.009
+                return (_p["pairAddress"], _ft)
+    except Exception:
+        return None
+    return None
 
 
 def _repo_root():
@@ -275,20 +360,11 @@ def run_forever(cfg: LPConfig | None = None) -> int:
                     state.migrate_streak += 1
                     state.migrate_candidate = best["pair"]
                     if state.migrate_streak >= cfg.migrate_confirm_scans:
-                        # cari pool address pair pemenang via dexscreener ulang
-                        import urllib.request as _u
+                        # K48b: resolusi target via _resolve_migrate_target
+                        # (kandidat K48b: pool_address langsung, 0 network call;
+                        #  legacy: dexscreener ulang match-by-liq)
                         try:
-                            _j = _json.loads(_u.urlopen(_u.Request(
-                                "https://api.dexscreener.com/latest/dex/tokens/"
-                                "0xca9c78dd337a67f6e0077f65f5e9218719d30edf",
-                                headers={"Accept": "application/json"}), timeout=15).read())
-                            _win = None
-                            for _p in (_j.get("pairs") or []):
-                                _liq = float((_p.get("liquidity") or {}).get("usd") or 0)
-                                _ft = float(_p.get("feeTier") or 0) / 10000.0 if _p.get("feeTier") else 0.009
-                                if _liq == best["liq_usd"] and _p.get("chainId") == cfg.network:
-                                    _win = (_p["pairAddress"], _ft)
-                                    break
+                            _win = _resolve_migrate_target(best)
                             if _win:
                                 cost = abs(m.position_value(
                                     state.position.usdc_in,
