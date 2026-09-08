@@ -694,6 +694,7 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
     st.now_ts = time.time()
     st._live_px = (None if _ghost else px)  # K24: ghost → tanpa live px (K13 off)
     st.pool_created_ts = pool_created_ts or st.pool_created_ts
+    st.pool_address = pool  # K48a: sinkron state dgn pool meta (migrasi pool RKST USDG)
     st.mcap_usd = mcap
     st.liquidity_usd = liq
     st.bars_4h = trim_bars(bars)
