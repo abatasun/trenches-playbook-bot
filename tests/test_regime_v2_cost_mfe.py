@@ -124,6 +124,6 @@ def test_journal_write_new_columns(tmp_path, monkeypatch):
     engine._journal_write("0xabc123", "TOK", "C_POSTPUMP", ev_buy, ctx={})
     engine._journal_write("0xabc123", "TOK", "C_POSTPUMP", ev, ctx=ev.ctx)
     rows = list(csv.reader(open(j, encoding="utf-8")))
-    assert rows[0][-5:] == ["entry_cost_pct", "exit_cost_pct", "bars_to_mfe", "mfe_pct",
-                            "executor_regime"]
-    assert rows[2][-4:] == ["1.2", "2", "15.0", "C_POSTPUMP"]
+    assert rows[0][-5:] == ["mfe_pct", "executor_regime",
+                            "holders_at_exit", "liq_ratio_exit", "vol_ratio_exit"]
+    assert rows[2][-7:] == ["1.2", "2", "15.0", "C_POSTPUMP", "", "", ""]

@@ -54,6 +54,18 @@ def _journal_init():
                 w.writerow(hdr)
                 for r in rows[1:]:
                     w.writerow(r + [""])
+        elif "holders_at_exit" not in first:
+            # K51 migrasi header: kolom perilaku on-chain saat exit utk kajian TP
+            # (holders_at_exit, liq_ratio_exit, vol_ratio_exit) — baris lama tetap
+            # valid dgn kolom kosong (pola migrasi sebelumnya).
+            import csv as _csv
+            rows = list(_csv.reader(open(JOURNAL, encoding="utf-8", errors="ignore")))
+            hdr = rows[0] + ["holders_at_exit", "liq_ratio_exit", "vol_ratio_exit"]
+            with open(JOURNAL, "w", newline="", encoding="utf-8") as f:
+                w = _csv.writer(f)
+                w.writerow(hdr)
+                for r in rows[1:]:
+                    w.writerow(r + ["", "", ""])
         # bangun counter open posisi dari journal yg ada (guard K6)
         _OPEN_BY_TOKEN = {}
         import csv as _csv2
@@ -72,7 +84,8 @@ def _journal_init():
                                     "holders_delta", "lower_high_count", "absorb_bars",
                                     "retrace_pct", "vol_ratio", "mcap_usd",
                                     "entry_cost_pct", "exit_cost_pct", "bars_to_mfe", "mfe_pct",
-                                    "executor_regime"])
+                                    "executor_regime",
+                                    "holders_at_exit", "liq_ratio_exit", "vol_ratio_exit"])
 
 
 def estimate_cost_pct(usd: float, liquidity_usd: float | None) -> float:
@@ -437,7 +450,9 @@ def _journal_write(token: str, symbol: str, regime: str, ev: Event,
                 ctx.get("vol_ratio", ""), ctx.get("mcap_usd", ""),
                 ctx.get("entry_cost_pct", ""), ctx.get("exit_cost_pct", ""),
                 ctx.get("bars_to_mfe", ""), ctx.get("mfe_pct", ""),
-                ev.regime])
+                ev.regime,
+                ctx.get("holders_at_exit", ""), ctx.get("liq_ratio_exit", ""),
+                ctx.get("vol_ratio_exit", "")])
 
 
 # ---------- telegram ----------
@@ -1386,6 +1401,19 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         xc = estimate_cost_pct(
                             cfg.capital_usd * (1 + ev.outcome_pct / 100), st.liquidity_usd)
                         ctx["exit_cost_pct"] = round(xc, 2)
+                    # K51: perilaku on-chain SELAMA posisi (utk kajian TP exit):
+                    # holders & liq & vol snapshot saat SELL + delta vs entry.
+                    # Sumber: holders_history/liq_history (11 titik/cycle di state)
+                    # + vol_ratio dari bar window (dihitung di atas utk semua event).
+                    if ev.kind == "SELL":
+                        hh51 = st.holders_history or []
+                        if hh51:
+                            ctx["holders_at_exit"] = hh51[-1]
+                        lh51 = st.liq_history or []
+                        if lh51 and len(lh51) >= 2 and lh51[0]:
+                            ctx["liq_ratio_exit"] = round(lh51[-1] / lh51[0], 2)
+                        if ev.ctx.get("bars_to_mfe") is not None:
+                            ctx.setdefault("bars_to_mfe", ev.ctx["bars_to_mfe"])
                     # K9 fix: bar 4h stale → tolak entry baru (data tidak sehat)
                     if ev.kind == "BUY":
                         # K33: dev-stats (creator rug-history) + estimasi price impact
