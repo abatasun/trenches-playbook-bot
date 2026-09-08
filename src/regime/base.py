@@ -87,8 +87,17 @@ class ExitOnlyStrategy(RegimeStrategy):
     di-re-interpretasi oleh strategi regime baru, tapi dikelola sampai exit
     pakai sl_px/tp_px/trail_pct/max_bars yang di-set saat entry. TIDAK pernah
     entry baru (regime sekarang sudah bukan regime entry tsb).
+
+    K50: cut-loss dini K45 diperluas ke jalur exit-only — A/B counterfactual
+    journal 01-09 Sep: 20/101 exit-only (20%) = "never-woke-up" (MFE<10%,
+    outcome <-12%), total saving $3.434 (~$429/hari, diskon 30% masih ~$301/hari),
+    NOL korban by design (MFE>=10 tidak tersentuh). Parameter sama dgn K45 C.
     """
     regime = "EXIT_ONLY"
+
+    def __init__(self, cfg, token: str, symbol: str, capital: float):
+        super().__init__(cfg, token, symbol, capital)
+        self._cut_early_done = False  # K50: sekali saja seumur strategi
 
     def on_bar(self, bar) -> Event | None:
         e = self.pos
@@ -96,6 +105,20 @@ class ExitOnlyStrategy(RegimeStrategy):
             return None
         e.bars += 1
         self._update_mfe(bar)
+        # K50: cut-loss dini (param K45, sama dgn PostPumpStrategy) — cek
+        # SEBELUM trailing/SL. Hanya sekali (flag) agar tidak re-cut di bar
+        # berikutnya jika bar.low menyentuh -12% tapi close recover.
+        cfg = self.cfg
+        if (not self._cut_early_done
+                and e.bars >= getattr(cfg, "c_cutloss_bars", 2)
+                and e.mfe_pct < getattr(cfg, "c_cutloss_mfe_pct", 10.0)):
+            cl_px = e.price * (1 - getattr(cfg, "c_cutloss_exit_pct", 12.0) / 100)
+            if bar.low <= cl_px:
+                self._cut_early_done = True
+                return self._exit(bar, cl_px,
+                                  f"cut-loss dini {getattr(cfg, 'c_cutloss_exit_pct', 12.0):.0f}% "
+                                  f"(MFE {e.mfe_pct:.0f}%<{getattr(cfg, 'c_cutloss_mfe_pct', 10.0):.0f}% "
+                                  f"setelah {e.bars} bar) — K50 exit-only")
         if e.trail_pct is not None:
             e.trail_peak = max(e.trail_peak, bar.high)
             trail_px = e.trail_peak * (1 - e.trail_pct)
