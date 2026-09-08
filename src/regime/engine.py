@@ -1102,6 +1102,8 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
     # K46-speed: tiered scan state
     _cycle_no = 0
     _rot_idx = 0
+    # K46c: fail counter per token (discovery mati → prune setelah 3 cycle gagal)
+    _fail_count: dict = {}
     try:
         _disc_data = json.loads(_disc_file.read_text(encoding="utf-8")) if _disc_file.exists() else {}
     except Exception:
@@ -1189,9 +1191,27 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         print(f"[{time.strftime('%H:%M')}] {meta['symbol']}: fetch gagal "
                               f"— fallback prev state (posisi terbuka, exit-only)")
                     else:
-                        print(f"[{time.strftime('%H:%M')}] {meta['symbol']}: fetch gagal — skip")
+                        # K46c: hitung kegagalan beruntun; >=3 → prune dari universe
+                        # (discovery mati tak berpasangan menumpuk: 30/98 [SM] dead — buang
+                        #  pacing 12s + log spam tiap cycle untuk token yang tak akan hidup)
+                        _fail_count[token] = _fail_count.get(token, 0) + 1
+                        if _fail_count[token] >= 3:
+                            universe.pop(token, None)
+                            _fail_count.pop(token, None)
+                            try:
+                                _pd = json.loads(_disc_file.read_text(encoding="utf-8")) if _disc_file.exists() else {}
+                                _pd.pop(token, None)
+                                _disc_file.write_text(json.dumps(_pd, indent=0), encoding="utf-8")
+                            except Exception:
+                                pass
+                            print(f"[{time.strftime('%H:%M')}] 🧹 [K46c] {meta['symbol']}: "
+                                  f"pruned dari universe (3x fetch gagal, tanpa posisi)")
+                        else:
+                            print(f"[{time.strftime('%H:%M')}] {meta['symbol']}: fetch gagal — skip "
+                                  f"({_fail_count[token]}/3)")
                         time.sleep(_fetch_gap_s)
                         continue
+                _fail_count.pop(token, None)  # K46c: sukses → reset
                 time.sleep(_fetch_gap_s)
 
                 new_regime = classify(st, cfg)
