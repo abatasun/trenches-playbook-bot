@@ -1109,6 +1109,9 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
     _rot_idx = 0
     # K46c: fail counter per token (discovery mati → prune setelah 3 cycle gagal)
     _fail_count: dict = {}
+    _disc_file = ROOT / "logs" / "regime_discovery.json"  # K48: hoist — line 1113
+    # memakai _disc_file sebelum didefinisikan di 1119 → UnboundLocalError jika
+    # file regen dulu (bar 1113-1115 nyelap via except, tapi garis 1119 tak jalan)
     try:
         _disc_data = json.loads(_disc_file.read_text(encoding="utf-8")) if _disc_file.exists() else {}
     except Exception:
@@ -1116,7 +1119,6 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
     # K14 fix: persistenkan discovery antar-restart — tanpa ini 13 token
     # discovery (termasuk VLR dgn posisi terbuka) hilang dari universe saat
     # engine restart → SL/exit tidak pernah diproses (bug 02/09).
-    _disc_file = ROOT / "logs" / "regime_discovery.json"
     if _disc_file.exists():
         try:
             for _tok, _meta in json.loads(_disc_file.read_text(encoding="utf-8")).items():
@@ -1359,7 +1361,8 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             time.sleep(_fetch_gap_s)
                             continue  # duplikat persis → abaikan total
                         _last_note[token] = ev.msg
-                    usd = ev.usd if ev.kind == "SELL" else (cfg.capital_usd if ev.kind == "BUY" else 0)
+                    # (usd dihitung di _journal_write dari ev.usd — var lokal di sini
+                    #  unused, dihapus pasca-audit K48; tidak ada perubahan perilaku)
                     # konteks evaluasi parameter (holders delta + vol ratio dari TokenState)
                     hh = st.holders_history or []
                     h_delta = (hh[-1] - hh[-3]) if len(hh) >= 3 else None
