@@ -144,6 +144,7 @@ def scan_tick(wallets: dict[str, str], st: dict,
         if match is None:
             continue
         wallet = match
+        tag = wallets[wallet]
         blk = int(lg["blockNumber"], 16)
         try:
             blk_data = _rpc("eth_getBlockByNumber", [hex(blk), False])
@@ -159,7 +160,7 @@ def scan_tick(wallets: dict[str, str], st: dict,
         except Exception:
             pass
         row = {"ts_detected": now, "wallet": wallet, "wallet_tag": tag,
-               "event": "TRANSFER_IN", "curve": lg["address"], "tx": tx, "block": blk,
+               "event": "SWAP", "curve": lg["address"], "tx": tx, "block": blk,
                "block_time": blk_time, "detect_delay_s": detect_delay,
                "wallet_px": None, "market_px_at_detect": None,
                "px_drift_pct": None, "quote_eth": qty}

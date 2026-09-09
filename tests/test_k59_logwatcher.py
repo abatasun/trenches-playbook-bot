@@ -20,7 +20,6 @@ from follower import logwatcher as lw
 W1 = "0xaaaa000000000000000000000000000000000001"
 W2 = "0xbbbb000000000000000000000000000000000002"
 TOK = "0xcccc000000000000000000000000000000000003"
-TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
 
 
 @pytest.fixture()
@@ -37,12 +36,13 @@ def env(tmp_path, monkeypatch):
 
 
 def _log(tx_suffix, to_wallet, blk=100, qty_eth=1.5):
-    """Simulasi Transfer log ERC20 dengan topics[2] = to_wallet."""
+    """Simulasi SWAP log router pons — wallet ada di DATA (K59c)."""
     return {
-        "address": TOK, "topics": [TRANSFER,
-                                   "0x" + "0" * 24 + "abcd" + "0" * 36,
-                                   "0x" + "0" * 24 + to_wallet[2:]],
-        "data": "0x" + "0" * 64 + hex(int(qty_eth * 1e18))[2:].rjust(64, "0"),
+        "address": "0x65050a9b7e507500000000000000000000000000",
+        "topics": [lw.TOPIC_SWAP_ROUTER,
+                   "0x" + "0" * 64,
+                   "0x" + "0" * 64],
+        "data": "0x" + to_wallet[2:] + "0" * 40 + hex(int(qty_eth * 1e18))[2:].rjust(64, "0"),
         "blockNumber": hex(blk), "transactionHash": f"0x{tx_suffix}" + "0" * 60,
     }
 
@@ -57,7 +57,7 @@ def test_scan_detects_shortlist_transfer(env, monkeypatch):
     rows = lw.scan_tick(lw.load_wallets(), st, journal_path=env, now=1_000_001_000)
     assert len(rows) == 1
     assert rows[0]["wallet"].lower() == W1.lower()
-    assert rows[0]["event"] == "TRANSFER_IN"
+    assert rows[0]["event"] == "SWAP"
     assert rows[0]["detect_delay_s"] == 1000.0
     assert rows[0]["wallet_tag"] == "w1"
     # journal written
