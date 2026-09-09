@@ -105,6 +105,18 @@ def _fnum(v):
 
 
 def _journal_init(path: str = JOURNAL) -> None:
+    if os.path.exists(path):
+        import csv as _csv
+        with open(path, encoding="utf-8-sig", errors="ignore") as f:
+            first = f.readline()
+        if first and "source" not in first:
+            # K59b migration: header lama (13 kolom) → tambah kolom "source"
+            rows = list(_csv.reader(open(path, encoding="utf-8-sig", errors="ignore")))
+            with open(path, "w", newline="", encoding="utf-8") as f:
+                w = _csv.writer(f)
+                w.writerow(rows[0] + ["source"])
+                for r in rows[1:]:
+                    w.writerow(r + ["poll30m"])
     if not os.path.exists(path):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", newline="", encoding="utf-8") as f:
