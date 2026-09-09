@@ -422,7 +422,7 @@ def _live_sl_exit(st, strat, live_px: float) -> Event | None:
 
 
 def _journal_write(token: str, symbol: str, regime: str, ev: Event,
-                   ctx: dict | None = None):
+                   ctx: dict | None = None, cfg=None):
     """ctx = snapshot kondisi keputusan (utk evaluasi parameter):
     holders_delta, lower_high_count, absorb_bars, retrace_pct, vol_ratio, mcap.
     K6 guard: SELL tanpa BUY terbuka utk token yg sama = DITOLAK (phantom).
@@ -435,6 +435,12 @@ def _journal_write(token: str, symbol: str, regime: str, ev: Event,
         print(f"[JOURNAL-GUARD] ⛔ TOLAK SELL tanpa BUY: {symbol} ({t}) — "
               f"phantom/replay, tidak dijurnal. msg={ev.msg[:60]}")
         return
+    # K54c: jaminan usd konsisten — SELL dgn outcome tapi usd==0 / tidak cocok
+    # capital×outcome (live-SL exit memberi usd=0.0) → hitung ulang dari outcome.
+    if ev.kind == "SELL" and ev.outcome_pct is not None and cfg is not None:
+        expected = cfg.capital_usd * ev.outcome_pct / 100
+        if abs(ev.usd - expected) > 0.5:
+            ev.usd = expected
     if ev.kind == "SELL":
         _OPEN_BY_TOKEN[t] = _OPEN_BY_TOKEN.get(t, 0) - 1
     elif ev.kind == "BUY":
@@ -1366,6 +1372,11 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         if _entry_px and st._live_px:
                             ev.price = st._live_px
                             ev.outcome_pct = (st._live_px / _entry_px - 1) * 100
+                            # K54c: usd harus ikut outcome final — sebelumnya usd
+                            # tetap dihitung dari harga BAR (usd = capital × bar-outcome),
+                            # sementara outcome_pct di-overwrite dgn live → kolom usd
+                            # jurnal tidak konsisten dgn outcome (66/219 SELL mismatch).
+                            ev.usd = cfg.capital_usd * ev.outcome_pct / 100
                     except Exception:
                         pass
 
@@ -1508,7 +1519,7 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                     _merged.update(ctx)
                     ctx = _merged
                     ev.ctx = ctx
-                    _journal_write(token, meta["symbol"], new_regime, ev, ctx=ctx)
+                    _journal_write(token, meta["symbol"], new_regime, ev, ctx=ctx, cfg=cfg)
                     # K11(i): catat exit utk cooldown re-entry D
                     if ev.kind == "SELL" and ev.outcome_pct is not None:
                         _record_exit_for_cooldown(token[:16], ev.outcome_pct)
