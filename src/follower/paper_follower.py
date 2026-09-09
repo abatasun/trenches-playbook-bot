@@ -28,7 +28,8 @@ CAPITAL_USD = 1_000.0
 
 
 # ---------- wallet ----------
-def load_wallets(path: str = WALLETS_FILE) -> list[dict]:
+def load_wallets(path: str | None = None) -> list[dict]:
+    path = path or WALLETS_FILE
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
