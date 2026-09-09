@@ -92,7 +92,8 @@ def collect():
                     closed.append({
                         "token": tok_full, "symbol": s["symbol"], "regime": s["regime"],
                         "entry": float(b["price"]), "exit": float(s["price"]),
-                        "outcome_pct": float(s["outcome_pct"]), "pnl_usd": float(s["usd"]),
+                        # K54c: usd konsisten = capital($1000)×outcome% — kolom usd legacy tak konsisten
+                        "outcome_pct": float(s["outcome_pct"]), "pnl_usd": round(10.0 * float(s["outcome_pct"]), 2),
                         "exit_msg": s["msg"], "ts_exit": int(s["ts"]),
                     })
     return open_pos, closed
