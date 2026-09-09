@@ -58,5 +58,23 @@
   "twitter": "HunterOnlyETH",
   "rp7d": 111932.73186455738,
   "roi7d": 26.460787162069177
+ },
+ {
+  "addr": "0xeeefff8ce2710fa490e0fcb794235e873c252d2e",
+  "twitter": "new-scan-0910",
+  "added": "2026-09-10",
+  "note": "K60b: fresh scan candidate (verifikasi WR 50-57% last sells)"
+ },
+ {
+  "addr": "0x371903abb32f5f69b536b77495e92adedfea25da",
+  "twitter": "new-scan-0910",
+  "added": "2026-09-10",
+  "note": "K60b: fresh scan candidate (verifikasi WR 50-57% last sells)"
+ },
+ {
+  "addr": "0x267b1b36fbd07c0689803d1797075de8dffbb969",
+  "twitter": "new-scan-0910",
+  "added": "2026-09-10",
+  "note": "K60b: fresh scan candidate (verifikasi WR 50-57% last sells)"
  }
 ]
