@@ -76,5 +76,29 @@
   "twitter": "scan2-steady",
   "added": "2026-09-10",
   "note": "K60d: WR 70% PF 1.38 n=10 \u2014 profil steady, dipantau apakah PF tembus 2.0"
+ },
+ {
+  "addr": "0x573f037c582caf357795fcb75c8db3cf276fc9b2",
+  "twitter": "scan4-fido",
+  "added": "2026-09-10",
+  "note": "K60g: WR 56% PF 5.45 spread=5 top=63% bal=1.7 vol=$240K \u2014 menyebar sehat"
+ },
+ {
+  "addr": "0x66eb8af30805718fef8190bac5c5c66b6505c69a",
+  "twitter": "scan4-if",
+  "added": "2026-09-10",
+  "note": "K60g: WR 64% PF 5.09 spread=4 top=53% bal=1.7 vol=$198K \u2014 terbaik scan4"
+ },
+ {
+  "addr": "0xf1d97e5774699c7de315e1b55b06251d9cf0847f",
+  "twitter": "scan4-asi",
+  "added": "2026-09-10",
+  "note": "K60g: WR 82% PF 22.75 spread=5 top=64% bal=1.2 vol=$152K \u2014 WR di atas range tapi kualitas luar biasa (net +$2.2K)"
+ },
+ {
+  "addr": "0x61fd0d043d519f5a2bd05785000f30db96809429",
+  "twitter": "scan4-asteroid",
+  "added": "2026-09-10",
+  "note": "K60g: WR 73% PF 7.16 spread=4 top=54% bal=10.8 vol=$91K \u2014 mirror ND4 +$994 (bukti real)"
  }
 ]
