@@ -29,13 +29,15 @@ WALLETS_FILE = os.path.join(ROOT, "data", "follow_wallets.json")
 JOURNAL = os.path.join(ROOT, "logs", "logwatcher_journal.csv")
 STATE_FILE = os.path.join(ROOT, "data", "logwatcher_state.json")
 
-# K59 REVISI: gunakan TRANSFER log dgn topics[2] = wallet shortlist — universal
-# (mencakup curve pons v2, pool v4 post-graduation, dan router aggregator).
-# CurveBuy/CurveSell topics (Loxley chain.js) TIDAK memuat trade via pool:
-# verifikasi live: aa_AFeng 9 jam CurveBuy=0 padahal activity feed ada 20 tx.
-TOPIC_TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
-TOPIC_BUY = TOPIC_TRANSFER    # kompat: TOPIC_BUY/SELL deprecated (lihat scan_tick)
-TOPIC_SELL = TOPIC_TRANSFER
+# K59c REVISI FINAL: RPC RH getLogs + topics[2]-wallet filter TIDAK RELIABLE
+# (verifikasi 09/09: tx nyata aa_AFeng ada di log, tapi getLogs topics[2]=wallet
+# return 0; OR-10 kadang 3 kadang 0). SOLUSI: ambil SWAP event router pons
+# (0x205442d6, tanpa filter wallet) → filter wallet dari DATA log di Python.
+# Referensi topic: Loxley cli/chain.js + receipt tx nyata.
+TOPIC_SWAP_ROUTER = "0x205442d60b70af1203d43cab62352c3b69b94f091be32fe683198057282b5c92"
+TOPIC_TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"  # legacy ref
+TOPIC_BUY = TOPIC_SWAP_ROUTER
+TOPIC_SELL = TOPIC_SWAP_ROUTER
 
 POLL_S = 8          # detik antar polling (aman RPC publik; ~10.8K req/hari)
 BLOCK_RANGE = 400   # block per query (RH block ~2s → ~13 menit window, overlap aman)
@@ -119,13 +121,11 @@ def scan_tick(wallets: dict[str, str], st: dict,
 
     rows = []
     seen = set(st.get("seen_tx", []))
-    # K59 REVISI: satu query Transfer dgn OR-filter topics[2] = semua shortlist wallet
-    # (topics array posisi 2 bisa di-OR via list) — 1 call untuk semua wallet!
-    wallet_filter = ["0x" + "0" * 24 + w[2:] for w in wallets]
+    # K59c: SWAP log router pons TANPA filter wallet → wallet di-DATA, difilter python
     try:
         logs = _rpc("eth_getLogs", [{"fromBlock": hex(from_blk),
                                       "toBlock": hex(to_blk),
-                                      "topics": [TOPIC_TRANSFER, None, wallet_filter]}])
+                                      "topics": [TOPIC_SWAP_ROUTER]}])
     except Exception:
         return rows
     for lg in logs:
@@ -133,11 +133,17 @@ def scan_tick(wallets: dict[str, str], st: dict,
         if tx in seen:
             continue
         seen.add(tx)
-        # wallet = topics[2] (to address) — yang menerima token
-        wallet = "0x" + (lg["topics"][2][-40:] if len(lg.get("topics", [])) > 2 else "0" * 40)
-        tag = wallets.get(wallet.lower())
-        if tag is None:
+        # wallet di-DATA: Swap(...) data = [wallet, tokenIn, tokenOut, ...] — cari
+        # address shortlist di seluruh DATA+topics (robust utk variasi ABI)
+        blob = (lg.get("data", "") + "".join(lg.get("topics", []))).lower()
+        match = None
+        for w in wallets:
+            if w[2:] in blob:
+                match = w
+                break
+        if match is None:
             continue
+        wallet = match
         blk = int(lg["blockNumber"], 16)
         try:
             blk_data = _rpc("eth_getBlockByNumber", [hex(blk), False])
