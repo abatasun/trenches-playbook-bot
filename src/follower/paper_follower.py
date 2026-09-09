@@ -112,7 +112,7 @@ def _journal_init(path: str = JOURNAL) -> None:
             csv.writer(f).writerow(
                 ["ts", "wallet", "wallet_tag", "token", "symbol", "event_kind",
                  "price", "outcome_pct", "pnl_usd", "wallet_buy_cost_usd",
-                 "wallet_sell_usd", "delay_s", "msg"])
+                 "wallet_sell_usd", "delay_s", "source", "msg"])
 
 
 def journal_write(row: dict, path: str = JOURNAL) -> None:
@@ -128,12 +128,15 @@ def journal_write(row: dict, path: str = JOURNAL) -> None:
             (f"{_fnum(row.get('wallet_buy_cost_usd')):.2f}" if _fnum(row.get("wallet_buy_cost_usd")) is not None else ""),
             (f"{_fnum(row.get('wallet_sell_usd')):.2f}" if _fnum(row.get("wallet_sell_usd")) is not None else ""),
             f"{row.get('delay_s', ''):.0f}" if row.get("delay_s") is not None else "",
+            row.get("source", "poll30m"),
             row.get("msg", "")[:100]])
 
 
 # ---------- core tick ----------
-def process_wallet_tick(wallet: str, tag: str, st: dict, now: float | None = None) -> list[dict]:
+def process_wallet_tick(wallet: str, tag: str, st: dict, now: float | None = None,
+                        source: str = "poll30m") -> list[dict]:
     """Satu tick utk satu wallet: baca activity → mirror-paper BUY/SELL baru.
+    source: 'poll30m' (jalur A, default) atau 'fastL1' (jalur B, sinyal L1).
     Return list journal-row (BUY & SELL) yang ditulis tick ini."""
     now = now or time.time()
     rows = []
@@ -153,7 +156,7 @@ def process_wallet_tick(wallet: str, tag: str, st: dict, now: float | None = Non
         symbol = tok.get("symbol") or token[:10]
         if not token or kind not in ("buy", "sell"):
             continue
-        key = f"{wallet[:10]}:{token[:12]}"
+        key = f"{source[:6]}:{wallet[:10]}:{token[:12]}"
         px_wallet = float(a.get("price_usd") or 0)
         ts_tx = float(a.get("timestamp") or 0)
         delay_s = max(0.0, now - ts_tx)
@@ -175,8 +178,8 @@ def process_wallet_tick(wallet: str, tag: str, st: dict, now: float | None = Non
                          "symbol": symbol, "event_kind": "BUY", "price": px_market,
                          "outcome_pct": None, "pnl_usd": None,
                          "wallet_buy_cost_usd": a.get("cost_usd"),
-                         "delay_s": delay_s,
-                         "msg": f"mirror BUY (wallet px ${px_wallet:.8g}, delay {delay_s/60:.0f}m)"})
+                         "delay_s": delay_s, "source": source,
+                         "msg": f"mirror BUY [{source}] (wallet px ${px_wallet:.8g}, delay {delay_s/60:.0f}m)"})
 
         elif kind == "sell" and key in positions:
             # wallet menutup → kita tutup paper dgn harga market SEKARANG
@@ -194,8 +197,8 @@ def process_wallet_tick(wallet: str, tag: str, st: dict, now: float | None = Non
                          "outcome_pct": outcome, "pnl_usd": pnl,
                          "wallet_buy_cost_usd": a.get("buy_cost_usd"),
                          "wallet_sell_usd": a.get("cost_usd"),
-                         "delay_s": delay_s,
-                         "msg": f"mirror SELL (wallet px ${px_wallet:.8g}, delay {delay_s/60:.0f}m)"})
+                         "delay_s": delay_s, "source": source,
+                         "msg": f"mirror SELL [{source}] (wallet px ${px_wallet:.8g}, delay {delay_s/60:.0f}m)"})
         # sell tanpa posisi terbuka (BUY-nya sebelum bot mulai) → abaikan (anti-phantom)
 
     st["seen_tx"] = list(seen)
@@ -245,3 +248,28 @@ def stats_by_wallet(path: str = JOURNAL) -> list[dict]:
 
 
 from collections import defaultdict  # noqa: E402  (dipakai stats_by_wallet)
+
+
+def open_fast_position(wallet: str, tag: str, token: str, symbol: str,
+                       st: dict, now: float | None = None) -> dict | None:
+    """Fast-path (sinyal L1): buka posisi paper 'fastL1' saat watcher mendeteksi
+    CurveBuy/Transfer wallet shortlist — harga market saat deteksi (detik).
+    Tidak menimpa jalur A (poll30m). Return row BUY bila dibuka."""
+    now = now or time.time()
+    key = f"fastL1:{wallet[:10]}:{token[:12]}"
+    positions = st.setdefault("positions", {})
+    if key in positions:
+        return None
+    px_market = live_price(token)
+    if px_market is None:
+        return None
+    qty = CAPITAL_USD / px_market
+    positions[key] = asdict(FollowPosition(
+        wallet=wallet, token=token, symbol=symbol,
+        entry_price=px_market, ts=now, qty=qty))
+    positions[key]["backlog"] = False
+    return {"ts": now, "wallet": wallet, "wallet_tag": tag, "token": token,
+            "symbol": symbol, "event_kind": "BUY", "price": px_market,
+            "outcome_pct": None, "pnl_usd": None,
+            "delay_s": 0.0, "source": "fastL1",
+            "msg": f"fast-path BUY via L1 (deteksi detik, harga market saat deteksi)"}
