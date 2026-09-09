@@ -112,22 +112,6 @@
    "ts": 1788964092.234044,
    "qty": 126598303.58273199
   },
-  "0x98469ccf:0x31a068ea56": {
-   "wallet": "0x98469ccf8b1807870f61557aea293adf959bc212",
-   "token": "0x31a068ea5668027afc7ed6c22422681458bbd7d5",
-   "symbol": "HODLster",
-   "entry_price": 4.013e-05,
-   "ts": 1788964094.3122125,
-   "qty": 24919013.207077
-  },
-  "0x98469ccf:0xd880f43967": {
-   "wallet": "0x98469ccf8b1807870f61557aea293adf959bc212",
-   "token": "0xd880f439677c4db24fdf6f2d50281594fe8e8c3e",
-   "symbol": "\ud83d\udd96",
-   "entry_price": 5.96e-06,
-   "ts": 1788964094.3122125,
-   "qty": 167785234.89932886
-  },
   "0x247ccc88:0x8a612658c1": {
    "wallet": "0x247ccc8808e832ed2d559ffe6685a1cc5ac08db8",
    "token": "0x8a612658c1703d08b0fd4bc413907e4a10ffce57",
