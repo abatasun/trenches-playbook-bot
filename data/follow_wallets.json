@@ -76,5 +76,17 @@
   "twitter": "new-scan-0910",
   "added": "2026-09-10",
   "note": "K60b: fresh scan candidate (verifikasi WR 50-57% last sells)"
+ },
+ {
+  "addr": "0x6f37d369d16ff7b235cfc787ae3f59ebbad0f4d3",
+  "twitter": "scan2-healthy",
+  "added": "2026-09-10",
+  "note": "K60d: PF 11.6 WR 56% n=9 \u2014 profit menyebar (EMPEROR/FLAT/BUTTHURT), bukan jackpot-dependent. Profil sehat terbaik dari 136 wallet scan"
+ },
+ {
+  "addr": "0xd8512f0b204399e41fcec48971d8cdfa319371a8",
+  "twitter": "scan2-steady",
+  "added": "2026-09-10",
+  "note": "K60d: WR 70% PF 1.38 n=10 \u2014 profil steady, dipantau apakah PF tembus 2.0"
  }
 ]
