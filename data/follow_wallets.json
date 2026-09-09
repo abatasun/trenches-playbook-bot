@@ -88,5 +88,17 @@
   "twitter": "scan2-steady",
   "added": "2026-09-10",
   "note": "K60d: WR 70% PF 1.38 n=10 \u2014 profil steady, dipantau apakah PF tembus 2.0"
+ },
+ {
+  "addr": "0x41ccc209d3ba4e81ef0c1fcb6d191127fb5b42f5",
+  "twitter": "scan3-rec",
+  "added": "2026-09-10",
+  "note": "K60e: WR 50% PF 2.06 net+$456 \u2014 jackpot-dep (REC 64%) \u2014 kandidat-kuning, pantau paper 2 minggu"
+ },
+ {
+  "addr": "0xbbe74cf389b2de806bb34655fe25a79c88232323",
+  "twitter": "scan3-air",
+  "added": "2026-09-10",
+  "note": "K60e: WR 56% PF 3.40 net+$371 \u2014 jackpot-dep (AIR 64%) \u2014 kandidat-kuning"
  }
 ]
