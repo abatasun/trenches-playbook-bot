@@ -97,10 +97,11 @@ def collect() -> dict:
                      "pf": None}
                     for w, d in per_wallet.items()]
     for w0 in wallet_stats:
-        w_full = [r for r in rows if r["wallet"] == w0["full"] and r["event_kind"] == "SELL"]
-        gw = sum(float(r["pnl_usd"]) for r in w0_rows(w_full) if (r0 := float(r["pnl_usd"])) > 0)
-        gl = sum(abs(float(r["pnl_usd"])) for r in w_full if float(r["pnl_usd"]) <= 0)
-        w0["pf"] = gw/gl if gl else None
+        w_full = [r for r in rows if r["wallet"] == w0["full"] and r["event_kind"] == "SELL"
+                  and r.get("pnl_usd")]
+        gw = sum(float(r["pnl_usd"]) for r in w_full if float(r["pnl_usd"]) > 0)
+        gl = sum(abs(float(r["pnl_usd"])) for r in w_full if float(r["pnl_usd"]) < 0)
+        w0["pf"] = (gw/gl) if gl else (99.9 if gw > 0 else None)  # K60i: tanpa loss tapi ada win = 99.9 (cap tampilan)
 
     # ---- open positions + unrealized ----
     token_addrs = list({v["token"] for v in positions.values()})
