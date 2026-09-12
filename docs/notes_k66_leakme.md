@@ -45,3 +45,18 @@ sebagai kandidat peluncur token di RH chain. Tiap akun punya:
 
 CATATAN SAJA — tidak diintegrate sekarang (disiplin pre-eval Senin).
 Kandidat integrasi: follower-spike alert (murah, 1 fetch per hari).
+
+## Channel Telegram: t.me/leakmealpha (12/09)
+
+Feed otomatis 5 tipe sinyal (format konsisten, regex-friendly):
+1. **PRE-LAUNCH** — akun belum punya kontrak tapi KOL mulai follow
+   (contoh: @tradeons1, 20 KOL/24h, no contract) = sinyal paling awal
+2. **NEW PROJECT** — deteksi follow: @pmarca → Fruit fly dev → FLYBRAIN +179%
+3. **ALPHA CALL** — KOL pilih token (spacepixel → FLYBRAIN vs early GOAT)
+4. **LIVE CAMPAIGN** — hashcats mining; xlayer $5M RWA (LP USDG split
+   100K, pair list 18 Sep) ← langsung relevan LP user
+5. **QUIET INTEREST** — institusional di-follow KOL, belum ada token
+
+Integrasi (post-eval Senin, ±1 jam): fetch t.me/s/leakmealpha per jam,
+parse 5 tipe, alert TG kalau PRE-LAUNCH/NEW PROJECT baru + KOL >=5.
+= sumber sinyal paling awal dalam pipeline (sebelum K17 whale & mirror).
