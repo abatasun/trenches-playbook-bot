@@ -199,6 +199,13 @@ def process_wallet_tick(wallet: str, tag: str, st: dict, now: float | None = Non
             px_market = live_price(token) or p["entry_price"]
             outcome = (px_market / p["entry_price"] - 1) * 100
             pnl = CAPITAL_USD * outcome / 100
+            # K71e: unit-sanity guard — |outcome| > 10.000% = px fetch
+            # salah pair (pola K43b). Tandai invalid, jangan masuk agregasi.
+            sanity_note = ""
+            if abs(outcome) > 10000:
+                sanity_note = " [UNIT-SANITY: outcome invalid, px fetch mismatch]"
+                outcome = 0.0
+                pnl = 0.0
             if p.get("backlog") and delay_s > 1800:
                 # entry & exit sama-sama backlog dalam tick sama → outcome simulasi
                 # tidak informatif; tandai (tetap dijurnal utk audit trail)
@@ -210,7 +217,7 @@ def process_wallet_tick(wallet: str, tag: str, st: dict, now: float | None = Non
                          "wallet_buy_cost_usd": a.get("buy_cost_usd"),
                          "wallet_sell_usd": a.get("cost_usd"),
                          "delay_s": delay_s, "source": source,
-                         "msg": f"mirror SELL [{source}] (wallet px ${px_wallet:.8g}, delay {delay_s/60:.0f}m)"})
+                         "msg": f"mirror SELL [{source}]{sanity_note} (wallet px ${px_wallet:.8g}, delay {delay_s/60:.0f}m)"})
         # sell tanpa posisi terbuka (BUY-nya sebelum bot mulai) → abaikan (anti-phantom)
 
     st["seen_tx"] = list(seen)
