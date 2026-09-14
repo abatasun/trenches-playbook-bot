@@ -9088,3 +9088,40 @@ PAPER ONLY. Ctrl+C untuk stop.
 [17:05] [state] posisi KEKIUS[SM] di-restore (entry $0.000022, DEAD)
 [17:05] ℹ️ [C_POSTPUMP] NOTE 中国制造[SM] @ $0.000017 | SKIP entry: distribusi terdeteksi (2 lower-highs, bab 13 Type-2)
 [17:05] ℹ️ [C_POSTPUMP] NOTE 中国制造[SM] @ $0.000017 | SKIP entry: distribusi terdeteksi (2 lower-highs, bab 13 Type-2)
+[17:08] ℹ️ [C_POSTPUMP] NOTE 0x724a16 @ $0.000912 | SKIP entry: distribusi terdeteksi (2 lower-highs, bab 13 Type-2)
+[17:08] ℹ️ [C_POSTPUMP] NOTE 0x724a16 @ $0.000892 | SKIP entry: distribusi terdeteksi (2 lower-highs, bab 13 Type-2)
+[17:09] ℹ️ [C_POSTPUMP] NOTE 永续合约[SM] @ $0.000006 | SKIP entry: price impact est 6.8% ($1,000 di pool $7,362) > cap 5% — K33
+[17:09] ... 10/339 token diproses
+[17:09] ℹ️ [C_POSTPUMP] NOTE 永续合约[SM] @ $0.000006 | SKIP entry: price impact est 6.8% ($1,000 di pool $7,362) > cap 5% — K33
+[17:09] ... 10/339 token diproses
+[17:09] ℹ️ [C_POSTPUMP] NOTE NINA[SM] @ $0.000005 | SKIP entry: price impact est 8.5% ($1,000 di pool $5,857) > cap 5% — K33
+[17:09] ℹ️ [C_POSTPUMP] NOTE NINA[SM] @ $0.000005 | SKIP entry: price impact est 8.5% ($1,000 di pool $5,857) > cap 5% — K33
+[17:11] ℹ️ [C_POSTPUMP] NOTE 0xbc18d0 @ $0.000113 | SKIP entry: distribusi terdeteksi (2 lower-highs, bab 13 Type-2)
+[17:11] ℹ️ [C_POSTPUMP] NOTE 0xbc18d0 @ $0.000115 | SKIP entry: distribusi terdeteksi (2 lower-highs, bab 13 Type-2)
+[17:11] ℹ️ [C_POSTPUMP] NOTE 0x4b455e @ $0.000143 | SKIP entry: holders tumpah Δ-199 < -100 (belum bottom) — K44
+[17:12] ℹ️ [C_POSTPUMP] NOTE 0x4b455e @ $0.000150 | SKIP entry: holders tumpah Δ-199 < -100 (belum bottom) — K44
+[17:12] [state] posisi 0x1cdb28 di-restore (entry $0.001168, C_POSTPUMP)
+[17:12] 🔴 [C_POSTPUMP] SELL 0x1cdb28 @ $0.000909 | trailing 15% dari peak (exit-only)
+[17:12] [state] posisi 0x1cdb28 di-restore (entry $0.001168, C_POSTPUMP)
+[JOURNAL-GUARD] ⛔ TOLAK SELL tanpa BUY: 0x1cdb28 (0x1cdb289befdfac) — phantom/replay, tidak dijurnal. msg=trailing 15% dari peak (exit-only)
+[17:12] 🔴 [C_POSTPUMP] SELL 0x1cdb28 @ $0.000909 | trailing 15% dari peak (exit-only)
+[17:13] ℹ️ [C_POSTPUMP] NOTE FROTH[SM] @ $0.002967 | SKIP entry: distribusi terdeteksi (1 lower-highs, bab 13 Type-2)
+[17:13] ℹ️ [C_POSTPUMP] NOTE FROTH[SM] @ $0.001805 | SKIP entry: distribusi terdeteksi (5 lower-highs, bab 13 Type-2)
+[17:16] ℹ️ [C_POSTPUMP] NOTE SGT[SM] @ $0.000010 | SKIP entry: price impact est 5.3% ($1,000 di pool $9,396) > cap 5% — K33
+[17:16] ... 20/339 token diproses
+[17:16] 🟢 [C_POSTPUMP] BUY 0xf82baa @ $0.000019 | POSTPUMP entry @ $0.000019 (MICRO: ret 30% TP 40% SL -35% trail 15%) [retrace 99.0%, absorb 3 bar]
+[17:16] ... 20/339 token diproses
+[17:17] [state] posisi 0x298bcf di-restore (entry $0.000152, C_POSTPUMP)
+[17:17] 🔴 [C_POSTPUMP] SELL 0x298bcf @ $0.000075 | cut-loss dini 12% (MFE 0%<10% setelah 2 bar) — K50 exit-only
+[17:17] [state] posisi 0x298bcf di-restore (entry $0.000152, C_POSTPUMP)
+[JOURNAL-GUARD] ⛔ TOLAK SELL tanpa BUY: 0x298bcf (0x298bcf72f7040d) — phantom/replay, tidak dijurnal. msg=cut-loss dini 12% (MFE 0%<10% setelah 2 bar) — K50 exit-only
+[17:17] 🔴 [C_POSTPUMP] SELL 0x298bcf @ $0.000075 | cut-loss dini 12% (MFE 0%<10% setelah 2 bar) — K50 exit-only
+[17:18] 🟢 [C_POSTPUMP] BUY 0xfad407 @ $0.000072 | POSTPUMP entry @ $0.000072 (MICRO: ret 30% TP 40% SL -35% trail 15%) [retrace 66.9%, absorb 3 bar]
+[17:18] [K22] 0xfad407: journal unbalanced (2 BUY vs 1 SELL) — entry fresh DITAHAN (posisi lama belum tertutup, anti double-entry)
+[17:20] [state] posisi 0x4b7d1e di-restore (entry $0.001097, C_POSTPUMP)
+[17:20] 🔴 [C_POSTPUMP] SELL 0x4b7d1e @ $0.000902 | trailing 15% dari peak (exit-only)
+[17:20] [state] posisi 0x4b7d1e di-restore (entry $0.001097, C_POSTPUMP)
+[JOURNAL-GUARD] ⛔ TOLAK SELL tanpa BUY: 0x4b7d1e (0x4b7d1e5ec6889e) — phantom/replay, tidak dijurnal. msg=trailing 15% dari peak (exit-only)
+[17:20] 🔴 [C_POSTPUMP] SELL 0x4b7d1e @ $0.000902 | trailing 15% dari peak (exit-only)
+[17:22] BENTHXLAB[SM]: fetch gagal — skip (1/3)
+[17:23] 🟢 [C_POSTPUMP] BUY 0x46d7b1 @ $0.000091 | POSTPUMP entry @ $0.000091 (MICRO: ret 30% TP 40% SL -35% trail 15%) [retrace 94.9%, absorb 3 bar]

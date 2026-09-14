@@ -2,7 +2,7 @@
  "token": "0x2776e2ed77ed7ab157bd93b71599436df32535b1",
  "symbol": "CAD",
  "pool_address": "0xbc991a87124645fa04d7bb056f31abf156ffb44ab999432d0738bd4d37bb3dd4",
- "now_ts": 1789380149.6074111,
+ "now_ts": 1789380361.1646152,
  "pool_created_ts": null,
  "mcap_usd": 2155.0,
  "liquidity_usd": 3720.59,
@@ -69,6 +69,7 @@
   3647.69,
   3647.69,
   3646.24,
+  3720.59,
   3720.59
  ],
  "holders_history": [
