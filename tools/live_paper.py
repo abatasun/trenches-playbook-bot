@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import os
 import statistics
 import sys
@@ -255,18 +256,55 @@ class LivePaperRunner:
                 w.writerow(["ts", "token", "kind", "price", "usd", "units", "msg"])
 
     def _load_states(self):
-        """Recover state machine dari disk kalau ada (restart aman)."""
+        """Recover state machine + posisi dari disk (restart aman).
+
+        Dulu: hanya restore kalau data.get("position") — tapi _save_state tidak
+        pernah menulis field itu, jadi TIDAK ADA yang pernah di-restore dan
+        semua posisi paper hilang setiap restart (warm-up replay menghasilkan
+        state yang berbeda dari live). Sekarang: restore machine + posisi.
+        """
         for path in self.state_dir.glob("*.json"):
             pool = path.stem
             try:
                 data = json.loads(path.read_text(encoding="utf-8"))
                 machine = PostPumpReclaimMachine(pool, self.cfg)
-                # Replay history + state dari journal? Simpel: muat state terakhir.
-                # Untuk v1: hanya simpan posisi open di executor.
-                if data.get("position"):
-                    self.machines[pool] = machine
-            except Exception:
-                pass
+                # Seed flag dulu supaya warm-up replay tidak diulang
+                if not data.get("seeded"):
+                    continue
+                machine.state = MachineState[data.get("state", "INIT")]
+                machine._entries = list(data.get("entries") or [])
+                machine._avg_entry = float(data.get("avg_entry") or 0.0)
+                machine._baseline_price = float(data.get("baseline_price") or 0.0)
+                machine._peak_price = float(data.get("peak_price") or 0.0)
+                machine._peak_ts = float(data.get("peak_ts") or 0.0)
+                low = data.get("low_after_peak")
+                machine._low_after_peak = float(low) if low is not None else math.inf
+                machine._no_new_low_streak = int(data.get("no_new_low_streak") or 0)
+                machine._reclaim_level = float(data.get("reclaim_level") or 0.0)
+                machine._reclaim_streak = int(data.get("reclaim_streak") or 0)
+                machine._dead_bars = int(data.get("dead_bars") or 0)
+                machine._dist_bars = int(data.get("dist_bars") or 0)
+                machine._active_bars = int(data.get("active_bars") or 0)
+                machine._tp_tiers_used = set(data.get("tp_tiers_used") or [])
+                machine._sl_triggered = bool(data.get("sl_triggered"))
+                machine._time_stop_triggered = bool(data.get("time_stop_triggered"))
+                self.machines[pool] = machine
+                # Restore posisi executor + capital
+                pos_d = data.get("position")
+                if pos_d:
+                    from trenches.paper import PaperPosition
+                    self.executor.positions[pool] = PaperPosition(
+                        token=pool,
+                        cost_usd=float(pos_d.get("cost_usd") or 0.0),
+                        units=float(pos_d.get("units") or 0.0),
+                        avg_entry=float(pos_d.get("avg_entry") or 0.0),
+                        entries=[tuple(e) for e in (pos_d.get("entries") or [])],
+                    )
+                    cap = data.get("capital")
+                    if cap is not None:
+                        self.executor.capital = float(cap)
+            except Exception as e:
+                print(f"  [state] gagal restore {pool[:12]}: {e}")
 
     def _was_seeded(self, pool: str) -> bool:
         """True kalau state pool sudah pernah disimpan (history sudah di-replay)."""
@@ -275,14 +313,41 @@ class LivePaperRunner:
     def _save_state(self, pool: str, machine: PostPumpReclaimMachine):
         self.state_dir.mkdir(parents=True, exist_ok=True)
         path = self.state_dir / f"{pool}.json"
-        path.write_text(json.dumps({
+        # Simpan state machine + posisi executor lengkap — restart harus bisa
+        # mengembalikan posisi open (dulu: field "position" tidak pernah ditulis
+        # dan _load_states mensyaratkannya -> semua posisi hilang tiap restart).
+        data = {
             "token": pool,
             "state": machine.state.name,
+            "enrichment": getattr(self, "_last_enrichment", {}).get(pool),
             "entries": machine._entries,
             "avg_entry": machine._avg_entry,
+            "baseline_price": machine._baseline_price,
+            "peak_price": machine._peak_price,
+            "peak_ts": machine._peak_ts,
+            "low_after_peak": machine._low_after_peak,
+            "no_new_low_streak": machine._no_new_low_streak,
+            "reclaim_level": machine._reclaim_level,
+            "reclaim_streak": machine._reclaim_streak,
+            "dead_bars": machine._dead_bars,
+            "dist_bars": machine._dist_bars,
+            "active_bars": machine._active_bars,
+            "tp_tiers_used": sorted(machine._tp_tiers_used),
+            "sl_triggered": machine._sl_triggered,
+            "time_stop_triggered": machine._time_stop_triggered,
             "seeded": True,
             "ts": time.time(),
-        }, indent=2), encoding="utf-8")
+        }
+        pos = self.executor.positions.get(pool)
+        if pos is not None:
+            data["position"] = {
+                "cost_usd": pos.cost_usd,
+                "units": pos.units,
+                "avg_entry": pos.avg_entry,
+                "entries": pos.entries,
+            }
+            data["capital"] = self.executor.capital
+        path.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
     # ── telegram ──
 
@@ -322,6 +387,15 @@ class LivePaperRunner:
             _sleep()
             snap_now = gecko_pool_snapshot(self.cfg, pool, network=self.cfg.network)
             _sleep()
+            # ts=0 dari snapshot API (pemanggil mengisi) — isi time of fetch sekarang,
+            # bukan nanti saat kwargs-if (kalau tidak ada kwargs, ts tetap 0 -> journal ts=0)
+            if snap_now.ts == 0.0:
+                snap_now = MarketSnapshot(
+                    ts=time.time(),
+                    price_usd=snap_now.price_usd,
+                    volume_usd=snap_now.volume_usd,
+                    liquidity_usd=snap_now.liquidity_usd,
+                )
 
             machine = self.machines.get(pool)
             if machine is None:
@@ -357,6 +431,29 @@ class LivePaperRunner:
             if near_entry:
                 wl = _wallet_data(self.cfg, pool)
                 gm = _gmgn_data(self.cfg, pool)
+                # GMGN enrichment (31/08): KARNE fields yang n/a — TIDAK masuk
+                # MarketSnapshot (dataclass market-data); disimpan di variabel lokal
+                # utk KARNE block + state. Bug 31/08: di-spread ke snapshot → TypeError.
+                enrichment = None
+                try:
+                    tok_addr = gecko_pool_token_address(self.cfg, pool, network=self.cfg.network)
+                    if tok_addr:
+                        from trenches.gmgn_enrich import enrich_token, karne_fields
+                        _sleep()
+                        en = enrich_token(tok_addr, chain=("sol" if self.cfg.network == "solana" else self.cfg.network),
+                                          with_holders=True)
+                        if en:
+                            enrichment = {"karne": karne_fields(en),
+                                          "info": {k: en.get(k) for k in
+                                                   ("holder_count", "lp_locked_ratio",
+                                                    "dev_creator_status", "dev_launch_count",
+                                                    "cto_flag", "top10_rate")}}
+                except Exception:
+                    enrichment = None
+                if not hasattr(self, "_last_enrichment"):
+                    self._last_enrichment = {}
+                if enrichment:
+                    self._last_enrichment[pool] = enrichment
                 if wl:
                     kwargs.update(holders=wl.get("holders"),
                                   top10_concentration=wl.get("top10_concentration"))
@@ -412,14 +509,21 @@ class LivePaperRunner:
                 if ev.kind != EventKind.NOTE:
                     self.executor.apply(pool, ev)
                     if ev.kind == EventKind.BUY_TRANCHE:
+                        pos_buy = self.executor.positions.get(pool)
+                        usd_buy = pos_buy.entries[-1][2] if pos_buy and pos_buy.entries else 0.0
                         self._journal(ev.ts, pool, ev.kind.name, ev.price_usd,
-                                      self.executor.capital, ev.close_frac, ev.msg)
-                        self._notify(f"🟢 {pool[:10]} BUY {ev.msg}")
+                                      usd_buy, ev.close_frac, ev.msg)
+                        units_buy = pos_buy.units if pos_buy else 0.0
+                        self._notify(f"🟢 [TRENCHES-{self.cfg.network.upper()}] BUY {pool[:10]} "
+                                     f"{ev.msg} | ${usd_buy:,.0f} ({ev.close_frac:.0%}) | "
+                                     f"units {units_buy:,.2f} | cash sisa ${self.executor.capital:,.0f}")
                     elif ev.kind in (EventKind.SELL_TP, EventKind.SELL_SL,
                                      EventKind.SELL_TIME, EventKind.SELL_FULL):
                         self._journal(ev.ts, pool, ev.kind.name, ev.price_usd,
                                       self.executor.realized_pnl, ev.close_frac, ev.msg)
-                        self._notify(f"🔴 {pool[:10]} {ev.kind.name} {ev.msg}")
+                        self._notify(f"🔴 [TRENCHES-{self.cfg.network.upper()}] {ev.kind.name} {pool[:10]} "
+                                     f"{ev.msg} | realized PnL ${self.executor.realized_pnl:+,.2f} | "
+                                     f"capital ${self.executor.capital:,.0f}")
 
             if machine.is_terminal:
                 self._save_state(pool, machine)
@@ -452,6 +556,13 @@ class LivePaperRunner:
                                       holders_now=snap_now.holders,
                                       holders_prev=prev_h)
                     print(f"  {format_karne(pool, k)}")
+                    if enrichment:
+                        kf = enrichment.get("karne") or {}
+                        info = enrichment.get("info") or {}
+                        print(f"  [ENRICH] {pool[:10]} LP_locked={kf.get('lp_locked')} "
+                              f"distribusi={kf.get('distribusi')} dev_bersih={kf.get('dev_bersih')} "
+                              f"sosial={kf.get('sosial>1w')} | dev_status={info.get('dev_creator_status')} "
+                              f"launches={info.get('dev_launch_count')} CTO={info.get('cto_flag')}")
                 except Exception:
                     pass
 
@@ -494,20 +605,34 @@ class LivePaperRunner:
             except Exception:
                 return ""
 
-        near, retry, rest = [], [], []
+        # Tiered polling (30/08): pool WATCHING lama (state file tak berubah >48h)
+        # hanya diambil 1/4 dari kuota sisa — menghemat kuota Gecko tanpa
+        # mengorbankan near-entry. Track via rr_cursor parity.
+        def state_age_h(pool: str) -> float:
+            f = self.state_dir / f"{pool}.json"
+            try:
+                return (time.time() - f.stat().st_mtime) / 3600
+            except Exception:
+                return 0.0
+
+        near, retry, rest, slow = [], [], [], []
         for p in all_pools:
             st = state_of(p)
             if st in ("PUMPED", "RETRACING", "ABSORBED", "RECLAIMED", "ACTIVE"):
                 near.append(p)
             elif p in self._rate_limited:
                 retry.append(p)
+            elif state_age_h(p) > 48:
+                slow.append(p)
             else:
                 rest.append(p)
         # round-robin: rotasi titik mulai tiap cycle supaya WATCHING lama kebagian
         start = self._rr_cursor % max(1, len(rest))
         self._rr_cursor += 1
         rest = rest[start:] + rest[:start]
-        picked = near + retry + rest
+        # slow hanya diizinkan mengisi 1/4 slot sisa
+        slow_quota = max(1, (self.max_pools - len(near) - len(retry)) // 4) if slow else 0
+        picked = near + retry + rest + slow[:slow_quota]
         return picked[: self.max_pools]
 
     def run_forever(self):
@@ -522,9 +647,10 @@ class LivePaperRunner:
             # Refresh smart money cache 1x per cycle (bukan per pool)
             _refresh_smartmoney(self)
             processed = 0
-            # Stagger antar-jaringan: RH start offset +30s supaya request
-            # SOL & RH tidak menabrak di window rate-limit yang sama.
-            stagger = 30.0 if self.cfg.network != "solana" else 0.0
+            # Stagger antar-jaringan: RH offset +20 menit supaya SOL & RH tidak
+            # menabrak di window rate-limit yang sama (30s terbukti kurang —
+            # 429 starvation 30/08 malam: processed 12→6→4 saat collector jalan).
+            stagger = 1200.0 if self.cfg.network != "solana" else 0.0
             if stagger:
                 time.sleep(stagger)
             for pool in pool_ids:
@@ -589,8 +715,15 @@ def main() -> int:
     parser.add_argument("--interval", type=float, default=900.0, help="poll interval detik")
     parser.add_argument("--max-pools", type=int, default=20)
     parser.add_argument("--capital", type=float, default=1_000.0)
-    parser.add_argument("--telegram-token", default=os.environ.get("TG_TOKEN"))
-    parser.add_argument("--telegram-chat", default=os.environ.get("TG_CHAT"))
+    # Load .env repo (token Telegram) — Task Scheduler tidak mewarisi env user session
+    from dotenv import load_dotenv
+    load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+    load_dotenv(Path(__file__).resolve().parent.parent.parent /
+                "eth-usdc-base-bot" / ".env")  # fallback ke repo utama
+    tg_token = (os.environ.get("TG_TOKEN") or os.environ.get("TELEGRAM_BOT_TOKEN"))
+    tg_chat = (os.environ.get("TG_CHAT") or os.environ.get("TELEGRAM_CHAT_ID"))
+    parser.add_argument("--telegram-token", default=tg_token)
+    parser.add_argument("--telegram-chat", default=tg_chat)
     args = parser.parse_args()
 
     # Tee stdout -> file log (Task Scheduler jalan tanpa console; tanpa ini
@@ -609,6 +742,7 @@ def main() -> int:
             log_f.flush()
 
     sys.stdout = _Tee()
+    sys.stderr = _Tee()  # traceback juga masuk log — dulu crash diam-diam
     print(f"===== live_paper start {time.strftime('%Y-%m-%d %H:%M:%S')} "
           f"network={args.network} -> {log_path.name} =====")
 

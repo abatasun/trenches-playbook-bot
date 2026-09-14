@@ -49,15 +49,34 @@ def _get_with_backoff(url: str, timeout: int = 20):
 
 
 def fetch_ohlcv(cfg: TrenchesConfig, pool: str, timeframe: str = "hour",
-                aggregate: int = 1, limit: int = 1000) -> list[list]:
+                aggregate: int = 1, limit: int = 1000,
+                token_address: str | None = None) -> list[list]:
     """ohlcv_list: [[ts, open, high, low, close, volume], ...] (desc by ts).
 
     NOTE: API membatasi limit maksimum 1000 (HTTP 400 kalau lebih).
+    Fallback: kalau Gecko rate-limited, coba GMGN kline (kuota terpisah) —
+    butuh token_address (bukan pool address) supplied by caller.
     """
     net = cfg.network if hasattr(cfg, 'network') else 'solana'
     url = f"{cfg.geckoterminal_base}/networks/{net}/pools/{pool}/ohlcv/{timeframe}?aggregate={aggregate}&limit={limit}"
-    payload = _get_with_backoff(url)
-    return payload["data"]["attributes"]["ohlcv_list"]
+    try:
+        payload = _get_with_backoff(url)
+        return payload["data"]["attributes"]["ohlcv_list"]
+    except Exception:
+        if not token_address:
+            print(f"    GMGN fallback skip: token_address tidak tersedia")
+            raise
+        try:
+            from trenches.gmgn_kline import gmgn_kline
+            chain_map = {"robinhood": "robinhood", "solana": "sol"}
+            gchain = chain_map.get(net, net)
+            rows = gmgn_kline(token_address, gchain, resolution="1h", max_candles=limit)
+            if rows:
+                print(f"    GMGN kline fallback OK: {len(rows)} candle")
+                return sorted(rows, key=lambda r: -r[0])  # desc sesuai format Gecko
+        except Exception as e2:
+            print(f"    GMGN fallback gagal: {str(e2)[:80]}")
+        raise
 
 
 def save_pool(pool: str, ohlcv: list[list], extra: dict, network: str = "solana") -> Path:
@@ -119,8 +138,12 @@ def collect_one(cfg: TrenchesConfig, pool: str, tf: str = "hour", agg: int = 1,
     payload = _get_with_backoff(url)
     a = payload["data"]["attributes"]
     snap_liq = float(a.get("reserve_in_usd") or 0)
+    # base token address dari relationships — tanpa call tambahan
+    bt_id = (payload.get("data", {}).get("relationships", {})
+             .get("base_token", {}).get("data", {}).get("id") or "")
+    tok_addr = bt_id.split("_", 1)[1] if "_" in bt_id else None
     time.sleep(SLEEP_S)
-    ohlcv = fetch_ohlcv(cfg, pool, tf, agg)
+    ohlcv = fetch_ohlcv(cfg, pool, tf, agg, token_address=tok_addr)
     time.sleep(SLEEP_S)
 
     eligible, meta = _is_reclaim_candidate(ohlcv)

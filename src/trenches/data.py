@@ -86,11 +86,20 @@ def gecko_pool_snapshot(cfg: TrenchesConfig, pool_address: str, network: str = "
     payload = _http_json(url)
     pool = payload["data"]
     a = pool["attributes"]
+    created = a.get("pool_created_at") or ""
+    created_ts = None
+    if created:
+        try:
+            from datetime import datetime
+            created_ts = datetime.fromisoformat(created.replace("Z", "+00:00")).timestamp()
+        except Exception:
+            created_ts = None
     return MarketSnapshot(
         ts=0.0,  # pemanggil mengisi ts (time of fetch)
         price_usd=float(a.get("base_token_price_usd") or 0),
         volume_usd=float((a.get("volume_usd") or {}).get("h24") or 0),
         liquidity_usd=float(a.get("reserve_in_usd") or 0),
+        pool_created_ts=created_ts,
     )
 
 

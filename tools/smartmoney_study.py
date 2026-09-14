@@ -32,6 +32,9 @@ from __future__ import annotations
 
 import csv
 import json
+import math
+import os
+import statistics
 import sys
 import time
 from pathlib import Path
@@ -208,9 +211,94 @@ def snapshot_smartmoney(min_amount: float = SNAPSHOT_FLOOR) -> int:
     return len(sm_rows)
 
 
-# ────────────────────────────────
-# Eval
-# ────────────────────────────────
+def _birdeye_ohlcv(token_addr: str, time_from: int, time_to: int,
+                   tf: str = "1H") -> list[dict] | None:
+    """OHLCV Birdeye per token address (untuk fase-aware eval). None = gagal.
+
+    Rate limit "Compute units usage limit exceeded" (HTTP 400, success=false)
+    ditangani dgn backoff — kuota Birdeye per menit dibagi dgn seluruh bot.
+    """
+    from dotenv import load_dotenv
+    load_dotenv(ROOT / ".env")
+    key = os.environ.get("BIRDEYE_API_KEY")
+    if not key:
+        return None
+    url = (f"https://public-api.birdeye.so/defi/ohlcv?address={token_addr}"
+           f"&type={tf}&time_from={time_from}&time_to={time_to}")
+    for attempt in range(3):
+        try:
+            payload = _http_json_birdeye(url, key)
+            if payload.get("success") is False:
+                # rate limited ("Compute units usage limit exceeded") → backoff & retry
+                raise RuntimeError(payload.get("message") or "birdeye limited")
+            return (payload.get("data") or {}).get("items") or []
+        except Exception as e:
+            limited = "limit exceeded" in str(e).lower()
+            if attempt < 2:
+                time.sleep(30 if limited else 5)
+                continue
+            return None
+    return None
+
+
+def _http_json_birdeye(url: str, key: str) -> dict:
+    import urllib.request, urllib.error
+    req = urllib.request.Request(url, headers={"X-API-KEY": key, "x-chain": "solana",
+                                               "User-Agent": "Mozilla/5.0 (trenches-playbook-bot)"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", errors="ignore")
+        try:
+            return json.loads(body)  # {"success":false,...} — biarkan caller cek
+        except Exception:
+            raise
+    except Exception:
+        raise
+
+
+def _absorb_t0(candles: list[dict], retrace_pct: float = 30.0,
+               no_new_low_bars: int = 8) -> dict | None:
+    """Temukan T0 absorb dari candle 1H (ascending).
+
+    Pola playbook sederhana: peak 24h pertama → retrace >= retrace_pct →
+    lalu no_new_low_bars bar tanpa new low → T0 = bar terakhir streak.
+    Return {t0_ts, t0_price, peak_price} atau None kalau pola tidak terbentuk.
+    """
+    if not candles or len(candles) < 12:
+        return None
+    closes = [c["c"] for c in candles if c.get("c")]
+    if len(closes) < 12:
+        return None
+    # peak dalam window 24 bar pertama (fase pump)
+    window = closes[:24]
+    peak = max(window)
+    peak_i = window.index(peak)
+    if peak_i >= len(window) - 1:
+        return None
+    # cari retrace >= retrace_pct dari peak
+    low_after = math.inf
+    low_i = None
+    for i in range(peak_i + 1, len(closes)):
+        low_after = min(low_after, closes[i])
+        if closes[i] <= peak * (1 - retrace_pct / 100):
+            low_i = i
+    if low_i is None:
+        return None
+    # streak no-new-low setelah low
+    low_val = closes[low_i]
+    streak = 0
+    for i in range(low_i + 1, len(closes)):
+        if closes[i] < low_val:
+            low_val = closes[i]
+            streak = 0
+        else:
+            streak += 1
+        if streak >= no_new_low_bars:
+            return {"t0_ts": candles[i]["unixTime"], "t0_price": closes[i],
+                    "peak_price": peak}
+    return None
 
 def evaluate_pending(min_age_s: int = 43200) -> None:
     """Ukur forward return SM vs baseline, window sama, median-based."""
@@ -289,15 +377,99 @@ def evaluate_pending(min_age_s: int = 43200) -> None:
               f"${r['amount']:>6,.0f}  lag={r['lag_min']}m  snap={r['age_h']}h")
 
 
+def evaluate_absorb() -> None:
+    """Eval fase-aware: return SM diukur dari T0 ABSORB (OHLCV), bukan harga saat beli.
+
+    Pertanyaan yang dijawab: apakah token yang dibeli smart money lebih baik
+    bertahan hidup / rebound setelah fase absorb, dibanding mengekor beli
+    di puncak pump? Return 24h & 48h dari T0 absorb.
+    """
+    if not STUDY_DIR.exists():
+        print("Belum ada snapshot. Jalankan --snapshot dulu.")
+        return
+    now = int(time.time())
+    rows: list[dict] = []
+    seen: set[str] = set()
+    n_no_pattern = 0
+    n_no_data = 0
+
+    for p in sorted(STUDY_DIR.glob("snapshot_*.json")):
+        snap = json.loads(p.read_text(encoding="utf-8"))
+        for b in snap.get("sm", []):
+            tok = b["token"]
+            if tok in seen:
+                continue
+            seen.add(tok)
+            candles = _birdeye_ohlcv(tok, now - 7 * 86400, now)
+            time.sleep(1.2)
+            if not candles:
+                n_no_data += 1
+                continue
+            candles.sort(key=lambda c: c.get("unixTime", 0))
+            t0 = _absorb_t0(candles)
+            if t0 is None:
+                n_no_pattern += 1
+                continue
+            # forward return dari T0: cari close 24h & 48h setelah T0
+            def ret_at(hours: float) -> float | None:
+                target = t0["t0_ts"] + hours * 3600
+                best = None
+                for c in candles:
+                    if c.get("unixTime") and abs(c["unixTime"] - target) <= 1800:
+                        best = c["c"]
+                        break
+                if best is None or t0["t0_price"] <= 0:
+                    return None
+                return (best - t0["t0_price"]) / t0["t0_price"] * 100
+            r24 = ret_at(24)
+            r48 = ret_at(48)
+            rows.append({"symbol": b.get("symbol") or "?", "token": tok,
+                         "amount": b.get("max_amount_usd") or 0,
+                         "n_buys": b.get("n_buys", 1),
+                         "drawdown_from_peak": (t0["t0_price"]/t0["peak_price"]-1)*100 if t0["peak_price"] else 0,
+                         "r24": r24, "r48": r48})
+
+    done24 = [r for r in rows if r["r24"] is not None]
+    done48 = [r for r in rows if r["r48"] is not None]
+    print(f"=== SMART MONEY STUDY — FASE-AWARE (eval dari T0 absorb) ===")
+    print(f"Token SM unik: {len(seen)} | pola absorb terbentuk: {len(rows)} | "
+          f"belum: {n_no_pattern} | OHLCV gagal: {n_no_data}")
+    if done24:
+        m24 = statistics.median(r["r24"] for r in done24)
+        w24 = sum(1 for r in done24 if r["r24"] > 0)
+        print(f"Return 24h dari T0 absorb : median {m24:+.1f}% | win {w24}/{len(done24)}")
+    if done48:
+        m48 = statistics.median(r["r48"] for r in done48)
+        w48 = sum(1 for r in done48 if r["r48"] > 0)
+        print(f"Return 48h dari T0 absorb : median {m48:+.1f}% | win {w48}/{len(done48)}")
+    # Segmen
+    big = [r for r in rows if r["amount"] >= SEGMENT_BIG]
+    if big:
+        f24 = [r for r in big if r["r24"] is not None]
+        if f24:
+            print(f"  segmen >=${SEGMENT_BIG:.0f}: median 24h {statistics.median(r['r24'] for r in f24):+.1f}% (n={len(f24)})")
+    multi = [r for r in rows if r.get("n_buys", 1) >= 2]
+    if multi:
+        f24 = [r for r in multi if r["r24"] is not None]
+        if f24:
+            print(f"  segmen n_buys>=2  : median 24h {statistics.median(r['r24'] for r in f24):+.1f}% (n={len(f24)})")
+    print("Catatan: n masih kecil — verdict sah butuh n>=100 (kriteria studi).")
+    print("Konteks: mengekor beli saat pump (eval lama) = -47.3% median, win 5/67.")
+
+
 def main() -> int:
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--snapshot", action="store_true")
     parser.add_argument("--eval", action="store_true")
+    parser.add_argument("--eval-absorb", action="store_true",
+                        help="eval fase-aware: return diukur dari T0 absorb OHLCV, bukan dari harga SM-buy")
     parser.add_argument("--min-age", type=int, default=3600)
     parser.add_argument("--min-amount", type=float, default=SNAPSHOT_FLOOR)
     args = parser.parse_args()
-    if args.eval:
+    if args.eval_absorb:
+        evaluate_absorb()
+    elif args.eval:
         evaluate_pending(args.min_age)
     else:
         snapshot_smartmoney(args.min_amount)

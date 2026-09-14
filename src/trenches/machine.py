@@ -25,6 +25,7 @@ class MarketSnapshot:
     liquidity_usd: float
     holders: int | None = None
     top10_concentration: float | None = None
+    pool_created_ts: float | None = None  # umur pool sesungguhnya (bukan umur data CSV)
     # GMGN security layer (di-supply dari luar oleh scan/gmgn.py — machine tetap pure)
     gmgn_security: dict | None = None  # {is_honeypot, rug_ratio, sell_tax, top10_holder_rate,
     #                                   renounced_mint, renounced_freeze, smart_degen_count,
@@ -220,6 +221,14 @@ class PostPumpReclaimMachine:
             age = snap.ts - self._snapshots[0].ts
             if age > self.cfg.max_token_age_s:
                 return
+        # Umur pool SESUNGGUHNYA (dari pool_created_at Gecko) — proxy umur data CSV
+        # terbukti bocor: pool major (TRUMP $2.5B, umur 1.5 thn) lolos gate dan entry.
+        if snap.pool_created_ts:
+            pool_age_s = snap.ts - snap.pool_created_ts
+            if pool_age_s > self.cfg.max_token_age_s * 3:  # trench lifecycle: 3x gate data
+                self.metrics.notes.append(
+                    f"skip: pool age {pool_age_s/86400:.0f}d > {self.cfg.max_token_age_s*3/86400:.0f}d (bukan trench)")
+                return
 
         self._baseline_price = snap.price_usd
         self._peak_price = snap.price_usd
@@ -228,6 +237,10 @@ class PostPumpReclaimMachine:
 
     def _try_pump(self, snap: MarketSnapshot, events: list[Event]):
         """WATCHING -> PUMPED: price naik >= pump_pct, volume naik."""
+        # Guard: baseline 0/invalid (state rusak / restore lama) → re-baseline, bukan crash
+        if self._baseline_price <= 0:
+            self._baseline_price = snap.price_usd
+            return
         price_change = (snap.price_usd - self._baseline_price) / self._baseline_price * 100
         if price_change < self.cfg.pump_pct:
             return
