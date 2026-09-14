@@ -2,7 +2,7 @@
  "token": "0x7b8863f0af76154d35c6b0f548afad450b29e07f",
  "symbol": "DKNG",
  "pool_address": "0xe1e9df948324a1ae433e96df488aa73ab15949bf7250fe60a2753621ab920670",
- "now_ts": 1789359256.60718,
+ "now_ts": 1789400650.932768,
  "pool_created_ts": null,
  "mcap_usd": 2646.0,
  "liquidity_usd": 4741.9,
@@ -129,11 +129,9 @@
    19.829332619009318
   ]
  ],
- "holders": 43,
+ "holders": 39,
  "top10": null,
  "liq_history": [
-  4940.39,
-  4939.76,
   4939.76,
   4939.76,
   4939.76,
@@ -141,6 +139,8 @@
   4902.79,
   4747.74,
   4810.26,
+  4741.9,
+  4741.9,
   4741.9,
   4741.9
  ],
@@ -152,7 +152,9 @@
   52,
   51,
   43,
-  43
+  43,
+  39,
+  39
  ],
  "strategy_pos": null,
  "strategy_regime": null,

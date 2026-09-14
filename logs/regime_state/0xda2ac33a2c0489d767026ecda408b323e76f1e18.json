@@ -2,7 +2,7 @@
  "token": "0xda2ac33a2c0489d767026ecda408b323e76f1e18",
  "symbol": "ALIENLNU",
  "pool_address": "0xc0a2ac7d782b05a0a426d73e2068dee84ad31225c7a2bee6b1d807ee21eecf0f",
- "now_ts": 1789381321.256027,
+ "now_ts": 1789407980.2303631,
  "pool_created_ts": null,
  "mcap_usd": 20063.0,
  "liquidity_usd": 20062.85,
@@ -20,9 +20,13 @@
  "holders": 7,
  "top10": null,
  "liq_history": [
+  20062.85,
+  20062.85,
   20062.85
  ],
  "holders_history": [
+  7,
+  7,
   7
  ],
  "strategy_pos": null,

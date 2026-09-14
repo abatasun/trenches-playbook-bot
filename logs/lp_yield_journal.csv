@@ -80,3 +80,6 @@ ts,kind,pool_price,position_value,capital,fee_period,il_period,equity,hodl_equit
 1788874330,TICK,590.52459075,5614.26,252.01,8.58,11.23,5866.26,5626.66,239.61,
 1788882622,SKIP,632.96197398,5812.49,252.01,0.00,0.00,6064.50,5815.42,0.00,skip: tick valid terakhir 138m lalu (< 3h) — indikasi proses paralel
 1788882622,COPY_WATCH,632.96197398,5812.49,252.01,0.00,0.00,6064.50,5815.42,0.00,copy-farm kandidat (whale LP): 92 token SM-discovery aktif — observasi
+1789389044,TICK,602.66155424,5671.66,252.28,0.28,-3.42,5923.94,5680.64,243.30,
+1789389044,TICK,602.66155424,5671.66,252.28,0.28,-3.42,5923.94,5680.64,243.30,competitor pool unggul terdeteksi
+1789389044,COPY_WATCH,602.66155424,5671.66,252.28,0.28,-3.42,5923.94,5680.64,243.30,copy-farm kandidat (whale LP): 148 token SM-discovery aktif — observasi

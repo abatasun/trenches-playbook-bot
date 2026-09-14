@@ -2,7 +2,7 @@
  "token": "0xb1f8bafb97d40a011715c1ba8a822030b20bbd81",
  "symbol": "UPS",
  "pool_address": "0x6341bb9623bf753aaea89751665c4531865a7bbcb8a8cde9c9b83f2b9f4fcd8b",
- "now_ts": 1789375173.894922,
+ "now_ts": 1789385539.6709344,
  "pool_created_ts": null,
  "mcap_usd": 3898.0,
  "liquidity_usd": 5733.64,
@@ -324,7 +324,6 @@
  "holders": 864,
  "top10": null,
  "liq_history": [
-  62706.55,
   48291.19,
   22038.09,
   7020.5,
@@ -334,6 +333,7 @@
   6080.09,
   6048.24,
   5798.0,
+  5733.64,
   5733.64
  ],
  "holders_history": [

@@ -2,7 +2,7 @@
  "token": "0x3de514ada7ed28501bc0acf7a93c443b04621ebc",
  "symbol": "S3XY",
  "pool_address": "0x3fe22f5c9d3c8bf5a595c71c316d74a70903415e8fb445087654b3412e5feb32",
- "now_ts": 1789374784.7993555,
+ "now_ts": 1789384973.8722367,
  "pool_created_ts": null,
  "mcap_usd": 3665.0,
  "liquidity_usd": 5294.71,
@@ -361,10 +361,9 @@
    0.0970961128266454
   ]
  ],
- "holders": 488,
+ "holders": 281,
  "top10": null,
  "liq_history": [
-  5442.29,
   5438.67,
   5438.67,
   5438.67,
@@ -374,6 +373,7 @@
   5369.12,
   5331.73,
   5294.71,
+  5294.71,
   5294.71
  ],
  "holders_history": [
@@ -382,7 +382,8 @@
   552,
   570,
   520,
-  488
+  488,
+  281
  ],
  "strategy_pos": null,
  "strategy_regime": null,

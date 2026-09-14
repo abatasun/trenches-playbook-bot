@@ -2,7 +2,7 @@
  "token": "0x0a83fe17ab7557eeef300b7664f8e25f1677fcab",
  "symbol": "SHIT",
  "pool_address": "0x6c4cc81c9f84e6d12f990bc1431e523875efe45a2e0ae91e3ceae6baffd845a5",
- "now_ts": 1789373921.7525284,
+ "now_ts": 1789397592.3735912,
  "pool_created_ts": null,
  "mcap_usd": 6210.0,
  "liquidity_usd": 6968.13,
@@ -409,11 +409,9 @@
    132.41081451389726
   ]
  ],
- "holders": 900,
+ "holders": 679,
  "top10": null,
  "liq_history": [
-  12824.44,
-  8615.46,
   7735.15,
   7735.15,
   8049.05,
@@ -422,6 +420,8 @@
   7321.72,
   7432.42,
   7271.47,
+  6968.13,
+  6968.13,
   6968.13
  ],
  "holders_history": [
@@ -430,7 +430,8 @@
   903,
   912,
   889,
-  900
+  900,
+  679
  ],
  "strategy_pos": null,
  "strategy_regime": null,

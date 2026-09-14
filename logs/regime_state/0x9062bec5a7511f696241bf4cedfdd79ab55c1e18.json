@@ -2,7 +2,7 @@
  "token": "0x9062bec5a7511f696241bf4cedfdd79ab55c1e18",
  "symbol": "AGl",
  "pool_address": "0x6dfd851f5967e44b32d5aa606895c1c7b7fd3169d7372a2020e8be9c82135115",
- "now_ts": 1789375122.0741155,
+ "now_ts": 1789398983.764749,
  "pool_created_ts": null,
  "mcap_usd": 20535.0,
  "liquidity_usd": 20582.89,
@@ -161,11 +161,9 @@
    2960.3462280666877
   ]
  ],
- "holders": 57,
+ "holders": 53,
  "top10": null,
  "liq_history": [
-  25465.1,
-  25465.1,
   25501.32,
   23424.05,
   23190.68,
@@ -174,6 +172,8 @@
   22873.01,
   26799.11,
   26799.11,
+  20582.89,
+  20582.89,
   20582.89
  ],
  "holders_history": [
@@ -183,7 +183,8 @@
   82,
   81,
   78,
-  57
+  57,
+  53
  ],
  "strategy_pos": null,
  "strategy_regime": null,

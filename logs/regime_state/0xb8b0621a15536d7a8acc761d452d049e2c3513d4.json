@@ -2,7 +2,7 @@
  "token": "0xb8b0621a15536d7a8acc761d452d049e2c3513d4",
  "symbol": "MARRONA",
  "pool_address": "0x642df0f692cb74f96e66f08d1cba44704b2519e0d5f2c138d15dd4e5ba782301",
- "now_ts": 1789360302.0342624,
+ "now_ts": 1789401954.5575511,
  "pool_created_ts": null,
  "mcap_usd": 2627.0,
  "liquidity_usd": 4752.6,
@@ -92,7 +92,6 @@
  "holders": 33,
  "top10": null,
  "liq_history": [
-  5036.68,
   5034.23,
   5026.99,
   5040.68,
@@ -101,6 +100,7 @@
   5056.98,
   4922.36,
   4882.73,
+  4752.6,
   4752.6,
   4752.6
  ],
