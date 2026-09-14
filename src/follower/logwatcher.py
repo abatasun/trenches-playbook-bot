@@ -114,6 +114,15 @@ def scan_tick(wallets: dict[str, str], st: dict,
     last = st.get("last_block")
     if last is None:
         last = latest - BLOCK_RANGE  # start: window terakhir saja
+    # K71h: clamp gap — getLogs range >20K blocks = RPC timeout (kasus nyata:
+    # state stuck 11/09 → gap 3.3M blocks → timeout diam-diam → 0 event
+    # selama 4 hari). Mulai dari latest-20K + log gap.
+    if latest - last > 2000:
+        import sys as _sys
+        print(f"[LOGWATCHER] gap {latest-last:,} blocks > 2K — clamp backfill "
+              f"(K71h-2: RPC limit 10K logs; router ~1/block; state stuck "
+              f"{(latest-last)*2/3600:.0f} jam) → mulai dari latest-2000", file=_sys.stderr)
+        last = latest - 2000
     from_blk = max(1, min(last + 1, latest))  # K59: clamp ≥1 (test latest kecil)
     to_blk = latest
     if from_blk > to_blk:
@@ -126,7 +135,13 @@ def scan_tick(wallets: dict[str, str], st: dict,
         logs = _rpc("eth_getLogs", [{"fromBlock": hex(from_blk),
                                       "toBlock": hex(to_blk),
                                       "topics": [TOPIC_SWAP_ROUTER]}])
-    except Exception:
+    except Exception as e:
+        # K71h-2: getLogs gagal → MAJUKAN last_block (jangan stuck!
+        # akar masalah 4 hari: error diam-diam + last_block tidak maju)
+        import sys as _sys
+        print(f"[LOGWATCHER] getLogs error ({str(e)[:60]}) → majukan "
+              f"last_block ke {to_blk} (chunk-skip)", file=_sys.stderr)
+        st["last_block"] = to_blk
         return rows
     for lg in logs:
         tx = lg.get("transactionHash") or ""
