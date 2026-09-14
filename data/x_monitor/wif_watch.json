@@ -1,0 +1,12 @@
+{
+ "peak": 0.004461,
+ "last_condition": "ABSORB",
+ "ts": 1788187407.2844584,
+ "price": 0.002078101312,
+ "last_reported": null,
+ "last_price": 0.002078101312,
+ "last_ts": 1788187407.2844584,
+ "peak_ts": 1788066000,
+ "reported_peak": 0.004461,
+ "mode": "MODE_1"
+}

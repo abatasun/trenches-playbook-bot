@@ -1,0 +1,13 @@
+{
+ "bot": "major_dip",
+ "lessons": [
+  {
+   "text": "TP30/SL20 (RR 1.5:1) backtest mengungguli TP15/SL15 cross-mcap (PONS +201% vs +65%) tapi KEPUTUSAN: tetap jalankan TP15/SL15 live 30 hari dulu (Opsi A), bandingkan dgn benchmark backtest TP30/SL20 saat evaluasi.",
+   "evidence": "sweep asimetris 31/08: TP30/SL20 positif di 4/4 token (NET/STONKBROKER/PONS/CASHCAT), robust terhadap fee & hold, out-of-sample MAJOR positif",
+   "source": "user-opsi-A 31/08",
+   "status": "ACTIVE",
+   "created": "2026-08-31"
+  }
+ ],
+ "updated": "2026-08-31 11:36"
+}

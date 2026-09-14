@@ -1,0 +1,319 @@
+{
+ "v": 2,
+ "ts": 1788001246,
+ "min_amount": 100.0,
+ "sm": [
+  {
+   "token": "7nLukVng5teXze14rum9v57juXLjUp7JJnCveko1pump",
+   "symbol": "?",
+   "n_buys": 1,
+   "max_amount_usd": 518.68530020706,
+   "total_amount_usd": 518.68530020706,
+   "last_trade_ts": 1788001090,
+   "snap_price": 0.0004158404161342265,
+   "lag_min": 2
+  },
+  {
+   "token": "81AzfN4DV6f9C9qm8suDUVXipejef65kf6TpUATNpump",
+   "symbol": "?",
+   "n_buys": 2,
+   "max_amount_usd": 510.76543200172,
+   "total_amount_usd": 628.24148126696,
+   "last_trade_ts": 1788001223,
+   "snap_price": 2.935061690037125e-06,
+   "lag_min": 0
+  },
+  {
+   "token": "H2hBV3Cs6HxntWMcznSz1yy2DoUyqVt6Jhtd6PZMpump",
+   "symbol": "?",
+   "n_buys": 5,
+   "max_amount_usd": 406.08446074348,
+   "total_amount_usd": 1014.05753154694,
+   "last_trade_ts": 1788001185,
+   "snap_price": 8.173624724910035e-05,
+   "lag_min": 1
+  },
+  {
+   "token": "AWGCDT2gd8JadbYbYyZy1iKxfWokPNgrEQoU24zUpump",
+   "symbol": "?",
+   "n_buys": 1,
+   "max_amount_usd": 394.33361439537,
+   "total_amount_usd": 394.33361439537,
+   "last_trade_ts": 1788001232,
+   "snap_price": 0.000552545252707026,
+   "lag_min": 0
+  },
+  {
+   "token": "2CuFAZs4KKxydYS3gJgzkeimhC84gd2XZsBFoF3vpump",
+   "symbol": "?",
+   "n_buys": 1,
+   "max_amount_usd": 306.87407397434,
+   "total_amount_usd": 306.87407397434,
+   "last_trade_ts": 1788001079,
+   "snap_price": 1.5418024931094448e-05,
+   "lag_min": 2
+  },
+  {
+   "token": "AnH4BQrETiaoeaAbL82qDa6Vf16BrvJZ2uGtVLszpump",
+   "symbol": "?",
+   "n_buys": 1,
+   "max_amount_usd": 303.7193984,
+   "total_amount_usd": 303.7193984,
+   "last_trade_ts": 1788001113,
+   "snap_price": 2.2057193218599e-05,
+   "lag_min": 2
+  },
+  {
+   "token": "9svdmniSjDyoZWqPQZTk5QrG41A5oHaaYh9ep7Gipump",
+   "symbol": "?",
+   "n_buys": 1,
+   "max_amount_usd": 206.88000010344,
+   "total_amount_usd": 206.88000010344,
+   "last_trade_ts": 1788001212,
+   "snap_price": 2.2855323644734257e-05,
+   "lag_min": 0
+  },
+  {
+   "token": "29QXj81FmpeNoQeJ4v3yTfKTg3qAUvXs4wkitPpepump",
+   "symbol": "?",
+   "n_buys": 1,
+   "max_amount_usd": 202.53688883135,
+   "total_amount_usd": 202.53688883135,
+   "last_trade_ts": 1788001070,
+   "snap_price": 9.598759600285004e-06,
+   "lag_min": 2
+  },
+  {
+   "token": "7dZeXEsqLXichozq494beXtntWWACcJU5zYJzFb1pump",
+   "symbol": "?",
+   "n_buys": 2,
+   "max_amount_usd": 202.30222216475,
+   "total_amount_usd": 307.11648718801996,
+   "last_trade_ts": 1788001198,
+   "snap_price": 9.493398197392913e-06,
+   "lag_min": 0
+  },
+  {
+   "token": "CybSRsmzi8A9yDEd5zBQkbYzJhxyBJfRDLGZeR7ypump",
+   "symbol": "?",
+   "n_buys": 7,
+   "max_amount_usd": 138.13020382135,
+   "total_amount_usd": 570.45790801164,
+   "last_trade_ts": 1788001195,
+   "snap_price": 4.378995663060099e-05,
+   "lag_min": 0
+  },
+  {
+   "token": "DJ83eyBTEzBehmpz8jdmXqrGgpgCsJoN15RC53Wcpump",
+   "symbol": "?",
+   "n_buys": 1,
+   "max_amount_usd": 102.69011871657,
+   "total_amount_usd": 102.69011871657,
+   "last_trade_ts": 1788001177,
+   "snap_price": 0.0006968294950917015,
+   "lag_min": 1
+  },
+  {
+   "token": "7QaN8GoNzPWaaCZWeXXZhukVgkgmShBxvLKnoUyspump",
+   "symbol": "?",
+   "n_buys": 3,
+   "max_amount_usd": 102.1530863176,
+   "total_amount_usd": 203.43130835568002,
+   "last_trade_ts": 1788001229,
+   "snap_price": 5.245512855217154e-06,
+   "lag_min": 0
+  },
+  {
+   "token": "AUTSHYX5uy9XCE93qWcfk6gRkemhbmCZu6HJomEnV3Go",
+   "symbol": "?",
+   "n_buys": 1,
+   "max_amount_usd": 101.18044436396,
+   "total_amount_usd": 101.18044436396,
+   "last_trade_ts": 1788001188,
+   "snap_price": 3.0374789354511196e-06,
+   "lag_min": 0
+  }
+ ],
+ "baseline": [
+  {
+   "pool": "5A15QUc6kMxw9dsVpVUv6ZdTTBeyWBN2scyy1MEQJFQs",
+   "token": "4kjruqGHDsSqkMdFfCjV7Vb62HPFhtXyWc2t6JpQzDnz",
+   "snap_price": 0.001091048160446252
+  },
+  {
+   "pool": "GiWywhMvA5NRzPFmiBfQ5BQVUdcRsAexkUbyeTLW6ZiN",
+   "token": "CKGFxHrGCqCQGqx27tVRjap8apDokYD8h1NsTVp7BSPZ",
+   "snap_price": 0.02664710571914822
+  },
+  {
+   "pool": "6a3A8ZpKMSsQQbFMJqZC6p9tfRAue9uLafQU9TXP2HLo",
+   "token": "E3i7sTY5QYEBh3itepnomZQt7Eh5kzmHFk1vkm2pump",
+   "snap_price": 0.0011550462253220478
+  },
+  {
+   "pool": "CNZhuow8qBBLtL746HpqhJcN7G3iWhGhs8KQXhx8zUzm",
+   "token": "VJdpSDDLof7HuZiNmsRUSL4YCncsk1FGiVoHyAJpump",
+   "snap_price": 0.003853726493524809
+  },
+  {
+   "pool": "57rXsAM2DAoyzbbcwHqGMxsjxC2X4EjBEhJ6oWJ4yL1P",
+   "token": "47fwKU1UvbtatYoFYp7ThLkYjqBudAv8UbuhBLf2CK4G",
+   "snap_price": 0.03410546347878878
+  },
+  {
+   "pool": "D4J77RpC5k8Nkh6h8bUw2CJBJrykSRqMuNz49f2Fbx3a",
+   "token": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+   "snap_price": 0.008985214509027962
+  },
+  {
+   "pool": "48M3tRdbVYmEbf5rCTFVAgqCCaZdChVmeg3VPBrmgT8m",
+   "token": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+   "snap_price": 0.01586946213610015
+  },
+  {
+   "pool": "EYtdjhQiSRQJ2cgH71mxcstTQQhZdJTX3zufb7qGonzp",
+   "token": "DuVgdHeEk7ejWPxWY5G3PQA99oEGGLmnbWuWWxpEpump",
+   "snap_price": 0.00045772816551730924
+  },
+  {
+   "pool": "HBfvEqbw2E8M3KR4pvtu8c2ooHw25RLU2fSMGAoKV7NY",
+   "token": "3vSD9xyKCfRBpP3uDEUJaPyWGNWZDFkv4C4qHbjLpump",
+   "snap_price": 4.7116195204229484e-05
+  },
+  {
+   "pool": "22CfmLna8Bsh7xrbyvGSs6NdD31iFj1UFVnwB7EberWU",
+   "token": "FZqdw6oSDCbHtKYxmhnfbi97SnyVy8jaYpdCoMrrjKa2",
+   "snap_price": 0.0018894059681947668
+  },
+  {
+   "pool": "G8kgi7aUpeX8EVR8VMkrth9SKEv5BietWC33UjAiiMGh",
+   "token": "ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg",
+   "snap_price": 0.00248330640155284
+  },
+  {
+   "pool": "5q1z6CCEQPDu3pnuhKcWLtxqyj5BkFA7KsJBKbVNvVm9",
+   "token": "2SLGputEdiMT6PECgnwF4paKmWSF41aY57i9ZXCijCGC",
+   "snap_price": 3.3398010551459054e-05
+  },
+  {
+   "pool": "FnzKY6x7entQ1eR3D225dQyT7ybfka4PskBMQhb8L3CC",
+   "token": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
+   "snap_price": 0.33004718033182234
+  },
+  {
+   "pool": "42SrahWLALtSf9uHs8JsjvwjJXj5gLbEnQCjXkyK4Eho",
+   "token": "7nLukVng5teXze14rum9v57juXLjUp7JJnCveko1pump",
+   "snap_price": 0.0004101273159565941
+  },
+  {
+   "pool": "AUWujV41XgnsZgGqVZU6T3xB6KcCVVk2yeVAtMkswr6L",
+   "token": "66yZvYMAeXwhJksabztzCASnqTShbW5v6V3Crpfjpump",
+   "snap_price": 4.788049422589055e-06
+  },
+  {
+   "pool": "5YGWyQLZawyjAfaZUznn95aSh5Audx1Tc7tWop3so2cv",
+   "token": "3N5imznFARN7MYo5cpv8mMCfPwsC769S9sYMbrcUpump",
+   "snap_price": 2.6530868118558202e-06
+  },
+  {
+   "pool": "8fwW9cQGAphEsb7u3ARsuCtJxBS3sRUfHmMeKmg7fXvY",
+   "token": "9ivuoJSHNHJ126m5TsH3HRXKovHx9M1c43KH26FmBpqh",
+   "snap_price": 0.20228972924735672
+  },
+  {
+   "pool": "6tMVLioTrzW65RWRAftNWPSf1JikYWRVsP87w9h9em2a",
+   "token": "FtateF34Xzawa91bpbVNdX72hZYo9cymRDYqBreHHbJi",
+   "snap_price": 0.0009143797086117272
+  },
+  {
+   "pool": "4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama",
+   "token": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
+   "snap_price": 0.04799224177590216
+  },
+  {
+   "pool": "2uF4Xh61rDwxnG9woyxsVQP7zuA6kLFpb3NvnRQeoiSd",
+   "token": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+   "snap_price": 0.004645218258746166
+  },
+  {
+   "pool": "31CUCgSeqqUhuaKWJRvS9YtKscAdDbsYwbqTg9emDUkH",
+   "token": "Gymbmn9wwMKe4NnmVceyyfpncp9arbwPfSdBsyY9pump",
+   "snap_price": 0.0004861103609136254
+  },
+  {
+   "pool": "28r8N5LTPEEaKBxyJXA6itYLzp2h6AyGcZFB5ud2eh4M",
+   "token": "DMXBsVBwfuzc5axa2vz6Ba2BzAxcUmn6V7ZtsJFEpump",
+   "snap_price": 0.0003705188070362426
+  },
+  {
+   "pool": "4snXWos2LSE8tkn2fx65hXq8BMmQAPizWdFSXJVUJG67",
+   "token": "7KkXNCoJA1uNVahThhuFsBqVqtwm7BsCvWRyrtvUpump",
+   "snap_price": 1.1782522573101721e-05
+  },
+  {
+   "pool": "6rmzTtPEJAeuBBkGvNg5zdzfPpZpfjeuThPeen2YL4Le",
+   "token": "FzJ1Cm4kwEjiPmfna8WXWwjC7i41KnB9oi9wz3nHpump",
+   "snap_price": 6.4223754655915415e-06
+  },
+  {
+   "pool": "GjYdVt5LSsp7J7uVDCb2svtQHGkmXcQR2tGGB8RqHtbb",
+   "token": "2NffKvfZTcFj2tyoY1Ev84PkqxA7DZnstyv6EwELpump",
+   "snap_price": 0.0002594258234279944
+  },
+  {
+   "pool": "DSUvc5qf5LJHHV5e2tD184ixotSnCnwj7i4jJa4Xsrmt",
+   "token": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+   "snap_price": 0.0009997577944531818
+  },
+  {
+   "pool": "FmGbfThLpryD6irj9xwtoS4j7rRGnayuUmgHUNCBvxTr",
+   "token": "Ab1sTFNv2tV5DX1XpriwNehXgiJhdq2RQ5LtD5BXpump",
+   "snap_price": 0.00391794556868039
+  },
+  {
+   "pool": "95xZPagGKdaZgFDeNx1dxfkUYzFVk53geU7mFa58qffW",
+   "token": "49nkLrXi8nCZBVKsShDNasEtPe4Vn1mx9Xbr3kTa8pTL",
+   "snap_price": 0.0005003281427124877
+  },
+  {
+   "pool": "ASS7KfEW3Xeh4u3Kj5Rtq4n4Mx4PxXdeYQFi3CD3we1q",
+   "token": "2x4iY5AaiGyRfxzHzSY1KzQJ7K82SDqmkMApwbcRpump",
+   "snap_price": 0.0001441880105505289
+  },
+  {
+   "pool": "HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3",
+   "token": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+   "snap_price": 0.03907443608178107
+  },
+  {
+   "pool": "6SyCrkBegBRNRP5rVHn6G1bPsbyoBStZneS2wpiCw1db",
+   "token": "AVBN6kXdaw27ySuvMevKYzNTL8d39b7sGQFDCmsvpump",
+   "snap_price": 0.0027434147081575773
+  },
+  {
+   "pool": "D5ZQf8GFSDxDKo3t3gejCfnrTMttU16Dv2BHK3TNYatp",
+   "token": "BRZ5aeJCDuruA42V1CntqKvofa2G7DS3yyxx1pZEpump",
+   "snap_price": 0.000125089079593667
+  },
+  {
+   "pool": "ABJPxBXDV7f2V5jGsQYrN86JP5J27moyq1udNiyrhAxf",
+   "token": "nWnDYs4dR57Cek8nsK1W8iWEqKiKZE1hW1CLvP3pump",
+   "snap_price": 0.0001973223536603021
+  },
+  {
+   "pool": "yHvjmjJWFdiL7NkotzhyvWfH8YP1UhV1vCeD6TpEY3q",
+   "token": "J3zGJjGGEMNCnQPPLqfXCPJjQFQW1xg7qsCTth2Gpump",
+   "snap_price": 6.351070138872432e-06
+  },
+  {
+   "pool": "3a1urFCgqE6ifwNGLmKrSHYr95fc2UajyaQfav2eqKzo",
+   "token": "25UKP39G5sDwrGUMRozkaYhvAtJ7ayt9ap5qsXQLpump",
+   "snap_price": 4.9419093694193574e-05
+  },
+  {
+   "pool": "FR6h7XMt6bLZKc2BEMbm23xT6EUNbfDh2JxPDuEkZvdQ",
+   "token": "4fSxCKc91ELQYVdv3tmHW8R15KoALPwEngyoQe1Xpump",
+   "snap_price": 3.43637821755836e-05
+  }
+ ]
+}

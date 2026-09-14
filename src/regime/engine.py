@@ -796,7 +796,10 @@ def _make_strategy(regime: str, cfg: RegimeConfig, st: TokenState,
         return EarlyStrategy(cfg, st.token, st.symbol, capital)
     if regime == "C_POSTPUMP":
         return PostPumpStrategy(cfg, st.token, st.symbol, capital, mcap_usd=st.mcap_usd)
+    # K71b: B_MOMENTUM entry DISABLED (bukti: RKST -100% x3 = -$3.000; minggu ini 2 SELL -100%/+0.3%). Exit-only — posisi lama tetap dikelola.
     if regime == "B_MOMENTUM":
+        if getattr(cfg, "b_mom_entry_disabled", True):
+            return None
         return MomentumStrategy(cfg, st.token, st.symbol, capital)
     if regime == "D_MIGRATED":
         return MigratedStrategy(cfg, st.token, st.symbol, capital)

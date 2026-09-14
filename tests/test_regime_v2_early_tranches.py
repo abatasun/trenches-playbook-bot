@@ -77,7 +77,7 @@ def test_no_e4_after_full_tranches():
 
 
 def test_sl_covers_combined_position():
-    """SL -35% dari avg entry gabungan 3 tranche."""
+    """SL -25% dari avg entry gabungan 3 tranche."""
     s = EarlyStrategy(_cfg(), "0xA", "TEST", 1000.0)
     ts = _pump_and_absorb(s)
     s.on_bar(_bar(ts, 1.50, 1.58, 1.49, 1.56))
@@ -86,5 +86,5 @@ def test_sl_covers_combined_position():
     # avg harus sekitar 1.56
     assert s.pos is not None
     assert 1.50 < s.pos.price < 1.60, f"avg entry gabungan: {s.pos.price}"
-    sl_expected = s.pos.price * 0.65
+    sl_expected = s.pos.price * 0.75  # K68: SL -25%
     assert abs(s.pos.sl_px - sl_expected) < 0.01

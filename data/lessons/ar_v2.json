@@ -1,0 +1,13 @@
+{
+ "bot": "ar_v2",
+ "lessons": [
+  {
+   "text": "Per-asset cut-loss 8% partial 50% menggantikan SL hardcoded yang mati 2 bulan (entry_prices tak dicopy saat state rebuild). Pelajaran: field proteksi WAJIB dicopy saat state di-rebuild per tick.",
+   "evidence": "SUI -20% -$351/21 exit WR0%; fix commit 29/08",
+   "source": "fleet-audit 29/08",
+   "status": "ACTIVE",
+   "created": "2026-08-30"
+  }
+ ],
+ "updated": "2026-08-30 21:10"
+}

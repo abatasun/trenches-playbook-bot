@@ -1,0 +1,22 @@
+{
+  "token": "0x590dcb6a87828bf688b48089a62239b693378f1fb64d2286e6a399ed8c005fdf",
+  "state": "WATCHING",
+  "enrichment": null,
+  "entries": [],
+  "avg_entry": 0.0,
+  "baseline_price": 0.0137377433204905,
+  "peak_price": 0.0137377433204905,
+  "peak_ts": 0.0,
+  "low_after_peak": Infinity,
+  "no_new_low_streak": 0,
+  "reclaim_level": 0.0,
+  "reclaim_streak": 0,
+  "dead_bars": 0,
+  "dist_bars": 0,
+  "active_bars": 0,
+  "tp_tiers_used": [],
+  "sl_triggered": false,
+  "time_stop_triggered": false,
+  "seeded": true,
+  "ts": 1788164366.0186732
+}

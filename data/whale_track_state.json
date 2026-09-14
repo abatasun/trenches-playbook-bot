@@ -1,0 +1,129 @@
+{
+ "token_whales": {
+  "0x883ebf6a94e8033c8597a3ef95b63088cfd45325": [
+   [
+    "0xbf004bff64725914ee36d03b87d6965b0ced4903",
+    "aa_AFeng",
+    43079234.34222916
+   ]
+  ],
+  "0xeab1dcb1551451472c5f2bdbf8ca0a8e01ac1494": [
+   [
+    "0xbf004bff64725914ee36d03b87d6965b0ced4903",
+    "aa_AFeng",
+    39751054.29839683
+   ]
+  ],
+  "0x9539b96392ef1d0952abdac5cad9edfcab8aec1d": [
+   [
+    "0xbf004bff64725914ee36d03b87d6965b0ced4903",
+    "aa_AFeng",
+    25558728.028757066
+   ]
+  ],
+  "0x390cfa4fe2b49a7226411394c6fe9b21e148a4b5": [
+   [
+    "0xbf004bff64725914ee36d03b87d6965b0ced4903",
+    "aa_AFeng",
+    17715815.376935337
+   ]
+  ],
+  "0x8c69c5035fd2921b25cddd560670719fa5a7b099": [
+   [
+    "0xbf004bff64725914ee36d03b87d6965b0ced4903",
+    "aa_AFeng",
+    10583146.717381727
+   ]
+  ],
+  "0xbcb78b6bae09b78c570ec3ad3c7dc86b9cb06452": [
+   [
+    "0x371903abb32f5f69b536b77495e92adedfea25da",
+    "yodacalls",
+    49482211.089831844
+   ]
+  ],
+  "0x4e1ec89ea0a9e8d447e964e8b0266c2ec1615c7e": [
+   [
+    "0x371903abb32f5f69b536b77495e92adedfea25da",
+    "yodacalls",
+    21934064.658672363
+   ]
+  ],
+  "0x4cc59390a120cda01c70ccba02867bb20991b2e6": [
+   [
+    "0x6f37d369d16ff7b235cfc787ae3f59ebbad0f4d3",
+    "imtheline",
+    984519.9639259803
+   ]
+  ],
+  "0x8d11cb69f6bed6bfe9f0e8012820874070e201e6": [
+   [
+    "0x6f37d369d16ff7b235cfc787ae3f59ebbad0f4d3",
+    "imtheline",
+    280131.19376582943
+   ]
+  ],
+  "0x79bbf4508b1391af3a0f4b30bb5fc4aa9ab0e07c": [
+   [
+    "0x6f37d369d16ff7b235cfc787ae3f59ebbad0f4d3",
+    "imtheline",
+    1604.5714199686292
+   ],
+   [
+    "0xdd9cdddb4a96a0e66d18e4860ca7195ab8d7c7bc",
+    "EOA whale (3.2 ETH)",
+    7809.713531244691
+   ]
+  ],
+  "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec": [
+   [
+    "0x61fd0d043d519f5a2bd05785000f30db96809429",
+    "scan4-asteroid",
+    0.08039675196098237
+   ]
+  ],
+  "0x2e0847e8910a9732eb3fb1bb4b70a580adad4fe3": [
+   [
+    "0x61fd0d043d519f5a2bd05785000f30db96809429",
+    "scan4-asteroid",
+    0.025681289731712645
+   ]
+  ],
+  "0xf1b266c11f68bc936f218ad20712c4feb3e61e18": [
+   [
+    "0x9eb42f017e793512e4734f8785de605c4cb3a24e",
+    "onchainzera (8.4 ETH)",
+    1012284.4979781758
+   ]
+  ],
+  "0x371ff2ca6499517ad7fb60af6579bc7eb39a7b3d": [
+   [
+    "0xdd9cdddb4a96a0e66d18e4860ca7195ab8d7c7bc",
+    "EOA whale (3.2 ETH)",
+    25229788.94127207
+   ]
+  ],
+  "0x9175fd372cf9a91b8ec15ce8265bafa46b521e18": [
+   [
+    "0xdd9cdddb4a96a0e66d18e4860ca7195ab8d7c7bc",
+    "EOA whale (3.2 ETH)",
+    12796349.88436342
+   ]
+  ],
+  "0xb0ba876447b18ea94f65f9209ae00e428d0a8175": [
+   [
+    "0xdd9cdddb4a96a0e66d18e4860ca7195ab8d7c7bc",
+    "EOA whale (3.2 ETH)",
+    6255368.937085945
+   ]
+  ],
+  "0xb0333ca5cf2a2ec884b0975804c28e9fa8983f86": [
+   [
+    "0xdd9cdddb4a96a0e66d18e4860ca7195ab8d7c7bc",
+    "EOA whale (3.2 ETH)",
+    0.10038823654017934
+   ]
+  ]
+ },
+ "ts": 1789154069.5527406
+}

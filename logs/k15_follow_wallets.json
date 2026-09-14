@@ -1,0 +1,77 @@
+{
+ "source": "https://x.com/starplatinum_/status/2095098211526389785",
+ "saved": 1788348707.393708,
+ "note": "Top traders by PNL (multichain) \u2014 verifikasi robinhood: PNL kecil di chain ini (realized +28K s/d +159K), mayoritas PNL dari chain lain (solana)",
+ "traders": [
+  {
+   "name": "DumbCrayonEater",
+   "pnl_claim": 3867825,
+   "evm": "0x8f62a08537cede87d511aca6436274ab4ca080a3"
+  },
+  {
+   "name": "unipcs",
+   "pnl_claim": 3425639,
+   "evm": "0x0a6ebed0155edb4b21d92ad02897a626cd90119e"
+  },
+  {
+   "name": "change",
+   "pnl_claim": 2859079,
+   "evm": "0x92bff72e6c943a1348aedf15d68e758e811dec64"
+  },
+  {
+   "name": "PoorGoat_",
+   "pnl_claim": 2526377,
+   "evm": "0x9ce0cb4a193acbce0dca3283972341aed6f3f614"
+  },
+  {
+   "name": "Salem1299534",
+   "pnl_claim": 2424660,
+   "evm": "0xb8f305f27ccc406373de0082cc06cb1d065504ea"
+  },
+  {
+   "name": "frankdegods",
+   "pnl_claim": 1992632,
+   "evm": "0x696d1265c8fc4f14797abebfae3c43ebfa9d8e28"
+  },
+  {
+   "name": "ether_monk",
+   "pnl_claim": 1936423,
+   "evm": "0x2408ce75d217e3a70d6ca370c78c1b34d706f5a0"
+  },
+  {
+   "name": "brrrgrrrz",
+   "pnl_claim": 1745070,
+   "evm": "0x8e4f5d00a5f4d7877a0f66b98fdf9d40323bc52a"
+  },
+  {
+   "name": "Natan_benish",
+   "pnl_claim": 1728917,
+   "evm": "0x1890e719822bc704c4f117aa4109401c2bab6f79"
+  },
+  {
+   "name": "AvgJoesCrypto",
+   "pnl_claim": 1479989,
+   "evm": "0x06de9c48b1e639ed5c13ec8fbd4080a38e39f2d1"
+  },
+  {
+   "name": "Quanterty",
+   "pnl_claim": 1276215,
+   "evm": "0x0121525f755c9e7bbc525bba6672716ab46ced57"
+  },
+  {
+   "name": "theveeman",
+   "pnl_claim": 1175493,
+   "evm": "0xa0670863bd5cd0d60022bab2eed78e81e1a06bce"
+  },
+  {
+   "name": "Rowdy",
+   "pnl_claim": 1083777,
+   "evm": "0x03ba951f72e59899ac8dab30cb5624dbe5d52bb8"
+  },
+  {
+   "name": "Aurelius0121",
+   "pnl_claim": 1063912,
+   "evm": "0x0c175c6a0065ee05f871a68783d2de432a1e6cbe"
+  }
+ ]
+}

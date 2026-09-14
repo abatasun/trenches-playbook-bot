@@ -1,0 +1,46 @@
+{
+ "token": "0x89d9b6ab54b1d764bbe7493aba9c4b6d98bdf2d4",
+ "symbol": "ABLOX",
+ "pool_address": "0xcead31930ea0514a7c8785a33f3f72e644c6662879fea09a61286d4f86f095b8",
+ "now_ts": 1788952616.3533897,
+ "pool_created_ts": null,
+ "mcap_usd": 10417.0,
+ "liquidity_usd": 5.21,
+ "migrated": false,
+ "bars_4h": [
+  [
+   1788868800,
+   6.71215087415564e-06,
+   1.04200224866029e-05,
+   6.71215087415564e-06,
+   1.04200224866029e-05,
+   0.821673026894274
+  ]
+ ],
+ "holders": 67,
+ "top10": null,
+ "liq_history": [
+  3.59,
+  3.59,
+  3.59,
+  3.59,
+  3.59,
+  3.59,
+  3.59,
+  5.21,
+  5.21,
+  5.21,
+  5.21
+ ],
+ "holders_history": [
+  59,
+  63,
+  73,
+  74,
+  73,
+  67
+ ],
+ "strategy_pos": null,
+ "strategy_regime": null,
+ "launchpad": "pons_v2"
+}

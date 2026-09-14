@@ -1,0 +1,68 @@
+{
+ "v": 2,
+ "ts": 1787973459,
+ "min_amount": 100.0,
+ "sm": [],
+ "baseline": [
+  {
+   "pool": "5A15QUc6kMxw9dsVpVUv6ZdTTBeyWBN2scyy1MEQJFQs",
+   "token": "4kjruqGHDsSqkMdFfCjV7Vb62HPFhtXyWc2t6JpQzDnz",
+   "snap_price": 0.0009051890082753062
+  },
+  {
+   "pool": "GiWywhMvA5NRzPFmiBfQ5BQVUdcRsAexkUbyeTLW6ZiN",
+   "token": "CKGFxHrGCqCQGqx27tVRjap8apDokYD8h1NsTVp7BSPZ",
+   "snap_price": 0.026648678625451932
+  },
+  {
+   "pool": "6a3A8ZpKMSsQQbFMJqZC6p9tfRAue9uLafQU9TXP2HLo",
+   "token": "E3i7sTY5QYEBh3itepnomZQt7Eh5kzmHFk1vkm2pump",
+   "snap_price": 0.001262503191539875
+  },
+  {
+   "pool": "CNZhuow8qBBLtL746HpqhJcN7G3iWhGhs8KQXhx8zUzm",
+   "token": "VJdpSDDLof7HuZiNmsRUSL4YCncsk1FGiVoHyAJpump",
+   "snap_price": 0.004435749126738549
+  },
+  {
+   "pool": "D4J77RpC5k8Nkh6h8bUw2CJBJrykSRqMuNz49f2Fbx3a",
+   "token": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+   "snap_price": 0.009178095182786271
+  },
+  {
+   "pool": "5q1z6CCEQPDu3pnuhKcWLtxqyj5BkFA7KsJBKbVNvVm9",
+   "token": "2SLGputEdiMT6PECgnwF4paKmWSF41aY57i9ZXCijCGC",
+   "snap_price": 3.3398010551459054e-05
+  },
+  {
+   "pool": "8fwW9cQGAphEsb7u3ARsuCtJxBS3sRUfHmMeKmg7fXvY",
+   "token": "9ivuoJSHNHJ126m5TsH3HRXKovHx9M1c43KH26FmBpqh",
+   "snap_price": 0.20230405451117453
+  },
+  {
+   "pool": "2uF4Xh61rDwxnG9woyxsVQP7zuA6kLFpb3NvnRQeoiSd",
+   "token": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+   "snap_price": 0.0046241857831335826
+  },
+  {
+   "pool": "31CUCgSeqqUhuaKWJRvS9YtKscAdDbsYwbqTg9emDUkH",
+   "token": "Gymbmn9wwMKe4NnmVceyyfpncp9arbwPfSdBsyY9pump",
+   "snap_price": 0.000513829194661971
+  },
+  {
+   "pool": "6rmzTtPEJAeuBBkGvNg5zdzfPpZpfjeuThPeen2YL4Le",
+   "token": "FzJ1Cm4kwEjiPmfna8WXWwjC7i41KnB9oi9wz3nHpump",
+   "snap_price": 6.690541122090026e-06
+  },
+  {
+   "pool": "DSUvc5qf5LJHHV5e2tD184ixotSnCnwj7i4jJa4Xsrmt",
+   "token": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+   "snap_price": 0.0010247428495341589
+  },
+  {
+   "pool": "FmGbfThLpryD6irj9xwtoS4j7rRGnayuUmgHUNCBvxTr",
+   "token": "Ab1sTFNv2tV5DX1XpriwNehXgiJhdq2RQ5LtD5BXpump",
+   "snap_price": 0.0035876456461857377
+  }
+ ]
+}

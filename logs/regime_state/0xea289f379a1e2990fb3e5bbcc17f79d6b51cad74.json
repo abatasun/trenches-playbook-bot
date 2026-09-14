@@ -1,0 +1,45 @@
+{
+ "token": "0xea289f379a1e2990fb3e5bbcc17f79d6b51cad74",
+ "symbol": "RKN",
+ "pool_address": "0x7a74b85f5fc73424af7800da4e177253719102124c3461d37ad0951d73b32f42",
+ "now_ts": 1788956712.9328804,
+ "pool_created_ts": null,
+ "mcap_usd": 3182.0,
+ "liquidity_usd": 1.49,
+ "migrated": false,
+ "bars_4h": [
+  [
+   1788868800,
+   1.80225188672671e-06,
+   3.17156641027905e-06,
+   1.80225188672671e-06,
+   3.17156641027905e-06,
+   0.346464789092291
+  ]
+ ],
+ "holders": 18,
+ "top10": null,
+ "liq_history": [
+  1.49,
+  1.49,
+  1.49,
+  1.49,
+  1.49,
+  1.49,
+  1.49,
+  1.49,
+  1.49,
+  1.49
+ ],
+ "holders_history": [
+  22,
+  19,
+  18,
+  18,
+  18,
+  18
+ ],
+ "strategy_pos": null,
+ "strategy_regime": null,
+ "launchpad": "pons_v2"
+}

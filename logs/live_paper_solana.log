@@ -1,0 +1,2636 @@
+===== live_paper start 2026-08-28 13:53:02 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [skip] 2uF4Xh61rDwx GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[13:54:44] cycle done | processed=20/20 | pools=5 | equity=$1,000.00 | pnl=$0.00
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[14:09:41] cycle done | processed=20/20 | pools=8 | equity=$1,000.00 | pnl=$0.00
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[14:24:42] cycle done | processed=20/20 | pools=10 | equity=$1,000.00 | pnl=$0.00
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[14:39:44] cycle done | processed=20/20 | pools=10 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 20 token dibeli smart money
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[14:54:47] cycle done | processed=20/20 | pools=12 | equity=$1,000.00 | pnl=$0.00
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[15:10:03] cycle done | processed=20/20 | pools=12 | equity=$1,000.00 | pnl=$0.00
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[15:24:39] cycle done | processed=20/20 | pools=13 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 23 token dibeli smart money
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[15:39:43] cycle done | processed=20/20 | pools=13 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 21 token dibeli smart money
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[15:54:39] cycle done | processed=20/20 | pools=13 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 24 token dibeli smart money
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[16:09:44] cycle done | processed=20/20 | pools=13 | equity=$1,000.00 | pnl=$0.00
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[16:24:43] cycle done | processed=20/20 | pools=13 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 27 token dibeli smart money
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[16:39:42] cycle done | processed=20/20 | pools=13 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 29 token dibeli smart money
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[16:54:42] cycle done | processed=20/20 | pools=13 | equity=$1,000.00 | pnl=$0.00
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[17:09:44] cycle done | processed=20/20 | pools=13 | equity=$1,000.00 | pnl=$0.00
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[17:24:42] cycle done | processed=20/20 | pools=14 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 25 token dibeli smart money
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[17:39:43] cycle done | processed=20/20 | pools=14 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 19 token dibeli smart money
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[17:54:43] cycle done | processed=20/20 | pools=14 | equity=$1,000.00 | pnl=$0.00
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[18:09:43] cycle done | processed=20/20 | pools=14 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 14 token dibeli smart money
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[18:24:43] cycle done | processed=20/20 | pools=14 | equity=$1,000.00 | pnl=$0.00
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[18:39:59] cycle done | processed=20/20 | pools=14 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 7 token dibeli smart money
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[18:54:44] cycle done | processed=20/20 | pools=14 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 20 token dibeli smart money
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[19:09:44] cycle done | processed=20/20 | pools=14 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 14 token dibeli smart money
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[19:24:42] cycle done | processed=20/20 | pools=14 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 27 token dibeli smart money
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[19:39:44] cycle done | processed=20/20 | pools=14 | equity=$1,000.00 | pnl=$0.00
+  [skip] 2uF4Xh61rDwx GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6rmzTtPEJAeu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[19:54:44] cycle done | processed=20/20 | pools=15 | equity=$1,000.00 | pnl=$0.00
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[20:09:43] cycle done | processed=20/20 | pools=15 | equity=$1,000.00 | pnl=$0.00
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[20:24:42] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[20:39:39] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [skip] 2uF4Xh61rDwx GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[20:54:42] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [skip] 2uF4Xh61rDwx GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[21:09:44] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 11 token dibeli smart money
+  [skip] 2uF4Xh61rDwx GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[21:24:45] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 20 token dibeli smart money
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[21:40:20] cycle done | processed=20/20 | pools=17 | equity=$1,000.00 | pnl=$0.00
+  [skip] 2uF4Xh61rDwx GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[21:54:44] cycle done | processed=20/20 | pools=17 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 12 token dibeli smart money
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[22:09:42] cycle done | processed=20/20 | pools=17 | equity=$1,000.00 | pnl=$0.00
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[22:24:42] cycle done | processed=20/20 | pools=17 | equity=$1,000.00 | pnl=$0.00
+  [skip] 2uF4Xh61rDwx GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[22:39:40] cycle done | processed=20/20 | pools=17 | equity=$1,000.00 | pnl=$0.00
+  [skip] 2uF4Xh61rDwx GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[22:54:42] cycle done | processed=20/20 | pools=17 | equity=$1,000.00 | pnl=$0.00
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[23:09:47] cycle done | processed=20/20 | pools=17 | equity=$1,000.00 | pnl=$0.00
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[23:24:42] cycle done | processed=20/20 | pools=17 | equity=$1,000.00 | pnl=$0.00
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[23:39:38] cycle done | processed=20/20 | pools=17 | equity=$1,000.00 | pnl=$0.00
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[23:54:41] cycle done | processed=20/20 | pools=17 | equity=$1,000.00 | pnl=$0.00
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[00:09:38] cycle done | processed=20/20 | pools=17 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 21 token dibeli smart money
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[00:24:41] cycle done | processed=20/20 | pools=17 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 21 token dibeli smart money
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[00:39:40] cycle done | processed=20/20 | pools=17 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 18 token dibeli smart money
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[00:54:43] cycle done | processed=20/20 | pools=17 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 19 token dibeli smart money
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[01:09:40] cycle done | processed=20/20 | pools=17 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 15 token dibeli smart money
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[01:24:40] cycle done | processed=20/20 | pools=17 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 18 token dibeli smart money
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[01:39:38] cycle done | processed=20/20 | pools=17 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 27 token dibeli smart money
+  [skip] 22CfmLna8Bsh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 28r8N5LTPEEa GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 2uF4Xh61rDwx GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[01:54:38] cycle done | processed=20/20 | pools=18 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 21 token dibeli smart money
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[02:09:43] cycle done | processed=20/20 | pools=18 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 8 token dibeli smart money
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[02:24:43] cycle done | processed=20/20 | pools=18 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 8 token dibeli smart money
+  [skip] 2uF4Xh61rDwx GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5Mk7BiBhs1uh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[02:39:38] cycle done | processed=20/20 | pools=18 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 28 token dibeli smart money
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[02:54:41] cycle done | processed=20/20 | pools=18 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 14 token dibeli smart money
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[03:09:41] cycle done | processed=20/20 | pools=18 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 13 token dibeli smart money
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5PGhKctym6od GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5YGWyQLZawyj GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[03:24:40] cycle done | processed=20/20 | pools=18 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 15 token dibeli smart money
+  [skip] 31CUCgSeqqUh GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3a1urFCgqE6i GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3C5YE97HADPD GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 3sTYqkCmxret GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 42SrahWLALtS GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 48M3tRdbVYmE GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4snXWos2LSE8 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4tSYkRZovRM3 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 4w2cysotX6cz GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 57rXsAM2DAoy GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5A15QUc6kMxw GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5CLD9rrS8aN4 GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 5q1z6CCEQPDu GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+  [skip] 6a3A8ZpKMSsQ GET https://api.geckoterminal.com/api/v2/networks/solana/poo
+[03:39:42] cycle done | processed=20/20 | pools=18 | equity=$1,000.00 | pnl=$0.00
+===== live_paper start 2026-08-29 03:46:17 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 28 token dibeli smart money
+  [429] GCbqindK6zYH — retry cycle berikutnya
+  [429] HQGPLNrPx7uE — retry cycle berikutnya
+  [429] 22CfmLna8Bsh — retry cycle berikutnya
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 31CUCgSeqqUh — retry cycle berikutnya
+  [429] 3a1urFCgqE6i — retry cycle berikutnya
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+[03:49:09] cycle done | processed=7/20 | pools=7 | rl=13 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 19 token dibeli smart money
+  [429] 22CfmLna8Bsh — retry cycle berikutnya
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 31CUCgSeqqUh — retry cycle berikutnya
+  [429] 3a1urFCgqE6i — retry cycle berikutnya
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+[04:04:08] cycle done | processed=2/20 | pools=13 | rl=18 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 20 token dibeli smart money
+  [429] 3a1urFCgqE6i — retry cycle berikutnya
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+[04:19:02] cycle done | processed=0/20 | pools=17 | rl=20 | equity=$1,000.00 | pnl=$0.00
+===== live_paper start 2026-08-29 04:23:26 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4snXWos2LSE8 — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+[04:27:07] cycle done | processed=13/20 | pools=13 | rl=7 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 10 token dibeli smart money
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 31CUCgSeqqUh — retry cycle berikutnya
+  [429] 3a1urFCgqE6i — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[04:42:07] cycle done | processed=6/20 | pools=20 | rl=14 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 17 token dibeli smart money
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[04:57:08] cycle done | processed=2/20 | pools=21 | rl=18 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 11 token dibeli smart money
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 6VKQKCnQLJqn — retry cycle berikutnya
+[05:12:08] cycle done | processed=0/20 | pools=21 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 31 token dibeli smart money
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+  [429] 6VKQKCnQLJqn — retry cycle berikutnya
+[05:27:08] cycle done | processed=0/20 | pools=21 | rl=20 | equity=$1,000.00 | pnl=$0.00
+===== live_paper start 2026-08-29 10:16:38 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 13 token dibeli smart money
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4snXWos2LSE8 — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+[10:20:30] cycle done | processed=9/20 | pools=9 | rl=11 | equity=$1,000.00 | pnl=$0.00
+  [429] 4snXWos2LSE8 — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 31CUCgSeqqUh — retry cycle berikutnya
+  [429] 3a1urFCgqE6i — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[10:35:30] cycle done | processed=1/20 | pools=15 | rl=19 | equity=$1,000.00 | pnl=$0.00
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4snXWos2LSE8 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[10:50:30] cycle done | processed=0/20 | pools=16 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[11:05:30] cycle done | processed=0/20 | pools=17 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 31CUCgSeqqUh — retry cycle berikutnya
+  [429] 3a1urFCgqE6i — retry cycle berikutnya
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[11:20:30] cycle done | processed=0/20 | pools=18 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[11:35:28] cycle done | processed=0/20 | pools=18 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 22 token dibeli smart money
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[11:50:29] cycle done | processed=0/20 | pools=18 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 31CUCgSeqqUh — retry cycle berikutnya
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[12:05:29] cycle done | processed=0/20 | pools=18 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[12:20:31] cycle done | processed=0/20 | pools=18 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 22 token dibeli smart money
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[12:35:29] cycle done | processed=0/20 | pools=18 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 8 token dibeli smart money
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4snXWos2LSE8 — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[12:50:30] cycle done | processed=0/20 | pools=19 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[13:05:29] cycle done | processed=0/20 | pools=19 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 14 token dibeli smart money
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+[13:20:29] cycle done | processed=0/20 | pools=20 | rl=20 | equity=$1,000.00 | pnl=$0.00
+===== live_paper start 2026-08-29 13:26:32 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 15 token dibeli smart money
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+[13:31:23] cycle done | processed=13/20 | pools=13 | rl=7 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 16 token dibeli smart money
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 28r8N5LTPEEa — retry cycle berikutnya
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 3a1urFCgqE6i — retry cycle berikutnya
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[13:46:19] cycle done | processed=3/20 | pools=19 | rl=17 | equity=$1,000.00 | pnl=$0.00
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6SyCrkBegBRN — retry cycle berikutnya
+[14:01:24] cycle done | processed=2/20 | pools=20 | rl=18 | equity=$1,000.00 | pnl=$0.00
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [LADS] 6SyCrkBegB 0.25 (sm=0 wl=0 c=0)
+  [KARNE] 6SyCrkBegB 2/3 (67%, ~8/12) KECIL | gagal: top10<20% | n/a: LP_locked,mint_revoked,freeze_revoked,distribusi+5
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[14:16:52] cycle done | processed=0/20 | pools=21 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [LADS] 6SyCrkBegB 0.25 (sm=0 wl=0 c=0)
+  [KARNE] 6SyCrkBegB 5/6 (83%, ~10/12) NORMAL | gagal: top10<20% | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+2
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[14:32:16] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 15 token dibeli smart money
+  [LADS] 6SyCrkBegB 0.25 (sm=0 wl=0 c=0)
+  [KARNE] 6SyCrkBegB 4/6 (67%, ~8/12) KECIL | gagal: top10<20%,holder_naik | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+2
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 3a1urFCgqE6i — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[14:47:16] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [ALERT] 🟢 6SyCrkBegB BUY ENTRY_1 @ $0.0024
+  [LADS] 6SyCrkBegB 0.31 (sm=0 wl=0 c=0)
+  [KARNE] 6SyCrkBegB 5/6 (83%, ~10/12) NORMAL | gagal: top10<20% | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+2
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 3a1urFCgqE6i — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+[15:02:22] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$979.50 | pnl=$0.00
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[15:16:21] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[15:31:28] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,134.51 | pnl=$0.00
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+[15:46:27] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 14 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+[16:01:24] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[16:16:27] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,074.96 | pnl=$0.00
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[16:31:23] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 15 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+[16:46:25] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[17:01:24] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 18 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[17:16:28] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,039.46 | pnl=$0.00
+  [smartmoney] 16 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[17:31:29] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,118.70 | pnl=$0.00
+  [smartmoney] 31 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+[17:46:23] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 20 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[18:01:23] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 25 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[18:16:24] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[18:31:23] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[18:46:29] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,074.84 | pnl=$0.00
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[19:01:30] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,028.52 | pnl=$0.00
+  [smartmoney] 20 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[19:16:23] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [ALERT] 🟢 6SyCrkBegB BUY ENTRY_2 @ $0.0025
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[19:31:24] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 28 token dibeli smart money
+  [ALERT] 🟢 6SyCrkBegB BUY ENTRY_3 @ $0.0027
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+[19:46:26] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+[20:01:30] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$962.81 | pnl=$0.00
+  [smartmoney] 28 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[20:16:21] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 25 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+[20:31:32] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$930.31 | pnl=$0.00
+  [smartmoney] 17 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+[20:46:36] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+[21:01:27] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 22 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[21:16:23] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[21:31:27] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$915.31 | pnl=$0.00
+  [smartmoney] 21 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+[21:46:25] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[22:01:24] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 16 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[22:16:25] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[22:31:21] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[22:46:29] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,240.24 | pnl=$0.00
+  [smartmoney] 15 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+[23:01:21] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 19 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+[23:16:22] cycle done | processed=0/20 | pools=23 | rl=20 | equity=$1,000.00 | pnl=$0.00
+===== live_paper start 2026-08-29 23:19:54 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 21 token dibeli smart money
+  [429] 31CUCgSeqqUh — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+[23:24:42] cycle done | processed=13/20 | pools=13 | rl=7 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 19 token dibeli smart money
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 3a1urFCgqE6i — retry cycle berikutnya
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 4snXWos2LSE8 — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[23:39:38] cycle done | processed=5/20 | pools=19 | rl=15 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 10 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4snXWos2LSE8 — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+[23:54:37] cycle done | processed=2/20 | pools=21 | rl=18 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 25 token dibeli smart money
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6SyCrkBegBRN — retry cycle berikutnya
+[00:09:44] cycle done | processed=1/20 | pools=23 | rl=19 | equity=$1,000.00 | pnl=$0.00
+===== live_paper start 2026-08-30 00:15:00 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 7 token dibeli smart money
+===== live_paper start 2026-08-30 03:19:56 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 19 token dibeli smart money
+===== live_paper start 2026-08-30 03:50:57 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 22 token dibeli smart money
+===== live_paper start 2026-08-30 04:21:58 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 17 token dibeli smart money
+===== live_paper start 2026-08-30 04:52:59 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 28 token dibeli smart money
+===== live_paper start 2026-08-30 05:23:59 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 20 token dibeli smart money
+===== live_paper start 2026-08-30 05:55:00 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 25 token dibeli smart money
+===== live_paper start 2026-08-30 06:26:01 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 27 token dibeli smart money
+===== live_paper start 2026-08-30 06:57:02 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 26 token dibeli smart money
+===== live_paper start 2026-08-30 07:28:03 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 12 token dibeli smart money
+===== live_paper start 2026-08-30 07:59:04 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 15 token dibeli smart money
+===== live_paper start 2026-08-30 08:30:06 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 10 token dibeli smart money
+===== live_paper start 2026-08-30 09:01:07 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 17 token dibeli smart money
+===== live_paper start 2026-08-30 09:32:07 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 22 token dibeli smart money
+===== live_paper start 2026-08-30 10:03:08 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 13 token dibeli smart money
+===== live_paper start 2026-08-30 10:34:06 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 20 token dibeli smart money
+===== live_paper start 2026-08-30 11:05:07 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 12 token dibeli smart money
+===== live_paper start 2026-08-30 11:36:08 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 14 token dibeli smart money
+===== live_paper start 2026-08-30 12:07:10 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 21 token dibeli smart money
+===== live_paper start 2026-08-30 12:38:10 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 11 token dibeli smart money
+===== live_paper start 2026-08-30 13:09:12 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 13 token dibeli smart money
+===== live_paper start 2026-08-30 13:40:13 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 20 token dibeli smart money
+===== live_paper start 2026-08-30 14:11:14 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 19 token dibeli smart money
+===== live_paper start 2026-08-30 14:42:14 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 22 token dibeli smart money
+===== live_paper start 2026-08-30 15:13:15 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 30 token dibeli smart money
+===== live_paper start 2026-08-30 15:44:16 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 26 token dibeli smart money
+===== live_paper start 2026-08-30 16:15:17 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 14 token dibeli smart money
+===== live_paper start 2026-08-30 16:46:18 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 26 token dibeli smart money
+===== live_paper start 2026-08-30 17:17:19 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 17 token dibeli smart money
+===== live_paper start 2026-08-30 17:48:20 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 19 token dibeli smart money
+===== live_paper start 2026-08-30 18:19:21 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 21 token dibeli smart money
+===== live_paper start 2026-08-30 18:50:22 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 22 token dibeli smart money
+===== live_paper start 2026-08-30 19:21:23 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 28 token dibeli smart money
+===== live_paper start 2026-08-30 19:52:21 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 27 token dibeli smart money
+  [429] 22CfmLna8Bsh — retry cycle berikutnya
+  [429] 28r8N5LTPEEa — retry cycle berikutnya
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 31CUCgSeqqUh — retry cycle berikutnya
+  [429] 3a1urFCgqE6i — retry cycle berikutnya
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+===== live_paper start 2026-08-30 20:23:21 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 16 token dibeli smart money
+===== live_paper start 2026-08-30 20:54:22 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 23 token dibeli smart money
+===== live_paper start 2026-08-30 21:25:23 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 16 token dibeli smart money
+===== live_paper start 2026-08-30 21:29:56 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 19 token dibeli smart money
+===== live_paper start 2026-08-30 21:40:57 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 14 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.40 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 31CUCgSeqqUh — retry cycle berikutnya
+  [429] 3a1urFCgqE6i — retry cycle berikutnya
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4snXWos2LSE8 — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5iCJADECZmTE — retry cycle berikutnya
+  [LADS] 5Mk7BiBhs1 0.25 (sm=0 wl=0 c=0)
+  [KARNE] 5Mk7BiBhs1 2/2 (100%, ~12/12) BESAR | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+[21:46:32] cycle done | processed=10/20 | pools=9 | rl=10 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 21 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.40 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [429] 31CUCgSeqqUh — retry cycle berikutnya
+  [LADS] 3C5YE97HAD 0.31 (sm=0 wl=0 c=0)
+  [KARNE] 3C5YE97HAD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 5iCJADECZmTE — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+[22:01:26] cycle done | processed=7/20 | pools=16 | rl=13 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 16 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.39 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 31CUCgSeqqUh — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+===== live_paper start 2026-08-30 22:15:47 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 24 token dibeli smart money
+  [KARNE] 2uF4Xh61rD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [KARNE] 3C5YE97HAD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 28r8N5LTPEEa — retry cycle berikutnya
+  [429] 31CUCgSeqqUh — retry cycle berikutnya
+  [429] 3a1urFCgqE6i — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+[22:20:17] cycle done | processed=13/20 | pools=23 | rl=7 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 16 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.30 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 28r8N5LTPEEa — retry cycle berikutnya
+  [429] 31CUCgSeqqUh — retry cycle berikutnya
+  [429] 3a1urFCgqE6i — retry cycle berikutnya
+===== live_paper start 2026-08-30 22:33:05 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 14 token dibeli smart money
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [KARNE] 3C5YE97HAD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [429] 28r8N5LTPEEa — retry cycle berikutnya
+  [429] 31CUCgSeqqUh — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4snXWos2LSE8 — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+[22:37:42] cycle done | processed=12/20 | pools=23 | rl=8 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 9 token dibeli smart money
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 4snXWos2LSE8 — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 3a1urFCgqE6i — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+[22:53:07] cycle done | processed=6/20 | pools=23 | rl=14 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 18 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.30 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[23:08:24] cycle done | processed=4/20 | pools=25 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 14 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 31CUCgSeqqUh — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5iCJADECZmTE — retry cycle berikutnya
+  [429] 5PGhKctym6od — retry cycle berikutnya
+  [LADS] 6SyCrkBegB 0.25 (sm=0 wl=0 c=0)
+  [KARNE] 6SyCrkBegB 2/2 (100%, ~12/12) BESAR | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+[23:23:25] cycle done | processed=2/20 | pools=25 | rl=18 | equity=$1,000.00 | pnl=$0.00
+===== live_paper start 2026-08-30 23:28:24 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 20 token dibeli smart money
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 28r8N5LTPEEa — retry cycle berikutnya
+[23:32:52] cycle done | processed=17/20 | pools=26 | rl=3 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 24 token dibeli smart money
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [KARNE] 3C5YE97HAD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [429] 5PGhKctym6od — retry cycle berikutnya
+[23:49:32] cycle done | processed=16/20 | pools=27 | rl=4 | equity=$992.16 | pnl=$0.00
+===== live_paper start 2026-08-30 23:57:11 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 19 token dibeli smart money
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 28r8N5LTPEEa — retry cycle berikutnya
+  [429] 31CUCgSeqqUh — retry cycle berikutnya
+[00:01:56] cycle done | processed=16/20 | pools=27 | rl=4 | equity=$992.57 | pnl=$0.00
+  [smartmoney] 22 token dibeli smart money
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+[00:17:41] cycle done | processed=16/20 | pools=27 | rl=4 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 25 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+[00:32:48] cycle done | processed=16/20 | pools=27 | rl=4 | equity=$987.46 | pnl=$0.00
+  [smartmoney] 24 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5iCJADECZmTE — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+[00:47:33] cycle done | processed=12/20 | pools=26 | rl=8 | equity=$980.96 | pnl=$0.00
+  [smartmoney] 21 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [429] 5PGhKctym6od — retry cycle berikutnya
+[01:02:47] cycle done | processed=11/20 | pools=27 | rl=9 | equity=$981.08 | pnl=$0.00
+  [smartmoney] 17 token dibeli smart money
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 28r8N5LTPEEa — retry cycle berikutnya
+===== live_paper start 2026-08-31 01:13:12 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 12 token dibeli smart money
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+[01:18:00] cycle done | processed=19/20 | pools=28 | rl=1 | equity=$978.24 | pnl=$0.00
+  [smartmoney] 14 token dibeli smart money
+Traceback (most recent call last):
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\live_paper.py", line 745, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\live_paper.py", line 740, in main
+    runner.run_forever()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\live_paper.py", line 643, in run_forever
+    self._process_pool(pool)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\live_paper.py", line 493, in _process_pool
+    snap_now = MarketSnapshot(
+        ts=snap_now.ts or (snaps[-1].ts + 300 if snaps else time.time()),
+    ...<3 lines>...
+        **kwargs,
+    )
+TypeError: MarketSnapshot.__init__() got an unexpected keyword argument 'karne_enrichment'
+===== live_paper start 2026-08-31 01:52:58 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 25 token dibeli smart money
+  [KARNE] 2uF4Xh61rD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 3a1urFCgqE6i — retry cycle berikutnya
+  [429] 3sTYqkCmxret — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+[01:57:37] cycle done | processed=15/20 | pools=28 | rl=5 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 13 token dibeli smart money
+Traceback (most recent call last):
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\live_paper.py", line 745, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\live_paper.py", line 740, in main
+    runner.run_forever()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\live_paper.py", line 643, in run_forever
+    self._process_pool(pool)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\live_paper.py", line 493, in _process_pool
+    snap_now = MarketSnapshot(
+        ts=snap_now.ts or (snaps[-1].ts + 300 if snaps else time.time()),
+    ...<3 lines>...
+        **kwargs,
+    )
+TypeError: MarketSnapshot.__init__() got an unexpected keyword argument 'karne_enrichment'
+===== live_paper start 2026-08-31 02:18:57 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 19 token dibeli smart money
+  [KARNE] 2uF4Xh61rD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+[02:23:49] cycle done | processed=20/20 | pools=28 | rl=0 | equity=$980.28 | pnl=$0.00
+  [smartmoney] 28 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.30 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+[02:39:29] cycle done | processed=19/20 | pools=28 | rl=1 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 11 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.28 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+[02:54:34] cycle done | processed=19/20 | pools=28 | rl=1 | equity=$976.08 | pnl=$0.00
+  [smartmoney] 12 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6SyCrkBegBRN — retry cycle berikutnya
+[03:09:22] cycle done | processed=14/20 | pools=28 | rl=6 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 16 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.28 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+[03:24:23] cycle done | processed=14/20 | pools=27 | rl=6 | equity=$979.03 | pnl=$0.00
+  [smartmoney] 12 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.28 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+[03:38:49] cycle done | processed=9/20 | pools=28 | rl=11 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 27 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.28 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+[03:54:35] cycle done | processed=9/20 | pools=29 | rl=11 | equity=$975.59 | pnl=$0.00
+  [smartmoney] 20 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.27 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+[04:09:00] cycle done | processed=8/20 | pools=30 | rl=12 | equity=$969.07 | pnl=$0.00
+  [smartmoney] 23 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.28 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+[04:24:35] cycle done | processed=8/20 | pools=32 | rl=12 | equity=$966.34 | pnl=$0.00
+  [smartmoney] 19 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.30 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+  [429] 6VKQKCnQLJqn — retry cycle berikutnya
+  [429] 8fwW9cQGAphE — retry cycle berikutnya
+  [429] 8n6qYGKq6wGG — retry cycle berikutnya
+[04:38:49] cycle done | processed=4/20 | pools=32 | rl=16 | equity=$971.52 | pnl=$0.00
+  [smartmoney] 21 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+[04:54:32] cycle done | processed=4/20 | pools=32 | rl=16 | equity=$968.89 | pnl=$0.00
+  [smartmoney] 21 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [LADS] 9bwoXpdt3f 0.25 (sm=0 wl=0 c=0)
+  [KARNE] 9bwoXpdt3f 4/5 (80%, ~10/12) NORMAL | gagal: top10<20% | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+[05:09:54] cycle done | processed=4/20 | pools=35 | rl=16 | equity=$973.55 | pnl=$0.00
+  [smartmoney] 17 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [LADS] 9bwoXpdt3f 0.25 (sm=0 wl=0 c=0)
+  [KARNE] 9bwoXpdt3f 2/2 (100%, ~12/12) BESAR | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 8n6qYGKq6wGG — retry cycle berikutnya
+  [429] 95xZPagGKdaZ — retry cycle berikutnya
+  [429] ABJPxBXDV7f2 — retry cycle berikutnya
+[05:24:31] cycle done | processed=2/20 | pools=35 | rl=18 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 17 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.28 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [LADS] 9bwoXpdt3f 0.25 (sm=0 wl=0 c=0)
+  [KARNE] 9bwoXpdt3f 2/2 (100%, ~12/12) BESAR | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+[05:39:41] cycle done | processed=2/20 | pools=35 | rl=18 | equity=$951.72 | pnl=$0.00
+  [smartmoney] 21 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [LADS] 9bwoXpdt3f 0.25 (sm=0 wl=0 c=0)
+  [KARNE] 9bwoXpdt3f 2/2 (100%, ~12/12) BESAR | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6SyCrkBegBRN — retry cycle berikutnya
+  [429] 6VKQKCnQLJqn — retry cycle berikutnya
+  [429] 95xZPagGKdaZ — retry cycle berikutnya
+[05:54:30] cycle done | processed=2/20 | pools=36 | rl=18 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 13 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.30 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [LADS] 9bwoXpdt3f 0.18 (sm=0 wl=0 c=0)
+  [KARNE] 9bwoXpdt3f 2/2 (100%, ~12/12) BESAR | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+[06:09:40] cycle done | processed=2/20 | pools=36 | rl=18 | equity=$943.93 | pnl=$0.00
+  [smartmoney] 20 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.28 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 9bwoXpdt3fcq — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6SyCrkBegBRN — retry cycle berikutnya
+  [429] 8n6qYGKq6wGG — retry cycle berikutnya
+  [429] ABJPxBXDV7f2 — retry cycle berikutnya
+[06:23:50] cycle done | processed=1/20 | pools=36 | rl=19 | equity=$942.10 | pnl=$0.00
+  [smartmoney] 26 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.28 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [LADS] 9bwoXpdt3f 0.21 (sm=0 wl=0 c=0)
+  [KARNE] 9bwoXpdt3f 2/2 (100%, ~12/12) BESAR | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+[06:39:41] cycle done | processed=1/20 | pools=36 | rl=19 | equity=$931.15 | pnl=$0.00
+  [smartmoney] 22 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.25 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [LADS] 9bwoXpdt3f 0.23 (sm=0 wl=0 c=0)
+  [KARNE] 9bwoXpdt3f 2/2 (100%, ~12/12) BESAR | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6SyCrkBegBRN — retry cycle berikutnya
+[06:53:52] cycle done | processed=1/20 | pools=36 | rl=19 | equity=$922.45 | pnl=$0.00
+  [smartmoney] 14 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.27 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [LADS] 9bwoXpdt3f 0.32 (sm=0 wl=0 c=0)
+  [KARNE] 9bwoXpdt3f 2/2 (100%, ~12/12) BESAR | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+[07:09:40] cycle done | processed=1/20 | pools=36 | rl=19 | equity=$932.46 | pnl=$0.00
+  [smartmoney] 23 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.28 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 9bwoXpdt3fcq — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 4w2cysotX6cz — retry cycle berikutnya
+[07:23:46] cycle done | processed=1/20 | pools=36 | rl=19 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 26 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [LADS] 9bwoXpdt3f 0.31 (sm=0 wl=0 c=0)
+  [KARNE] 9bwoXpdt3f 2/2 (100%, ~12/12) BESAR | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+[07:39:43] cycle done | processed=1/20 | pools=36 | rl=19 | equity=$933.73 | pnl=$0.00
+  [smartmoney] 9 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.27 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [LADS] 9bwoXpdt3f 0.25 (sm=0 wl=0 c=0)
+  [KARNE] 9bwoXpdt3f 2/2 (100%, ~12/12) BESAR | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [ENRICH] 9bwoXpdt3f LP_locked=0 distribusi=1 dev_bersih=0 sosial=1 | dev_status=creator_hold launches=1 CTO=0
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 6SyCrkBegBRN — retry cycle berikutnya
+  [429] 8n6qYGKq6wGG — retry cycle berikutnya
+  [429] 95xZPagGKdaZ — retry cycle berikutnya
+[07:54:23] cycle done | processed=1/20 | pools=35 | rl=19 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 27 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.28 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 8n6qYGKq6wGG — retry cycle berikutnya
+  [429] 95xZPagGKdaZ — retry cycle berikutnya
+  [429] 9bwoXpdt3fcq — retry cycle berikutnya
+  [429] ABJPxBXDV7f2 — retry cycle berikutnya
+[08:09:26] cycle done | processed=1/20 | pools=35 | rl=19 | equity=$936.40 | pnl=$0.00
+  [smartmoney] 11 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+[08:24:32] cycle done | processed=1/20 | pools=36 | rl=19 | equity=$938.85 | pnl=$0.00
+  [smartmoney] 23 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 8n6qYGKq6wGG — retry cycle berikutnya
+  [429] 9bwoXpdt3fcq — retry cycle berikutnya
+[08:39:08] cycle done | processed=1/20 | pools=36 | rl=19 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 12 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+[08:54:19] cycle done | processed=1/20 | pools=36 | rl=19 | equity=$924.31 | pnl=$0.00
+  [smartmoney] 21 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.28 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6SyCrkBegBRN — retry cycle berikutnya
+  [429] 6VKQKCnQLJqn — retry cycle berikutnya
+  [429] 8n6qYGKq6wGG — retry cycle berikutnya
+  [429] 9bwoXpdt3fcq — retry cycle berikutnya
+[09:08:32] cycle done | processed=1/20 | pools=36 | rl=19 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 10 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.28 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+[09:24:18] cycle done | processed=1/20 | pools=36 | rl=19 | equity=$933.12 | pnl=$0.00
+  [smartmoney] 12 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.28 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+[09:38:53] cycle done | processed=1/20 | pools=36 | rl=19 | equity=$926.80 | pnl=$0.00
+  [smartmoney] 11 token dibeli smart money
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+[09:53:42] cycle done | processed=0/20 | pools=36 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 15 token dibeli smart money
+  [SM] 2uF4Xh61rD 3x smart-money buy
+  [LADS] 2uF4Xh61rD 0.36 (sm=3 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+[10:09:18] cycle done | processed=0/20 | pools=36 | rl=20 | equity=$931.24 | pnl=$0.00
+  [smartmoney] 27 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.26 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 95xZPagGKdaZ — retry cycle berikutnya
+  [429] 9bwoXpdt3fcq — retry cycle berikutnya
+  [429] ABJPxBXDV7f2 — retry cycle berikutnya
+[10:24:11] cycle done | processed=0/20 | pools=36 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 17 token dibeli smart money
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 6SyCrkBegBRN — retry cycle berikutnya
+  [429] 8n6qYGKq6wGG — retry cycle berikutnya
+  [429] ABJPxBXDV7f2 — retry cycle berikutnya
+[10:38:38] cycle done | processed=0/20 | pools=36 | rl=20 | equity=$933.12 | pnl=$0.00
+  [smartmoney] 20 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.28 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5A15QUc6kMxw — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6SyCrkBegBRN — retry cycle berikutnya
+  [429] 6VKQKCnQLJqn — retry cycle berikutnya
+  [429] 8n6qYGKq6wGG — retry cycle berikutnya
+  [429] ABJPxBXDV7f2 — retry cycle berikutnya
+[10:54:02] cycle done | processed=0/20 | pools=36 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 22 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.27 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+[11:09:20] cycle done | processed=0/20 | pools=36 | rl=20 | equity=$929.97 | pnl=$0.00
+  [smartmoney] 19 token dibeli smart money
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6rmzTtPEJAeu — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+  [429] 8n6qYGKq6wGG — retry cycle berikutnya
+  [429] 9bwoXpdt3fcq — retry cycle berikutnya
+[11:23:33] cycle done | processed=0/20 | pools=36 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 16 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.26 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+[11:39:19] cycle done | processed=0/20 | pools=36 | rl=20 | equity=$926.23 | pnl=$0.00
+  [smartmoney] 12 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.26 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+===== live_paper start 2026-08-31 11:49:39 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 12 token dibeli smart money
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+[11:54:20] cycle done | processed=19/20 | pools=36 | rl=1 | equity=$924.33 | pnl=$0.00
+  [smartmoney] 8 token dibeli smart money
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+[12:10:11] cycle done | processed=18/20 | pools=36 | rl=2 | equity=$926.83 | pnl=$0.00
+  [smartmoney] 22 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+[12:25:14] cycle done | processed=18/20 | pools=36 | rl=2 | equity=$934.91 | pnl=$0.00
+  [smartmoney] 9 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+[12:40:01] cycle done | processed=14/20 | pools=36 | rl=6 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 20 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+[12:55:13] cycle done | processed=14/20 | pools=36 | rl=6 | equity=$933.65 | pnl=$0.00
+  [smartmoney] 18 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5iCJADECZmTE — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6SyCrkBegBRN — retry cycle berikutnya
+  [429] 6VKQKCnQLJqn — retry cycle berikutnya
+[13:09:30] cycle done | processed=8/20 | pools=36 | rl=12 | equity=$933.10 | pnl=$0.00
+  [smartmoney] 14 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+[13:25:12] cycle done | processed=8/20 | pools=36 | rl=12 | equity=$931.84 | pnl=$0.00
+  [smartmoney] 19 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6SyCrkBegBRN — retry cycle berikutnya
+[13:39:26] cycle done | processed=7/20 | pools=36 | rl=13 | equity=$933.11 | pnl=$0.00
+  [smartmoney] 23 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6SyCrkBegBRN — retry cycle berikutnya
+  [429] 6VKQKCnQLJqn — retry cycle berikutnya
+  [429] 5CLD9rrS8aN4 — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+  [429] 74jRwjZCMwH4 — retry cycle berikutnya
+  [429] 7ManjzDS3Tfc — retry cycle berikutnya
+[13:54:36] cycle done | processed=3/20 | pools=36 | rl=17 | equity=$935.64 | pnl=$0.00
+  [smartmoney] 13 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+[14:09:37] cycle done | processed=3/20 | pools=36 | rl=17 | equity=$936.39 | pnl=$0.00
+  [smartmoney] 7 token dibeli smart money
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 8fwW9cQGAphE — retry cycle berikutnya
+[14:24:21] cycle done | processed=2/20 | pools=38 | rl=18 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 15 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.28 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 4/5 (80%, ~10/12) NORMAL | gagal: vol>=0.5x_liq | n/a: LP_locked,distribusi,dev_bersih,sosial>1w+3
+  [ENRICH] 2uF4Xh61rD LP_locked=1 distribusi=1 dev_bersih=1 sosial=1 | dev_status=creator_close launches=0 CTO=0
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 8fwW9cQGAphE — retry cycle berikutnya
+[14:40:05] cycle done | processed=2/20 | pools=38 | rl=18 | equity=$947.19 | pnl=$0.00
+  [smartmoney] 18 token dibeli smart money
+  [LADS] 2uF4Xh61rD 0.29 (sm=0 wl=0 c=0)
+  [KARNE] 2uF4Xh61rD 1/2 (50%, ~6/12) SKIP | gagal: vol>=0.5x_liq | n/a: LP_locked,mint_revoked,freeze_revoked,top10<20%+6
+  [429] 42SrahWLALtS — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5iCJADECZmTE — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6SyCrkBegBRN — retry cycle berikutnya
+  [429] 6VKQKCnQLJqn — retry cycle berikutnya
+  [429] 74jRwjZCMwH4 — retry cycle berikutnya
+  [429] 7ManjzDS3Tfc — retry cycle berikutnya
+  [429] 8fwW9cQGAphE — retry cycle berikutnya
+  [429] 8n6qYGKq6wGG — retry cycle berikutnya
+  [429] 95xZPagGKdaZ — retry cycle berikutnya
+[14:54:12] cycle done | processed=0/20 | pools=38 | rl=20 | equity=$946.53 | pnl=$0.00
+  [smartmoney] 13 token dibeli smart money
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 3C5YE97HADPD — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 4tSYkRZovRM3 — retry cycle berikutnya
+  [429] 57rXsAM2DAoy — retry cycle berikutnya
+  [429] 5Mk7BiBhs1uh — retry cycle berikutnya
+  [429] 5q1z6CCEQPDu — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+  [429] 74jRwjZCMwH4 — retry cycle berikutnya
+  [429] 8fwW9cQGAphE — retry cycle berikutnya
+  [429] 8n6qYGKq6wGG — retry cycle berikutnya
+[15:09:10] cycle done | processed=0/20 | pools=38 | rl=20 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 14 token dibeli smart money
+  [429] 2uF4Xh61rDwx — retry cycle berikutnya
+  [429] 48M3tRdbVYmE — retry cycle berikutnya
+  [429] 5YGWyQLZawyj — retry cycle berikutnya
+  [429] 6a3A8ZpKMSsQ — retry cycle berikutnya
+  [429] 6SyCrkBegBRN — retry cycle berikutnya
+  [429] 6tMVLioTrzW6 — retry cycle berikutnya
+  [429] 74jRwjZCMwH4 — retry cycle berikutnya
+[15:24:15] cycle done | processed=0/20 | pools=38 | rl=20 | equity=$1,000.00 | pnl=$0.00

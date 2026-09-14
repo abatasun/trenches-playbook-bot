@@ -19,7 +19,11 @@ class RegimeConfig:
     early_retrace_pct: float = 30.0
     early_absorb_bars: int = 8
     early_tp_pct: tuple = (40.0, 80.0, 150.0)
-    early_sl_pct: float = -35.0
+    early_sl_pct: float = -25.0              # K68: -35 terlalu dalam utk age<7d (MM -88.6%)
+    b_mom_entry_disabled: bool = True
+    k68_enabled: bool = False        # K71c: flip-on SETELAH evaluasi #2 OK
+    k68_fast_peak_bars: int = 2      # peak <=2 bar = fast pump
+    k68_fast_trail_pct: float = 8.0  # trailing agresif utk fast peak (dari 15)   # K71b: B_MOM exit-only (RKST -100% x3)
 
     # --- Regime B: MOMENTUM CONTINUATION (prioritas #2 mage, bab 24) ---
     mom_close_near_peak_pct: float = 90.0     # close > peak*90%
@@ -40,7 +44,7 @@ class RegimeConfig:
     c_major_tp: float = 15.0
     c_major_sl: float = -15.0
     c_absorb_bars: int = 3                   # bar 4h
-    c_max_hold_bars: int = 42                # 7 hari
+    c_max_hold_bars: int = 24                # K71c: 4 hari (was 42/7d — floating terbukti merah -6.7% avg)
     # K45: cut-loss dini — posisi C yang setelah 2 bar belum pernah +10% → exit -12%.
     # Sim journal: 14 SL "tidak pernah bangun" net -$3.700 (hemat cut dini ~$3.220);
     # false-positive nyaris nol (1 dari 41 win sempat MFE<10).

@@ -1,0 +1,53 @@
+{
+ "token": "0x8efa89f28978ff3c594acc1fcb85b79f521a1e18",
+ "symbol": "SPOOKS",
+ "pool_address": "0xb7c7c0945deee27907ad58fdc076f46c01b2e42e5aae9928071b076f84c3813f",
+ "now_ts": 1789319523.4947643,
+ "pool_created_ts": null,
+ "mcap_usd": 20118.0,
+ "liquidity_usd": 20134.66,
+ "migrated": false,
+ "bars_4h": [
+  [
+   1789228800,
+   2.0526459e-05,
+   2.2884069e-05,
+   1.9825794e-05,
+   1.9919476e-05,
+   5929.58815392
+  ],
+  [
+   1789243200,
+   1.9919476e-05,
+   2.0122207e-05,
+   1.9919476e-05,
+   2.0122207e-05,
+   2.67068256
+  ]
+ ],
+ "holders": 6,
+ "top10": null,
+ "liq_history": [
+  20163.32,
+  20163.32,
+  20134.66,
+  20134.66,
+  20134.66,
+  20134.66,
+  20134.66,
+  20134.66,
+  20134.66,
+  20134.66
+ ],
+ "holders_history": [
+  5,
+  5,
+  6,
+  6,
+  6,
+  6
+ ],
+ "strategy_pos": null,
+ "strategy_regime": null,
+ "launchpad": "longxyz"
+}

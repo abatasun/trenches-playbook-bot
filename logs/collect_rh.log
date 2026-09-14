@@ -1,0 +1,276 @@
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Mengambil 10 pool trending robinhood...
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 40s (attempt 3/4)
+  10 pool ditemukan.
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x714442e9a6... pump=0% retrace=True vol=$12,466 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK 0xbf3bb81de6... rows=1000 liq=$460,855 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\robinhood_pools\0xbf3bb81de6285b8310a028d1c2cd38f9419d54c1.csv
+  FILTER 0xcbdfea9043... pump=3% retrace=True vol=$38,926 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER 0xd42a491087... pump=34% retrace=True vol=$171,085 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x4be9657ec9... pump=1% retrace=True vol=$54,263 — bukan kandidat reclaim
+  FILTER 0xc4a21f9d64... pump=9% retrace=True vol=$18,939 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0xcde4d35e34... pump=4% retrace=True vol=$129,404 — bukan kandidat reclaim
+  FILTER 0xd29893ffac... pump=32% retrace=True vol=$33,984 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x0426354198... pump=5% retrace=True vol=$44,554 — bukan kandidat reclaim
+  OK 0xd33c8fd38b... rows=1000 liq=$5,777,417 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\robinhood_pools\0xd33c8fd38b06e989cdbd4dffdefab71c4bdd415b24964c8d69e38ff35b068f92.csv
+
+Selesai: 2 pool tersimpan di C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\robinhood_pools
+Traceback (most recent call last):
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\collect.py", line 192, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\collect.py", line 175, in main
+    print(f"\u26a0\ufe0f  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 0-1: character maps to <undefined>
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Mengambil 10 pool trending robinhood...
+  10 pool ditemukan.
+  FILTER 0x714442e9a6... pump=6% retrace=True vol=$13,053 — bukan kandidat reclaim
+  FILTER 0xcbdfea9043... pump=15% retrace=True vol=$39,624 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x4be9657ec9... pump=4% retrace=True vol=$55,410 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER 0xd42a491087... pump=22% retrace=True vol=$180,368 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+Traceback (most recent call last):
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\collect.py", line 192, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\collect.py", line 186, in main
+    results = collect_many(cfg, pools, args.tf, args.agg, filter_candidate=not args.no_filter)
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\collect.py", line 144, in collect_many
+    res = collect_one(cfg, pool, tf, agg, filter_candidate)
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\collect.py", line 123, in collect_one
+    ohlcv = fetch_ohlcv(cfg, pool, tf, agg)
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\collect.py", line 59, in fetch_ohlcv
+    payload = _get_with_backoff(url)
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\collect.py", line 42, in _get_with_backoff
+    return _http_json(url, timeout=timeout)
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\src\trenches\data.py", line 46, in _http_json
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 487, in open
+    response = self._open(req, data)
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 464, in _call_chain
+    result = func(*args)
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 1369, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        context=self._context)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\urllib\request.py", line 1325, in do_open
+    r = h.getresponse()
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\http\client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Mengambil 10 pool trending robinhood...
+  10 pool ditemukan.
+  FILTER 0x714442e9a6... pump=31% retrace=True vol=$13,588 — bukan kandidat reclaim
+  FILTER 0x4be9657ec9... pump=6% retrace=True vol=$56,305 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER 0xcbdfea9043... pump=6% retrace=True vol=$39,698 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0xd42a491087... pump=21% retrace=True vol=$184,543 — bukan kandidat reclaim
+  FILTER 0x0426354198... pump=0% retrace=True vol=$46,485 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x71ef410634... pump=12% retrace=True vol=$2,438 — bukan kandidat reclaim
+  FILTER 0xcd51086ef5... pump=48% retrace=True vol=$133,266 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x2b0d0183d0... pump=39% retrace=True vol=$31,366 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0xd33c8fd38b... pump=51% retrace=True vol=$64,171 — bukan kandidat reclaim
+  FILTER 0xcde4d35e34... pump=37% retrace=True vol=$115,146 — bukan kandidat reclaim
+
+Selesai: 0 pool tersimpan di C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\robinhood_pools
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Mengambil 10 pool trending robinhood...
+  10 pool ditemukan.
+  FILTER 0x714442e9a6... pump=34% retrace=True vol=$13,978 — bukan kandidat reclaim
+  FILTER 0x4be9657ec9... pump=0% retrace=True vol=$57,761 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0xd42a491087... pump=9% retrace=True vol=$187,207 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0xcbdfea9043... pump=2% retrace=True vol=$39,758 — bukan kandidat reclaim
+  FILTER 0x71ef410634... pump=15% retrace=True vol=$2,475 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x0426354198... pump=13% retrace=True vol=$47,277 — bukan kandidat reclaim
+  FILTER 0xcd51086ef5... pump=27% retrace=True vol=$79,036 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x2b0d0183d0... pump=16% retrace=True vol=$31,655 — bukan kandidat reclaim
+  FILTER 0xd33c8fd38b... pump=45% retrace=True vol=$63,934 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK 0x88fbd9768c... rows=731 liq=$334,661 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\robinhood_pools\0x88fbd9768ccf1bf77d6946afa1b2f3ce79e02a4566ca8a3d5ba78ab04e8ef27f.csv
+
+Selesai: 1 pool tersimpan di C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\robinhood_pools
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Mengambil 10 pool trending robinhood...
+  10 pool ditemukan.
+  FILTER 0x714442e9a6... pump=27% retrace=True vol=$14,493 — bukan kandidat reclaim
+  FILTER 0x4be9657ec9... pump=6% retrace=True vol=$58,506 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER 0xd42a491087... pump=22% retrace=True vol=$190,827 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x71ef410634... pump=26% retrace=True vol=$2,562 — bukan kandidat reclaim
+  FILTER 0xcbdfea9043... pump=11% retrace=True vol=$39,823 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x8651e65673... pump=0% retrace=True vol=$27,917 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x0426354198... pump=20% retrace=True vol=$47,420 — bukan kandidat reclaim
+  FILTER 0x2b0d0183d0... pump=3% retrace=True vol=$31,669 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x88fbd9768c... pump=85% retrace=True vol=$5,191 — bukan kandidat reclaim
+  FILTER 0xcd51086ef5... pump=33% retrace=True vol=$53,185 — bukan kandidat reclaim
+
+Selesai: 0 pool tersimpan di C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\robinhood_pools
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Mengambil 10 pool trending robinhood...
+  10 pool ditemukan.
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 40s (attempt 3/4)
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER 0x714442e9a6... pump=29% retrace=True vol=$14,217 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 40s (attempt 3/4)
+  FILTER 0x4be9657ec9... pump=18% retrace=True vol=$59,019 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x8651e65673... pump=67% retrace=True vol=$28,886 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0xd42a491087... pump=15% retrace=True vol=$193,324 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0xd29893ffac... pump=1% retrace=True vol=$35,250 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x2b0d0183d0... pump=13% retrace=True vol=$32,680 — bukan kandidat reclaim
+  FILTER 0x0426354198... pump=45% retrace=True vol=$48,861 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0xcbdfea9043... pump=37% retrace=True vol=$40,483 — bukan kandidat reclaim
+  OK 0x88fbd9768c... rows=743 liq=$364,503 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\robinhood_pools\0x88fbd9768ccf1bf77d6946afa1b2f3ce79e02a4566ca8a3d5ba78ab04e8ef27f.csv
+  FILTER 0xd64fbda67e... pump=18% retrace=True vol=$18,386 — bukan kandidat reclaim
+
+Selesai: 1 pool tersimpan di C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\robinhood_pools
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Mengambil 10 pool trending robinhood...
+  10 pool ditemukan.
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER 0x4be9657ec9... pump=4% retrace=True vol=$59,721 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x714442e9a6... pump=25% retrace=True vol=$14,979 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER 0x8651e65673... pump=32% retrace=True vol=$29,740 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0xd42a491087... pump=12% retrace=True vol=$195,955 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER 0xd29893ffac... pump=11% retrace=True vol=$35,539 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x2b0d0183d0... pump=7% retrace=True vol=$33,268 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER 0xd64fbda67e... pump=5% retrace=True vol=$19,277 — bukan kandidat reclaim
+  OK 0x88fbd9768c... rows=749 liq=$345,754 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\robinhood_pools\0x88fbd9768ccf1bf77d6946afa1b2f3ce79e02a4566ca8a3d5ba78ab04e8ef27f.csv
+  FILTER 0x590dcb6a87... pump=16% retrace=True vol=$22,324 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0xcbdfea9043... pump=34% retrace=True vol=$40,592 — bukan kandidat reclaim
+
+Selesai: 1 pool tersimpan di C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\robinhood_pools
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Mengambil 10 pool trending robinhood...
+  10 pool ditemukan.
+  FILTER 0x4be9657ec9... pump=16% retrace=True vol=$60,300 — bukan kandidat reclaim
+  FILTER 0x714442e9a6... pump=31% retrace=True vol=$15,211 — bukan kandidat reclaim
+  FILTER 0x8651e65673... pump=95% retrace=True vol=$30,713 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0xd42a491087... pump=28% retrace=True vol=$199,972 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER 0xd64fbda67e... pump=21% retrace=True vol=$19,650 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER 0xd29893ffac... pump=39% retrace=True vol=$35,733 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x2b0d0183d0... pump=41% retrace=True vol=$33,490 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 0x590dcb6a87... pump=20% retrace=True vol=$22,542 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER 0x10cc6bd381... pump=20% retrace=True vol=$70,423 — bukan kandidat reclaim
+  OK 0x879218cb51... rows=19 liq=$144,454 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\robinhood_pools\0x879218cb512e30cddfe3fd59b578daad61f95e11.csv
+
+Selesai: 1 pool tersimpan di C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\robinhood_pools

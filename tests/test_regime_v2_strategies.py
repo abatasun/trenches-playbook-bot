@@ -33,7 +33,7 @@ def test_early_full_cycle_buy_tp():
     s.on_bar(_bar(1_100_000, 1.05, 2.2, 1.02, 2.0))     # pump
     ts = 1_200_000
     ev = None
-    # retrace -35% dari peak
+    # retrace -25% dari peak
     for i, c in enumerate([1.9, 1.7, 1.5, 1.45, 1.43]):
         ev = s.on_bar(_bar(ts + i * 14400, c, c * 1.02, c * 0.98, c))
     # absorb 8 bar + reclaim: entry saat close >= reclaim level (low×1.10 ≈ 1.5415)
@@ -51,7 +51,7 @@ def test_early_full_cycle_buy_tp():
     assert s.pos is not None
     entry = buy_ev.price
     # TP1 +40%
-    ev2 = s.on_bar(_bar(ts + 20 * 14400, entry * 1.39, entry * 1.41, entry * 1.35, entry * 1.405))
+    ev2 = s.on_bar(_bar(ts + 20 * 14400, entry * 1.39, entry * 1.41, entry * 1.25, entry * 1.405))
     assert ev2 is not None and ev2.kind == "SELL" and "TP1" in ev2.msg
 
 
@@ -77,7 +77,7 @@ def test_early_sl_exit():
     sl_px = entry * 0.65
     ev2 = s.on_bar(_bar(ts + 20 * 14400, sl_px * 1.02, sl_px * 1.03, sl_px * 0.97, sl_px * 0.98))
     assert ev2 is not None and ev2.kind == "SELL" and "SL" in ev2.msg
-    assert abs(ev2.outcome_pct + 35.0) < 1.5
+    assert abs(ev2.outcome_pct + 25.0) < 1.5
 
 
 # ═════════ Regime C: PostPump ═════════

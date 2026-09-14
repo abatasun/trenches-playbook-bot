@@ -1,0 +1,349 @@
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Mengambil 20 pool trending solana...
+  20 pool ditemukan.
+  FILTER 3dcwhqJp6JBT... pump=44% retrace=True vol=$1,043,177 — bukan kandidat reclaim
+  OK 6SyCrkBegBRN... rows=28 liq=$181,030 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\6SyCrkBegBRNRP5rVHn6G1bPsbyoBStZneS2wpiCw1db.csv
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER DA4pM4xSDY4M... pump=95% retrace=True vol=$237,024 — bukan kandidat reclaim
+  OK HMzvsEEmtzHh... rows=805 liq=$1,827,312 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3.csv
+  FILTER EFJaE3qqpFqP... pump=1350% retrace=False vol=$78,190 — bukan kandidat reclaim
+  FILTER D4J77RpC5k8N... pump=14% retrace=True vol=$8,899 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 6e7V9eegCHw9... pump=19% retrace=True vol=$175,891 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 6qEDJUR5iFsz... pump=0% retrace=True vol=$288 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK 22CfmLna8Bsh... rows=82 liq=$236,278 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\22CfmLna8Bsh7xrbyvGSs6NdD31iFj1UFVnwB7EberWU.csv
+  FILTER GjYdVt5LSsp7... pump=303% retrace=True vol=$214 — bukan kandidat reclaim
+  OK G8kgi7aUpeX8... rows=297 liq=$510,040 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\G8kgi7aUpeX8EVR8VMkrth9SKEv5BietWC33UjAiiMGh.csv
+  FILTER 5iCJADECZmTE... pump=57% retrace=True vol=$78,127 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 58osDYARtvC5... pump=868% retrace=False vol=$15,105 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK ASS7KfEW3Xeh... rows=20 liq=$28,431 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\ASS7KfEW3Xeh4u3Kj5Rtq4n4Mx4PxXdeYQFi3CD3we1q.csv
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 40s (attempt 3/4)
+  SKIP 5iSVs31h7HMd... RATE LIMIT habis setelah retry (GET https://api.geckoterminal.com/api/v2/networks/solana/pools/5iSVs31h7HMdGGmyUvzmHDsYwV7cydD6CZJTbqzCtLii: HTTP 429 (rate limit)) — coba lagi nanti
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 4w2cysotX6cz... pump=29% retrace=True vol=$22,537 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER 4qxSqMh6iEdb... pump=65% retrace=False vol=$288 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 7ManjzDS3Tfc... pump=5% retrace=True vol=$2,196 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 40s (attempt 3/4)
+  FILTER HwXhW242teXC... pump=17% retrace=True vol=$4,721 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 3C5YE97HADPD... pump=10% retrace=True vol=$58,745 — bukan kandidat reclaim
+
+Selesai: 5 pool tersimpan di C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools
+Traceback (most recent call last):
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\collect.py", line 192, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\collect.py", line 175, in main
+    print(f"\u26a0\ufe0f  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 0-1: character maps to <undefined>
+Traceback (most recent call last):
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\collect.py", line 192, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\collect.py", line 175, in main
+    print(f"\u26a0\ufe0f  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 0-1: character maps to <undefined>
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Mengambil 20 pool trending solana...
+  20 pool ditemukan.
+  OK 6SyCrkBegBRN... rows=42 liq=$184,610 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\6SyCrkBegBRNRP5rVHn6G1bPsbyoBStZneS2wpiCw1db.csv
+  FILTER 3dcwhqJp6JBT... pump=58% retrace=True vol=$815,223 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER CAKa2RatbNyi... pump=14% retrace=True vol=$230,438 — bukan kandidat reclaim
+  FILTER DA4pM4xSDY4M... pump=61% retrace=True vol=$122,815 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 7ManjzDS3Tfc... pump=35% retrace=True vol=$2,525 — bukan kandidat reclaim
+  OK 5iCJADECZmTE... rows=25 liq=$34,050 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\5iCJADECZmTEsYujUeBwk4bKDti9KG2hScxtr3eVWpEw.csv
+  FILTER D4J77RpC5k8N... pump=15% retrace=True vol=$9,299 — bukan kandidat reclaim
+  FILTER Hw5DkpbhbUd7... pump=4945% retrace=False vol=$36,825 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK 22CfmLna8Bsh... rows=96 liq=$179,329 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\22CfmLna8Bsh7xrbyvGSs6NdD31iFj1UFVnwB7EberWU.csv
+  OK Nx9dcwNs3iJx... rows=510 liq=$396,029 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\Nx9dcwNs3iJxM5YAxshMHE4aYJHdDyyGMhVcmaSgfu8.csv
+  FILTER 6qEDJUR5iFsz... pump=61% retrace=True vol=$304 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK G8kgi7aUpeX8... rows=311 liq=$616,525 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\G8kgi7aUpeX8EVR8VMkrth9SKEv5BietWC33UjAiiMGh.csv
+  OK HMzvsEEmtzHh... rows=819 liq=$1,952,023 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3.csv
+  OK 8n6qYGKq6wGG... rows=21 liq=$55,062 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\8n6qYGKq6wGGqcSERBKkp436HVJJBqZAgr2sjaKSp9JJ.csv
+  FILTER 3TgHgp7edGZo... pump=329% retrace=False vol=$1,719,608 — bukan kandidat reclaim
+  FILTER 4w2cysotX6cz... pump=27% retrace=True vol=$22,334 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 48M3tRdbVYmE... pump=12% retrace=True vol=$70,472 — bukan kandidat reclaim
+  FILTER 58osDYARtvC5... pump=1006% retrace=False vol=$14,267 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 3C5YE97HADPD... pump=20% retrace=True vol=$59,647 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER AQAGYQsdU853... pump=1% retrace=False vol=$19,001 — bukan kandidat reclaim
+
+Selesai: 7 pool tersimpan di C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Mengambil 20 pool trending solana...
+  20 pool ditemukan.
+  FILTER CAKa2RatbNyi... pump=67% retrace=True vol=$140,040 — bukan kandidat reclaim
+  FILTER 3dcwhqJp6JBT... pump=31% retrace=True vol=$815,223 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  OK 6SyCrkBegBRN... rows=48 liq=$112,079 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\6SyCrkBegBRNRP5rVHn6G1bPsbyoBStZneS2wpiCw1db.csv
+  FILTER 7ManjzDS3Tfc... pump=30% retrace=True vol=$2,594 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER DA4pM4xSDY4M... pump=54% retrace=True vol=$116,306 — bukan kandidat reclaim
+  FILTER Hw5DkpbhbUd7... pump=9488% retrace=False vol=$28,359 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK 5iCJADECZmTE... rows=31 liq=$22,515 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\5iCJADECZmTEsYujUeBwk4bKDti9KG2hScxtr3eVWpEw.csv
+  OK 22CfmLna8Bsh... rows=102 liq=$183,379 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\22CfmLna8Bsh7xrbyvGSs6NdD31iFj1UFVnwB7EberWU.csv
+  OK G8kgi7aUpeX8... rows=317 liq=$562,734 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\G8kgi7aUpeX8EVR8VMkrth9SKEv5BietWC33UjAiiMGh.csv
+  FILTER 8n6qYGKq6wGG... pump=93% retrace=True vol=$107,522 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK Nx9dcwNs3iJx... rows=516 liq=$381,859 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\Nx9dcwNs3iJxM5YAxshMHE4aYJHdDyyGMhVcmaSgfu8.csv
+  FILTER D4J77RpC5k8N... pump=15% retrace=True vol=$9,377 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 3TgHgp7edGZo... pump=1458% retrace=False vol=$160,713 — bukan kandidat reclaim
+  OK HMzvsEEmtzHh... rows=825 liq=$1,980,518 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3.csv
+  FILTER 8gTsPrzyhkGj... pump=8% retrace=False vol=$1,487,282 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 48M3tRdbVYmE... pump=0% retrace=True vol=$70,726 — bukan kandidat reclaim
+  FILTER 4w2cysotX6cz... pump=27% retrace=True vol=$22,537 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER ASS7KfEW3Xeh... pump=61% retrace=True vol=$17,425 — bukan kandidat reclaim
+  FILTER 6e7V9eegCHw9... pump=12% retrace=True vol=$172,289 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 3YpWre6YCMtG... pump=4773% retrace=False vol=$55,475 — bukan kandidat reclaim
+
+Selesai: 6 pool tersimpan di C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Mengambil 20 pool trending solana...
+  20 pool ditemukan.
+  FILTER CAKa2RatbNyi... pump=63% retrace=True vol=$135,443 — bukan kandidat reclaim
+  FILTER 3dcwhqJp6JBT... pump=37% retrace=True vol=$812,842 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  OK 6SyCrkBegBRN... rows=54 liq=$105,587 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\6SyCrkBegBRNRP5rVHn6G1bPsbyoBStZneS2wpiCw1db.csv
+  FILTER 8gTsPrzyhkGj... pump=96% retrace=True vol=$729,749 — bukan kandidat reclaim
+  FILTER 7ManjzDS3Tfc... pump=72% retrace=True vol=$2,743 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER DA4pM4xSDY4M... pump=91% retrace=True vol=$102,159 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK 22CfmLna8Bsh... rows=108 liq=$162,501 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\22CfmLna8Bsh7xrbyvGSs6NdD31iFj1UFVnwB7EberWU.csv
+  FILTER HMzvsEEmtzHh... pump=73% retrace=True vol=$200,194 — bukan kandidat reclaim
+  OK G8kgi7aUpeX8... rows=323 liq=$535,508 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\G8kgi7aUpeX8EVR8VMkrth9SKEv5BietWC33UjAiiMGh.csv
+  FILTER 3TgHgp7edGZo... pump=2180% retrace=False vol=$86,135 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 48M3tRdbVYmE... pump=1% retrace=True vol=$71,098 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK Nx9dcwNs3iJx... rows=522 liq=$392,264 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\Nx9dcwNs3iJxM5YAxshMHE4aYJHdDyyGMhVcmaSgfu8.csv
+  FILTER D4J77RpC5k8N... pump=15% retrace=True vol=$9,377 — bukan kandidat reclaim
+  OK 8n6qYGKq6wGG... rows=33 liq=$57,251 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\8n6qYGKq6wGGqcSERBKkp436HVJJBqZAgr2sjaKSp9JJ.csv
+  FILTER 6e7V9eegCHw9... pump=12% retrace=True vol=$170,768 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK ASS7KfEW3Xeh... rows=46 liq=$34,636 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\ASS7KfEW3Xeh4u3Kj5Rtq4n4Mx4PxXdeYQFi3CD3we1q.csv
+  OK 5iCJADECZmTE... rows=37 liq=$28,121 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\5iCJADECZmTEsYujUeBwk4bKDti9KG2hScxtr3eVWpEw.csv
+  FILTER HnhpJPJgBG2K... pump=20% retrace=True vol=$26,080 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER GjYdVt5LSsp7... pump=139% retrace=True vol=$281 — bukan kandidat reclaim
+  FILTER 4w2cysotX6cz... pump=28% retrace=True vol=$22,579 — bukan kandidat reclaim
+
+Selesai: 7 pool tersimpan di C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Mengambil 20 pool trending solana...
+  20 pool ditemukan.
+  OK CAKa2RatbNyi... rows=24 liq=$33,752 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\CAKa2RatbNyiMjxAtpeTKsj3567MSLaTbXifws6g2rej.csv
+  FILTER 3dcwhqJp6JBT... pump=35% retrace=True vol=$736,445 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER 8gTsPrzyhkGj... pump=61% retrace=True vol=$252,806 — bukan kandidat reclaim
+  OK 6SyCrkBegBRN... rows=60 liq=$100,197 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\6SyCrkBegBRNRP5rVHn6G1bPsbyoBStZneS2wpiCw1db.csv
+  FILTER HMzvsEEmtzHh... pump=82% retrace=True vol=$199,343 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 7ManjzDS3Tfc... pump=89% retrace=True vol=$2,791 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER DA4pM4xSDY4M... pump=39% retrace=True vol=$89,269 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER D4J77RpC5k8N... pump=14% retrace=True vol=$9,444 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK 22CfmLna8Bsh... rows=114 liq=$166,950 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\22CfmLna8Bsh7xrbyvGSs6NdD31iFj1UFVnwB7EberWU.csv
+  OK G8kgi7aUpeX8... rows=329 liq=$525,782 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\G8kgi7aUpeX8EVR8VMkrth9SKEv5BietWC33UjAiiMGh.csv
+  FILTER 3TgHgp7edGZo... pump=2935% retrace=False vol=$14,764 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 48M3tRdbVYmE... pump=17% retrace=True vol=$72,340 — bukan kandidat reclaim
+  FILTER D5ZQf8GFSDxD... pump=99% retrace=True vol=$36,710 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 6e7V9eegCHw9... pump=14% retrace=True vol=$169,055 — bukan kandidat reclaim
+  FILTER GjYdVt5LSsp7... pump=196% retrace=True vol=$306 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER HnhpJPJgBG2K... pump=9% retrace=True vol=$26,392 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK Nx9dcwNs3iJx... rows=528 liq=$374,841 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\Nx9dcwNs3iJxM5YAxshMHE4aYJHdDyyGMhVcmaSgfu8.csv
+  FILTER 8n6qYGKq6wGG... pump=96% retrace=True vol=$65,795 — bukan kandidat reclaim
+  FILTER ASS7KfEW3Xeh... pump=99% retrace=True vol=$14,638 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER CMUafg4wPfWA... pump=622% retrace=False vol=$221,456 — bukan kandidat reclaim
+
+Selesai: 5 pool tersimpan di C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Mengambil 20 pool trending solana...
+  20 pool ditemukan.
+  OK CAKa2RatbNyi... rows=30 liq=$3,561 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\CAKa2RatbNyiMjxAtpeTKsj3567MSLaTbXifws6g2rej.csv
+  FILTER 8gTsPrzyhkGj... pump=0% retrace=True vol=$206,056 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER 3dcwhqJp6JBT... pump=23% retrace=True vol=$722,461 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER HMzvsEEmtzHh... pump=69% retrace=True vol=$200,194 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK 6SyCrkBegBRN... rows=66 liq=$87,363 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\6SyCrkBegBRNRP5rVHn6G1bPsbyoBStZneS2wpiCw1db.csv
+  FILTER 48M3tRdbVYmE... pump=18% retrace=True vol=$72,922 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER D4J77RpC5k8N... pump=13% retrace=True vol=$9,473 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK 22CfmLna8Bsh... rows=120 liq=$162,938 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\22CfmLna8Bsh7xrbyvGSs6NdD31iFj1UFVnwB7EberWU.csv
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  OK G8kgi7aUpeX8... rows=335 liq=$525,634 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\G8kgi7aUpeX8EVR8VMkrth9SKEv5BietWC33UjAiiMGh.csv
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER GjYdVt5LSsp7... pump=162% retrace=True vol=$374 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 40s (attempt 3/4)
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 6e7V9eegCHw9... pump=17% retrace=True vol=$166,509 — bukan kandidat reclaim
+  FILTER HnhpJPJgBG2K... pump=16% retrace=True vol=$26,846 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK D5ZQf8GFSDxD... rows=67 liq=$92,043 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\D5ZQf8GFSDxDKo3t3gejCfnrTMttU16Dv2BHK3TNYatp.csv
+  FILTER DA4pM4xSDY4M... pump=61% retrace=True vol=$81,233 — bukan kandidat reclaim
+  FILTER 9Bj6rhquX4kE... pump=81% retrace=True vol=$557,355 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 7ManjzDS3Tfc... pump=96% retrace=True vol=$2,838 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 91axdGmMoqQQ... pump=5% retrace=True vol=$885 — bukan kandidat reclaim
+  OK Nx9dcwNs3iJx... rows=534 liq=$367,964 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\Nx9dcwNs3iJxM5YAxshMHE4aYJHdDyyGMhVcmaSgfu8.csv
+  OK 8n6qYGKq6wGG... rows=46 liq=$53,920 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\8n6qYGKq6wGGqcSERBKkp436HVJJBqZAgr2sjaKSp9JJ.csv
+  FILTER CMUafg4wPfWA... pump=1710% retrace=False vol=$36,249 — bukan kandidat reclaim
+
+Selesai: 7 pool tersimpan di C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Mengambil 20 pool trending solana...
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 40s (attempt 3/4)
+  20 pool ditemukan.
+    429 — retry dalam 10s (attempt 1/4)
+  OK CAKa2RatbNyi... rows=36 liq=$3,965 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\CAKa2RatbNyiMjxAtpeTKsj3567MSLaTbXifws6g2rej.csv
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 3dcwhqJp6JBT... pump=11% retrace=True vol=$736,445 — bukan kandidat reclaim
+  OK 8gTsPrzyhkGj... rows=28 liq=$71,920 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\8gTsPrzyhkGjqXgwQR1BeCaD4Nz7TARtPZ1ofNcrrBXa.csv
+  OK HMzvsEEmtzHh... rows=849 liq=$1,891,875 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3.csv
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 48M3tRdbVYmE... pump=38% retrace=True vol=$73,092 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER D4J77RpC5k8N... pump=20% retrace=True vol=$9,670 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK 6SyCrkBegBRN... rows=72 liq=$74,423 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\6SyCrkBegBRNRP5rVHn6G1bPsbyoBStZneS2wpiCw1db.csv
+  OK 9Bj6rhquX4kE... rows=13 liq=$40,956 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\9Bj6rhquX4kEnDFHtFYq8rxXPx43VegkXvNpM5cKH5zY.csv
+  FILTER GjYdVt5LSsp7... pump=389% retrace=True vol=$391 — bukan kandidat reclaim
+  OK 22CfmLna8Bsh... rows=126 liq=$136,515 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\22CfmLna8Bsh7xrbyvGSs6NdD31iFj1UFVnwB7EberWU.csv
+  FILTER D5ZQf8GFSDxD... pump=67% retrace=True vol=$34,545 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER VY1ZQXjqBwvu... pump=9% retrace=True vol=$1,072 — bukan kandidat reclaim
+  FILTER 6e7V9eegCHw9... pump=27% retrace=True vol=$165,793 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 91axdGmMoqQQ... pump=21% retrace=True vol=$916 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK EVzd8nkEKUxa... rows=7 liq=$32,243 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\EVzd8nkEKUxaw8UqTTwRLgT77YUnDo5vskkNXAd1EKp8.csv
+  FILTER DA4pM4xSDY4M... pump=91% retrace=True vol=$71,734 — bukan kandidat reclaim
+  OK G8kgi7aUpeX8... rows=341 liq=$455,332 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\G8kgi7aUpeX8EVR8VMkrth9SKEv5BietWC33UjAiiMGh.csv
+  FILTER CMUafg4wPfWA... pump=1301% retrace=False vol=$14,124 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK 7ManjzDS3Tfc... rows=357 liq=$168,817 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\7ManjzDS3TfcGnht9ZHRdaTgYu6sQxGrAMHrzRRtpLXj.csv
+  FILTER HnhpJPJgBG2K... pump=23% retrace=True vol=$27,434 — bukan kandidat reclaim
+
+Selesai: 9 pool tersimpan di C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Mengambil 20 pool trending solana...
+  20 pool ditemukan.
+  FILTER 8WL76y2vvWCK... pump=7% retrace=False vol=$62 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  OK CAKa2RatbNyi... rows=42 liq=$4,200 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\CAKa2RatbNyiMjxAtpeTKsj3567MSLaTbXifws6g2rej.csv
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER 3dcwhqJp6JBT... pump=29% retrace=True vol=$696,597 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK HMzvsEEmtzHh... rows=855 liq=$1,924,228 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3.csv
+  FILTER 48M3tRdbVYmE... pump=37% retrace=True vol=$73,456 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  OK 8gTsPrzyhkGj... rows=34 liq=$49,413 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\8gTsPrzyhkGjqXgwQR1BeCaD4Nz7TARtPZ1ofNcrrBXa.csv
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER Eg2SxQ3zkT3Z... pump=89% retrace=True vol=$44 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  OK 9Bj6rhquX4kE... rows=19 liq=$38,832 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\9Bj6rhquX4kEnDFHtFYq8rxXPx43VegkXvNpM5cKH5zY.csv
+  FILTER VY1ZQXjqBwvu... pump=20% retrace=True vol=$1,087 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER 6QyYdc6jgeKn... pump=28% retrace=True vol=$409,873 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  FILTER D4J77RpC5k8N... pump=20% retrace=True vol=$9,869 — bukan kandidat reclaim
+  OK EVzd8nkEKUxa... rows=13 liq=$41,853 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\EVzd8nkEKUxaw8UqTTwRLgT77YUnDo5vskkNXAd1EKp8.csv
+  OK D5ZQf8GFSDxD... rows=79 liq=$79,110 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\D5ZQf8GFSDxDKo3t3gejCfnrTMttU16Dv2BHK3TNYatp.csv
+  FILTER 91axdGmMoqQQ... pump=17% retrace=True vol=$916 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  OK 6SyCrkBegBRN... rows=78 liq=$75,421 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\6SyCrkBegBRNRP5rVHn6G1bPsbyoBStZneS2wpiCw1db.csv
+  FILTER 6e7V9eegCHw9... pump=32% retrace=True vol=$165,001 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+  OK 22CfmLna8Bsh... rows=132 liq=$137,911 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\22CfmLna8Bsh7xrbyvGSs6NdD31iFj1UFVnwB7EberWU.csv
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 10s (attempt 1/4)
+  OK G8kgi7aUpeX8... rows=347 liq=$441,283 -> C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools\G8kgi7aUpeX8EVR8VMkrth9SKEv5BietWC33UjAiiMGh.csv
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER DA4pM4xSDY4M... pump=68% retrace=True vol=$68,972 — bukan kandidat reclaim
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+  FILTER GjYdVt5LSsp7... pump=476% retrace=True vol=$420 — bukan kandidat reclaim
+
+Selesai: 9 pool tersimpan di C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\pools

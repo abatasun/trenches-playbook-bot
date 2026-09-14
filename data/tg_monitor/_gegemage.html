@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>:: 夜间日志 阿飘 | Mageuristics :: – Telegram</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta http-equiv="X-UA-Compatible"
+     content="IE=edge" />
+    <meta name="MobileOptimized" content="176" />
+    <meta name="HandheldFriendly" content="True" />
+    
+<meta property="og:title" content=":: 夜间日志 阿飘 | Mageuristics ::">
+<meta property="og:image" content="https://cdn5.telesco.pe/file/ouDMXU0ADpHCyXBb9MbBrByp66DzOZ_pCU7bKwJu8wWEI4onh-RLJAnjKJ3PN2MJi1hegRioGOTjCwO7zdmFhzrpDSiLnsepE6jfFnTj0MurmjQ7thR9yYQuma2BXJs_PDSF9gU7RBlNf4ZIB0rqZ7i_UO3dZ7gnEyofKc7XJr-4C42RpbuppJNqDGwVZA6kEtsvItqYY1FZ08sP7vgEEJ_7SfbIrZq5uBEcIwmyeKRWtmmSH4669mgBDt_hM7QH1RtKDHq1d7SJ-9iOTkayElqXXx59CIu83gkZ9VgnZttCopfP55Ib9o6ulmsi8x5Pny3X5ZX-lCcgzrA73SDFXQ.jpg">
+<meta property="og:site_name" content="Telegram">
+<meta property="og:description" content="Breaking down the black boxes: AI alignment, ZK-proofs, and liquidity math. This is my personal sandbox for testing Web3 hypotheses.">
+
+<meta property="twitter:title" content=":: 夜间日志 阿飘 | Mageuristics ::">
+<meta property="twitter:image" content="https://cdn5.telesco.pe/file/ouDMXU0ADpHCyXBb9MbBrByp66DzOZ_pCU7bKwJu8wWEI4onh-RLJAnjKJ3PN2MJi1hegRioGOTjCwO7zdmFhzrpDSiLnsepE6jfFnTj0MurmjQ7thR9yYQuma2BXJs_PDSF9gU7RBlNf4ZIB0rqZ7i_UO3dZ7gnEyofKc7XJr-4C42RpbuppJNqDGwVZA6kEtsvItqYY1FZ08sP7vgEEJ_7SfbIrZq5uBEcIwmyeKRWtmmSH4669mgBDt_hM7QH1RtKDHq1d7SJ-9iOTkayElqXXx59CIu83gkZ9VgnZttCopfP55Ib9o6ulmsi8x5Pny3X5ZX-lCcgzrA73SDFXQ.jpg">
+<meta property="twitter:site" content="@Telegram">
+
+<meta property="al:ios:app_store_id" content="686449807">
+<meta property="al:ios:app_name" content="Telegram Messenger">
+<meta property="al:ios:url" content="tg://resolve?domain=gegemage">
+
+<meta property="al:android:url" content="tg://resolve?domain=gegemage">
+<meta property="al:android:app_name" content="Telegram">
+<meta property="al:android:package" content="org.telegram.messenger">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@Telegram">
+<meta name="twitter:description" content="Breaking down the black boxes: AI alignment, ZK-proofs, and liquidity math. This is my personal sandbox for testing Web3 hypotheses.
+">
+
+    <link rel="prev" href="/s/gegemage?before=1292">
+<link rel="canonical" href="/s/gegemage?before=1313">
+
+    <script>window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement&&document.documentElement.classList&&document.documentElement.classList.add('theme_dark');</script>
+    <link rel="icon" type="image/svg+xml" href="//telegram.org/img/website_icon.svg?4">
+<link rel="apple-touch-icon" sizes="180x180" href="//telegram.org/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="//telegram.org/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="//telegram.org/img/favicon-16x16.png">
+<link rel="alternate icon" href="//telegram.org/img/favicon.ico" type="image/x-icon" />
+    <link href="//telegram.org/css/font-roboto.css?1" rel="stylesheet" type="text/css">
+    <link href="//telegram.org/css/widget-frame.css?75" rel="stylesheet" media="screen">
+    <link href="//telegram.org/css/telegram-web.css?39" rel="stylesheet" media="screen">
+    <script>TBaseUrl='/';</script>
+    <style>        .user-color-12 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #3391d4 0px, #3391d4 5px, #7dd3f0 5px, #7dd3f0 10px);
+          --user-accent-color: #3391d4;
+          --user-background: #3391d41f;
+        }        .user-color-10 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #27a910 0px, #27a910 5px, #a7dc57 5px, #a7dc57 10px);
+          --user-accent-color: #27a910;
+          --user-background: #27a9101f;
+        }        .user-color-8 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #e0802b 0px, #e0802b 5px, #fac534 5px, #fac534 10px);
+          --user-accent-color: #e0802b;
+          --user-background: #e0802b1f;
+        }        .user-color-7 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #e15052 0px, #e15052 5px, #f9ae63 5px, #f9ae63 10px);
+          --user-accent-color: #e15052;
+          --user-background: #e150521f;
+        }        .user-color-9 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #a05ff3 0px, #a05ff3 5px, #f48fff 5px, #f48fff 10px);
+          --user-accent-color: #a05ff3;
+          --user-background: #a05ff31f;
+        }        .user-color-11 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #27acce 0px, #27acce 5px, #82e8d6 5px, #82e8d6 10px);
+          --user-accent-color: #27acce;
+          --user-background: #27acce1f;
+        }        .user-color-13 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #dd4371 0px, #dd4371 5px, #ffbe9f 5px, #ffbe9f 10px);
+          --user-accent-color: #dd4371;
+          --user-background: #dd43711f;
+        }        .user-color-14 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #247bed 0px, #247bed 5px, #f04856 5px, #f04856 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #247bed;
+          --user-background: #247bed1f;
+        }        .user-color-15 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #d67722 0px, #d67722 5px, #1ea011 5px, #1ea011 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #d67722;
+          --user-background: #d677221f;
+        }        .user-color-16 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #179e42 0px, #179e42 5px, #e84a3f 5px, #e84a3f 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #179e42;
+          --user-background: #179e421f;
+        }        .user-color-17 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #2894af 0px, #2894af 5px, #6fc456 5px, #6fc456 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #2894af;
+          --user-background: #2894af1f;
+        }        .user-color-18 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #0c9ab3 0px, #0c9ab3 5px, #ffad95 5px, #ffad95 10px, #ffe6b5 10px, #ffe6b5 15px);
+          --user-accent-color: #0c9ab3;
+          --user-background: #0c9ab31f;
+        }        .user-color-19 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #7757d6 0px, #7757d6 5px, #f79610 5px, #f79610 10px, #ffde8e 10px, #ffde8e 15px);
+          --user-accent-color: #7757d6;
+          --user-background: #7757d61f;
+        }        .user-color-20 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #1585cf 0px, #1585cf 5px, #f2ab1d 5px, #f2ab1d 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #1585cf;
+          --user-background: #1585cf1f;
+        }        body.dark .user-color-12, html.theme_dark .user-color-12 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #52bfff 0px, #52bfff 5px, #0b5494 5px, #0b5494 10px);
+          --user-accent-color: #52bfff;
+          --user-background: #52bfff1f;
+        }        body.dark .user-color-10, html.theme_dark .user-color-10 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #a7eb6e 0px, #a7eb6e 5px, #167e2d 5px, #167e2d 10px);
+          --user-accent-color: #a7eb6e;
+          --user-background: #a7eb6e1f;
+        }        body.dark .user-color-8, html.theme_dark .user-color-8 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #ecb04e 0px, #ecb04e 5px, #c35714 5px, #c35714 10px);
+          --user-accent-color: #ecb04e;
+          --user-background: #ecb04e1f;
+        }        body.dark .user-color-7, html.theme_dark .user-color-7 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #ff9380 0px, #ff9380 5px, #992f37 5px, #992f37 10px);
+          --user-accent-color: #ff9380;
+          --user-background: #ff93801f;
+        }        body.dark .user-color-9, html.theme_dark .user-color-9 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #c697ff 0px, #c697ff 5px, #5e31c8 5px, #5e31c8 10px);
+          --user-accent-color: #c697ff;
+          --user-background: #c697ff1f;
+        }        body.dark .user-color-11, html.theme_dark .user-color-11 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #40d8d0 0px, #40d8d0 5px, #045c7f 5px, #045c7f 10px);
+          --user-accent-color: #40d8d0;
+          --user-background: #40d8d01f;
+        }        body.dark .user-color-13, html.theme_dark .user-color-13 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #ff86a6 0px, #ff86a6 5px, #8e366e 5px, #8e366e 10px);
+          --user-accent-color: #ff86a6;
+          --user-background: #ff86a61f;
+        }        body.dark .user-color-14, html.theme_dark .user-color-14 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #3fa2fe 0px, #3fa2fe 5px, #e5424f 5px, #e5424f 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #3fa2fe;
+          --user-background: #3fa2fe1f;
+        }        body.dark .user-color-15, html.theme_dark .user-color-15 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #ff905e 0px, #ff905e 5px, #32a527 5px, #32a527 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #ff905e;
+          --user-background: #ff905e1f;
+        }        body.dark .user-color-16, html.theme_dark .user-color-16 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #66d364 0px, #66d364 5px, #d5444f 5px, #d5444f 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #66d364;
+          --user-background: #66d3641f;
+        }        body.dark .user-color-17, html.theme_dark .user-color-17 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #22bce2 0px, #22bce2 5px, #3da240 5px, #3da240 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #22bce2;
+          --user-background: #22bce21f;
+        }        body.dark .user-color-18, html.theme_dark .user-color-18 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #22bce2 0px, #22bce2 5px, #ff9778 5px, #ff9778 10px, #ffda6b 10px, #ffda6b 15px);
+          --user-accent-color: #22bce2;
+          --user-background: #22bce21f;
+        }        body.dark .user-color-19, html.theme_dark .user-color-19 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #9791ff 0px, #9791ff 5px, #f2731d 5px, #f2731d 10px, #ffdb59 10px, #ffdb59 15px);
+          --user-accent-color: #9791ff;
+          --user-background: #9791ff1f;
+        }        body.dark .user-color-20, html.theme_dark .user-color-20 {
+          --user-line-gradient: repeating-linear-gradient(-45deg, #3da6eb 0px, #3da6eb 5px, #eea51d 5px, #eea51d 10px, #ffffff 10px, #ffffff 15px);
+          --user-accent-color: #3da6eb;
+          --user-background: #3da6eb1f;
+        }.user-color-6, .user-color-4, .user-color-2, .user-color-0, .user-color-1, .user-color-3, .user-color-5,   .user-color-default {
+    --user-accent-color: var(--accent-color);
+    --user-accent-background: var(--accent-background);
+    --user-line-gradient: linear-gradient(45deg, var(--accent-color), var(--accent-color));
+  }</style>
+  </head>
+  <body class="widget_frame_base tgme_webpreview emoji_image thin_box_shadow tme_mode no_transitions">
+    <div class="tgme_background_wrap">
+      <canvas id="tgme_background" class="tgme_background" width="50" height="50" data-colors="dbddbb,6ba587,d5d88d,88b884"></canvas>
+      <div class="tgme_background_pattern"></div>
+    </div>
+    <header class="tgme_header search_collapsed">
+  <div class="tgme_container">
+    <div class="tgme_header_search">
+      <form class="tgme_header_search_form" action="/s/gegemage">
+        <svg class="tgme_header_search_form_icon" width="20" height="20" viewBox="0 0 20 20"><g fill="none" stroke="#7D7F81" stroke-width="1.4"><circle cx="9" cy="9" r="6"></circle><path d="M13.5,13.5 L17,17" stroke-linecap="round"></path></g></svg>
+        <input class="tgme_header_search_form_input js-header_search" placeholder="Search" name="q" autocomplete="off" value="" />
+        <a href="/s/gegemage" class="tgme_header_search_form_clear"><svg class="tgme_action_button_icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="20" height="20"><g class="icon_body" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#000000" stroke-width="1.5"><path d="M6 14l8-8m0 8L6 6" stroke-dasharray="0,11.314" stroke-dashoffset="5.657"/><path d="M26 14l8-8m0 8l-8-8" stroke-dasharray="0.371,10.943" stroke-dashoffset="5.842"/><path d="M46 14l8-8m0 8l-8-8" stroke-dasharray="1.982,9.332" stroke-dashoffset="6.647756"/><path d="M66 14l8-8m0 8l-8-8" stroke-dasharray="5.173,6.14" stroke-dashoffset="8.243"/><path d="M86 14l8-8m0 8l-8-8" stroke-dasharray="7.866,3.448" stroke-dashoffset="9.59"/><path d="M106 14l8-8m0 8l-8-8" stroke-dasharray="9.471,1.843" stroke-dashoffset="10.392"/><path d="M126 14l8-8m0 8l-8-8" stroke-dasharray="10.417,0.896" stroke-dashoffset="10.866"/><path d="M146 14l8-8m0 8l-8-8" stroke-dasharray="10.961,0.353" stroke-dashoffset="11.137"/><path d="M166 14l8-8m0 8l-8-8" stroke-dasharray="11.234,0.08" stroke-dashoffset="11.274"/><path d="M186 14l8-8m0 8l-8-8"/></g></svg></a>
+      </form>
+    </div>
+    <div class="tgme_header_right_column">
+      <section class="tgme_right_column">
+        <div class="tgme_channel_info">
+          <div class="tgme_channel_info_header">
+            <i class="tgme_page_photo_image bgcolor2" data-content="夜M"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i>
+            <div class="tgme_channel_info_header_title_wrap">
+              <div class="tgme_channel_info_header_title"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></div>
+              <div class="tgme_channel_info_header_labels"></div>
+            </div>
+            <div class="tgme_channel_info_header_username"><a href="https://t.me/gegemage">@gegemage</a></div>
+          </div>
+          <div class="tgme_channel_info_counters"><div class="tgme_channel_info_counter"><span class="counter_value">1.29K</span> <span class="counter_type">subscribers</span></div><div class="tgme_channel_info_counter"><span class="counter_value">251</span> <span class="counter_type">photos</span></div><div class="tgme_channel_info_counter"><span class="counter_value">12</span> <span class="counter_type">videos</span></div><div class="tgme_channel_info_counter"><span class="counter_value">1</span> <span class="counter_type">file</span></div><div class="tgme_channel_info_counter"><span class="counter_value">417</span> <span class="counter_type">links</span></div></div>
+          <div class="tgme_channel_info_description">Breaking down the black boxes: AI alignment, ZK-proofs, and liquidity math. This is my personal sandbox for testing Web3 hypotheses.</div>
+          <a class="tgme_channel_download_telegram" href="//telegram.org/dl?tme=acf4d7e5b9c957cd5d_4419187491254565760">
+            <svg class="tgme_channel_download_telegram_icon" width="21px" height="18px" viewBox="0 0 21 18"><g fill="none"><path fill="#ffffff" d="M0.554,7.092 L19.117,0.078 C19.737,-0.156 20.429,0.156 20.663,0.776 C20.745,0.994 20.763,1.23 20.713,1.457 L17.513,16.059 C17.351,16.799 16.62,17.268 15.88,17.105 C15.696,17.065 15.523,16.987 15.37,16.877 L8.997,12.271 C8.614,11.994 8.527,11.458 8.805,11.074 C8.835,11.033 8.869,10.994 8.905,10.958 L15.458,4.661 C15.594,4.53 15.598,4.313 15.467,4.176 C15.354,4.059 15.174,4.037 15.036,4.125 L6.104,9.795 C5.575,10.131 4.922,10.207 4.329,10.002 L0.577,8.704 C0.13,8.55 -0.107,8.061 0.047,7.614 C0.131,7.374 0.316,7.182 0.554,7.092 Z"></path></g></svg>Download Telegram
+          </a>
+          <div class="tgme_footer">
+            <div class="tgme_footer_column">
+              <h5><a href="//telegram.org/faq">About</a></h5>
+            </div>
+            <div class="tgme_footer_column">
+              <h5><a href="//telegram.org/blog">Blog</a></h5>
+            </div>
+            <div class="tgme_footer_column">
+              <h5><a href="//telegram.org/apps">Apps</a></h5>
+            </div>
+            <div class="tgme_footer_column">
+              <h5><a href="//core.telegram.org/">Platform</a></h5>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="tgme_header_info">
+      <a class="tgme_channel_join_telegram" href="//telegram.org/dl?tme=acf4d7e5b9c957cd5d_4419187491254565760">
+        <svg class="tgme_channel_join_telegram_icon" width="19px" height="16px" viewBox="0 0 19 16"><g fill="none"><path fill="#ffffff" d="M0.465,6.638 L17.511,0.073 C18.078,-0.145 18.714,0.137 18.932,0.704 C19.009,0.903 19.026,1.121 18.981,1.33 L16.042,15.001 C15.896,15.679 15.228,16.111 14.549,15.965 C14.375,15.928 14.211,15.854 14.068,15.748 L8.223,11.443 C7.874,11.185 7.799,10.694 8.057,10.345 C8.082,10.311 8.109,10.279 8.139,10.249 L14.191,4.322 C14.315,4.201 14.317,4.002 14.195,3.878 C14.091,3.771 13.926,3.753 13.8,3.834 L5.602,9.138 C5.112,9.456 4.502,9.528 3.952,9.333 L0.486,8.112 C0.077,7.967 -0.138,7.519 0.007,7.11 C0.083,6.893 0.25,6.721 0.465,6.638 Z"></path></g></svg>Join
+      </a>
+      <a class="tgme_header_link" href="https://t.me/gegemage">
+        <i class="tgme_page_photo_image bgcolor2" data-content="夜M"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i>
+        <div class="tgme_header_title_wrap">
+          <div class="tgme_header_title"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></div>
+          <div class="tgme_header_labels"></div>
+        </div>
+        <div class="tgme_header_counter">1.29K subscribers</div>
+      </a>
+    </div>
+  </div>
+</header>
+<main class="tgme_main" data-url="/gegemage">
+  <div class="tgme_container">
+    <section class="tgme_channel_history js-message_history">
+      <div class="tgme_widget_message_centered js-messages_more_wrap"><a href="/s/gegemage?before=1292" class="tme_messages_more js-messages_more" data-before="1292"></a></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1292" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTI5MiwidCI6MTc4ODE5Mzc2OCwiaCI6IjgyMDFlZmE1MDk3ZTE4OTNiOCJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<div class="tgme_widget_message_text js-message_text" dir="auto">done wkwk all distribusi selesai</div>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">238</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1292"><time datetime="2026-08-31T12:55:00+00:00" class="time">12:55</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1293" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTI5MywidCI6MTc4ODE5Mzc2OCwiaCI6ImYwNzQ2MjMxOGZlMzY3Mzg4OCJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<div class="tgme_widget_message_text js-message_text" dir="auto">next gw buatin khusus di channel ini</div>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">234</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1293"><time datetime="2026-08-31T12:55:14+00:00" class="time">12:55</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap sticker_media no_bubble user-color-3 js-widget_message" data-post="gegemage/1294" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTI5NCwidCI6MTc4ODE5Mzc2OCwiaCI6IjFlZjhmNmJjZTI4MDUyNjI3NSJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<div class="message_media_not_supported_wrap media_not_supported_cont">
+  <div class="message_media_not_supported">
+    <div class="message_media_not_supported_label">This media is not supported in your browser</div>
+    <a href="https://t.me/gegemage/1294" class="message_media_view_in_telegram">VIEW IN TELEGRAM</a>
+  </div>
+</div>
+<div class="tgme_widget_message_sticker_wrap media_supported_cont"><div class="tgme_widget_message_videosticker js-videosticker" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iLTMwMCUiIHgyPSItMjAwJSIgeTE9IjAiIHkyPSIwIj48c3RvcCBvZmZzZXQ9Ii0xMCUiIHN0b3Atb3BhY2l0eT0iLjEiLz48c3RvcCBvZmZzZXQ9IjMwJSIgc3RvcC1vcGFjaXR5PSIuMDciLz48c3RvcCBvZmZzZXQ9IjcwJSIgc3RvcC1vcGFjaXR5PSIuMDciLz48c3RvcCBvZmZzZXQ9IjExMCUiIHN0b3Atb3BhY2l0eT0iLjEiLz48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJ4MSIgZnJvbT0iLTMwMCUiIHRvPSIxMjAwJSIgZHVyPSIzcyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJ4MiIgZnJvbT0iLTIwMCUiIHRvPSIxMzAwJSIgZHVyPSIzcyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBmaWxsPSJ1cmwoI2cpIiBkPSJNMjU2LDUxMmgtMjU2bDAtMjU2LDAtMjU2aDI1NiwyNTZ2MjU2LDI1NmgtMjU2eiIvPjwvc3ZnPg==');width:256px;"><div style="padding-top:100%"></div><video class="js-videosticker_video" src="https://cdn4.telesco.pe/file/3bba66df95.webm?token=Oa9TApSKIKSJMRaQRmN_hD8EfrObdm07Zp4q2smZn-xt4tttrSGugP-W8AFrvkR6-DXsnAy3SaMA8fvUTYOvKC-C7W4ROVKHJmEH4dZKLDJNZUA9S2iOpQ78WlAjz4UQJaLE-Sjq9sy7udFfUJ0OFNrTc6GGj30xEQOl-UDSVdcqTzUErX-CMISgJz7DODrOiwItpbLbqj_CwautjggY9SZW1E8QjeSjf665-p-DqEg3Et0o7cDWx1FhmiMQqNd0sOE0LAssbI8Ft080mJbHrjs63vyKlND627XD6H95S54f2BbKt7W5tMp35fqwPgUBz_tCQHGG2e9vQFHeYqFbbA" width="100%" height="100%" preload muted autoplay loop playsinline disablepictureinpicture><img src="https://cdn4.telesco.pe/file/O7REIL_fLXGVCrCa86L6jpBJiXxSiExWyE82d-9_OAy29qHlmuIEGpHSDSuBAjD0gKYCsdtyyz8psTlzNeuz2Bfa3P_6rIkCp9KVnETBTp55pwzntVI2riCyNlsfNJVfrfUk47t7ufSJHpZ3v2yfH3TIaQnzdnSwZTuroPGVOQVO3z1Wp6MHHhtV0b2nTD4QG6e0RrDFjFgvB4VoNo0yQp7AjDuLh2EVBRK0ibbH8kQJrmZbJrMXMLguja_hfjf2eRvLSdNuhgzLkXtBJSkD3UC4phRzpQaW7hf9-lqiOovE6aZTo3IfllN_z7A1Xaeo3N4HKn3eRY1MCvCCO7YRlg"></video></div></div>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">239</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1294"><time datetime="2026-08-31T12:55:29+00:00" class="time">12:55</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1295" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTI5NSwidCI6MTc4ODE5Mzc2OCwiaCI6IjljNjQyZGQxMjFlN2YxOGIwNyJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+<a class="tgme_widget_message_reply user-color-3" href="https://t.me/gegemage/1247" ">
+<div class="tgme_widget_message_author accent_color">
+  <span class="tgme_widget_message_author_name" dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span>
+</div>
+<div class="tgme_widget_message_text js-message_reply_text" dir="auto">buat yang gak mau ketinggalan runner di arc  pake bot ini, use usdc   https://t.me/arc_tradebot?start=r-x777gf</div>
+</a>
+<div class="tgme_widget_message_text js-message_text" dir="auto">next thing</div>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">225</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1295"><time datetime="2026-08-31T13:53:22+00:00" class="time">13:53</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1296" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTI5NiwidCI6MTc4ODE5Mzc2OCwiaCI6ImVjMmQ4YzUzYjIyZTA4YzZhZSJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<div class="tgme_widget_message_text js-message_text" dir="auto">misal lu pada gak mau ketinggalan, nyari token2nya dimana (biar gak kaya tragedi ketinggala RH)<br/><br/>salah satunya bisa hunting di launchpad ini:<br/><br/>- <a href="https://radardex.pro/" target="_blank" rel="noopener">https://radardex.pro/</a><br/><br/>- <a href="https://circlewarp.fun/explore" target="_blank" rel="noopener">https://circlewarp.fun/explore</a><br/><br/>- <a href="https://tollylabs.com/tokens" target="_blank" rel="noopener">https://tollylabs.com/tokens</a></div>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">213</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1296"><time datetime="2026-08-31T13:57:03+00:00" class="time">13:57</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1297" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTI5NywidCI6MTc4ODE5Mzc2OCwiaCI6ImU2Y2U5ZDVhODg1YjI2YTFjYSJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<div class="tgme_widget_message_text js-message_text" dir="auto">fomo &amp; cove bakalan nambah chain itu, misal kalian gak mau nunggu bisa pake based or bot ini<br/><br/><br/><a href="https://t.me/arc_tradebot?start=r-x777gf" target="_blank" rel="noopener">https://t.me/arc_tradebot?start=r-x777gf</a></div><a class="tgme_widget_message_link_preview" href="https://t.me/arc_tradebot?start=r-x777gf">
+  <i class="link_preview_right_image" style="background-image:url('https://cdn4.telesco.pe/file/KsWW9wxVjMzhVfSdKbQRhCtCfDhCdaHL6_t9MUBQVkdxupV1WmDwiJUSx4QdG2n297lYU0e3OIq-ghI1peYm1HeIPl0NddoTWl2ppnKVEEV3WyXDDJMNvFJr-N2aSm-Tgsbj0VtztdnJqKJ8pXx4vxd50zuHERgWQt6tY552OlRm8153f7cfw8W2TsKKOx-KCvYD7MYRwf6dyTXWNFPVks1I-2-YvWiGPecOl3q6n6l2IA4CSkxkrdHZVAFZWE5v0nHkzAZNtmoz7c1g0ide5AEFeSiVAZoC_RGYZGs6yxH-EcR9uF9kTkEAgI6Lvb3Mcsj0dTjHQEBE_DmQkxyTXA.jpg')"></i>
+  <div class="link_preview_site_name accent_color" dir="auto">Telegram</div>
+  
+  <div class="link_preview_title" dir="auto">Arc TradeBot</div>
+  <div class="link_preview_description" dir="auto">Your trading partner on Arc Chain</div>
+</a>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">208</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1297"><time datetime="2026-08-31T13:58:45+00:00" class="time">13:58</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1298" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTI5OCwidCI6MTc4ODE5Mzc2OCwiaCI6ImY5NjM0NjQ5YTY4MDI0YWZlMiJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap blured 6100172343373140763 1420307053_460002075" href="https://t.me/gegemage/1298" style="width:482px;background-image:url('https://cdn5.telesco.pe/file/ahmGmQXyCsbvekRTyCtdfwkVBprdvN8pGD7d85maIRy8VXFlSb4zAwRYJxXVxqKvbYoRZqxw1-jMP0NbHVVV6GsGolMcAcBlwWVVW1T1TE79IODEW16SjLC71JqcZoFDLkOZruxGqijOVzGjFLLv-7MZmNh2FM_ZqNox5x-VDgU_zRmdzQ7xA-CytHLU2ISip91I57SlAT887AYVo6-S46sWQkESnJvc9LW9A3542UZhoHZC8mzQbTyysPOqmNLShX2cn13lkI5amuJ5keSFi3BoX5pL8QGw9oJWi2Q7yCWlxv9_ToExm6rUErKzSDxRXcIqgqXfMZJSNXQFrdn6ww.jpg')">
+  <div class="tgme_widget_message_photo" style="width:80.333333333333%;padding-top:133.33333333333%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto">wallet satu ini bakalan berguna buat sehari2 sih, kebetulan nyoba beli kopi pake usdc sol works fine, udah sama kayak bayar qris pake e-wallet.<br/><br/>nice lu bitget</div>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">227</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1298"><time datetime="2026-08-31T14:20:57+00:00" class="time">14:20</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1299" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTI5OSwidCI6MTc4ODE5Mzc2OCwiaCI6ImNiYzQ0ZWY3YjFiMDAxMDhiMSJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<div class="tgme_widget_message_text js-message_text" dir="auto">nemu web baheula buat yang demen farming yield, semacam dexnya, simpel tapi clean <br/><br/><a href="https://vfat.tools/" target="_blank" rel="noopener">https://vfat.tools/</a></div><a class="tgme_widget_message_link_preview" href="https://vfat.tools/">
+  
+  <div class="link_preview_site_name accent_color" dir="auto">vfat.tools</div>
+  <i class="link_preview_image" style="background-image:url('https://cdn4.telesco.pe/file/pVvU7Qjn2quJ23G68rmVFFcmnds4ihRaBsBIAodJ7bpsnUUEcVu20OLy4fXqWi37BYax1-rI-_NUypl0NA0CFMmDQRP9ey1kD4Ga7RPlXQFNowS1yHM3gYwIPqz61UzL3tthK9k-bXf8_ifOMUGUG5YTLtum11ozl2CCreBeyahY-JGEib1SL6ElxP_p1usYLq3k0n9rs6A3mczH3DNe3c9kWMJHwAfknaH591a-7O-yCrKMRxMUW_qwF0sou9ZW7ldVSS2EqbwXCH6h9Iw2IghJJAnUekasCSKzfmdyNUzW5sTN5EHiWILDGNizJtsKOHmqH-UIXDCUQe3cVYUkgA.jpg');padding-top:50%"></i>
+  <div class="link_preview_title" dir="auto">Yield Farming Info</div>
+  <div class="link_preview_description" dir="auto"><i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09FA791E2808DF09F8CBE.png')"><b>🧑‍🌾</b></i> It ain&#39;t much, but it&#39;s honest work</div>
+</a>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">174</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1299"><time datetime="2026-08-31T14:55:11+00:00" class="time">14:55</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1300" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTMwMCwidCI6MTc4ODE5Mzc2OCwiaCI6IjI2N2ZhMzQxYmVlYmNkOGQ0OSJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6102382817011503883 1420821719_460002059" href="https://t.me/gegemage/1300" style="width:735px;background-image:url('https://cdn5.telesco.pe/file/D1w4AL3k2PwMWY4_oMsyJaF5ED3n0WNff_HNtStDo-5N4SWzBEGRHIXIB2p5oPlx2JCM0tWIb3YWVdD6LXJ8fz5wdqLOeICIE-FRvlFcH8IJmJ2hsL5jLNAxiLwvGDcgTS2yID63JuDECKAN0iaAPBzOSwHKolBdrH_d_EHGoH2VQxuYEc2v4qzulFMtRWGidRZzkEpY3LxcWJ_n-nicESc3beUYN_xwKsuKYs9kqK82xOKrA1hY5h6vadmp74Evu8yKpuLgHa8lR2h1tVTzEeOqO1mk_64mPXEmMYHfjFSg8wtxlFTj1uCyUIPdQDmUMVYU1XW-Npw0QdzUEFQpvA.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:108.84353741497%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto">telegram doang cukup aslinya, malah lebih komplit bot2nya</div>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">136</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1300"><time datetime="2026-08-31T15:38:19+00:00" class="time">15:38</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1301" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTMwMSwidCI6MTc4ODE5Mzc2OCwiaCI6IjE3OWViNDQ2OTkzZDVjZDRiMSJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<a class="tgme_widget_message_photo_wrap 6102382817011503891 1420821719_460002067" href="https://t.me/gegemage/1301" style="width:800px;background-image:url('https://cdn5.telesco.pe/file/T9bGk_CfAP3DpYG0v6f1B7WEjr_qwqPKRZPcpPu3A6XtgnJSFdVoM-U1zoU7fJgeAy9e83XVt5LHw3RdncaY5mBUX67QY9_BFr7dHQRKgtC1mKZLgmTpi1POvIya48XN03SB1B-XOPGvMs9t4pbc0vIMtewAkJVLniFvaEShkX7K1w0Yw9K5LlJmV2cK4x6GPhYVgzqCBUyxazsDJxmG3ipxZhtl3fsjxW4cL9M7H8_JPAVzrxFjXZyRYwmdydFK22_-xLoheTBDSDwFvtKoJzlv59cPYN71R_7blhvwyJocTErN6P1S5lmIZO_gd0XfSTdsGkoJ5ezPrCH2_XUgtw.jpg')">
+  <div class="tgme_widget_message_photo" style="padding-top:33%"></div>
+</a><div class="tgme_widget_message_text js-message_text" dir="auto">cashback hari ini keangkut sih ram, yang belom pake cobain aja, ibarat fomo versi telegram</div>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">115</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1301"><time datetime="2026-08-31T15:58:10+00:00" class="time">15:58</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1302" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTMwMiwidCI6MTc4ODE5Mzc2OCwiaCI6IjkyNWQxZGM3NDRhYjgxOTZkYSJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<div class="tgme_widget_message_text js-message_text" dir="auto">tapi kalo bisa pake dua2nya sekarang</div>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">110</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1302"><time datetime="2026-08-31T15:58:37+00:00" class="time">15:58</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap sticker_media no_bubble user-color-3 js-widget_message" data-post="gegemage/1303" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTMwMywidCI6MTc4ODE5Mzc2OCwiaCI6ImZkOGUzMGZlMzU4YzJlMWY5NiJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<div class="message_media_not_supported_wrap media_not_supported_cont">
+  <div class="message_media_not_supported">
+    <div class="message_media_not_supported_label">This media is not supported in your browser</div>
+    <a href="https://t.me/gegemage/1303" class="message_media_view_in_telegram">VIEW IN TELEGRAM</a>
+  </div>
+</div>
+<div class="tgme_widget_message_sticker_wrap media_supported_cont"><i class="tgme_widget_message_sticker js-sticker_image" style="background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iLTMwMCUiIHgyPSItMjAwJSIgeTE9IjAiIHkyPSIwIj48c3RvcCBvZmZzZXQ9Ii0xMCUiIHN0b3Atb3BhY2l0eT0iLjEiLz48c3RvcCBvZmZzZXQ9IjMwJSIgc3RvcC1vcGFjaXR5PSIuMDciLz48c3RvcCBvZmZzZXQ9IjcwJSIgc3RvcC1vcGFjaXR5PSIuMDciLz48c3RvcCBvZmZzZXQ9IjExMCUiIHN0b3Atb3BhY2l0eT0iLjEiLz48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJ4MSIgZnJvbT0iLTMwMCUiIHRvPSIxMjAwJSIgZHVyPSIzcyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSJ4MiIgZnJvbT0iLTIwMCUiIHRvPSIxMzAwJSIgZHVyPSIzcyIgcmVwZWF0Q291bnQ9ImluZGVmaW5pdGUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBmaWxsPSJ1cmwoI2cpIiBkPSJNMjA1LDUxMmgtMjA1bDAtMjU2LDAtMjU2aDIwNSwyMDV2MjU2LDI1NmgtMjA1eiIvPjwvc3ZnPg==');width:205px;" data-webp="https://cdn5.telesco.pe/file/14458cba70.webp?token=JfxEdK9XuOteKZt4ErmDuVaGU3nb5fnhSUDmN6-rFDoT9hzkisKFBXu6jWMhOvf9QjIAQEFnD4durgxdi6O_rTAf5Bk5dSTe-V7k8WjeAFxjpXmPYf15SR8Iz2dZOAPjdDpoYUTmBLDRovZ-ajd01Y7ZOLgPbSjLBK305tr2nqsXTUJAD1xqA8gm3J5GTkAKdCQ1uhnLE1ZpVFDijun_jndj7v61uwdRdVGAgzxFrDK9iOGvD7hIG6ptfdr7hUyRjZm4bec-7web8jCuJO2tgM2KncFSnJIm6jUI0XeqVW4QQvaO0TWgQN_8BieEAQNzfzwJuDfBr0gxgF91HAFWhg"><div style="padding-top:124.87804878049%"></div></i></div>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">91</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1303"><time datetime="2026-08-31T16:05:40+00:00" class="time">16:05</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1304" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTMwNCwidCI6MTc4ODE5Mzc2OCwiaCI6Ijc4Nzc3M2MxNTc1ZmI5NWY4MCJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<div class="tgme_widget_message_text js-message_text" dir="auto"><b>:: ALPHA TENTANG BOT2 FOMO ::</b> <i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9180.png')"><b>👀</b></i></div>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">92</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1304"><time datetime="2026-08-31T16:06:19+00:00" class="time">16:06</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1306" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTMwNiwidCI6MTc4ODE5Mzc2OCwiaCI6ImE2MGYwYTMyODhhNDE1ZDU0ZiJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+<a class="tgme_widget_message_reply user-color-3" href="https://t.me/gegemage/1304" ">
+<div class="tgme_widget_message_author accent_color">
+  <span class="tgme_widget_message_author_name" dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span>
+</div>
+<div class="tgme_widget_message_text js-message_reply_text" dir="auto">:: ALPHA TENTANG BOT2 FOMO :: <i class="emoji" style="background-image:url('//telegram.org/img/emoji/40/F09F9180.png')"><b>👀</b></i></div>
+</a>
+<div class="tgme_widget_message_text js-message_text" dir="auto"><a href="https://t.me/copyfomo_bot?start=ref_jinshangren" target="_blank" rel="noopener">https://t.me/copyfomo_bot?start=ref_jinshangren</a></div><a class="tgme_widget_message_link_preview" href="https://t.me/copyfomo_bot?start=ref_jinshangren">
+  <i class="link_preview_right_image" style="background-image:url('https://cdn4.telesco.pe/file/wAbDNsoDPOd3NuynnqaXvyM-QbKWNlQnirF7d6n9UOVWmTHBoCG_PEepBrO1vZBmrOhmqVNP-OOQKT1dfau_Oh-cNne7GgF0ygFdTQGDhquPG5qZrkAGATrx6s42bBmnJfCz9aKjWIK4RY_u1sHudLgpbAKBcOgeJBubds38Ql_l9944sI8fKs8Mmg5oB_7DhravUHX5k_HrwuR84H1RVgkCO9lzw74rGc1SwUloF21YLLqPZ055d8Hr0t6tHAvG7Nlv-uO_KWod1YxQWogR44ZFmx0mlgZgMgKJd5J2AhHDo4-0RIT4OGo8QLbJugYDaLvQY0nVTVnOw-9S2SS6ig.jpg')"></i>
+  <div class="link_preview_site_name accent_color" dir="auto">Telegram</div>
+  
+  <div class="link_preview_title" dir="auto">copyfomo</div>
+  <div class="link_preview_description" dir="auto">copytrade fomo insiders</div>
+</a>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">46</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1306"><time datetime="2026-08-31T16:23:46+00:00" class="time">16:23</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1307" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTMwNywidCI6MTc4ODE5Mzc2OCwiaCI6ImZjNzk5YmU1ZDZlM2E1Mzc0ZCJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<div class="tgme_widget_message_text js-message_text" dir="auto">terus ini<br/><br/><a href="https://fomosignal.family/" target="_blank" rel="noopener">https://fomosignal.family</a></div><a class="tgme_widget_message_link_preview" href="https://fomosignal.family/">
+  
+  <div class="link_preview_site_name accent_color" dir="auto">fomosignal.family</div>
+  
+  <div class="link_preview_title" dir="auto">fomo signal — know the moment, not the morning after</div>
+  <div class="link_preview_description" dir="auto">A Chrome extension that watches the fomo social graph and pings you the second a trader links a wallet, buys, or three you track pile into the same token.</div>
+</a>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">44</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1307"><time datetime="2026-08-31T16:24:34+00:00" class="time">16:24</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1308" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTMwOCwidCI6MTc4ODE5Mzc2OCwiaCI6IjYyN2ZmOGFhNjNlMzRmODUyNyJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<div class="tgme_widget_message_text js-message_text" dir="auto">ini juga<br/><br/><a href="https://fomoguard.family/" target="_blank" rel="noopener">https://fomoguard.family</a></div><a class="tgme_widget_message_link_preview" href="https://fomoguard.family/">
+  
+  <div class="link_preview_site_name accent_color" dir="auto">Fomo Guard</div>
+  <i class="link_preview_image" style="background-image:url('https://cdn4.telesco.pe/file/ckK7bSOeC2gICDhxAtkxqT40FIvUiPto3QY-uBgOLOmkykFjTf_bpjiek9T_pnwQZ1nhR9p7WCNiNltWMVK0VlImtCRZGyrmmC5f3W3-9yX9XJYwjOooP41_KgultGg_N159AlseeSv04cqnHZLrcIMGED1nX_-sGT1N0aBt-KaxrqgWYTNIX7nmjs9gbOfFxGcMCKzGuoDL51gxH3StPydSazzxdRbhMpXsHcEdUdF7PCO8SoGIxjbgTUBfRi6YYewDm13Uf1qxUpzZD_bFllXjXLNCCE4B2VlOWE7iHurG_Odyxgjg93q2BIWYLLKcrVG8lKV6MyRRajPsUMG_Qw.jpg');padding-top:52.5%"></i>
+  <div class="link_preview_title" dir="auto">Fomo Guard: turns you into a pro trader</div>
+  <div class="link_preview_description" dir="auto">Limit orders on fomo (beta): set your number, it clicks Buy or Sell for you. Paper trade to practice. Rugs caught before you buy. Free, read-only by default.</div>
+</a>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">41</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1308"><time datetime="2026-08-31T16:25:13+00:00" class="time">16:25</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1309" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTMwOSwidCI6MTc4ODE5Mzc2OCwiaCI6ImVjOTk3OThiZWFlMDkwOWE1MyJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<div class="tgme_widget_message_text js-message_text" dir="auto">ini kalian dah ngerti lah ya, udah sering gw singgung di x<br/><br/><a href="https://fomoscan.sh/" target="_blank" rel="noopener">https://fomoscan.sh</a></div><a class="tgme_widget_message_link_preview" href="https://fomoscan.sh/">
+  
+  <div class="link_preview_site_name accent_color" dir="auto">FomoScan</div>
+  
+  <div class="link_preview_title" dir="auto">FomoScan — fomo.family wallet index &amp; trader lookup</div>
+  <div class="link_preview_description" dir="auto">Search any fomo.family trader handle and get their proof-verified Solana and EVM wallets, follower graph, and token holdings. Independent, read-only, free.</div>
+</a>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">39</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1309"><time datetime="2026-08-31T16:25:43+00:00" class="time">16:25</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1310" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTMxMCwidCI6MTc4ODE5Mzc2OCwiaCI6ImQ1ZDhlNGFjNzE1ZWVhYTdhNCJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<div class="tgme_widget_message_text js-message_text" dir="auto">last gw built agent juga pake ini yg fomo<br/><br/><a href="https://fomoscope.xyz/" target="_blank" rel="noopener">https://fomoscope.xyz</a></div><a class="tgme_widget_message_link_preview" href="https://fomoscope.xyz/">
+  
+  <div class="link_preview_site_name accent_color" dir="auto">fomoscope</div>
+  <i class="link_preview_image" style="background-image:url('https://cdn4.telesco.pe/file/Y7Py6F0HWx1gk86-bRHVeOWVMhm9aSIT7NVC2q1ohlQADKmuAAwySUtPCzxMbqvSaF6Fy92PFz3tAXKQBVp5KzD7d8g7QmBGA7TyHKdiTlAq9F12I7ud2wOsBDpBLM-kUoFIwNVTghpckdFyO3qcD20IT7OfMSL015jXKR_oV1K0pbYduBF5H2idXm0trEM_vSOhZ2YNyw7lOkaiyfk-M4TZ5j0eGOO3SwhiDK5UKHH41dmmzvUTxDsTwkHpQ783ParUvr1CzwjbU5ekTgw8Vo1dXThQS59WEFtvxxFYZsAPoE0GQQ5DAk8U_oKl_8z3Blvqz0DrGXXhs5HV4tWsXw.jpg');padding-top:52.5%"></i>
+  <div class="link_preview_title" dir="auto">fomoscope — On-chain trader intelligence API</div>
+  <div class="link_preview_description" dir="auto">Trader leaderboards, live moves, positions and token theses as a developer API. Start free, upgrade for higher rate limits.</div>
+</a>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">36</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1310"><time datetime="2026-08-31T16:26:18+00:00" class="time">16:26</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1311" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTMxMSwidCI6MTc4ODE5Mzc2OCwiaCI6IjFmYjU5MzZhOTAxNTQxNmJmMiJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<div class="tgme_widget_message_text js-message_text" dir="auto">dah tuh, jadi kalo lu demen ngulik tuh seru aslinya web3</div>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">29</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1311"><time datetime="2026-08-31T16:27:15+00:00" class="time">16:27</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div><div class="tgme_widget_message_wrap js-widget_message_wrap"><div class="tgme_widget_message text_not_supported_wrap user-color-3 js-widget_message" data-post="gegemage/1312" data-view="eyJjIjotMzk1MjIyMTMzMSwicCI6MTMxMiwidCI6MTc4ODE5Mzc2OCwiaCI6ImNmYzI5MWU2ODM4ZGYzZDAxYiJ9">
+  <div class="tgme_widget_message_user"><a href="https://t.me/gegemage"><i class="tgme_widget_message_user_photo bgcolor2" data-content="夜"><img src="https://cdn5.telesco.pe/file/H09PLYmlds4XCznmOTSPnGswFBUiiQgU8DSeymTNeGedchYHaBJLpPGogOe8djk_MUEFicJgAj3hhDpfkvDGfO2IWLQnx1ZMwlbznMz0AEh9Xbw512doGVAxbIL9FkLz2ezJNq1eWz5Fr2M3b2c-QUyCF7I7JiPI4iOqUEEgG2wEcMHrgasBSdRDVrClEqaUIitB1XGZxSyr__5IePi5HEUnnwdQK1gpL00vSMr21E2e45fYxglt2rjx8lhVxYVo9wwePDjGQgzV4wr32tn1lVxsu4-km1xCtSHq6ZJYBG5y_ghIpA1-_rUyYFgwwp2e9FT2iPbHIYqFvtqL0hPbuQ.jpg"></i></a></div>
+  <div class="tgme_widget_message_bubble">
+    
+        <i class="tgme_widget_message_bubble_tail">
+      <svg class="bubble_icon" width="9px" height="20px" viewBox="0 0 9 20">
+        <g fill="none">
+          <path class="background" fill="#ffffff" d="M8,1 L9,1 L9,20 L8,20 L8,18 C7.807,15.161 7.124,12.233 5.950,9.218 C5.046,6.893 3.504,4.733 1.325,2.738 L1.325,2.738 C0.917,2.365 0.89,1.732 1.263,1.325 C1.452,1.118 1.72,1 2,1 L8,1 Z"></path>
+          <path class="border_1x" fill="#d7e3ec" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0 L9,0 L9,20 L7,20 L7,20 L7.002,18.068 C6.816,15.333 6.156,12.504 5.018,9.58 C4.172,7.406 2.72,5.371 0.649,3.475 C-0.165,2.729 -0.221,1.464 0.525,0.649 C0.904,0.236 1.439,0 2,0 Z"></path>
+          <path class="border_2x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.5 L9,0.5 L9,20 L7.5,20 L7.5,20 L7.501,18.034 C7.312,15.247 6.64,12.369 5.484,9.399 C4.609,7.15 3.112,5.052 0.987,3.106 C0.376,2.547 0.334,1.598 0.894,0.987 C1.178,0.677 1.579,0.5 2,0.5 Z"></path>
+          <path class="border_3x" d="M9,1 L2,1 C1.72,1 1.452,1.118 1.263,1.325 C0.89,1.732 0.917,2.365 1.325,2.738 C3.504,4.733 5.046,6.893 5.95,9.218 C7.124,12.233 7.807,15.161 8,18 L8,20 L9,20 L9,1 Z M2,0.667 L9,0.667 L9,20 L7.667,20 L7.667,20 L7.668,18.023 C7.477,15.218 6.802,12.324 5.64,9.338 C4.755,7.064 3.243,4.946 1.1,2.983 C0.557,2.486 0.52,1.643 1.017,1.1 C1.269,0.824 1.626,0.667 2,0.667 Z"></path>
+        </g>
+      </svg>
+    </i>
+    <div class="tgme_widget_message_author accent_color"><a class="tgme_widget_message_owner_name" href="https://t.me/gegemage"><span dir="auto">:: 夜间日志 阿飘 | Mageuristics ::</span></a></div>
+
+
+<div class="tgme_widget_message_text js-message_text" dir="auto">jadi daripada lu perang langsung, kenapa gak bikin strategy di luar medan perang tanpa harus perang langsung? itu sih analogi gw.<br/><br/>ya ibarat kalo di bleach banyak orang pada penge  jadi kapten gotei 13 apa ichigo as trader profitable dikenal<br/><br/>jarang yang mau bikin setup gak dikenal tapi konsisten ala aizen or urahara kan :)</div>
+<div class="tgme_widget_message_footer compact js-message_footer">
+  
+  <div class="tgme_widget_message_info short js-message_info">
+    <span class="tgme_widget_message_views">7</span><span class="copyonly"> views</span><span class="tgme_widget_message_meta"><a class="tgme_widget_message_date" href="https://t.me/gegemage/1312"><time datetime="2026-08-31T16:29:21+00:00" class="time">16:29</time></a></span>
+  </div>
+</div>
+  </div>
+  
+</div></div>
+    </section>
+  </div>
+</main>
+    <script src="//telegram.org/js/jquery.min.js"></script>
+    <script src="//telegram.org/js/jquery-ui.min.js"></script>
+    <script src="//telegram.org/js/tgwallpaper.min.js?3"></script>
+<script src="//telegram.org/js/tgsticker.js?32"></script>
+
+    <script src="//telegram.org/js/widget-frame.js?68"></script>
+    <script src="//telegram.org/js/telegram-web.js?14"></script>
+    <script>TWeb.init();
+</script>
+    
+  </body>
+</html>
+<!-- page generated in 56.08ms -->

@@ -1,0 +1,45 @@
+{
+ "token": "0x790387a9de514aba1f20b6484600b28bac4562c9",
+ "symbol": "BANANA",
+ "pool_address": "0x1e7e4cfbe59a07ece6466373df5baa673845af5b97988cee338ebdf5911ec990",
+ "now_ts": 1789319496.4757898,
+ "pool_created_ts": null,
+ "mcap_usd": 5037.0,
+ "liquidity_usd": 1.76,
+ "migrated": false,
+ "bars_4h": [
+  [
+   1789228800,
+   3.5111896168423e-08,
+   5.04060109322515e-06,
+   2.2275680081736e-08,
+   5.04060109322515e-06,
+   7.447265437834753
+  ]
+ ],
+ "holders": 31,
+ "top10": null,
+ "liq_history": [
+  1.76,
+  1.76,
+  1.76,
+  1.76,
+  1.76,
+  1.76,
+  1.76,
+  1.76,
+  1.76,
+  1.76
+ ],
+ "holders_history": [
+  36,
+  32,
+  31,
+  31,
+  31,
+  31
+ ],
+ "strategy_pos": null,
+ "strategy_regime": null,
+ "launchpad": "pons_v2"
+}

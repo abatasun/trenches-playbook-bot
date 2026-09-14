@@ -1,0 +1,57 @@
+{
+ "kajian": "K8 evaluasi D_MIGRATED n=50",
+ "tanggal": "03-09-2026",
+ "closed": {
+  "n": 34,
+  "sum_pct": -218.4,
+  "winrate": "7W/27L (21%)",
+  "avg_win": 17.2,
+  "avg_loss": -12.5,
+  "exit_types": {
+   "SL": {
+    "n": 11,
+    "avg": -14.6
+   },
+   "trailing": {
+    "n": 23,
+    "avg": -2.5
+   }
+  }
+ },
+ "mfe": {
+  "total": 813.3,
+  "gap_menguap": 1031.7,
+  "pct_menguap": 127
+ },
+ "open": {
+  "n": 16,
+  "floating_sum": 194.6,
+  "top": [
+   "0x5d2514 +49.6%",
+   "PONS +26.7%",
+   "CASHCAT +22.6%"
+  ]
+ },
+ "ev_net": {
+  "closed_plus_open_pct": -23.8,
+  "usd_per_1k": -238,
+  "per_entry": -0.5
+ },
+ "split": {
+  "entry_dump": {
+   "n": 16,
+   "sum": -41.0
+  },
+  "entry_postgate": {
+   "n": 6,
+   "sum": -55.0
+  }
+ },
+ "root_cause": "EXIT LATENCY (bukan entry) \u2014 K21 signature",
+ "opsi": [
+  "A: trailing live-price per cycle (extend K13)",
+  "B: trailing 20->15 D_MIG saja",
+  "C: tunggu 16 open menutup (1-2 hari)"
+ ],
+ "keputusan": "MENUNGGU USER"
+}

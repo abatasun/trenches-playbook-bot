@@ -1,0 +1,108 @@
+# K17 WHALE RH — FULL REPORT 03-09-2026 07:01
+
+## CASHCAT (26 whale)
+Token: 0x020bfc650a365f8bb26819deaabf3e21291018b4
+
+0x841ed663f2636863d40be4ee76243377dff13a34  $   24,236,837  profit    +10,633,939
+0xde52c75041371b5e08d8a50b82c63734850628c1  $    7,885,160  profit     +6,688,731
+0x2dbaf98620ac5bbe3441f756feff82702d095b1a  $    7,398,915  profit   +132,882,180
+0x65b0141486541fd041ecc3e9dec797c5529b4474  $    6,157,401  profit     +2,158,615
+0x88d25c861938a91af4ad57ad964a8fcc6c6351d3  $    5,622,928  profit     +4,220,631
+0x7c85a758c75b4dfcd00a1730863a7520f90aa08d  $    3,793,816  profit     +2,643,617
+0x4a5b304ded44a521ffece44a6386fa2014d96f7d  $    3,341,994  profit     +2,241,753
+0xb31eaefa2a0bdc53df6d7a7f0f289b6ee1a8aaf3  $    3,320,394  profit     +2,292,057
+0x1a18a8b96eac3f980133a18402d04194f1faa4e7  $    3,233,523  profit     +2,656,431
+0x28473378551cf2d4938d5c767469d385754b2683  $    2,781,683  profit     +1,107,479
+0x92bff72e6c943a1348aedf15d68e758e811dec64  $    2,261,994  profit       +156,746
+0x14aa2a71dbb5ef87b81f92205e2699aa4aa65794  $    2,097,813  profit     +1,064,288
+0x9239b0a8911b6c2bd7a35ac044738557c24c5624  $    2,041,858  profit        +70,574
+0xc1ad66f94c379414c286a5977ab5636a686d0054  $    1,951,688  profit     +1,426,980
+0xd3ce8492b2dc31c6bf2029f2d4e9782c15cbfb14  $    1,947,493  profit       +277,141
+0x4671fb2fb50a8001e13523a8a3df37bc67777777  $    1,817,193  profit     +1,469,333
+0xa8a57dc6adfaed37349cb8a20b3dc83f37e9643b  $    1,816,148  profit     +1,686,981
+0x33920d73156e9d9be3c1611402f696f21c27d367  $    1,787,012  profit       +435,620
+0x93c006f2051cb72168cf8c27cafe0fb2d71682c8  $    1,748,888  profit     +1,084,689
+0x6851d84cdfcef07338ae7a21a0f8f0350c542b0c  $    1,704,057  profit     +1,214,260
+0x89dcdb39d397c3a4c7af33c6aa9d047a5097be24  $    1,700,963  profit     +1,316,533
+0xf3cc1aa9d4064fbaec3a8fd60ed7bc67e5727ffb  $    1,687,524  profit        +19,783
+0x32c34a18cc5fd58c0ece1e472e9bf95de8906a8a  $    1,680,365  profit     +3,062,654
+0xa75c9890caee194fb598cdf7b84c9610e6e21a12  $    1,628,861  profit     +1,662,967
+0xcc0c581613dfd4ace7c8686668427236f8bd5cc5  $    1,530,173  profit       +905,529
+0x255a80c3307011abc09669114627edece667a743  $    1,522,898  profit             +1
+
+## PONS (26 whale)
+Token: 0x39dbed3a2bd333467115de45665cc57f813c4571
+
+0xde52c75041371b5e08d8a50b82c63734850628c1  $    7,885,160  profit     +6,688,731
+0x2dbaf98620ac5bbe3441f756feff82702d095b1a  $    7,398,915  profit   +132,882,180
+0x88d25c861938a91af4ad57ad964a8fcc6c6351d3  $    5,622,928  profit     +4,220,631
+0x0a6ebed0155edb4b21d92ad02897a626cd90119e  $    5,199,399  profit        +73,664
+0x1bcc5f67cd17e13770f199fa03bc043b0cde1143  $    5,097,311  profit       +966,030
+0x7e3ba68c49561aae7c23c1d20fef0f1d7615a3ad  $    4,186,476  profit     +4,189,348
+0x33d35d84372a97da6bbd32d101bdcc48074cc102  $    3,721,421  profit     +2,573,108
+0x72774e2fe1992d5da8c6e9cef73fd2ab980c0b98  $    3,321,482  profit     +1,282,256
+0x512b23da6b8b5ff87b6dcfb6c2a10260b8d2821a  $    3,256,148  profit     +3,844,798
+0xe16d837a2099b7b8f5aa117f82099c4d115f868b  $    2,960,191  profit         +8,935
+0x39681f13bbc7e128fbca0c43b3914e2f53a000fb  $    2,721,060  profit         +4,031
+0x035ae7d933dcbfe617ffba194a88af0c2867b90c  $    2,703,574  profit       +349,990
+0xd273f501b539affb92431273e3cf9a5966f8470c  $    2,438,404  profit       +449,268
+0x7165cac1c7f5e78810789d287c433722ea84d3a7  $    2,412,911  profit     +2,382,504
+0xc882b111a75c0c657fc507c04fbfcd2cc984f071  $    2,377,251  profit       +188,723
+0xf855aa266f7106a1765c1349c434fbca2fb71af3  $    2,309,564  profit         +9,959
+0x56e95b47a07210f1ea9fa418c7c5dc164c419ac0  $    2,279,303  profit     +2,235,127
+0x06de9c48b1e639ed5c13ec8fbd4080a38e39f2d1  $    2,269,196  profit        +15,159
+0x3ce6d89e95cfa492f882ee4f69842153c80ab5cf  $    2,210,177  profit     +2,280,396
+0x0796dfa888ec410735b2fab969f0f2cdc96f6841  $    2,129,240  profit     +2,234,894
+0x8405a524d977d0998c8b585ad98d6edc41cdc943  $    2,093,238  profit     +1,474,714
+0xc29a3757f93b37d1503dc091ea4c1c64b710624e  $    2,008,931  profit     +1,945,131
+0xf1882812aacac1df9a58195dbbd2f97fe48f81f2  $    1,968,115  profit       +548,203
+0x3cb9df2d4f6febd9d46731ec8ba8e3ca6ff0845d  $    1,863,077  profit        +38,116
+0xf4ccdc6f4bbfe46c61de9e31e00a028293bbd0f4  $    1,860,675  profit     +1,881,933
+0x1033f226f2e42c9b1959c9478723eb36e0381c89  $    1,743,824  profit     +1,252,531
+
+## NUDES (26 whale)
+Token: 0xbe98b75361935b18d688409424a869a4c3dc7401
+
+0x5b4b38665f407bc318e46bb68296329a965b30fc  $      197,641  profit            +60
+0x18d4c65459d9623dbb8ef2c64c5103b298dce7ff  $      163,303  profit       +110,629
+0xf76dc1e575baadd024bb55dfc42e42cffd63473f  $      138,518  profit        +60,633
+0x4807c793076f87a75d328a9310d743f650b94276  $      129,850  profit         +1,205
+0xbf70b6f1b27fad936f8a3da92880e48fdd7f10fe  $      111,947  profit        +50,330
+0x39b337121494b10cffe3e581ab3281b2d62c5b08  $      104,295  profit             +0
+0xdc5e4898fae6f88dc4825783196ecb8d02209ba9  $      101,096  profit        +32,483
+0x46545023081cab52c207c7c6d708dfa7b57e897a  $       98,315  profit             +0
+0x61a96f863215514419ecdfeda0ecd671a9b26d5b  $       92,390  profit       +168,594
+0x7f9b4c760ef21958a8ea19a70a98a5bfc3dac8de  $       88,717  profit        +86,070
+0x877b425a4d244973d2004c2e47ce0bd5e92642e4  $       85,764  profit        +46,333
+0x62e53cb283e8e11217bf08ba08af249fbbfe3ec9  $       82,204  profit             +0
+0xf6728eace1bd95248a2776d301a5c634db986a8b  $       79,844  profit        +45,105
+0x1cad68a025c8044facbba2639aadd288ffd020b1  $       75,418  profit             +0
+0x13fd46d7f6aa95556b106f2f0a6b44a493792e3d  $       73,174  profit         +9,056
+0xf23817f6d701f514861fe44371756e3226de8fef  $       71,891  profit        +98,062
+0x6e82e378efc15706b71616b95159f753f430aa36  $       71,739  profit        +35,257
+0xb2b0b5c757369b3df17070d57836ce98208f0a75  $       71,652  profit        +70,027
+0x30f83dd6705973af5eafd91a4b6d5ffa87fffbef  $       64,211  profit             +0
+0x8475b41220aa52746afa3b6a7df0def4142bd68e  $       62,851  profit         +4,192
+0xfe3a2ff8d33558c1e6045b7efceab073b7685ef3  $       62,781  profit        +14,566
+0xb953ee0e28c0557642f404bbb4f68a89593f875a  $       60,647  profit         +8,687
+0x4602fff6bc646a80a01db71e59f3d8d3ca61cd68  $       58,938  profit             +0
+0xe50b134ff13649f2877d443c6c4edd115915685e  $       57,749  profit             +0
+0xcb52c0d51ea3c732958e89b6aec4b0445f5a555d  $       56,753  profit        +30,019
+0xeea1a89465e31fbd95ab99b2f81ab3b974cb674e  $       55,476  profit             +0
+
+## PAIR (7 whale)
+Token: 0x6b1d42927b1a84ec28fa88d4fc6fa7af404966be
+
+0x0a6ebed0155edb4b21d92ad02897a626cd90119e  $    5,199,399  profit        +73,664
+0xefe9764acb00822338a80f907075c53f60a5781e  $      103,019  profit             +0
+0x551ee8420d4a1711e5f63eb47c532738940805c8  $       92,544  profit         +7,837
+0xc099d83a0f3d79c8322d7e92d42b2b934396df96  $       76,625  profit        +43,202
+0x231596de9c72b95b5e2dc3ccd6cab81414a970cf  $       53,369  profit         +2,655
+0xf1d80a65bca0ece75670bc53da42c156d88aa536  $       51,403  profit        +44,446
+0x8ae002b1fc0de732332804645de85397b43cce5d  $       50,653  profit        +42,990
+
+## GME (2 whale)
+Token: 0x1b0e319c6a659f002271b69db8a7df2f911c153e
+
+0xcef7501b9b060a599a81735bead6641c0e6baf46  $      116,080  profit             +0
+0x263ed295dafae1d9aadd6e56c4b6f9f38ee019dd  $       77,889  profit         +1,428

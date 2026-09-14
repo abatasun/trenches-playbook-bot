@@ -1,0 +1,46 @@
+{
+ "token": "0xb005a7b2f4826ee0f2adee2e1c85617fc729ea62",
+ "symbol": "Lightsout",
+ "pool_address": "0xc46cd9644d2281d483c356b932bc939ed8df29a2766bb2ef78a35759af03e340",
+ "now_ts": 1788735348.5196233,
+ "pool_created_ts": null,
+ "mcap_usd": 54405.0,
+ "liquidity_usd": 0.0,
+ "migrated": false,
+ "bars_4h": [
+  [
+   1788638400,
+   5.87670631727854e-07,
+   5.90880578057957e-07,
+   4.87614938086936e-07,
+   5.90880578057957e-07,
+   5164.5580173614935
+  ]
+ ],
+ "holders": 67,
+ "top10": null,
+ "liq_history": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "holders_history": [
+  67,
+  67,
+  67,
+  67,
+  67,
+  67
+ ],
+ "strategy_pos": null,
+ "strategy_regime": null,
+ "launchpad": null
+}

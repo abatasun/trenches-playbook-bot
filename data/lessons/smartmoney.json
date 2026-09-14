@@ -1,0 +1,13 @@
+{
+ "bot": "smartmoney",
+ "lessons": [
+  {
+   "text": "Evaluasi lama 'kejar beli saat pump' = -47.3% median win 5/67 = NO EDGE (seleksi terbalik). Redesign fase-aware: T0 = absorb OHLCV. Kriteria: n>=100 median positif baru naikkan gate.",
+   "evidence": "docs/smartmoney_phase_aware_redesign.md",
+   "source": "study 30/08",
+   "status": "ACTIVE",
+   "created": "2026-08-30"
+  }
+ ],
+ "updated": "2026-08-30 21:10"
+}

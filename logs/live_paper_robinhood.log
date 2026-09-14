@@ -1,0 +1,2073 @@
+===== live_paper start 2026-08-28 13:53:02 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [skip] 0x0d389c0c2e GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x0ea9875beb GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[13:54:41] cycle done | processed=20/20 | pools=4 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[14:09:48] cycle done | processed=20/20 | pools=8 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[14:24:46] cycle done | processed=20/20 | pools=11 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[14:39:43] cycle done | processed=20/20 | pools=12 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 20 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[14:54:39] cycle done | processed=20/20 | pools=12 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[15:10:10] cycle done | processed=20/20 | pools=12 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[15:24:45] cycle done | processed=20/20 | pools=12 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 23 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[15:39:43] cycle done | processed=20/20 | pools=12 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 21 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[15:54:48] cycle done | processed=20/20 | pools=12 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 24 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[16:09:44] cycle done | processed=20/20 | pools=12 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[16:24:42] cycle done | processed=20/20 | pools=12 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 27 token dibeli smart money
+  [skip] 0x0ea9875beb GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[16:39:47] cycle done | processed=20/20 | pools=13 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 29 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[16:54:46] cycle done | processed=20/20 | pools=13 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[17:09:42] cycle done | processed=20/20 | pools=13 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[17:24:43] cycle done | processed=20/20 | pools=13 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 25 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[17:39:48] cycle done | processed=20/20 | pools=13 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 19 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[17:54:42] cycle done | processed=20/20 | pools=13 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[18:09:42] cycle done | processed=20/20 | pools=13 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 14 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[18:24:42] cycle done | processed=20/20 | pools=13 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[18:40:10] cycle done | processed=20/20 | pools=13 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 7 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[18:54:44] cycle done | processed=20/20 | pools=14 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 20 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[19:09:44] cycle done | processed=20/20 | pools=14 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 14 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[19:24:44] cycle done | processed=20/20 | pools=14 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 27 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[19:39:42] cycle done | processed=20/20 | pools=14 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0d389c0c2e GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x0ea9875beb GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[19:54:42] cycle done | processed=20/20 | pools=15 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[20:09:41] cycle done | processed=20/20 | pools=15 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[20:24:43] cycle done | processed=20/20 | pools=15 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0ea9875beb GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[20:39:49] cycle done | processed=20/20 | pools=15 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[20:54:44] cycle done | processed=20/20 | pools=15 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[21:09:43] cycle done | processed=20/20 | pools=15 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 11 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[21:24:45] cycle done | processed=20/20 | pools=15 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 22 token dibeli smart money
+  [skip] 0x0ea9875beb GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[21:40:24] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[21:54:50] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 12 token dibeli smart money
+  [skip] 0x0ea9875beb GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[22:09:41] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[22:24:49] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0ea9875beb GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[22:39:45] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[22:54:38] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[23:09:39] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[23:24:42] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[23:39:40] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[23:54:39] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[00:09:43] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 21 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[00:24:41] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 21 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[00:39:38] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 18 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[00:54:38] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 19 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[01:09:40] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 15 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[01:24:38] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 18 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[01:39:41] cycle done | processed=20/20 | pools=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 27 token dibeli smart money
+  [skip] 0x0426354198 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x0d389c0c2e GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x0ea9875beb GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[01:54:39] cycle done | processed=20/20 | pools=18 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 21 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[02:09:39] cycle done | processed=20/20 | pools=18 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 8 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[02:24:38] cycle done | processed=20/20 | pools=18 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 8 token dibeli smart money
+  [skip] 0x0ea9875beb GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xd2638a3fa0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[02:39:41] cycle done | processed=20/20 | pools=19 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 28 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcb30901873 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[02:54:38] cycle done | processed=20/20 | pools=19 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 14 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcb30901873 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[03:09:41] cycle done | processed=20/20 | pools=19 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 13 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcb30901873 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[03:24:40] cycle done | processed=20/20 | pools=19 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 15 token dibeli smart money
+  [skip] 0x0f2ca1d996 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x10cc6bd381 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x23d641fecc GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x27d571bc11 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x3bc5b119af GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x508ab5b7a7 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x588b0785f5 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x590dcb6a87 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x59f95461e6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x714442e9a6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x72678b2e8d GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0x8ea7c66395 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xa70fc67c9f GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xbf3bb81de6 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcb30901873 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcbdfea9043 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [skip] 0xcc31c5acf0 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[03:39:36] cycle done | processed=20/20 | pools=19 | equity=$1,000.00 | pnl=$0.00
+===== live_paper start 2026-08-29 03:46:17 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 28 token dibeli smart money
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0xbf3bb81de6 — retry cycle berikutnya
+  [LADS] 0xcb309018 0.25 (sm=0 wl=0 c=0)
+  [429] 0xcbdfea9043 — retry cycle berikutnya
+  [429] 0xcc31c5acf0 — retry cycle berikutnya
+  [429] 0xd33c8fd38b — retry cycle berikutnya
+  [429] 0xd64fbda67e — retry cycle berikutnya
+  [429] 0xf995afbcf4 — retry cycle berikutnya
+[03:50:08] cycle done | processed=13/28 | pools=9 | rl=15 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 19 token dibeli smart money
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0xbf3bb81de6 — retry cycle berikutnya
+  [LADS] 0xcb309018 0.25 (sm=0 wl=0 c=0)
+  [429] 0xcbdfea9043 — retry cycle berikutnya
+  [429] 0xcc31c5acf0 — retry cycle berikutnya
+  [429] 0xd33c8fd38b — retry cycle berikutnya
+  [429] 0xee0d95c464 — retry cycle berikutnya
+  [429] 0xf995afbcf4 — retry cycle berikutnya
+[04:05:09] cycle done | processed=11/28 | pools=13 | rl=17 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 20 token dibeli smart money
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0xbf3bb81de6 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [429] 0xcc31c5acf0 — retry cycle berikutnya
+  [429] 0xd33c8fd38b — retry cycle berikutnya
+  [429] 0xee0d95c464 — retry cycle berikutnya
+[04:20:07] cycle done | processed=8/28 | pools=16 | rl=20 | equity=$1,000.00 | pnl=$0.00
+===== live_paper start 2026-08-29 04:24:06 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [429] 0x0426354198 — retry cycle berikutnya
+  [429] 0x0d389c0c2e — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0xcbdfea9043 — retry cycle berikutnya
+[04:29:45] cycle done | processed=19/28 | pools=18 | rl=9 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 3 token dibeli smart money
+  [429] 0x0426354198 — retry cycle berikutnya
+  [429] 0x0d389c0c2e — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [429] 0xd33c8fd38b — retry cycle berikutnya
+[04:44:45] cycle done | processed=17/28 | pools=19 | rl=11 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 23 token dibeli smart money
+  [429] 0x0426354198 — retry cycle berikutnya
+  [429] 0x0d389c0c2e — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [429] 0xf995afbcf4 — retry cycle berikutnya
+[04:59:45] cycle done | processed=16/28 | pools=20 | rl=12 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 8 token dibeli smart money
+  [429] 0x0426354198 — retry cycle berikutnya
+  [429] 0x0d389c0c2e — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [429] 0xf995afbcf4 — retry cycle berikutnya
+[05:14:45] cycle done | processed=16/28 | pools=20 | rl=12 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 26 token dibeli smart money
+  [429] 0x0426354198 — retry cycle berikutnya
+  [429] 0x0d389c0c2e — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+===== live_paper start 2026-08-29 10:16:38 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 13 token dibeli smart money
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0xd42a491087 — retry cycle berikutnya
+[10:22:28] cycle done | processed=18/28 | pools=18 | rl=10 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0xcbdfea9043 — retry cycle berikutnya
+  [429] 0xd2638a3fa0 — retry cycle berikutnya
+  [429] 0xd29893ffac — retry cycle berikutnya
+  [429] 0xd42a491087 — retry cycle berikutnya
+  [429] 0xd64fbda67e — retry cycle berikutnya
+  [429] 0xee0d95c464 — retry cycle berikutnya
+[10:37:26] cycle done | processed=11/28 | pools=22 | rl=17 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0xcbdfea9043 — retry cycle berikutnya
+[10:52:22] cycle done | processed=11/28 | pools=25 | rl=17 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [429] 0xcbdfea9043 — retry cycle berikutnya
+  [429] 0xcc31c5acf0 — retry cycle berikutnya
+  [429] 0xd2638a3fa0 — retry cycle berikutnya
+  [429] 0xd29893ffac — retry cycle berikutnya
+  [429] 0xd42a491087 — retry cycle berikutnya
+  [429] 0xd64fbda67e — retry cycle berikutnya
+  [429] 0xee0d95c464 — retry cycle berikutnya
+[11:07:27] cycle done | processed=9/28 | pools=25 | rl=19 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0xbf3bb81de6 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [429] 0xd42a491087 — retry cycle berikutnya
+  [429] 0xee0d95c464 — retry cycle berikutnya
+  [429] 0xf6c9f0a8bf — retry cycle berikutnya
+  [429] 0xf995afbcf4 — retry cycle berikutnya
+[11:22:31] cycle done | processed=5/28 | pools=25 | rl=23 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0xbf3bb81de6 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+[11:37:22] cycle done | processed=5/28 | pools=25 | rl=23 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 22 token dibeli smart money
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+[11:52:22] cycle done | processed=5/28 | pools=25 | rl=23 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x0d389c0c2e — retry cycle berikutnya
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0xcbdfea9043 — retry cycle berikutnya
+[12:07:23] cycle done | processed=4/28 | pools=25 | rl=24 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+[12:22:23] cycle done | processed=4/28 | pools=25 | rl=24 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 22 token dibeli smart money
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0xbf3bb81de6 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+[12:37:22] cycle done | processed=4/28 | pools=26 | rl=24 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 8 token dibeli smart money
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0xd29893ffac — retry cycle berikutnya
+[12:52:27] cycle done | processed=4/28 | pools=27 | rl=24 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0xbf3bb81de6 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+[13:07:22] cycle done | processed=4/28 | pools=27 | rl=24 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 14 token dibeli smart money
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0xbf3bb81de6 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+[13:22:22] cycle done | processed=4/28 | pools=27 | rl=24 | equity=$1,000.00 | pnl=$0.00
+===== live_paper start 2026-08-29 13:27:12 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 17 token dibeli smart money
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+[13:34:36] cycle done | processed=23/28 | pools=23 | rl=5 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 19 token dibeli smart money
+  [429] 0x3bc5b119af — retry cycle berikutnya
+[13:49:40] cycle done | processed=22/28 | pools=28 | rl=6 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+[14:04:36] cycle done | processed=22/28 | pools=28 | rl=6 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+[14:19:35] cycle done | processed=21/28 | pools=28 | rl=7 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0xcbdfea9043 — retry cycle berikutnya
+[14:34:31] cycle done | processed=15/28 | pools=28 | rl=13 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 18 token dibeli smart money
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0xcbdfea9043 — retry cycle berikutnya
+[14:49:31] cycle done | processed=15/28 | pools=28 | rl=13 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0xcbdfea9043 — retry cycle berikutnya
+  [429] 0xcc31c5acf0 — retry cycle berikutnya
+[15:04:28] cycle done | processed=13/28 | pools=28 | rl=15 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+[15:19:39] cycle done | processed=13/28 | pools=28 | rl=15 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+[15:34:35] cycle done | processed=13/28 | pools=28 | rl=15 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+[15:49:33] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+[16:04:38] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+[16:19:33] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+[16:34:37] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 15 token dibeli smart money
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+[16:49:36] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+[17:04:36] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 17 token dibeli smart money
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+[17:19:35] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 18 token dibeli smart money
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+[17:34:36] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 33 token dibeli smart money
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+[17:49:35] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 17 token dibeli smart money
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+[18:04:36] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 18 token dibeli smart money
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+[18:19:38] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 23 token dibeli smart money
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+[18:34:37] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+[18:49:36] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+[19:04:36] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 16 token dibeli smart money
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+[19:19:36] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+[19:34:37] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 27 token dibeli smart money
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+[19:49:38] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+[20:04:36] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 29 token dibeli smart money
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+[20:19:40] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 20 token dibeli smart money
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+[20:34:32] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+[20:49:50] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+[21:04:34] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 23 token dibeli smart money
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[21:19:30] cycle done | processed=12/28 | pools=28 | rl=16 | equity=$1,000.00 | pnl=$0.00
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [429] 0xd2638a3fa0 — retry cycle berikutnya
+[21:34:27] cycle done | processed=11/28 | pools=28 | rl=17 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 24 token dibeli smart money
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xcc31c5acf0 — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [LADS] 0xcd51086e 0.25 (sm=0 wl=0 c=0)
+  [LADS] 0xcde4d35e 0.31 (sm=0 wl=0 c=0)
+[21:50:07] cycle done | processed=11/28 | pools=30 | rl=17 | equity=$1,000.00 | pnl=$0.00
+  [LADS] 0xcd51086e 0.25 (sm=0 wl=0 c=0)
+  [LADS] 0xcde4d35e 0.25 (sm=0 wl=0 c=0)
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [LADS] 0x2c2a754c 0.29 (sm=0 wl=0 c=0)
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [429] 0xbf3bb81de6 — retry cycle berikutnya
+[22:05:06] cycle done | processed=10/28 | pools=32 | rl=18 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 19 token dibeli smart money
+  [LADS] 0x2c2a754c 0.25 (sm=0 wl=0 c=0)
+  [LADS] 0xcd51086e 0.25 (sm=0 wl=0 c=0)
+  [LADS] 0xcde4d35e 0.25 (sm=0 wl=0 c=0)
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[22:19:59] cycle done | processed=10/28 | pools=32 | rl=18 | equity=$1,000.00 | pnl=$0.00
+  [LADS] 0x2c2a754c 0.25 (sm=0 wl=0 c=0)
+  [LADS] 0xcd51086e 0.20 (sm=0 wl=0 c=0)
+  [ALERT] 🟢 0xcde4d35e BUY ENTRY_1 @ $0.0135
+  [LADS] 0xcde4d35e 0.25 (sm=0 wl=0 c=0)
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x5173b8ea69 — retry cycle berikutnya
+  [429] 0xa41b558445 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [429] 0xd29893ffac — retry cycle berikutnya
+  [429] 0xd64fbda67e — retry cycle berikutnya
+[22:34:57] cycle done | processed=5/28 | pools=32 | rl=23 | equity=$1,000.00 | pnl=$0.00
+  [LADS] 0x2c2a754c 0.25 (sm=0 wl=0 c=0)
+  [LADS] 0xcd51086e 0.16 (sm=0 wl=0 c=0)
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x5173b8ea69 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+[22:49:40] cycle done | processed=5/28 | pools=33 | rl=23 | equity=$1,007.23 | pnl=$0.00
+  [smartmoney] 8 token dibeli smart money
+  [LADS] 0x2c2a754c 0.28 (sm=0 wl=0 c=0)
+  [LADS] 0xcd51086e 0.31 (sm=0 wl=0 c=0)
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0xf6c9f0a8bf — retry cycle berikutnya
+[23:04:27] cycle done | processed=5/28 | pools=33 | rl=23 | equity=$1,000.00 | pnl=$0.00
+  [LADS] 0x2c2a754c 0.29 (sm=0 wl=0 c=0)
+  [LADS] 0xcd51086e 0.32 (sm=0 wl=0 c=0)
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xf7579d2f66 — retry cycle berikutnya
+[23:19:32] cycle done | processed=4/28 | pools=33 | rl=24 | equity=$1,000.00 | pnl=$0.00
+===== live_paper start 2026-08-29 23:19:54 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 21 token dibeli smart money
+  [429] 0xcd51086ef5 — retry cycle berikutnya
+  [429] 0x0518a330f0 — retry cycle berikutnya
+  [429] 0x0d389c0c2e — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x5173b8ea69 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+[23:27:09] cycle done | processed=16/28 | pools=16 | rl=12 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 19 token dibeli smart money
+  [LADS] 0x0518a330 0.25 (sm=0 wl=0 c=0)
+  [429] 0x0d389c0c2e — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+[23:42:08] cycle done | processed=16/28 | pools=23 | rl=12 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 10 token dibeli smart money
+  [LADS] 0x0518a330 0.25 (sm=0 wl=0 c=0)
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0xcd51086ef5 — retry cycle berikutnya
+  [429] 0x2b063d199f — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[23:57:31] cycle done | processed=15/28 | pools=29 | rl=13 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 25 token dibeli smart money
+  [LADS] 0x0518a330 0.25 (sm=0 wl=0 c=0)
+  [429] 0x0d389c0c2e — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x2b063d199f — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x5173b8ea69 — retry cycle berikutnya
+[00:12:26] cycle done | processed=13/28 | pools=29 | rl=15 | equity=$1,000.00 | pnl=$0.00
+===== live_paper start 2026-08-30 00:15:00 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 7 token dibeli smart money
+  [ALERT] 🟢 0x0518a330 BUY ENTRY_1 @ $0.0020
+===== live_paper start 2026-08-30 03:19:56 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 19 token dibeli smart money
+===== live_paper start 2026-08-30 13:09:12 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 13 token dibeli smart money
+===== live_paper start 2026-08-30 21:29:56 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 19 token dibeli smart money
+===== live_paper start 2026-08-30 21:37:22 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 5.0s | track 2 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 20 token dibeli smart money
+===== live_paper start 2026-08-30 21:40:57 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 14 token dibeli smart money
+  [429] 0x0518a330f0 — retry cycle berikutnya
+  [429] 0x0426354198 — retry cycle berikutnya
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x2b063d199f — retry cycle berikutnya
+  [LADS] 0x2c2a754c 0.25 (sm=0 wl=0 c=0)
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [LADS] 0xcb309018 0.25 (sm=0 wl=0 c=0)
+[21:49:12] cycle done | processed=20/28 | pools=8 | rl=8 | equity=$912.65 | pnl=$0.00
+  [smartmoney] 21 token dibeli smart money
+  [429] 0x2c2a754cf5 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [429] 0x0426354198 — retry cycle berikutnya
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x2b063d199f — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x0d389c0c2e — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x5173b8ea69 — retry cycle berikutnya
+  [429] 0x5d25149b57 — retry cycle berikutnya
+  [429] 0x7ec4a638b2 — retry cycle berikutnya
+[22:03:18] cycle done | processed=13/28 | pools=17 | rl=15 | equity=$902.87 | pnl=$0.00
+  [smartmoney] 16 token dibeli smart money
+  [429] 0x2c2a754cf5 — retry cycle berikutnya
+  [LADS] 0xcb309018 0.40 (sm=0 wl=0 c=0)
+  [429] 0x0426354198 — retry cycle berikutnya
+  [429] 0x0d389c0c2e — retry cycle berikutnya
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x7ec4a638b2 — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+===== live_paper start 2026-08-30 22:15:47 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 24 token dibeli smart money
+  [429] 0x0518a330f0 — retry cycle berikutnya
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x5173b8ea69 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+[22:21:41] cycle done | processed=23/28 | pools=20 | rl=5 | equity=$919.21 | pnl=$0.00
+  [smartmoney] 16 token dibeli smart money
+  [429] 0x2c2a754cf5 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [429] 0x714442e9a6 — retry cycle berikutnya
+===== live_paper start 2026-08-30 22:33:05 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 14 token dibeli smart money
+  [429] 0x0518a330f0 — retry cycle berikutnya
+  [429] 0x2c2a754cf5 — retry cycle berikutnya
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x5173b8ea69 — retry cycle berikutnya
+  [429] 0x5d25149b57 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x88fbd9768c — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xa41b558445 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0xbf3bb81de6 — retry cycle berikutnya
+[22:38:12] cycle done | processed=16/28 | pools=20 | rl=12 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 9 token dibeli smart money
+  [429] 0x2c2a754cf5 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [429] 0xbf3bb81de6 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x23d641fecc — retry cycle berikutnya
+  [429] 0x2b063d199f — retry cycle berikutnya
+[22:55:18] cycle done | processed=13/28 | pools=26 | rl=15 | equity=$919.68 | pnl=$0.00
+  [smartmoney] 18 token dibeli smart money
+  [429] 0x2c2a754cf5 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x2b063d199f — retry cycle berikutnya
+  [429] 0x88fbd9768c — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0x0d389c0c2e — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x5173b8ea69 — retry cycle berikutnya
+[23:10:30] cycle done | processed=10/28 | pools=29 | rl=18 | equity=$935.59 | pnl=$0.00
+  [smartmoney] 14 token dibeli smart money
+  [429] 0x2c2a754cf5 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x5173b8ea69 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0xbf3bb81de6 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [LADS] 0xcd51086e 0.25 (sm=0 wl=0 c=0)
+[23:25:57] cycle done | processed=9/28 | pools=32 | rl=19 | equity=$931.23 | pnl=$0.00
+===== live_paper start 2026-08-30 23:28:24 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 20 token dibeli smart money
+  [429] 0x2c2a754cf5 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [429] 0xcd51086ef5 — retry cycle berikutnya
+  [429] 0x0426354198 — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[23:55:14] cycle done | processed=24/28 | pools=32 | rl=4 | equity=$931.23 | pnl=$0.00
+  [smartmoney] 20 token dibeli smart money
+===== live_paper start 2026-08-30 23:57:11 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 19 token dibeli smart money
+  [429] 0x2c2a754cf5 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[00:24:30] cycle done | processed=26/28 | pools=32 | rl=2 | equity=$987.47 | pnl=$0.00
+  [smartmoney] 24 token dibeli smart money
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [429] 0xcd51086ef5 — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x2b063d199f — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [429] 0x88fbd9768c — retry cycle berikutnya
+[00:51:18] cycle done | processed=20/28 | pools=32 | rl=8 | equity=$972.54 | pnl=$0.00
+  [smartmoney] 26 token dibeli smart money
+  [LADS] 0x2c2a754c 0.29 (sm=0 wl=0 c=0)
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [LADS] 0xcd51086e 0.21 (sm=0 wl=0 c=0)
+  [429] 0x27d571bc11 — retry cycle berikutnya
+===== live_paper start 2026-08-31 01:13:12 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 12 token dibeli smart money
+Traceback (most recent call last):
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\live_paper.py", line 745, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\live_paper.py", line 740, in main
+    runner.run_forever()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\live_paper.py", line 643, in run_forever
+    self._process_pool(pool)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\live_paper.py", line 493, in _process_pool
+    snap_now = MarketSnapshot(
+        ts=snap_now.ts or (snaps[-1].ts + 300 if snaps else time.time()),
+    ...<3 lines>...
+        **kwargs,
+    )
+TypeError: MarketSnapshot.__init__() got an unexpected keyword argument 'karne_enrichment'
+===== live_paper start 2026-08-31 01:52:58 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 25 token dibeli smart money
+Traceback (most recent call last):
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\live_paper.py", line 745, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\live_paper.py", line 740, in main
+    runner.run_forever()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\live_paper.py", line 643, in run_forever
+    self._process_pool(pool)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\tools\live_paper.py", line 493, in _process_pool
+    snap_now = MarketSnapshot(
+        ts=snap_now.ts or (snaps[-1].ts + 300 if snaps else time.time()),
+    ...<3 lines>...
+        **kwargs,
+    )
+TypeError: MarketSnapshot.__init__() got an unexpected keyword argument 'karne_enrichment'
+===== live_paper start 2026-08-31 02:18:57 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 19 token dibeli smart money
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[02:45:51] cycle done | processed=25/28 | pools=32 | rl=3 | equity=$931.86 | pnl=$0.00
+  [smartmoney] 16 token dibeli smart money
+  [429] 0x2c2a754cf5 — retry cycle berikutnya
+  [LADS] 0xcd51086e 0.29 (sm=0 wl=0 c=0)
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x056b42e26a — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x2b063d199f — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [429] 0xa41b558445 — retry cycle berikutnya
+[03:12:48] cycle done | processed=20/28 | pools=32 | rl=8 | equity=$914.15 | pnl=$0.00
+  [smartmoney] 12 token dibeli smart money
+  [LADS] 0x2c2a754c 0.29 (sm=0 wl=0 c=0)
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [429] 0xcd51086ef5 — retry cycle berikutnya
+  [429] 0x056b42e26a — retry cycle berikutnya
+  [429] 0x10cc6bd381 — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x2b063d199f — retry cycle berikutnya
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x5173b8ea69 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+[03:40:03] cycle done | processed=14/28 | pools=32 | rl=14 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 14 token dibeli smart money
+  [LADS] 0x2c2a754c 0.28 (sm=0 wl=0 c=0)
+  [LADS] 0xcb309018 0.20 (sm=0 wl=0 c=0)
+  [LADS] 0xcd51086e 0.26 (sm=0 wl=0 c=0)
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [429] 0xa41b558445 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x5d25149b57 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x7ec4a638b2 — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xb1366b0e84 — retry cycle berikutnya
+  [429] 0xcbdfea9043 — retry cycle berikutnya
+[04:07:25] cycle done | processed=6/28 | pools=31 | rl=22 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 25 token dibeli smart money
+  [LADS] 0x2c2a754c 0.29 (sm=0 wl=0 c=0)
+  [LADS] 0xcd51086e 0.28 (sm=0 wl=0 c=0)
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xcbdfea9043 — retry cycle berikutnya
+  [429] 0x88fbd9768c — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0xcc31c5acf0 — retry cycle berikutnya
+  [429] 0xcde4d35e34 — retry cycle berikutnya
+[04:35:22] cycle done | processed=2/28 | pools=32 | rl=26 | equity=$861.58 | pnl=$0.00
+  [smartmoney] 24 token dibeli smart money
+  [LADS] 0x2c2a754c 0.28 (sm=0 wl=0 c=0)
+  [LADS] 0xcd51086e 0.29 (sm=0 wl=0 c=0)
+  [429] 0x056b42e26a — retry cycle berikutnya
+  [LADS] 0xcde4d35e 0.25 (sm=0 wl=0 c=0)
+[05:03:23] cycle done | processed=2/28 | pools=32 | rl=26 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 22 token dibeli smart money
+  [LADS] 0x2c2a754c 0.30 (sm=0 wl=0 c=0)
+  [LADS] 0xcd51086e 0.22 (sm=0 wl=0 c=0)
+  [LADS] 0xcde4d35e 0.36 (sm=0 wl=0 c=0)
+[05:30:37] cycle done | processed=2/28 | pools=31 | rl=26 | equity=$858.95 | pnl=$0.00
+  [smartmoney] 16 token dibeli smart money
+  [LADS] 0xcd51086e 0.23 (sm=0 wl=0 c=0)
+  [LADS] 0xcde4d35e 0.27 (sm=0 wl=0 c=0)
+  [429] 0x056b42e26a — retry cycle berikutnya
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+[05:57:33] cycle done | processed=2/28 | pools=32 | rl=26 | equity=$871.53 | pnl=$0.00
+  [smartmoney] 13 token dibeli smart money
+  [LADS] 0xcd51086e 0.25 (sm=0 wl=0 c=0)
+  [LADS] 0xcde4d35e 0.38 (sm=0 wl=0 c=0)
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x2b063d199f — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xb1366b0e84 — retry cycle berikutnya
+[06:25:10] cycle done | processed=2/28 | pools=32 | rl=26 | equity=$851.47 | pnl=$0.00
+  [smartmoney] 28 token dibeli smart money
+  [LADS] 0xcd51086e 0.20 (sm=0 wl=0 c=0)
+  [429] 0xcde4d35e34 — retry cycle berikutnya
+  [429] 0x5d25149b57 — retry cycle berikutnya
+  [429] 0x7ec4a638b2 — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0xcbdfea9043 — retry cycle berikutnya
+  [429] 0xd42a491087 — retry cycle berikutnya
+[06:52:38] cycle done | processed=1/28 | pools=31 | rl=27 | equity=$789.18 | pnl=$-148.96
+  [smartmoney] 21 token dibeli smart money
+  [LADS] 0xcd51086e 0.18 (sm=0 wl=0 c=0)
+[07:20:14] cycle done | processed=1/28 | pools=31 | rl=27 | equity=$778.74 | pnl=$-148.96
+  [smartmoney] 25 token dibeli smart money
+  [LADS] 0xcd51086e 0.16 (sm=0 wl=0 c=0)
+[07:47:49] cycle done | processed=1/28 | pools=32 | rl=27 | equity=$771.46 | pnl=$-148.96
+  [smartmoney] 9 token dibeli smart money
+  [LADS] 0xcd51086e 0.18 (sm=0 wl=0 c=0)
+  [429] 0xcde4d35e34 — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+[08:14:48] cycle done | processed=1/28 | pools=32 | rl=27 | equity=$796.97 | pnl=$-148.96
+  [smartmoney] 6 token dibeli smart money
+  [429] 0xcd51086ef5 — retry cycle berikutnya
+  [429] 0x056b42e26a — retry cycle berikutnya
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x2c2a754cf5 — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x7ec4a638b2 — retry cycle berikutnya
+  [LADS] 0xf7579d2f 0.25 (sm=0 wl=0 c=0)
+[08:41:43] cycle done | processed=1/28 | pools=32 | rl=27 | equity=$846.62 | pnl=$-148.96
+  [smartmoney] 11 token dibeli smart money
+  [LADS] 0xcd51086e 0.18 (sm=0 wl=0 c=0)
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+  [429] 0x88fbd9768c — retry cycle berikutnya
+  [429] 0xa41b558445 — retry cycle berikutnya
+  [429] 0xb1366b0e84 — retry cycle berikutnya
+  [429] 0xcbdfea9043 — retry cycle berikutnya
+[09:08:47] cycle done | processed=1/28 | pools=32 | rl=27 | equity=$846.62 | pnl=$-148.96
+  [smartmoney] 17 token dibeli smart money
+  [LADS] 0xcd51086e 0.26 (sm=0 wl=0 c=0)
+  [429] 0xa41b558445 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0xb1366b0e84 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [429] 0xcbdfea9043 — retry cycle berikutnya
+  [429] 0xd42a491087 — retry cycle berikutnya
+[09:36:01] cycle done | processed=1/28 | pools=32 | rl=27 | equity=$746.36 | pnl=$-148.96
+  [smartmoney] 12 token dibeli smart money
+  [LADS] 0xcd51086e 0.29 (sm=0 wl=0 c=0)
+  [429] 0xcde4d35e34 — retry cycle berikutnya
+[10:03:21] cycle done | processed=1/28 | pools=33 | rl=27 | equity=$733.74 | pnl=$-148.96
+  [smartmoney] 11 token dibeli smart money
+  [LADS] 0xcd51086e 0.24 (sm=0 wl=0 c=0)
+[10:30:18] cycle done | processed=1/28 | pools=33 | rl=27 | equity=$748.09 | pnl=$-148.96
+  [smartmoney] 13 token dibeli smart money
+  [LADS] 0xcd51086e 0.29 (sm=0 wl=0 c=0)
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x2b063d199f — retry cycle berikutnya
+  [429] 0x3bc5b119af — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x5d25149b57 — retry cycle berikutnya
+[10:57:01] cycle done | processed=1/28 | pools=33 | rl=27 | equity=$869.03 | pnl=$-148.96
+  [smartmoney] 15 token dibeli smart money
+  [LADS] 0xcd51086e 0.24 (sm=0 wl=0 c=0)
+  [429] 0xcde4d35e34 — retry cycle berikutnya
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x59f95461e6 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0xcbdfea9043 — retry cycle berikutnya
+  [429] 0xd42a491087 — retry cycle berikutnya
+[11:23:39] cycle done | processed=1/28 | pools=33 | rl=27 | equity=$748.22 | pnl=$-148.96
+  [smartmoney] 19 token dibeli smart money
+  [LADS] 0xcd51086e 0.24 (sm=0 wl=0 c=0)
+===== live_paper start 2026-08-31 11:49:39 network=robinhood -> live_paper_robinhood.log =====
+Live Paper Runner — poll 900.0s | track 28 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 12 token dibeli smart money
+  [429] 0xcde4d35e34 — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+[12:16:28] cycle done | processed=27/28 | pools=42 | rl=1 | equity=$745.15 | pnl=$0.00
+  [smartmoney] 9 token dibeli smart money
+  [LADS] 0xcd51086e 0.28 (sm=0 wl=0 c=0)
+  [429] 0x0518a330f0 — retry cycle berikutnya
+  [429] 0x056b42e26a — retry cycle berikutnya
+  [429] 0x0d389c0c2e — retry cycle berikutnya
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x2c2a754cf5 — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [429] 0x588b0785f5 — retry cycle berikutnya
+[12:43:08] cycle done | processed=19/28 | pools=42 | rl=9 | equity=$721.09 | pnl=$0.00
+  [smartmoney] 10 token dibeli smart money
+  [LADS] 0xcd51086e 0.27 (sm=0 wl=0 c=0)
+  [429] 0xcde4d35e34 — retry cycle berikutnya
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x2c2a754cf5 — retry cycle berikutnya
+  [429] 0x2b063d199f — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x5173b8ea69 — retry cycle berikutnya
+  [429] 0x5d25149b57 — retry cycle berikutnya
+  [429] 0x7ec4a638b2 — retry cycle berikutnya
+  [429] 0x88fbd9768c — retry cycle berikutnya
+  [429] 0xa41b558445 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+[13:10:12] cycle done | processed=11/28 | pools=42 | rl=17 | equity=$794.91 | pnl=$0.00
+  [smartmoney] 13 token dibeli smart money
+  [LADS] 0xcd51086e 0.26 (sm=0 wl=0 c=0)
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+  [429] 0x879218cb51 — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+[13:37:22] cycle done | processed=7/28 | pools=41 | rl=21 | equity=$779.28 | pnl=$0.00
+  [smartmoney] 15 token dibeli smart money
+  [429] 0x0518a330f0 — retry cycle berikutnya
+  [429] 0x0d389c0c2e — retry cycle berikutnya
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x2b063d199f — retry cycle berikutnya
+  [429] 0x5d25149b57 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+  [429] 0x88fbd9768c — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [skip] 0x5173b8ea69 GET https://api.geckoterminal.com/api/v2/networks/robinhood/
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+[14:03:49] cycle done | processed=6/28 | pools=41 | rl=22 | equity=$743.41 | pnl=$0.00
+  [smartmoney] 12 token dibeli smart money
+  [429] 0x056b42e26a — retry cycle berikutnya
+  [429] 0xcc31c5acf0 — retry cycle berikutnya
+[14:30:30] cycle done | processed=5/28 | pools=42 | rl=23 | equity=$846.62 | pnl=$0.00
+  [smartmoney] 18 token dibeli smart money
+  [429] 0x0d389c0c2e — retry cycle berikutnya
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x27d571bc11 — retry cycle berikutnya
+  [429] 0x2b063d199f — retry cycle berikutnya
+  [429] 0x508ab5b7a7 — retry cycle berikutnya
+  [429] 0x588b0785f5 — retry cycle berikutnya
+  [429] 0x590dcb6a87 — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+  [429] 0x7ec4a638b2 — retry cycle berikutnya
+  [429] 0x879218cb51 — retry cycle berikutnya
+  [429] 0xa41b558445 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0xcc31c5acf0 — retry cycle berikutnya
+  [429] 0xb1366b0e84 — retry cycle berikutnya
+  [429] 0xcbdfea9043 — retry cycle berikutnya
+[14:56:40] cycle done | processed=3/28 | pools=41 | rl=25 | equity=$846.62 | pnl=$0.00
+  [smartmoney] 11 token dibeli smart money
+  [429] 0x0518a330f0 — retry cycle berikutnya
+  [429] 0x0ea9875beb — retry cycle berikutnya
+  [429] 0x0f2ca1d996 — retry cycle berikutnya
+  [429] 0x2b063d199f — retry cycle berikutnya
+  [429] 0x714442e9a6 — retry cycle berikutnya
+  [429] 0x72678b2e8d — retry cycle berikutnya
+  [429] 0x88fbd9768c — retry cycle berikutnya
+  [429] 0x8ea7c66395 — retry cycle berikutnya
+  [429] 0xa41b558445 — retry cycle berikutnya
+  [429] 0xa70fc67c9f — retry cycle berikutnya
+  [429] 0xb1366b0e84 — retry cycle berikutnya
+  [429] 0xcb30901873 — retry cycle berikutnya
+  [429] 0xcc31c5acf0 — retry cycle berikutnya
+  [429] 0xd1c2f6cb17 — retry cycle berikutnya
+[15:23:05] cycle done | processed=2/28 | pools=41 | rl=26 | equity=$846.62 | pnl=$0.00
+  [smartmoney] 13 token dibeli smart money

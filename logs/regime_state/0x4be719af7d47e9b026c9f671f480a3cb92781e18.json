@@ -1,0 +1,45 @@
+{
+ "token": "0x4be719af7d47e9b026c9f671f480a3cb92781e18",
+ "symbol": "OPENEYE[SM]",
+ "pool_address": "0x682b030f9d24dbe841cfa1f17cc0a94247677205fb1679925f893b86d3c8ebf4",
+ "now_ts": 1789251755.475411,
+ "pool_created_ts": null,
+ "mcap_usd": 27456.0,
+ "liquidity_usd": 27456.27,
+ "migrated": false,
+ "bars_4h": [
+  [
+   1789171200,
+   2.92325085192821e-05,
+   3.79368402020009e-05,
+   2.87390571273376e-05,
+   2.87390571273376e-05,
+   2079.2378626617256
+  ]
+ ],
+ "holders": 5,
+ "top10": null,
+ "liq_history": [
+  27456.27,
+  27456.27,
+  27456.27,
+  27456.27,
+  27456.27,
+  27456.27,
+  27456.27,
+  27456.27,
+  27456.27,
+  27456.27
+ ],
+ "holders_history": [
+  5,
+  5,
+  5,
+  5,
+  5,
+  5
+ ],
+ "strategy_pos": null,
+ "strategy_regime": null,
+ "launchpad": "longxyz"
+}

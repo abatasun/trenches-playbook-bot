@@ -1,0 +1,69 @@
+{
+ "bot": "regime",
+ "lessons": [
+  {
+   "text": "OBSERVASI D2: Regime C (PostPump reclaim) mengungguli B (Momentum) di sampel pertama — C 2/2 win +15,1% vs B 1/4 win -34,8%. Konsisten dgn PDF bab 24 (C underrated). TUNGGU n>=30 sebelum verdict.",
+   "evidence": "regime_journal.csv 6 trade closed 31/08-01/09; 0x2c2a75 TP+40%, 0x714442 trailing+35%, 3 SL B_MOMENTUM -15%",
+   "source": "live paper regime engine day-2",
+   "status": "ACTIVE",
+   "created": "2026-09-01"
+  },
+  {
+   "text": "OBSERVASI D2 (HIPOTESIS KUAT): holders_delta MELEDAK saat entry = FOMO top signal terbalik. 2 loser terbesar punya holders delta terbesar (+619, +201); winners hanya +43/+4. Jika bertahan s/d n>=30: syarat 'holders naik' PDF mungkin perlu nuance — holders naik TERLALU CEPAT = bahaya (retail FOMO), bukan sinyal beli.",
+   "evidence": "journal ctx holders_delta: winners +43/+4 vs losers +619/+201 (regime_journal.csv kolom konteks)",
+   "source": "live paper regime engine day-2",
+   "status": "ACTIVE",
+   "created": "2026-09-01"
+  },
+  {
+   "text": "OBSERVASI D2: Distribution gate (bab 13 Type-2, 2 rejection) VALID pertama kali terbukti — 25 token diblokir kemarin, 13 melanjutkan turun vs hanya 7 naik (proxy 24 jam). Gate menyelamatkan ~13 entry buruk dalam 1 hari.",
+   "evidence": "regime_journal.csv NOTE SKIP entry + state files price comparison 24h",
+   "source": "live paper regime engine day-2",
+   "status": "ACTIVE",
+   "created": "2026-09-01"
+  },
+  {
+   "text": "OBSERVASI D2: Exit mechanism 100% sesuai rencana — winners exit via trailing (2/2), losers via SL tepat -15% (4/4). Tidak ada exit di luar parameter. Risk management terbukti bekerja.",
+   "evidence": "regime_journal.csv outcome_pct: +10.2/+35.1 (trailing), -15.0 x3 (SL), TP +40.0",
+   "source": "live paper regime engine day-2",
+   "status": "ACTIVE",
+   "created": "2026-09-01"
+  },
+  {
+   "text": "OBSERVASI D2: vol_ratio avg winner 2.02 vs loser 1.40 — vol expansion kuat saat entry tampak positif, vol_ratio <1 tampak buruk (0xcde4d3 -20% dgn 0.54). n=6, hanya dicatat.",
+   "evidence": "regime_journal.csv kolom vol_ratio per trade",
+   "source": "live paper regime engine day-2",
+   "status": "ACTIVE",
+   "created": "2026-09-01"
+  },
+  {
+   "text": "AUDIT PDF-COMPLIANCE B&C (01/09): B 4/5 syarat (Volume/Holders/Liquidity/Price-near-peak OK; Smart-wallets = observasional, sengaja bukan gate krn lesson smartmoney -47.3%). C 6/7 (re-accumulation, absorption, reclaim, Type-2 rejected, Type-3 DEAD, param per mcap OK; entry bertahap E1/E2/E3 hanya di A, C 1 tranche). KAJI ULANG: (1) B-2 smart wallets — pantau apakah data SM bisa dipercaya; (2) C entry bertahap = keputusan bisnis user; (3) angka 15%/30% = engineering backtest, BUKAN PDF (PDF tak kasih persen).",
+   "evidence": "docs/pdf_vs_regime_engine_audit.md + kode strategies_v2.py/strategies_bd.py/classifier.py diperiksa baris-per-baris 01/09",
+   "source": "audit manual vs PDF 23 halaman",
+   "status": "ACTIVE",
+   "created": "2026-09-01"
+  },
+  {
+   "text": "KINERJA D1 ENGINE (24 jam pertama): realized +$553 win 3/5 (C_POSTPUMP 2/2 +$751, B_MOMENTUM 1/3 -$198), unrealized 13-14 posisi -$800 (losers rata -9%, semua dalam batas SL, pasar RH koreksi kolektif). C > B di sampel pertama. TIDAK ADA perubahan parameter — n terlalu kecil. Kaji ulang dgn n>=20-30.",
+   "evidence": "regime_journal.csv 01/09: 5 SELL (PONS trailing+10.2, 0x2c2a75 TP+40, 0x714442 trailing+35.1, 0xd33c8f SL-15, 0x10cc6b SL-15)",
+   "source": "live paper regime engine day-1",
+   "status": "ACTIVE",
+   "created": "2026-09-01"
+  },
+  {
+   "text": "KAJIAN D-LOSS 01/09 (0xb1366b SL -20% = -$200): FALSE-POSITIVE klasifikasi D. Token crash -91% (bar range >70%, vol spike 4x) lalu 'demand bertahan 3 bar' diukur dari harga POST-CRASH — migration_price di-anchor ke harga basi. Ini death dip bab 13 Type-3 yang lolos krn vol_collapsed tidak terpicu (vol spike crash menaikkan rata-rata prior). FIX: (1) anti-crash-basis — bar range >70% tidak boleh jadi basis migrasi; (2) demand_bars reset saat crash bar di antara; (3) launchpad persist (fix pagi). SL bekerja sempurna; yang salah KLASIFIKASI entry.",
+   "evidence": "journal 01/09: BUY 07:47 $0.000912 → SELL SL 09:18 $0.0007296 (-20%); bars 30/08 23:00 crash -91% vol 563K; test_regime_v2_migration_crash.py 3 test",
+   "source": "live paper regime engine day-2 kajian atas laporan user",
+   "status": "FIXED",
+   "created": "2026-09-01"
+  },
+  {
+   "text": "KAJIAN D-WIN 01/09 (0x88fbd9 trailing +14,79% = +$148): D bekerja BENAR — anchor bar stabil post-pump (anti-crash-basis menahan bar range 125%), vol_ratio 3.91, trailing exit mekanis tepat (close < peak*0.80), regime handover D->B tidak mengganggu pos. Trade-off tercatat: peak +45,8% locked +14,8% (karakter trailing 20%). Kontras sehat dgn D-loss 0xb1366b: bedanya ANCHOR harga (stabil vs post-crash).",
+   "evidence": "journal 01/09 BUY 03:41 $0.002504 -> SELL 09:53 $0.002875; bars: pump 31/08 19:00 range 125%, anchor 01/09 03:00 range 32%",
+   "source": "live paper regime engine day-2",
+   "status": "ACTIVE",
+   "created": "2026-09-01"
+  }
+ ],
+ "updated": "2026-09-01"
+}

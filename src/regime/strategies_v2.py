@@ -180,10 +180,19 @@ class PostPumpStrategy(RegimeStrategy):
                                       f"setelah {e.bars} bar) — K45")
             if e.trail_pct:
                 e.trail_peak = max(e.trail_peak, bar.high)
-                trail_px = e.trail_peak * (1 - e.trail_pct)
+                # K68: MFE-aware trailing — peak cepat (<=k68_fast_peak_bars)
+                # = trailing agresif (fast_trail_pct), bukan 15% standar
+                eff_trail = e.trail_pct
+                trail_tag = f"{e.trail_pct*100:.0f}%"
+                if (e.bars <= self.cfg.k68_fast_peak_bars
+                        and e.mfe_pct >= 15
+                        and getattr(self.cfg, "k68_enabled", False)):
+                    eff_trail = self.cfg.k68_fast_trail_pct / 100
+                    trail_tag = f"{self.cfg.k68_fast_trail_pct:.0f}% K68"
+                trail_px = e.trail_peak * (1 - eff_trail)
                 if e.bars >= 1 and bar.close < trail_px:
                     return self._exit(bar, bar.close,
-                                      f"trailing {e.trail_pct*100:.0f}% dari peak (K30)")
+                                      f"trailing {trail_tag} dari peak (K30)")
             if bar.low <= e.sl_px:
                 return self._exit(bar, e.sl_px, f"SL {sl:.0f}%")
             if e.tp_px is not None and bar.high >= e.tp_px:

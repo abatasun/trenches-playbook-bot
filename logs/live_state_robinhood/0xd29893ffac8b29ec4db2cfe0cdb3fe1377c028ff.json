@@ -1,0 +1,22 @@
+{
+  "token": "0xd29893ffac8b29ec4db2cfe0cdb3fe1377c028ff",
+  "state": "DEAD",
+  "enrichment": null,
+  "entries": [],
+  "avg_entry": 0.0,
+  "baseline_price": 0.0278454106302885,
+  "peak_price": 0.0278454106302885,
+  "peak_ts": 0.0,
+  "low_after_peak": Infinity,
+  "no_new_low_streak": 0,
+  "reclaim_level": 0.0,
+  "reclaim_streak": 0,
+  "dead_bars": 0,
+  "dist_bars": 0,
+  "active_bars": 0,
+  "tp_tiers_used": [],
+  "sl_triggered": false,
+  "time_stop_triggered": false,
+  "seeded": true,
+  "ts": 1788130644.4627962
+}

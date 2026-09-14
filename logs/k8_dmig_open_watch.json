@@ -1,0 +1,165 @@
+{
+ "taken": 1788430679.953361,
+ "positions": [
+  {
+   "symbol": "0xd2638a",
+   "token": "0xd2638a3fa0d4439c1e7457fe7e735701c15ae34900d348657baf50d833d8f827",
+   "entry": 4.61740048540166e-06,
+   "sl": 3.693920388321328e-06,
+   "max_bars": 84,
+   "bars_now": 44,
+   "floating_now": -11.9,
+   "snapshot_ts": 1788430679.953361
+  },
+  {
+   "symbol": "CASHCAT",
+   "token": "0x020bfc650a365f8bb26819deaabf3e21291018b4",
+   "entry": 0.2094953,
+   "sl": 0.16759624,
+   "max_bars": 84,
+   "bars_now": 39,
+   "floating_now": 22.6,
+   "snapshot_ts": 1788430679.953361
+  },
+  {
+   "symbol": "0x5d2514",
+   "token": "0x5d25149b5710f4df0a485f075668e1649c4bb2f9",
+   "entry": 0.00016406214,
+   "sl": 0.000131249712,
+   "max_bars": 84,
+   "bars_now": 23,
+   "floating_now": 49.6,
+   "snapshot_ts": 1788430679.953361
+  },
+  {
+   "symbol": "0xa70fc6",
+   "token": "0xa70fc67c9f69da90b63a0e4c05d229954574e313",
+   "entry": 0.223372691517537,
+   "sl": 0.1786981532140296,
+   "max_bars": 84,
+   "bars_now": 21,
+   "floating_now": 22.4,
+   "snapshot_ts": 1788430679.953361
+  },
+  {
+   "symbol": "0xd42a49",
+   "token": "0xd42a491087a15e5afd51feb3606066cc152d2b09",
+   "entry": 0.223753793500929,
+   "sl": 0.1790030348007432,
+   "max_bars": 84,
+   "bars_now": 21,
+   "floating_now": 23.1,
+   "snapshot_ts": 1788430679.953361
+  },
+  {
+   "symbol": "0xee0d95",
+   "token": "0xee0d95c4644e0847eca78d5f5333abe1ab798b159fdd01712327258a755d4423",
+   "entry": 0.223140297867725,
+   "sl": 0.17851223829418,
+   "max_bars": 84,
+   "bars_now": 21,
+   "floating_now": 23.6,
+   "snapshot_ts": 1788430679.953361
+  },
+  {
+   "symbol": "PONS",
+   "token": "0x39dbed3a2bd333467115de45665cc57f813c4571",
+   "entry": 0.414942372915372,
+   "sl": 0.3319538983322976,
+   "max_bars": 84,
+   "bars_now": 10,
+   "floating_now": 26.7,
+   "snapshot_ts": 1788430679.953361
+  },
+  {
+   "symbol": "0x10cc6b",
+   "token": "0x10cc6bd38112cac182db90b6a71d8bb5939526ba",
+   "entry": 0.41054142,
+   "sl": 0.328433136,
+   "max_bars": 84,
+   "bars_now": 5,
+   "floating_now": 21.0,
+   "snapshot_ts": 1788430679.953361
+  },
+  {
+   "symbol": "0x27d571",
+   "token": "0x27d571bc11c2c59ea7c913b2f845ab5afb99149f93c32841775325bac4b2d2df",
+   "entry": 0.257316606098956,
+   "sl": 0.20585328487916482,
+   "max_bars": 84,
+   "bars_now": 5,
+   "floating_now": 8.2,
+   "snapshot_ts": 1788430679.953361
+  },
+  {
+   "symbol": "0x588b07",
+   "token": "0x588b0785f50063260003b7790c42f1ef74902746",
+   "entry": 0.00707141612535823,
+   "sl": 0.0056571329002865845,
+   "max_bars": 84,
+   "bars_now": 5,
+   "floating_now": -7.3,
+   "snapshot_ts": 1788430679.953361
+  },
+  {
+   "symbol": "0x88fbd9",
+   "token": "0x88fbd9768ccf1bf77d6946afa1b2f3ce79e02a4566ca8a3d5ba78ab04e8ef27f",
+   "entry": 0.00167750109987035,
+   "sl": 0.00134200087989628,
+   "max_bars": 84,
+   "bars_now": 5,
+   "floating_now": 24.9,
+   "snapshot_ts": 1788430679.953361
+  },
+  {
+   "symbol": "0xcbdfea",
+   "token": "0xcbdfea90430a30ee4469c9902e120a77e7c7e4711d5643671c1d1957f2f1ce27",
+   "entry": 0.26775357382444,
+   "sl": 0.214202859059552,
+   "max_bars": 84,
+   "bars_now": 5,
+   "floating_now": -0.1,
+   "snapshot_ts": 1788430679.953361
+  },
+  {
+   "symbol": "0x508ab5",
+   "token": "0x508ab5b7a7b447598017eba58530c2a2a5d647b8074a2dc85aa533dfbed4d543",
+   "entry": 0.27818904,
+   "sl": 0.22255123200000002,
+   "max_bars": 84,
+   "bars_now": 3,
+   "floating_now": 3.2,
+   "snapshot_ts": 1788430679.953361
+  },
+  {
+   "symbol": "0xcc31c5",
+   "token": "0xcc31c5acf0db55d391a9d97171c6bcc549ec7974540e84dddaaf0cabd3384697",
+   "entry": 0.000848256379233751,
+   "sl": 0.0006786051033870009,
+   "max_bars": 84,
+   "bars_now": 4,
+   "floating_now": 2.1,
+   "snapshot_ts": 1788430679.953361
+  },
+  {
+   "symbol": "0x72678b",
+   "token": "0x72678b2e8ddedad5865272a857733d8dc98eb771",
+   "entry": 0.003940549,
+   "sl": 0.0031524392,
+   "max_bars": 84,
+   "bars_now": 3,
+   "floating_now": -6.9,
+   "snapshot_ts": 1788430679.953361
+  },
+  {
+   "symbol": "0xcd5108",
+   "token": "0xcd51086ef5c5426d3f412020749161035b5b4291dcf4fba30ef74b56e0b8addd",
+   "entry": 0.00507128595351784,
+   "sl": 0.0040570287628142725,
+   "max_bars": 84,
+   "bars_now": 3,
+   "floating_now": -6.5,
+   "snapshot_ts": 1788430679.953361
+  }
+ ]
+}

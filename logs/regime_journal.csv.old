@@ -1,0 +1,2 @@
+ts,token,symbol,regime,event_kind,price,usd,outcome_pct,msg
+1788168435,0x020bfc650a365f,CASHCAT,B_MOMENTUM,NOTE,0.21135489,0.00,,regime change C_POSTPUMP→B_MOMENTUM

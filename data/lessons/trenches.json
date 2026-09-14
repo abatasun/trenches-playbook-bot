@@ -1,0 +1,48 @@
+{
+ "bot": "trenches",
+ "lessons": [
+  {
+   "text": "PERSISTENCE BUG: posisi hilang tiap restart krn _load_states butuh field 'position' yang tak pernah disave. Fix 30/08: save state lengkap+posisi. Pelajaran: audit simetri save/load state.",
+   "evidence": "2 posisi real hangus (SOL 6SyCrk +21%, RH microduck +10%); 6 restart/2 hari",
+   "source": "manual-audit 30/08",
+   "status": "ACTIVE",
+   "created": "2026-08-30"
+  },
+  {
+   "text": "Call curator (winiam4444/Shiro) vs playbook: 12 token thread winiam = 0 entry valid (3 DEAD/1 DISTRIB); Shiro HEDGE = struktur sama yang bot replay +49%. Pelajaran: caller berguna sbg sumber kandidat, playbook tetap filter keputusan.",
+   "evidence": "docs/analysis_WIF_0x5173_20260829.md + replay HEDGE 30/08",
+   "source": "manual-audit 30/08",
+   "status": "ACTIVE",
+   "created": "2026-08-30"
+  },
+  {
+   "text": "Gate umur bocor: max_token_age_s cek umur DATA CSV bukan umur pool sesungguhnya → 14 pool tua/major (TRUMP $2.5B FDV) masuk watchlist & entry. Fix: pool_created_ts di MarketSnapshot + qualify gate cek umur pool > 3x max age.",
+   "evidence": "TRUMP ENTRY_1 $600 @ 2.584 (pool created Jan 2025); 14 pool tua di watchlist SOL",
+   "source": "playbook-audit 31/08",
+   "status": "ACTIVE",
+   "created": "2026-08-31"
+  },
+  {
+   "text": "Major Dip Reclaim (bot-7?) = BACKLOG, tidak dibangun: backtest PONS+CASHCAT 0 setup valid (max retrace 29.3%/29.4% < 30%). Trigger revisit: major RH retrace >=30%+absorb terjadi ATAU trenches edge live terbukti (n>=20 positif).",
+   "evidence": "backtest 31/08: PONS max retrace 29.3%, CASHCAT 29.4%, 0 setup dalam 252 bar",
+   "source": "user-idea 31/08",
+   "status": "ACTIVE",
+   "created": "2026-08-31"
+  },
+  {
+   "text": "Posisi RH open 0xcde4d3 (regime C_POSTPUMP) tidak update state >7 hari (state mtime 31/08, snapshot entry 0.0131 vs now 0.0115, -12.6%, SL 0.0105): runner RH tampak idle tanpa SELL — audit kelanjutan loop RH diperlukan. n=2 (state mtime + snapshot) = di bawah ambang 3, CATATAN OBSERVASI bukan tuning.",
+   "evidence": "logs/live_state_robinhood/0xcde4d3...json mtime 31/08 + open_positions_snapshot.csv pnl -12.58%",
+   "source": "retrospective_weekly",
+   "status": "ACTIVE",
+   "created": "2026-09-07"
+  },
+  {
+   "text": "Konfirmasi: RH idle itu pause disengaja, bukan bug — TrenchesLivePaperRH & TrenchesLivePaper last run 02/09 exit 0 tanpa next run (paused). Posisi 0xcde4d3 open -12.6% akan butuh exit/manual review saat runner di-resume; cek SL level 0.0105 masih relevan dengan harga saat resume.",
+   "evidence": "schtasks TrenchesLivePaperRH + open_positions_snapshot.csv",
+   "source": "retrospective_weekly",
+   "status": "ACTIVE",
+   "created": "2026-09-07"
+  }
+ ],
+ "updated": "2026-09-07 09:08"
+}

@@ -1,0 +1,51 @@
+{
+ "0x020bfc650a365f8bb26819deaabf3e21291018b4": {
+  "sym": "CASHCAT",
+  "n_whales": 2,
+  "usd": 6847833.585162664,
+  "whales": [
+   "SW-CASHCAT4",
+   "SW-PONS2"
+  ]
+ },
+ "0x2e8c31162b855a2ffa90f6f8634643ad6f111e18": {
+  "sym": "AI",
+  "n_whales": 1,
+  "usd": 3111558.040376777,
+  "whales": [
+   "W1-whale"
+  ]
+ },
+ "0x57c0e45cb534413d1c20a4240955d6bb250bb4f1": {
+  "sym": "UP",
+  "n_whales": 1,
+  "usd": 38078.026061830955,
+  "whales": [
+   "SW-PONS3"
+  ]
+ },
+ "0x01637b14b7378b99de75a64d50656d98488d9a4d": {
+  "sym": "MARIAN",
+  "n_whales": 1,
+  "usd": 13232.845916192662,
+  "whales": [
+   "SW-PONS2"
+  ]
+ },
+ "0x7ccc7e87ca902ab764cf359edef0fb0386221e18": {
+  "sym": "BALD",
+  "n_whales": 1,
+  "usd": 6303.141426377136,
+  "whales": [
+   "W1-whale"
+  ]
+ },
+ "0x0188da44dcc9b6c9d0d80de904c633c5ff227777": {
+  "sym": "Givest",
+  "n_whales": 1,
+  "usd": 3505.0642423137606,
+  "whales": [
+   "SW-PONS2"
+  ]
+ }
+}

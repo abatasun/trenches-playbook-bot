@@ -1,0 +1,41 @@
+{
+ "bot": "lp_yield",
+ "lessons": [
+  {
+   "text": "LP di pair memecoin = mode kerugian (IL >> fee). Pool kandidat hanya major/stable pair. Krystal vault publik RH belum ada — LP manual dulu.",
+   "evidence": "docs/krystal_lp_yield_study.md",
+   "source": "study 30/08",
+   "status": "ACTIVE",
+   "created": "2026-08-30"
+  },
+  {
+   "text": "Infra alpha (Uniswap Hooks teams di RH) = upgrade path LP: dynamic fee/auto-range bisa naikkan fee capture. Runner sekarang scan pool NET competitor per tick; migrasi manual bila unggul >25% konsisten.",
+   "evidence": "tweet niko 30/08: 9 tim hooks; scan awal: pool 0.9% tidak unggul >25%",
+   "source": "niko-tweet 30/08",
+   "status": "ACTIVE",
+   "created": "2026-08-31"
+  },
+  {
+   "text": "Rebalance 5x dalam 7 hari — harga keluar range ±20% sering; pertimbangkan range lebih lebar kalau biaya rebalance makan fee",
+   "evidence": "5 rebalances",
+   "source": "retrospective_weekly",
+   "status": "SUPERSEDED",
+   "created": "2026-09-07"
+  },
+  {
+   "text": "Rebalance 1x dalam 7 hari — harga keluar range ±20% sering; pertimbangkan range lebih lebar kalau biaya rebalance makan fee",
+   "evidence": "1 rebalances",
+   "source": "retrospective_weekly",
+   "status": "ACTIVE",
+   "created": "2026-09-14"
+  },
+  {
+   "text": "LP runner MATI >5 hari (last tick 08/09 20:32; task/Cron LP Yield + watchdog nonaktif) — journal 7 hari hanya 1 TICK valid (fee $8.58, IL $11.23) + SKIP dedup, bukan operasi normal. Fee $36.08 mingguan dari lessons.py = sisa state, bukan akumulasi live.",
+   "evidence": "logs/lp_yield_journal.csv tail + lp_yield_state.json last_tick 1788874330 + cron jobs.json LP Yield Bot/Watchdog enabled=False",
+   "source": "retrospective_weekly",
+   "status": "ACTIVE",
+   "created": "2026-09-14"
+  }
+ ],
+ "updated": "2026-09-14 09:05"
+}
