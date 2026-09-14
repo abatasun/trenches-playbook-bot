@@ -1,0 +1,150 @@
+{
+ "insiders": {
+  "0xbf004bff64725914ee36d03b87d6965b0ced4903": [
+   false,
+   {
+    "bal": 0.5004785450194149,
+    "wr": 65.625,
+    "ntok": 133,
+    "tags": [
+     "kol",
+     "gmgn_go",
+     "gmgn",
+     "fomo"
+    ]
+   }
+  ],
+  "0xeeefff8ce2710fa490e0fcb794235e873c252d2e": [
+   false,
+   {
+    "bal": 7.389440443249832,
+    "wr": 40.55415617128463,
+    "ntok": 428,
+    "tags": [
+     "kol",
+     "launchpad_smart",
+     "gmgn_go",
+     "gmgn"
+    ]
+   }
+  ],
+  "0x371903abb32f5f69b536b77495e92adedfea25da": [
+   false,
+   {
+    "bal": 1.9521136300935678,
+    "wr": 48.37662337662338,
+    "ntok": 373,
+    "tags": [
+     "kol",
+     "smart_degen",
+     "gmgn_go",
+     "fomo",
+     "gmgn"
+    ]
+   }
+  ],
+  "0x6f37d369d16ff7b235cfc787ae3f59ebbad0f4d3": [
+   false,
+   {
+    "bal": 3.628813669649355,
+    "wr": 50.53763440860215,
+    "ntok": 97,
+    "tags": [
+     "gmgn",
+     "smart_degen"
+    ]
+   }
+  ],
+  "0x573f037c582caf357795fcb75c8db3cf276fc9b2": [
+   false,
+   {
+    "bal": 1.0165086243827601,
+    "wr": 38.659793814432994,
+    "ntok": 987,
+    "tags": [
+     "fomo",
+     "smart_degen",
+     "gmgn",
+     "gmgn_go"
+    ]
+   }
+  ],
+  "0x66eb8af30805718fef8190bac5c5c66b6505c69a": [
+   false,
+   {
+    "bal": 0.9784040654701999,
+    "wr": 54.01069518716578,
+    "ntok": 198,
+    "tags": [
+     "smart_degen",
+     "gmgn_go"
+    ]
+   }
+  ],
+  "0xf1d97e5774699c7de315e1b55b06251d9cf0847f": [
+   false,
+   {
+    "bal": 0.06852070652253037,
+    "wr": 44.44444444444444,
+    "ntok": 42,
+    "tags": [
+     "fomo",
+     "smart_degen"
+    ]
+   }
+  ],
+  "0x61fd0d043d519f5a2bd05785000f30db96809429": [
+   false,
+   {
+    "bal": 6.075024329038171,
+    "wr": 65.55555555555556,
+    "ntok": 195,
+    "tags": [
+     "kol",
+     "gmgn"
+    ]
+   }
+  ],
+  "0xb2b197c755dbc5db7b910784ab3b25614857ed4a": [
+   false,
+   {
+    "reason": "INACTIVE \u2014 cash out total 21/08 (ETH=0, PONS=0). Watchlist nonaktif s/d refill."
+   }
+  ]
+ },
+ "positions": {},
+ "seen_tx": [
+  "0x61fa3d3e8dbac527ee9427c60114ead1dddc55dee8c942b085c428221a06adab",
+  "0xe1e6e1490adaf96fee7eff1ae971f4bfee29222e1ff77b116fada76d999fc6e8",
+  "0xb496e2ef40e57c37e30cb6f277cbd638b2eda79fd0ec37f195479b8e67542cbc",
+  "0x8b6b0f4b361255959d7b7d42a5bbcd9620d86cc741ffc163c9435906414d7213",
+  "0x272ef97c116369ff03077aa103746df96400319caab5e78796ee95676369446f",
+  "0x398f8ccde317645df80fcd5ba6c9493f32a2bde55103a2331afe03ca99bd8aa8",
+  "0x52d3766efef7b0e6f8ea8d1fbe3e44e89a55c5d00b961545bee28f26e098379a",
+  "0xcb3fc596cd121348acc4414b2f75fbe20d8549e6da5e2bc9b6508d78b6da3ddf",
+  "0x49b6a7c48af0f851a3c5e26b9ff4706bd0663c6a147eeae1fa168ffb1b762d8a",
+  "0xb572bf299de0e3321765271573f443235f7612a583f41fdfdce9f2b4ffdf2f74",
+  "0x3d2025032f7a8d2af53105eb702a409103efa85cefa2add9e2a6d3c90203f134",
+  "0xc5e0562bc98417809f93371de3bc26618421ca2a4ca800eed19696aa8fb3db22",
+  "0xe14c2aec68d3027300f8bca21e7dfe508a68d1c009577d414c0d12c2591fb333",
+  "0x10933b29372368ccd73c277cd0451b1bdc4f974366d0ee880a847d2d688ff9bc",
+  "0xc1b3e57a8a360d3733b148e251482f58a9b58f11eabf22a2aa0ca8c33f4e7d86",
+  "0x81b9003b32ab87f92db012e46c61b57bc38bca2e8eaf480afc41770429a3bb29",
+  "0x23b98cc95ad93087bdae239817a1bed646279d5e4650d0e26c43810098428204",
+  "0xfdbd175467ccf820cd6fd1c737a04c27d8392dd0cd718894b5d85771b1b995ea",
+  "0xa8c8696109155d34d73a83a0cd775a5f2059463f11eabdbe21ca64f53b579905",
+  "0xa91583b34598e4a1bea7c7fc1bf8f4954589579d7bca765fb21f3d05a119cd25",
+  "0x611c3ef9581614bc23fb99001694f26ab596cd521d892093a848531fba4a03c8",
+  "0x845775979d79dd7dd97a746edfdecee00eee12a754578c71901ddcc302cadcfa",
+  "0x6e8bfea4f3aa8cf4dbb9eebee6be2a87deaa0bbd9395d9844cbf665538962ebd",
+  "0xa1931c8d3ec6efca9472f7dd1a8aa2672b903e3b3fdf3902f7e87091d4a9be02",
+  "0xef3804fd3976e18729e421e72e8f6aa527960c4491871d2c84abe2429c0eb5a5",
+  "0xd40d6214d9e68d511e98d67edd64a7c77cb2103d488efae0a499c8977d93c7cb",
+  "0xcc2a9b98f95a85ac6fc55d68d55c6baa6237deed68f371a8b9676651e65d0d26",
+  "0xd2dde11d8f8c4db414747854f0c4b6be351afdeb19a454c1db1e36c81a713f8b",
+  "0x5984d2684566357b6e23ef0adc302600fbf1c14aad09d0e4ea18bf82cde445f4",
+  "0xf943fee08e796140634e688b9434f56d24149ba0e954101f5f0eb571021eaab3",
+  "0x83f5aa58e215cf33d057e2061a8a49eef4cca90fa6535bae84175368d22a7045"
+ ],
+ "alerted_tokens": {}
+}
