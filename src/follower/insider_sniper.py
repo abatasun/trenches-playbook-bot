@@ -42,7 +42,11 @@ def _f(v):
 
 
 def gmgn_json(args: list, timeout: int = 60):
-    r = subprocess.run([GMGN] + args, capture_output=True, text=True, timeout=timeout)
+    # K71d: TimeoutExpired di-catch (rate-limit GMGN membuat cron rc=1)
+    try:
+        r = subprocess.run([GMGN] + args, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return None
     i = r.stdout.find("{")
     if i == -1:
         return None
