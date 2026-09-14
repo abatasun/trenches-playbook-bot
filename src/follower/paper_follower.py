@@ -206,20 +206,10 @@ def process_wallet_tick(wallet: str, tag: str, st: dict, now: float | None = Non
                 sanity_note = " [UNIT-SANITY: outcome invalid, px fetch mismatch]"
                 outcome = 0.0
                 pnl = 0.0
-            # K71e-2: cost-ratio sanity — kalau dana wallet riil TIDAK
-            # mendukung outcome (contoh nyata: 富贵 asi outcome +3368% tapi
-            # wallet riil -15%), px fetch mismatch → nolkan + flag.
-            try:
-                _bc = float(a.get("buy_cost_usd") or 0)
-                _sv = float(a.get("cost_usd") or 0)
-                if _bc > 0 and _sv > 0 and _bc < 50000 and outcome != 0:
-                    oc_real = (_sv / _bc - 1) * 100
-                    if (oc_real > 0) != (outcome > 0) or abs(outcome) > abs(oc_real) * 10 + 20:
-                        sanity_note += " [UNIT-SANITY-2: cost-ratio mismatch]"
-                        outcome = 0.0
-                        pnl = 0.0
-            except Exception:
-                pass
+            # K71e-2 REVERTED (15/09): cost-ratio guard terbukti FALSE-POSITIVE
+            # massal (149 baris) — wallet sering partial-exit & entry bertahap,
+            # jadi cost-ratio ≠ outcome paper secara DESAIN. Guard yang benar
+            # cukup K71e (|outcome|>10K). Cost-ratio hanya utk analisis wallet.
             if p.get("backlog") and delay_s > 1800:
                 # entry & exit sama-sama backlog dalam tick sama → outcome simulasi
                 # tidak informatif; tandai (tetap dijurnal utk audit trail)
