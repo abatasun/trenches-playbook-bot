@@ -20,3 +20,10 @@ def test_engine_single_source_of_truth():
     assert "early_sl_pct: float = -25.0" in cfg
     assert "c_max_hold_bars: int = 24" in cfg
     assert "k68_enabled: bool = False" in cfg
+
+def test_watchdog_stale_threshold_75m():
+    """K71g: STALE_S 75 menit (tick 60m + buffer) — mencegah false-alarm."""
+    src = open(r"C:/Users/akunp/AppData/Local/hermes/scripts/regime_watchdog.py",
+               encoding="utf-8", errors="ignore").read()
+    assert "STALE_S = 75 * 60" in src, "STALE_S 75m hilang"
+    assert "20 * 60" not in src, "STALE_S lama 20m masih ada"
