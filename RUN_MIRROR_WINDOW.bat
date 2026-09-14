@@ -8,9 +8,13 @@ echo ============================================================
 echo   MIRROR BOT - LIVE MONITOR   (%date% %time%)
 echo   Paper - 8 wallet - refresh 30s
 echo ============================================================
-echo   PnL PER WALLET (unit-sanity, grading A/B/C):
+echo   PnL PER WALLET (closed, unit-sanity, grading):
 echo.
 "..\\eth-usdc-base-bot\\.venv\\Scripts\\python.exe" tools\\mirror_pnl_by_wallet.py
+echo.
+echo   POSISI OPEN (top 20 by symbol, live PnL):
+echo.
+"..\\eth-usdc-base-bot\\.venv\\Scripts\\python.exe" tools\\mirror_open_positions.py
 echo.
 echo   15 TRADE TERAKHIR:
 echo   ----------------------------------------------------------
