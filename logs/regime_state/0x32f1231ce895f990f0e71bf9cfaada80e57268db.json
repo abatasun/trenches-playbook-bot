@@ -2,7 +2,7 @@
  "token": "0x32f1231ce895f990f0e71bf9cfaada80e57268db",
  "symbol": "Tremor[SM]",
  "pool_address": "0x605b585d6a9f5cad59964e1c49fe619a9a93ab14c25705e24a084cd1b0b88fd1",
- "now_ts": 1789398094.4808738,
+ "now_ts": 1789416020.9887815,
  "pool_created_ts": null,
  "mcap_usd": 4294.0,
  "liquidity_usd": 6148.16,
@@ -325,13 +325,13 @@
  "top10": null,
  "liq_history": [
   7113.1,
-  7113.1,
   6427.57,
   6427.57,
   6427.57,
   6324.31,
   6321.33,
   6233.28,
+  6148.16,
   6148.16,
   6148.16,
   6148.16
@@ -344,6 +344,7 @@
   240,
   229,
   173,
+  165,
   165
  ],
  "strategy_pos": null,

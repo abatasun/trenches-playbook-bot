@@ -2,7 +2,7 @@
  "token": "0x9565828b1c141aad90e0fa7220c75c3ca72ddaf1",
  "symbol": "GRACE[SM]",
  "pool_address": "0xd91fcadf4d043e9605753004c3500b5b699762f3a7b2a35ea43f6ab4afe9ff5d",
- "now_ts": 1789398346.9110084,
+ "now_ts": 1789416272.4773579,
  "pool_created_ts": null,
  "mcap_usd": 4319.0,
  "liquidity_usd": 5340.48,
@@ -316,7 +316,6 @@
  "holders": 397,
  "top10": null,
  "liq_history": [
-  4795.73,
   4795.28,
   4792.68,
   4792.68,
@@ -326,6 +325,7 @@
   5003.69,
   5734.74,
   5611.14,
+  5340.48,
   5340.48
  ],
  "holders_history": [

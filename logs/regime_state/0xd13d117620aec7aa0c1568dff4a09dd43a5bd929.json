@@ -2,7 +2,7 @@
  "token": "0xd13d117620aec7aa0c1568dff4a09dd43a5bd929",
  "symbol": "SHER",
  "pool_address": "0xe5c6731c35952a99c3ed5c1501e014376c0011dc80fdabe8c4909c982982beae",
- "now_ts": 1789400538.4130368,
+ "now_ts": 1789418487.2610397,
  "pool_created_ts": null,
  "mcap_usd": 2082.0,
  "liquidity_usd": 3707.85,
@@ -180,7 +180,6 @@
  "holders": 124,
  "top10": null,
  "liq_history": [
-  3762.86,
   3755.85,
   3755.85,
   3753.2,
@@ -190,6 +189,7 @@
   3753.2,
   3750.79,
   3712.96,
+  3707.85,
   3707.85
  ],
  "holders_history": [

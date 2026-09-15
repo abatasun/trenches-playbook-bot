@@ -2,7 +2,7 @@
  "token": "0xac3d4ea57cbcd9d2605525e70036c98f0618a56e",
  "symbol": "motion",
  "pool_address": "0xa0acf401b3c8b97a9ae03ff0c4aa25f3af0e35125943b9b75b46a67d43b5e07b",
- "now_ts": 1789397873.5473394,
+ "now_ts": 1789415788.5780385,
  "pool_created_ts": null,
  "mcap_usd": 2834.0,
  "liquidity_usd": 4326.56,
@@ -297,10 +297,9 @@
    0.82217
   ]
  ],
- "holders": 809,
+ "holders": 618,
  "top10": null,
  "liq_history": [
-  8702.02,
   6947.61,
   7330.16,
   7032.08,
@@ -310,6 +309,7 @@
   4717.47,
   4453.84,
   4326.56,
+  4326.56,
   4326.56
  ],
  "holders_history": [
@@ -318,7 +318,8 @@
   869,
   838,
   819,
-  809
+  809,
+  618
  ],
  "strategy_pos": null,
  "strategy_regime": "C_POSTPUMP",

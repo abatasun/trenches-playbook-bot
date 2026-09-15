@@ -2,7 +2,7 @@
  "token": "0xabd8d2277c959fc145ba482a73f25f24437b84af",
  "symbol": "ROBOSHARE[SM]",
  "pool_address": "0x186d3a625b223f5ee5b28cbcbc42a3dbfb4fce55ae90ca5e4d6c3934e9d82c15",
- "now_ts": 1789400394.4317677,
+ "now_ts": 1789418350.858453,
  "pool_created_ts": null,
  "mcap_usd": 2154.0,
  "liquidity_usd": 3716.64,
@@ -117,7 +117,6 @@
  "top10": null,
  "liq_history": [
   3808.08,
-  3808.08,
   3800.02,
   3800.02,
   3898.34,
@@ -125,6 +124,7 @@
   3718.28,
   3720.7,
   3720.7,
+  3716.64,
   3716.64,
   3716.64
  ],

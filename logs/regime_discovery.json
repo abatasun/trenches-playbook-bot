@@ -1794,13 +1794,6 @@
 "ts": 1789376476.8360069,
 "net_usd": 1269
 },
-"0x01c5f6147e7152e18686dd6b41d3465bad67c1dc": {
-"symbol": "BENTHXLAB[SM]",
-"pool": "0x01c5f6147e7152e18686dd6b41d3465bad67c1dc",
-"src": "smartmoney",
-"ts": 1789376476.875144,
-"net_usd": 430
-},
 "0x46d7b18f7c0a946298ce7ae400df5384bf5addef": {
 "symbol": "0x46d7b1",
 "pool": "robinhood_0x83c21859372fe334c6bebfdc32b32a09fd5ae714931f5208d7c02c821919721d",
@@ -1841,5 +1834,27 @@
 "src": "smartmoney",
 "ts": 1789411019.1613107,
 "net_usd": 564
+},
+"0xf0b4e61d1bad51625d93825bf49a293f87b5a265": {
+"symbol": "SPEC[SM]",
+"pool": "0xf0b4e61d1bad51625d93825bf49a293f87b5a265",
+"src": "smartmoney",
+"ts": 1789418608.9144833,
+"net_usd": 361
+},
+"0xc0d6457c16cc70d6790dd43521c899c87ce02f35": {
+"symbol": "0xc0d645",
+"pool": "robinhood_0xda5f894a0283341dfb37d3f05017f5b4c36d1ccad0ce01e7003897b3ea4666d9",
+"ts": 1789422216.178307
+},
+"0xc795f4564d5792c9c4876aaa349e867c17e0abe6": {
+"symbol": "0xc795f4",
+"pool": "robinhood_0xc0a34e0eb986ef712d5ff846b7a06ba3e995d52c416c3eeca830d4238d3d3176",
+"ts": 1789422216.1875477
+},
+"0x97acf6bbdb9f7d713d55d1e78044911757919a3e": {
+"symbol": "0x97acf6",
+"pool": "robinhood_0xe3f68cd77901c4bcb5a7d9757d99c852ee866460861daff01526fd12f509c1ed",
+"ts": 1789429730.67839
 }
 }
