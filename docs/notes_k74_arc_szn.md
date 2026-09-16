@@ -79,3 +79,20 @@ JAWABAN: BELUM ADA PUMP. ARC = pra-pump (pasar kosong).
 → Opsi A pantau pasif = jadwal TEPAT: kita memantau SEBELUM
   pump datang (FOMO live + airdrop). Bahan pembanding siap
   ketika pump mulai.
+
+## UPDATE 4 (16/09 malam): ARC TRENCHES LIVE — whale hunter diperluas
+Tweet @StarPlatinum_ (47 likes): DEX vol ARC $89.35M, 535,924 trades,
+5,135 pools, 173,929 launchpads (2 yang winning: Argus + ?)
+$ARGUS dashboard: $0.0288, +872% 24h, MCap $27.59M, vol $14.11M/hari,
+6,323 holders, deflationary 1% burn ($1.24M burned, 43.1M token).
+
+KOREKSIAN: "ARC pra-pump" kemarin SALAH — arcscreener /api/tokens
+hanya cover bonding launchpads; trading $14M/hari di pool V3 mainnet.
+Lesson: satu API ≠ seluruh pasar.
+
+K77-2 (9d1b27d): whale hunter + extra watchlist pools (ARGUS, 富贵,
+JACOB, DEMOTHREE) = 14 pool. Whale besar terdeteksi: 0x8f10b468
+akumulasi 富贵 1e28 units; 0x6119207e 4.5e27. 富贵 = lintas chain
+(RH + ARC) — token yang sama yang jackpot mirror kita!
+
+Status: ARC observasi operational penuh. Data menumpuk tiap 6 jam.
