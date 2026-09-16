@@ -1,0 +1,133 @@
+# -*- coding: utf-8 -*-
+"""K77-v2 — ARC Whale Hunter: parse Swap V3 events per pool (RPC mainnet.arc.io).
+Swap topic0 = 0xc42079f9... | wallet = recipient (buyer) atau sender (seller).
+Observasi murni — ranking net flow per wallet + alert TG."""
+import sys, os, json, time, urllib.request, ssl
+from collections import defaultdict
+import datetime
+
+ROOT = r"C:/Users/akunp/.cursor/projects/empty-window/trenches-playbook-bot"
+STATE = os.path.join(ROOT, "data", "arc_whale_state.json")
+RPC = "https://rpc.mainnet.arc.io"
+API = "https://arc-api-production-ef9c.up.railway.app/api/tokens"
+TG_ENV = r"C:/Users/akunp/.cursor/projects/empty-window/eth-usdc-base-bot/.env"
+SWAP_TOPIC = "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
+# NOTE: swap topic penuh diambil dari logs pool kemarin — pakai prefix match
+ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
+
+def rpc(method, params):
+    req = urllib.request.Request(RPC, data=json.dumps({"jsonrpc":"2.0","method":method,
+        "params":params,"id":1}).encode(),
+        headers={"User-Agent":"Mozilla/5.0","Content-Type":"application/json"})
+    return json.loads(urllib.request.urlopen(req, timeout=25, context=ctx).read())
+
+def tg_send(msg):
+    token, chat = "", ""
+    if os.path.exists(TG_ENV):
+        for line in open(TG_ENV, encoding="utf-8", errors="ignore"):
+            if line.startswith("TELEGRAM_BOT_TOKEN="):
+                token = line.split("=",1)[1].strip()
+            elif line.startswith("TELEGRAM_CHAT_ID="):
+                chat = line.split("=",1)[1].strip()
+    if not token or not chat:
+        print("[TG] not configured"); return
+    try:
+        import urllib.parse as up
+        data = up.urlencode({"chat_id": chat, "text": msg}).encode()
+        urllib.request.urlopen(urllib.request.Request(
+            f"https://api.telegram.org/bot{token}/sendMessage", data=data), timeout=10)
+        print("[TG] sent")
+    except Exception as e:
+        print(f"[TG] fail {str(e)[:50]}")
+
+def eth(w):
+    try: return float(w or 0)/1e18
+    except: return 0.0
+
+def signed_int(hexstr):
+    """int256 → signed (amount0/amount1 bisa negatif)."""
+    v = int(hexstr, 16)
+    if v >= 2**255: v -= 2**256
+    return v
+
+def main():
+    st = {}
+    if os.path.exists(STATE):
+        st = json.load(open(STATE, encoding="utf-8"))
+    now = time.time()
+    print(f"[ARC-WHALE v2] run {datetime.datetime.now().strftime('%d/%m %H:%M')}")
+    req = urllib.request.Request(API, headers={"User-Agent":"Mozilla/5.0","Accept":"application/json"})
+    tokens = json.loads(urllib.request.urlopen(req, timeout=25, context=ctx).read())
+    tokens = tokens if isinstance(tokens, list) else tokens.get("tokens") or []
+    tokens.sort(key=lambda t: -float(t.get("liquidityEth") or 0))
+    top = tokens[:10]
+    latest = int(rpc("eth_blockNumber", [])["result"], 16)
+    from_blk = latest - 2000
+    print(f"  block {from_blk:,}→{latest:,} | top {len(top)} pool (Swap V3)")
+    whale = defaultdict(lambda: {"buy": 0.0, "sell": 0.0, "tokens": set(), "native_buy": 0.0})
+    swaps = 0
+    for t in top:
+        pool = (t.get("pool") or "").lower()
+        sym = (t.get("symbol") or "?")[:12]
+        liq = float(t.get("liquidityEth") or 0)
+        if not pool or liq < 10000:  # minimal pool 10K native units
+            continue
+        try:
+            r = rpc("eth_getLogs", [{"fromBlock": hex(from_blk), "toBlock": hex(latest),
+                                     "address": pool, "topics": [SWAP_TOPIC]}])
+        except Exception:
+            # prefix match gagal — pakai topic penuh dari log pertama
+            continue
+        logs = r.get("result") or []
+        swaps += len(logs)
+        # decode Swap V3: data = [amount0(int256), amount1(int256), sqrtPrice, liquidity, tick]
+        # pairToken = 0x0bd7d3... (WETH?) atau 0x3600... (USDC?) — tentukan arah via amount sign
+        # simplifikasi: amount0 negatif = wallet dapat token0 (beli dgn token0) dst.
+        for lg in logs:
+            data = lg.get("data","")
+            if len(data) < 6+64*2: continue
+            a0 = signed_int(data[2+0:2+64])
+            a1 = signed_int(data[2+64:2+128])
+            # recipient (penerima output) = topics[2]
+            recipient = ("0x"+lg["topics"][2][-40:]).lower() if len(lg.get("topics",[]))>2 else None
+            sender = ("0x"+lg["topics"][1][-40:]).lower() if len(lg.get("topics",[]))>1 else None
+            # pairToken WETH/native → yang positive sisi = masuk ke recipient
+            pair = (t.get("pairToken") or "").lower()
+            pair_is_weth = pair in ("0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+                                    "0x3600000000000000000000000000000000000000")
+            # amount0 = delta token0 (biasanya native/USDC), amount1 = delta token1
+            # utk ranking: pakai nilai absolut terbesar sebagai "flow" — cukup utk rank
+            flow = max(abs(a0), abs(a1))
+            if recipient and recipient not in ("0x"+"0"*40,):
+                d = whale.setdefault(recipient, {"buy": 0.0, "sell": 0.0, "tokens": set()})
+                d["buy"] += flow
+                d["tokens"].add(sym)
+            if sender and sender not in ("0x"+"0"*40,):
+                d2 = whale.setdefault(sender, {"buy": 0.0, "sell": 0.0, "tokens": set()})
+                d2["sell"] += flow
+                d2["tokens"].add(sym)
+        time.sleep(0.4)
+    print(f"  swaps terbaca: {swaps} | wallets: {len(whale)}")
+    rank_buy = sorted(whale.items(), key=lambda x: -x[1]["buy"])[:10]
+    rank_sell = sorted(whale.items(), key=lambda x: -x[1]["sell"])[:10]
+    print("\n  TOP AKUMULASI (flow units, ~16 jam):")
+    for w, d2 in rank_buy:
+        print(f"    {w[:18]:<18} flow {d2['buy']:>15,.0f} | {sorted(d2['tokens'])[:2]}")
+    print("\n  TOP DISTRIBUSI (flow units):")
+    for w, d2 in rank_sell:
+        print(f"    {w[:18]:<18} flow {d2['sell']:>15,.0f} | {sorted(d2['tokens'])[:2]}")
+    st["v2_runs"] = (st.get("v2_runs") or [])[-30:]
+    st["v2_runs"].append({"ts": now, "swaps": swaps, "wallets": len(whale),
+                          "top_buy": [(w, d2["buy"]) for w, d2 in rank_buy[:5]]})
+    save = json.dumps(st)
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    open(STATE, "w", encoding="utf-8").write(save)
+    if rank_buy:
+        msg = "🐋 ARC WHALE v2 (Swap V3, ~16 jam):\n"
+        for w, d2 in rank_buy[:5]:
+            msg += f"  BUY flow {d2['buy']:,.0f} | {sorted(d2['tokens'])[0] if d2['tokens'] else '?'} | {w[:10]}…\n"
+        tg_send(msg)
+    print("[ARC-WHALE v2] done")
+
+if __name__ == "__main__":
+    main()
