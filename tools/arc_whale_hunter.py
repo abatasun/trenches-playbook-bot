@@ -50,6 +50,24 @@ def signed_int(hexstr):
     if v >= 2**255: v -= 2**256
     return v
 
+def extra_watchlist_pools():
+    """Pool tambahan manual (mis. ARGUS launchpad token) — diambil dari
+    arcscreener by symbol."""
+    pools = []
+    try:
+        req = urllib.request.Request(API, headers={"User-Agent":"Mozilla/5.0","Accept":"application/json"})
+        tokens = json.loads(urllib.request.urlopen(req, timeout=25, context=ctx).read())
+        tokens = tokens if isinstance(tokens, list) else tokens.get("tokens") or []
+        for t in tokens:
+            sym = (t.get("symbol") or "").upper()
+            if sym in ("ARGUS", "富贵", "JACOB", "DEMOTHREE"):  # token menarik dgn bukti
+                if float(t.get("liquidityEth") or 0) > 0 or t.get("pool"):
+                    pools.append(t)
+    except Exception as e:
+        print(f"  watchlist extras err: {str(e)[:50]}")
+    return pools
+
+
 def main():
     st = {}
     if os.path.exists(STATE):
@@ -60,7 +78,15 @@ def main():
     tokens = json.loads(urllib.request.urlopen(req, timeout=25, context=ctx).read())
     tokens = tokens if isinstance(tokens, list) else tokens.get("tokens") or []
     tokens.sort(key=lambda t: -float(t.get("liquidityEth") or 0))
-    top = tokens[:10]
+    extras = extra_watchlist_pools()
+    seen_pools = set()
+    merged = []
+    for t in tokens + extras:
+        p = (t.get("pool") or "").lower()
+        if p and p not in seen_pools:
+            seen_pools.add(p)
+            merged.append(t)
+    top = merged[:14]
     latest = int(rpc("eth_blockNumber", [])["result"], 16)
     from_blk = latest - 2000
     print(f"  block {from_blk:,}→{latest:,} | top {len(top)} pool (Swap V3)")
