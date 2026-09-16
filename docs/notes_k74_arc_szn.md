@@ -23,3 +23,10 @@ Alasan:
 - Kalau wallet Grade A (asteroid dll) terlihat main di ARC → sinyal ekspansi alami
 - K17 whale-hunter + sumber ARC = post-eval, kalau likuiditas terbukti
 - Mage (gegemage) & kreator PH lain mulai main ARC serius → bahas porting
+
+## APPROVAL USER (15/09): OPSI A
+User setuju: pantau pasif ARC via Opsi A (fetch arcscreener.live harian
+→ snapshot token trending → deteksi momentum) — MULAI SETELAH
+EVALUASI #2 (21/09). Opsi B (whale hunter ARC) hanya kalau ARC
+terbukti likuid + insider Grade A mulai main kesana. Opsi C (porting
+penuh) tidak dipertimbangkan sekarang.
