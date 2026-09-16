@@ -96,3 +96,17 @@ akumulasi 富贵 1e28 units; 0x6119207e 4.5e27. 富贵 = lintas chain
 (RH + ARC) — token yang sama yang jackpot mirror kita!
 
 Status: ARC observasi operational penuh. Data menumpuk tiap 6 jam.
+
+## UPDATE 5 (16/09 malam): tweet @bandosei — guide + data RadarDEX
+Guide bridge: relay.link (0% fee USDC→USDC), jumper.xyz,
+bridge.usdc.com (official Circle bridge — ARC = chain Circle!)
+
+RadarDEX 7D: 25,590 tokens · $132.08M vol · $61.25M liq · 855.7K tx
+Trending 24h: USDC-meme +83,557% · ARCAT +483% · PCH +356%
+Top mcap: ARGUS $20.67M · TOLLY $14.25M (OG) · COOL $6.03M (OG)
+
+Insight:
+1. RadarDEX punya OG/NEW badge = sistem grading identik dgn kita
+2. ARC = chain milik CIRCLE (stablecoin issuer) — legitimasi besar
+3. ⚠️ Token bernama "USDC" (meme) +83K% = impersonator pattern —
+   hati-hati (sama dgn 富贵 duplikat RH)
