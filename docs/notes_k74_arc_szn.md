@@ -110,3 +110,14 @@ Insight:
 2. ARC = chain milik CIRCLE (stablecoin issuer) — legitimasi besar
 3. ⚠️ Token bernama "USDC" (meme) +83K% = impersonator pattern —
    hati-hati (sama dgn 富贵 duplikat RH)
+
+## UPDATE 6 (16/09 malam): KONFIRMASI RESMI @arc — MAINNET LIVE
+Tweet resmi @arc (di-quote @gardenersbed): "Arc Mainnet is live.
+The Economic OS for the internet is online and onchain. An open
+internet platform for the world's financial markets, real-time
+value movement, and agentic economic activity."
+
+Kata kunci: "AGENTIC ECONOMIC ACTIVITY" = ARC resmi menyapu
+AI agent sebagai peserta ekonomi → bot trading di ARC DIDUKUNG
+positioning resmi chain (bukan abu-abu).
+→ Fleet observasi kita selaras dgn arah resmi chain.
