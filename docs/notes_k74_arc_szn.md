@@ -53,3 +53,16 @@ x.com/arguspad/status/2100005230561710460 "Argus on Arc Starter Kit":
 → K75 upgrade roadmap: whale hunter ARC + wallet activity
   (getLogs) + insider-grade filter + watchlist ARC terpisah.
 → Estimasi 2-3 jam. Observasi murni dulu (tanpa eksekusi).
+
+## UPDATE 3 (16/09): topfomoalerts — TIDAK PERLU build sekarang
+t.me/topfomoalerts (diposting mage): alert TOP BUY/SELL whale FOMO
+RH chain (nama + address + nilai + posisi). Format terstruktur.
+
+Keputusan: TIDAK dibangun parser otomatis sekarang — LogWatcher
+kita (semua SWAP router pons) sudah menangkap transaksi whale
+FOMO di level on-chain; topfomoalerts hanya menambah label nama.
+Nilai tambah = nice-to-have. Bisa dibangun (1-2 jam) post-eval
+kalau live nanti butuh sinyal tambahan.
+
+Contoh alert kemarin: Salem $20.4K → DEMOTHREE; Lasercat $10K →
+Jacob; Swizzle posisi $55K ICOIN/LIGMA.
