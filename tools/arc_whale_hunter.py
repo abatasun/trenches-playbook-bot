@@ -50,6 +50,17 @@ def signed_int(hexstr):
     if v >= 2**255: v -= 2**256
     return v
 
+def argus_manual():
+    """$ARGUS asli (launchpad token, TIDAK ada di arcscreener bonding API).
+    Kontrak terverifikasi via RPC eth_call (symbol=ARGUS, name=Argus).
+    Pool ditemukan via getLogs swap di block terakhir per kontrak."""
+    return [{
+        "symbol": "ARGUS", "name": "Argus (launchpad native)",
+        "token": "0xece5ca8bf9220718e5727754026757512212cb3c",
+        "pool": None,  # pool di-resolve runtime via getLogs
+        "liquidityEth": 99999999,
+    }]
+
 def extra_watchlist_pools():
     """Pool tambahan manual (mis. ARGUS launchpad token) — diambil dari
     arcscreener by symbol."""
@@ -78,7 +89,7 @@ def main():
     tokens = json.loads(urllib.request.urlopen(req, timeout=25, context=ctx).read())
     tokens = tokens if isinstance(tokens, list) else tokens.get("tokens") or []
     tokens.sort(key=lambda t: -float(t.get("liquidityEth") or 0))
-    extras = extra_watchlist_pools()
+    extras = extra_watchlist_pools() + argus_manual()
     seen_pools = set()
     merged = []
     for t in tokens + extras:
@@ -96,13 +107,27 @@ def main():
         pool = (t.get("pool") or "").lower()
         sym = (t.get("symbol") or "?")[:12]
         liq = float(t.get("liquidityEth") or 0)
-        if not pool or liq < 10000:  # minimal pool 10K native units
+        tok_addr = (t.get("token") or "").lower()
+        if not pool and tok_addr:
+            # resolve pool via Transfer logs token (lihat counterparty pool kontrak)
+            try:
+                rt = rpc("eth_getLogs", [{"fromBlock": hex(from_blk), "toBlock": hex(latest),
+                                          "address": tok_addr}])
+                logs_t = rt.get("result") or []
+                cand = {}
+                for lg in logs_t:
+                    a = lg.get("address","").lower()
+                    if a != tok_addr:
+                        cand[a] = cand.get(a,0)+1
+                pool = max(cand, key=cand.get) if cand else ""
+            except Exception:
+                pool = ""
+        if not pool or (liq < 10000 and liq < 99999998):
             continue
         try:
             r = rpc("eth_getLogs", [{"fromBlock": hex(from_blk), "toBlock": hex(latest),
                                      "address": pool, "topics": [SWAP_TOPIC]}])
         except Exception:
-            # prefix match gagal — pakai topic penuh dari log pertama
             continue
         logs = r.get("result") or []
         swaps += len(logs)
