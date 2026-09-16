@@ -40,3 +40,16 @@ on Arc immediately at launch."
   akan masuk cepat. Ekosistem dibangun serius PRE-mainnet-ramai.
 → Prioritas Opsi A NAIK: pantau ARC lebih sering (tetap pasif).
 → Trigger Opsi B: insider Grade A terlihat main ARC via FOMO.
+
+## UPDATE 2 (16/09): RPC ARC RESMI DITEMUKAN — via tweet @arguspad
+x.com/arguspad/status/2100005230561710460 "Argus on Arc Starter Kit":
+- RPC: https://rpc.mainnet.arc.io ✓ LIVE & TERUJI (block 21M+)
+- Chain ID 5042 · Currency: USDC (gas) · Explorer: arc-scan.org
+- Bridge: jumper.xyz (Polymer fast, 0% premium) · Gas 25 gwei
+- getLogs TANPA timeout limit RH (50K blocks OK!)
+- eth_call/eth_getCode/eth_getLogs teruji (deeprock)
+
+→ Prasyarat hilang kemarin SEKARANG ADA.
+→ K75 upgrade roadmap: whale hunter ARC + wallet activity
+  (getLogs) + insider-grade filter + watchlist ARC terpisah.
+→ Estimasi 2-3 jam. Observasi murni dulu (tanpa eksekusi).
