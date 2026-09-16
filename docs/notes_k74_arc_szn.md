@@ -149,3 +149,13 @@ Filosofi: "Platform tokens first. Memes with real volume second."
 Arti untuk fleet: mainnet Arc = HARI INI → timing observasi kita
 sempurna (pasang pas hari mainnet). TOLLY = kandidat whale-watch
 berikutnya. Klaim funding = unverified, tidak mengubah keputusan.
+
+## UPDATE 8 (16/09): tweet @0xValmir (243 likes) — ARC prep + OPENSEA!
+- Bridge: bridge.usdc.com · MemecoinBOT: basedbot.app
+- 🔑 "OpenSea backing ARC from day 1" (unverified — tunggu
+  konfirmasi OpenSea sendiri; kalau benar = sinyal terbesar)
+- Launchpads konsensus komunitas (3 daftar berbeda): TollyLabs,
+  Arguspad, circlewarp muncul di SEMUA → watchlist K77-2 sudah benar
+- Launchpad lain: liftdotfun, akadotfun, Fliptfun, minarafun
+- NFT watchlist: AKA (muncul di 2 kategori = proyek sentral),
+  Arclings, Orixa, Onchain Sharc, Arc Citizens, Kynera, Arc Terminals
