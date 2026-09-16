@@ -30,3 +30,13 @@ User setuju: pantau pasif ARC via Opsi A (fetch arcscreener.live harian
 EVALUASI #2 (21/09). Opsi B (whale hunter ARC) hanya kalau ARC
 terbukti likuid + insider Grade A mulai main kesana. Opsi C (porting
 penuh) tidak dipertimbangkan sekarang.
+
+## UPDATE (16/09): FOMO LIVE DI ARC DAY 1 — tweet @arc resmi
+x.com/arc/status/2099936286044000517 (2.1K likes):
+"Arc 🤝 @fomo — fomo will be live on Arc on day 1. fast,
+social-first trading experience... everyday users can trade
+on Arc immediately at launch."
+→ ARC mendapat UI trading instan (FOMO) = likuiditas retail
+  akan masuk cepat. Ekosistem dibangun serius PRE-mainnet-ramai.
+→ Prioritas Opsi A NAIK: pantau ARC lebih sering (tetap pasif).
+→ Trigger Opsi B: insider Grade A terlihat main ARC via FOMO.
