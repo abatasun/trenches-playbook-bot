@@ -135,3 +135,17 @@ native 0. → Aggregator/MEV-bot, bukan insider manusia.
 Bot 0x53dea4f7 multi-token (富贵+C+ARGUS) = arbitrage pattern.
 Belum ada whale-EOA (insider manusia) — retail belum masuk
 (FOMO day-1). Pantau: whale-EOA akan muncul post-airdrop claim.
+
+## UPDATE 7 (16/09): tweet @FSkifor — ARC funding + watchlist 10 proyek
+Klaim (unverified): investasi $222M — Circle, a16z, Haum Ventures.
+USDC = gas. Institutions on validators. MAINNET = 16 SEPTEMBER (hari ini!)
+
+Watchlist 10 proyek ekosistem: TollyLabs (locked USDC pools, #2 mcap),
+circlewarp (curve+CCTP), TowerExchange (aggregator), lunexfinance
+(stableswap), lunya_io, ArclingsNFT, Orixaxyz, BlockradarHQ,
+hinkal_protocol, bananagun.
+Filosofi: "Platform tokens first. Memes with real volume second."
+
+Arti untuk fleet: mainnet Arc = HARI INI → timing observasi kita
+sempurna (pasang pas hari mainnet). TOLLY = kandidat whale-watch
+berikutnya. Klaim funding = unverified, tidak mengubah keputusan.
