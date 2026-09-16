@@ -159,3 +159,15 @@ berikutnya. Klaim funding = unverified, tidak mengubah keputusan.
 - Launchpad lain: liftdotfun, akadotfun, Fliptfun, minarafun
 - NFT watchlist: AKA (muncul di 2 kategori = proyek sentral),
   Arclings, Orixa, Onchain Sharc, Arc Citizens, Kynera, Arc Terminals
+
+## LP DI ARC (16/09): SUDAH ADA & LENGGAP
+DefiLlama chain "Arc" TVL $308M. Protocols live di ARC:
+Uniswap V3 ($14.38M — pool ARGUS kita), V4, V2, Curve,
+Morpho Blue (lending), Aave V4, Aerodrome Slipstream.
+Cross-check: RadarDEX $61.25M liq + ARGUS pool $1.5M = konsisten.
+
+Untuk LP user (lpagent.io): format V3 = position NFT (sama dgn
+RH/Base). USDC = gas & pair utama (stableswap IL rendah).
+Risiko: token ARC <24 jam + serial deployer (89 token!) →
+meme pool = risiko rug likuiditas. Mulai stableswap/circlewarp
+kalau mau LP, bukan meme pool. Tetap: eval#2 dulu.
