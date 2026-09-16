@@ -121,3 +121,17 @@ Kata kunci: "AGENTIC ECONOMIC ACTIVITY" = ARC resmi menyapu
 AI agent sebagai peserta ekonomi → bot trading di ARC DIDUKUNG
 positioning resmi chain (bukan abu-abu).
 → Fleet observasi kita selaras dgn arah resmi chain.
+
+## K77-3 (16/09 malam): LACAKAN WHALE & INSIDER $ARGUS
+Kontrak ARGUS resmi terverifikasi (eth_call): 0xece5ca8b…12cb3c
+(symbol ARGUS, name Argus, supply 1B). Pool utama V3:
+0x6A3bAcAa6493734c1Ac221EBF42CF530A96C1e02 (liq $1.5M, dexscreener).
+
+Flow 26 menit: 914 swaps! BUYERS: 0xb6a575ed 2.13M ARGUS ($55K),
+0x5dd2b43e 1.78M, 0x7438d0aa 1.05M. SELLERS: 0x8f10b468 2.62M ($68K).
+
+TEMUAN KUNCI: SEMUA 10 wallet aktif = KONTRAK (bukan EOA),
+native 0. → Aggregator/MEV-bot, bukan insider manusia.
+Bot 0x53dea4f7 multi-token (富贵+C+ARGUS) = arbitrage pattern.
+Belum ada whale-EOA (insider manusia) — retail belum masuk
+(FOMO day-1). Pantau: whale-EOA akan muncul post-airdrop claim.
