@@ -66,3 +66,16 @@ kalau live nanti butuh sinyal tambahan.
 
 Contoh alert kemarin: Salem $20.4K → DEMOTHREE; Lasercat $10K →
 Jacob; Swizzle posisi $55K ICOIN/LIGMA.
+
+## DATA PUMP-CHECK (16/09 10:20): ARC = PRA-PUMP
+Analisis penuh 100 token via /api/tokens (wei-level benar):
+- Total vol 24h ekosistem: ~0 ETH (wei-level, ≈ $0)
+- Total likuiditas: ~0 ETH · MCap terbesar: ~0 ETH
+- Token trade <1j: 4 · <24j: 20 · graduated: 0
+- Launch rate: 7 token/2 jam tapi langsung diam
+- Bandingkan: 富贵 RH = $9.4M vol/hari — ARC total < 0.02% satu token RH
+
+JAWABAN: BELUM ADA PUMP. ARC = pra-pump (pasar kosong).
+→ Opsi A pantau pasif = jadwal TEPAT: kita memantau SEBELUM
+  pump datang (FOMO live + airdrop). Bahan pembanding siap
+  ketika pump mulai.
