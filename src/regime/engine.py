@@ -194,6 +194,39 @@ def _apply_live_dev_gate(ev: Event, st, max_dev_pct: float = LIVE_BAR_DEV_PCT) -
 REENTRY_COOLDOWN_S = 24 * 3600.0  # 24 jam
 
 
+def _open_positions_count() -> int:
+    """K82 — jumlah posisi paralel saat ini (BUY - SELL di journal)."""
+    try:
+        with open(JOURNAL, encoding="utf-8-sig", errors="ignore") as _fj:
+            _nb = _ns = 0
+            for rj in csv.DictReader(_fj):
+                k = rj.get("event_kind")
+                if k == "BUY":
+                    _nb += 1
+                elif k == "SELL":
+                    _ns += 1
+            return max(0, _nb - _ns)
+    except Exception:
+        return 0
+
+
+_K82_DEFAULT_CONFIG = RegimeConfig()  # K82: default sizing params
+
+
+def _apply_max_open_gate(ev: Event, open_count: int,
+                         max_open: int | None = None) -> Event:
+    """K82 — blok BUY bila posisi paralel >= max_open (config)."""
+    if ev.kind != "BUY":
+        return ev
+    if max_open is None:
+        max_open = _K82_DEFAULT_CONFIG.max_open_positions
+    if open_count >= max_open:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: max open {open_count}/{max_open} "
+                         f"(K82 sizing framework)")
+    return ev
+
+
 def _apply_global_reentry_gate(ev: Event, token16: str,
                                cooldown_s: float = REENTRY_COOLDOWN_S) -> Event:
     """K81 — blok BUY pada token yang baru exit (profit/minus) dalam
@@ -1520,6 +1553,15 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         gated_k81 = _apply_global_reentry_gate(ev, token[:16])
                         if gated_k81.kind == "NOTE":
                             ev = gated_k81
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
+                    # K82 fix: max open positions gate (config.max_open_positions)
+                    if ev.kind == "BUY":
+                        gated_mo = _apply_max_open_gate(ev, _open_positions_count())
+                        if gated_mo.kind == "NOTE":
+                            ev = gated_mo
                             is_skip_note = True
                             _last_note[token] = ev.msg
                             if strat.pos is not None:

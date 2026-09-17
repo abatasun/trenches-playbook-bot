@@ -68,5 +68,11 @@ class RegimeConfig:
 
     # --- eksekusi ---
     capital_usd: float = 1_000.0
+    # K82 (18/09): sizing framework — parameter siap, NILAI TIDAK DIUBAH.
+    # Sizing/max-open tuning DITUNDA sampai ≥1 minggu data post-K81
+    # (jangan optimasi 2 variabel sekaligus dgn data pre-K81).
+    max_open_positions: int = 30            # batas posisi paralel (belum di-enforce sebelumnya!)
+    sizing_mode: str = "flat"               # "flat" | "compound" (compound = hasil di-rollover)
+    sizing_min_capital: float = 1_000.0     # saldo minimum utk entry baru (mode compound)
     interval_s: float = 4 * 3600.0           # bar 4h
     geckoterminal_base: str = "https://api.geckoterminal.com/api/v2"
