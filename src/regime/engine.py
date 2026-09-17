@@ -185,6 +185,34 @@ def _apply_live_dev_gate(ev: Event, st, max_dev_pct: float = LIVE_BAR_DEV_PCT) -
     return ev
 
 
+# ── K81 fix (17/09, keputusan user pra-eval#2) ─────────────────────────────
+# Global re-entry cooldown SEMUA regime (bukan hanya D_MIGRATED).
+# Bukti backtest journal 17/09: token single-trade (58) = +$3.264;
+# token multi-trade (107) = -$3.119. Re-entry = sumber rugi terbesar.
+# Top losers: DOGE-1 5x -$1.376, VLR 4x -$1.156, 0x1cdb28 3x -$1.093.
+# Cooldown 24 jam pasca-exit APAPUN (profit/minus) pada token yang sama.
+REENTRY_COOLDOWN_S = 24 * 3600.0  # 24 jam
+
+
+def _apply_global_reentry_gate(ev: Event, token16: str,
+                               cooldown_s: float = REENTRY_COOLDOWN_S) -> Event:
+    """K81 — blok BUY pada token yang baru exit (profit/minus) dalam
+    cooldown_s terakhir, SEMUA regime. Pure, testable."""
+    if ev.kind != "BUY":
+        return ev
+    rec = _RECENT_EXITS.get(token16)
+    if not rec:
+        return ev
+    ts_exit, out = rec
+    age = time.time() - ts_exit
+    if age < cooldown_s:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: K81 global re-entry cooldown {age/3600:.1f}j "
+                         f"< {cooldown_s/3600:.0f}j (exit terakhir {out:+.0f}%; "
+                         f"multi-trade tokens net -$3.119 backtest)")
+    return ev
+
+
 # ── K11 fix (02/09, keputusan user pasca-evaluasi K8) ──────────────────────
 # (i) cooldown re-entry D_MIGRATED: token yg baru exit minus tidak boleh entry
 #     lagi selama COOLDOWN_D_S. Bukti: re-entry D round≥2 = 0W/6L avg -17,7%.
@@ -1483,6 +1511,15 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         gated_cd = _apply_cooldown_d_gate(ev, token[:16])
                         if gated_cd.kind == "NOTE":
                             ev = gated_cd
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
+                    # K81 fix: global re-entry cooldown semua regime (24j)
+                    if ev.kind == "BUY":
+                        gated_k81 = _apply_global_reentry_gate(ev, token[:16])
+                        if gated_k81.kind == "NOTE":
+                            ev = gated_k81
                             is_skip_note = True
                             _last_note[token] = ev.msg
                             if strat.pos is not None:
