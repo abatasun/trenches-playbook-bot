@@ -83,6 +83,13 @@ def collect() -> dict:
     for r in rows:
         if r["event_kind"] != "SELL" or not r.get("pnl_usd"):
             continue
+        # K79: guard outcome absurd (journal corruption, K71e parity)
+        try:
+            if abs(float(r["outcome_pct"] or 0)) > 10000:
+                continue
+        except (TypeError, ValueError):
+            continue
+            continue
         if r.get("wallet") == "0xtest":
             continue
         d = per_wallet[r["wallet"]]
@@ -130,6 +137,13 @@ def collect() -> dict:
     closed_by_src = defaultdict(lambda: {"n": 0, "w": 0, "pnl": 0.0})
     for r in rows:
         if r["event_kind"] != "SELL" or not r.get("pnl_usd"):
+            continue
+        # K79: guard outcome absurd (journal corruption, K71e parity)
+        try:
+            if abs(float(r["outcome_pct"] or 0)) > 10000:
+                continue
+        except (TypeError, ValueError):
+            continue
             continue
         if r.get("wallet") == "0xtest":
             continue
