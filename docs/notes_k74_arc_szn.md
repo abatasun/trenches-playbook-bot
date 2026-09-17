@@ -181,3 +181,28 @@ kalau mau LP, bukan meme pool. Tetap: eval#2 dulu.
 - VALIDASI: konsep FOMO-alert kita = arah benar & ada pasar. fomo.family = "pump.fun-nya ARC"
 - Opsi post-eval #2: (A) pantau tape via cron; (B) bangun top-ARC-traders sendiri via LogWatcher SWAP V3 aggregate 24h → ranking wallet (data proprietary); (C) catat saja
 - Keputusan: observasi; opsi B paling bernilai post-eval #2
+
+
+## K74 update 10 (17/09): @0xCB27 — ARC Day 1 ecosystem review (25540 followers)
+Tweet: "Day 1 of @arc — Launchpad PvP + DEX/Terminal PvP" — review lengkap semua infra ARC:
+
+LAUNCHPAD:
+- $ARGUS @Arguspad: DOWN (traffic/infra belum siap?) — apakah tetap #1?
+- $LONG @Longdotsupply: fully working, #1 memestock launchpad, MC ±1/5 ARGUS → "repricing soon?"
+- $LIFT @liftdotfun: laggy tapi jalan, volume rendah kecuali token utama
+- $MINARA @minarafun: site OK, likuiditas+aktivitas rendah, masih early
+- $CREO @creodotfamily: site OK, #1 AI launchpad, masih early
+- @actfunxyz: RUGGED ☠️
+- Juga Day-1: @o1_exchange, @TradePools
+
+DEX/TERMINAL:
+- $TOLLY @TollyLabs: feed lagging, FDV $10M "mahal?"
+- @ArcDEXScan: bagus, semua jalan, belum ada token (potensi airdrop?)
+- @BasedBot: fully working — terbaik utk private trading, sniping, copytrading
+- @fomo: fully working, kadang laggy, terbaik utk social trading
+
+RELEVANSI FLEET:
+- Konsisten dgn K74 upd 8 (launchpad 3/3 TollyLabs/Arguspad/circlewarp) — tambahan: LONG, LIFT, MINARA, CREO
+- watchlist kandidat: $LONG (memestock #1, MC 1/5 ARGUS), ArcDEXScan (no token = airdrop play)
+- @BasedBot = copytrading ARC (catat: bila suatu saat perlu tooling)
+- actfunxyz = RUGGED → tambah ke daftar hindari
