@@ -326,6 +326,14 @@ setInterval(fetchLive,60000); setInterval(fetchMkt,300000);
 
 
 
+# K80: journal validator — kontrak data dijaga otomatis
+try:
+    from journal_validator import validate_journal, format_report
+except ImportError:
+    import sys as _sys
+    _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from journal_validator import validate_journal, format_report
+
 def main() -> int:
     open_pos, closed = collect()
     data = {"open": open_pos, "closed": closed, "generated": time.time()}
