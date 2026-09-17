@@ -14,3 +14,16 @@ vs GATE T3: n ✓ | WR 30.2%<40% ✗ | PF 1.08<1.2 ✗ (dgn jackpot)
   (PF 0.85→1.08) tapi belum profitable tanpa jackpot.
 → Eval #2 Senin kemungkinan FAIL → T3 jeda sesuai protokol.
 LESSON: selalu verifikasi satuan kolom journal sebelum agregasi.
+
+
+## K81 (18/09, keputusan user): GLOBAL RE-ENTRY COOLDOWN 24j semua regime
+- Bukti backtest journal: token single-trade (58) = +$3.264 PROFITABLE;
+  token multi-trade (107) = -$3.119 RUGI. Re-entry = sumber rugi terbesar.
+- Top re-entry losers: DOGE-1 5x -$1.376, VLR 4x -$1.156, 0x1cdb28 3x -$1.093
+- Implement: _apply_global_reentry_gate() di engine.py — blok BUY pada token
+  yang exit (profit ATAU minus) < 24 jam. Beda dgn K11 (D-only, minus-only).
+- 7 regression tests (tests/test_k81_global_reentry.py) — passed.
+- Full suite: 322 passed. Commit a201a75. Regime_live restarted via watchdog.
+- EVAL CYCLE RESET (keputusan user): 21/09 = eval#1 baru, 28/09 = eval#2 baru
+  → T3 keputusan dari 2 eval baru dgn K81 aktif.
+- Estimasi dampak: PnL +$145 → +$3.264 (hanya dgn 1 aturan cooldown).
