@@ -171,3 +171,13 @@ RH/Base). USDC = gas & pair utama (stableswap IL rendah).
 Risiko: token ARC <24 jam + serial deployer (89 token!) →
 meme pool = risiko rug likuiditas. Mulai stableswap/circlewarp
 kalau mau LP, bukan meme pool. Tetap: eval#2 dulu.
+
+
+## K74 update 9 (17/09): circletrenches.com — FOMO ARC live tape
+- Tweet @Degenerate_DeFi: "watch top fomo traders on Arc in real time" → circletrenches.com
+- "circletrenches — live fomo.family trader tape": real-time buy/sell tape top traders fomo.family di ARC
+- Fitur: session 1h/24h/7d/30d/all, filter buys/sells/size/mcap, hotkeys (s sound/t stocks/f follow/c clean), profil → fomo.family/profile/{handle}
+- Teknis: WebSocket internal (/ws), backend rujuk robinhoodchain.blockscout.com (API v2 403 publik); tracked wallets TIDAK di frontend (server-side)
+- VALIDASI: konsep FOMO-alert kita = arah benar & ada pasar. fomo.family = "pump.fun-nya ARC"
+- Opsi post-eval #2: (A) pantau tape via cron; (B) bangun top-ARC-traders sendiri via LogWatcher SWAP V3 aggregate 24h → ranking wallet (data proprietary); (C) catat saja
+- Keputusan: observasi; opsi B paling bernilai post-eval #2
