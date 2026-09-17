@@ -341,6 +341,13 @@ def main() -> int:
     OUT.write_text(html, encoding="utf-8")
     print(f"dashboard: {OUT}")
     print(f"open={len(open_pos)} closed={len(closed)}")
+    # K80: journal validator — kontrak data dijaga & dilaporkan tiap regen
+    try:
+        from journal_validator import validate_journal_file, format_report
+        rep = validate_journal_file(str(JOURNAL))
+        print(format_report(rep))
+    except Exception as _e:  # validator tidak boleh mematikan dashboard
+        print(f"[K80 VALIDATOR] skipped: {_e}")
     return 0
 
 
