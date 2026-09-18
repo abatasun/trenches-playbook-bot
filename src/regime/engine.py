@@ -550,7 +550,8 @@ def _journal_write(token: str, symbol: str, regime: str, ev: Event,
     _journal_init()
     ctx = ctx or {}
     t = token[:16]
-    if ev.kind == "SELL" and _OPEN_BY_TOKEN.get(t, 0) <= 0:
+    if (ev.kind == "SELL" and _OPEN_BY_TOKEN.get(t, 0) <= 0
+            and not (ev.ctx or {}).get("k85_tracked")):
         print(f"[JOURNAL-GUARD] ⛔ TOLAK SELL tanpa BUY: {symbol} ({t}) — "
               f"phantom/replay, tidak dijurnal. msg={ev.msg[:60]}")
         return
@@ -1223,6 +1224,87 @@ def _fetch_whale_tape_flow(min_net_usd: float = 50_000.0,
 
 
 # ---------- main loop ----------
+def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
+    """K85 (18/09, keputusan user) — real-time SL watch loop.
+
+    Background thread: tiap WATCH_INTERVAL_S cek harga live HANYA open
+    positions (bukan seluruh universe), eksekusi SL segera saat live_px
+    menembus SL (tanpa konfirmasi — proteksi rugi, K13 keputusan).
+    Menutup celah intra-bar crash: 39 posisi (10.8%) loss melebihi SL,
+    PnL -$17.5K vs -$11.55K kalau SL tepat → +$5.991 terselamatkan.
+    Paper: exit dijurnal via _journal_write dgn exit_mode="k85_live".
+    """
+    from .base import Event
+    import threading
+    interval = getattr(cfg, "k85_watch_interval_s", 180.0)
+    print(f"[K85] real-time SL watch loop aktif (interval {interval:.0f}s)")
+    while True:
+        try:
+            # 1. kumpulkan open positions dari strategies global K85 registry
+            for token16, entry in list(_K85_OPEN.items()):
+                st, strat, meta = entry.get("st"), entry.get("strat"), entry.get("meta", {})
+                pos = getattr(strat, "pos", None)
+                if pos is None:
+                    _K85_OPEN.pop(token16, None)
+                    continue
+                token_full = entry.get("token_full") or ""
+                live_px = _k85_fetch_price(token_full)
+                if not live_px:
+                    continue
+                sl = getattr(pos, "sl_px", None)
+                if sl and live_px <= sl:
+                    outcome = (live_px / pos.price - 1) * 100 if pos.price else None
+                    ev = Event(kind="SELL", price=live_px, usd=0.0,
+                               regime=strat.regime, outcome_pct=outcome,
+                               msg=f"K85 real-time SL: live ${live_px:.6g} ≤ SL ${sl:.6g} "
+                                   f"(intra-bar crash — sebelumnya menunggu bar close)")
+                    ev.ctx = {"exit_mode": "k85_live", "k85_tracked": True}
+                    _journal_write(token16, meta.get("symbol", token16[:8]),
+                                   strat.regime, ev, ctx=ev.ctx, cfg=cfg)
+                    strat.pos = None
+                    _K85_OPEN.pop(token16, None)
+                    engine_globals = globals()
+                    engine_globals["_OPEN_BY_TOKEN"][token16] = max(0, engine_globals["_OPEN_BY_TOKEN"].get(token16, 1) - 1)
+                    try:
+                        _record_exit_for_cooldown(token16, outcome or 0.0)
+                    except Exception:
+                        pass
+                    print(f"[{time.strftime('%H:%M')}] 🔴 [K85] SELL {meta.get('symbol', token16[:8])} "
+                          f"@ ${live_px:.6g} | K85 real-time SL (intra-bar)")
+                    _tg_send(f"🔴 [K85] SELL {meta.get('symbol', token16[:8])} @ ${live_px:.6g} | "
+                             f"K85 real-time SL (intra-bar crash protection)")
+        except Exception as _e:
+            print(f"[{time.strftime('%H:%M')}] [K85] watch error: {str(_e)[:80]} — lanjut")
+        if stop_event is not None and stop_event.is_set():
+            return
+        time.sleep(interval)
+
+
+_K85_OPEN: dict = {}  # token16 -> {st, strat, meta, token_full} — diisi main loop
+
+
+def _k85_fetch_price(token_full: str) -> float | None:
+    """K85 — harga live cepat utk satu token (dexscreener, 1 call)."""
+    if not token_full or len(token_full) != 42:
+        return None
+    try:
+        import urllib.request, ssl as _ssl
+        _ctx = _ssl.create_default_context()
+        _ctx.check_hostname = False
+        _ctx.verify_mode = _ssl.CERT_NONE
+        url = f"https://api.dexscreener.com/latest/dex/tokens/{token_full}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        r = urllib.request.urlopen(req, timeout=10, context=_ctx)
+        data = json.loads(r.read().decode("utf-8", "ignore"))
+        pairs = data.get("pairs") or []
+        for pr in pairs:
+            if pr.get("chainId") == "robinhood":
+                return float(pr.get("priceUsd") or 0) or None
+        return None
+    except Exception:
+        return None
+
+
 def run_forever(cfg: RegimeConfig | None = None) -> int:
     cfg = cfg or RegimeConfig()
     _journal_init()
@@ -1245,6 +1327,10 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
     strategies: dict[str, object] = {}
     regimes: dict[str, str] = {}
     _last_note: dict[str, str] = {}
+    # K85: start real-time SL watch thread (daemon)
+    import threading as _threading
+    _k85_thread = _threading.Thread(target=_k85_watch_loop, args=(cfg,), daemon=True)
+    _k85_thread.start()
 
     _fetch_gap_s = 12.0  # pacing engine 5 req/menit (budget dibagi dgn 2 trenches runners)
     _discovered: set = set()  # token yang pernah dilihat discovery (anti duplikat)
@@ -1669,6 +1755,12 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                     ctx = _merged
                     ev.ctx = ctx
                     _journal_write(token, meta["symbol"], new_regime, ev, ctx=ctx, cfg=cfg)
+                    # K85: register open position utk real-time SL watch
+                    if ev.kind == "BUY":
+                        _K85_OPEN[token[:16]] = {"st": st, "strat": strat,
+                                                 "meta": meta, "token_full": token}
+                    elif ev.kind == "SELL":
+                        _K85_OPEN.pop(token[:16], None)
                     # K11(i): catat exit utk cooldown re-entry D
                     if ev.kind == "SELL" and ev.outcome_pct is not None:
                         _record_exit_for_cooldown(token[:16], ev.outcome_pct)

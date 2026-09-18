@@ -74,5 +74,9 @@ class RegimeConfig:
     max_open_positions: int = 30            # batas posisi paralel (belum di-enforce sebelumnya!)
     sizing_mode: str = "flat"               # "flat" | "compound" (compound = hasil di-rollover)
     sizing_min_capital: float = 1_000.0     # saldo minimum utk entry baru (mode compound)
+    # K85 (18/09): real-time SL watch — cek harga open positions antar-bar.
+    # Celah intra-bar crash: 39 posisi (10.8%) loss > SL, -$17.5K vs -$11.6K
+    # kalau SL tepat → +$5.991. Interval 180s (hemat API, cukup cepat vs crash).
+    k85_watch_interval_s: float = 180.0
     interval_s: float = 4 * 3600.0           # bar 4h
     geckoterminal_base: str = "https://api.geckoterminal.com/api/v2"
