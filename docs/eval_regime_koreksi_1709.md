@@ -41,3 +41,22 @@ LESSON: selalu verifikasi satuan kolom journal sebelum agregasi.
   — jawaban pola 12 rugi total -90..-100% journal.
 - NOTE: chain mapping utk GMGN CLI: robinhood chain mungkin perlu verifikasi
   parameter chain (default 'robinhood' — kalau GMGN tidak support, gate fail-open).
+
+
+## K85 (18/09, keputusan user): REAL-TIME SL WATCH LOOP
+- Root cause: bot hanya melihat harga saat bar 4h tertutup → intra-bar
+  crash tak terlihat. 39/361 posisi (10.8%) loss melebihi SL config
+  (worst: RKST -100%, MM -88.6%, 🍙 -77.3%). PnL 39 posisi: -$17.5K
+  vs -$11.55K kalau SL tepat → +$5.991 terselamatkan (angka reliable).
+- Analisis adil 2 arah (permintaan user): sisi profit (giveback dari
+  peak) simulasi naive +$139K = OVERESTIMATE (hindsight MFE + winner
+  terpotong -$453). Estimasi realistis total +$6K-15K.
+- Implement: _k85_watch_loop() background daemon thread (interval 180s,
+  config k85_watch_interval_s) — cek harga live HANYA open positions
+  via dexscreener 1 call/token; live_px <= sl_px → SELL segera tanpa
+  konfirmasi (proteksi rugi, K13 keputusan), exit_mode="k85_live",
+  bypass phantom guard via k85_tracked flag + bookkeeping konsisten,
+  record exit untuk K81 cooldown.
+- Register/deregister posisi di _K85_OPEN saat BUY/SELL dijurnal.
+- 5 regression tests. Full suite: 344 passed. Commit 4791e68.
+- Regime_live restarted — [K85] thread aktif ✓.
