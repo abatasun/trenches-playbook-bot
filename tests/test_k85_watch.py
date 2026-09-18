@@ -87,3 +87,49 @@ class TestK85:
         monkeypatch.setattr(engine, "JOURNAL", tmp_path / "j.csv")
         engine._k85_watch_loop(RegimeConfig(), stop_event=stop)
         assert "0xtok" not in engine._K85_OPEN  # cleanup posisi mati
+
+    def test_watch_loop_trailing_triggered(self, monkeypatch, tmp_path):
+        """K85b: live px < peak*(1-trail) → SELL trailing real-time."""
+        monkeypatch.setattr(engine, "_k85_fetch_price", lambda tf: 0.0005)
+        monkeypatch.setattr(engine, "_tg_send", lambda msg: None)
+        journal = tmp_path / "journal.csv"
+        journal.write_text(
+            "\ufeffts,token,symbol,regime,event_kind,price,usd,outcome_pct,msg,holders_delta,lower_high_count,absorb_bars,retrace_pct,vol_ratio,mcap_usd\n",
+            encoding="utf-8")
+        monkeypatch.setattr(engine, "JOURNAL", tmp_path / "journal.csv")
+        strat = _Strat()
+        strat.pos.sl_px = 0.0001  # SL jauh di bawah live → tidak trigger
+        strat.pos.trail_pct = 0.15
+        strat.pos.trail_peak = 0.001  # peak tinggi; live 0.0005 < 0.00085
+        engine._K85_OPEN.clear()
+        engine._K85_OPEN["0xabc"] = {"st": object(), "strat": strat,
+                                     "meta": {"symbol": "TEST"}, "token_full": "0x" + "a" * 40}
+        import threading
+        stop = threading.Event()
+        stop.set()
+        engine._k85_watch_loop(RegimeConfig(), stop_event=stop)
+        assert strat.pos is None
+        content = journal.read_text(encoding="utf-8")
+        assert "trailing" in content
+
+    def test_watch_loop_trailing_updated(self, monkeypatch, tmp_path):
+        """Live px di atas trail trigger → trail_peak ikut naik (track live peak)."""
+        monkeypatch.setattr(engine, "_k85_fetch_price", lambda tf: 0.0012)
+        monkeypatch.setattr(engine, "_tg_send", lambda msg: None)
+        journal = tmp_path / "journal.csv"
+        journal.write_text(
+            "\ufeffts,token,symbol,regime,event_kind,price,usd,outcome_pct,msg,holders_delta,lower_high_count,absorb_bars,retrace_pct,vol_ratio,mcap_usd\n",
+            encoding="utf-8")
+        monkeypatch.setattr(engine, "JOURNAL", tmp_path / "journal.csv")
+        strat = _Strat()
+        strat.pos.trail_pct = 0.15
+        strat.pos.trail_peak = 0.001
+        engine._K85_OPEN.clear()
+        engine._K85_OPEN["0xabc"] = {"st": object(), "strat": strat,
+                                     "meta": {"symbol": "TEST"}, "token_full": "0x" + "a" * 40}
+        import threading
+        stop = threading.Event()
+        stop.set()
+        engine._k85_watch_loop(RegimeConfig(), stop_event=stop)
+        assert strat.pos is not None
+        assert strat.pos.trail_peak == 0.0012  # peak live ter-update

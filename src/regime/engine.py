@@ -1252,12 +1252,21 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                 if not live_px:
                     continue
                 sl = getattr(pos, "sl_px", None)
+                trail = getattr(pos, "trail_pct", None)
+                peak = getattr(pos, "trail_peak", None)
+                exit_reason = None
                 if sl and live_px <= sl:
+                    exit_reason = f"K85 real-time SL: live ${live_px:.6g} ≤ SL ${sl:.6g} (intra-bar crash)"
+                elif trail and peak:
+                    live_peak = max(peak, live_px)
+                    pos.trail_peak = live_peak
+                    if live_px < live_peak * (1 - trail):
+                        exit_reason = (f"K85 real-time trailing: ${live_px:.6g} < "
+                                       f"peak ${live_peak:.6g} - {trail*100:.0f}% (intra-bar)")
+                if exit_reason:
                     outcome = (live_px / pos.price - 1) * 100 if pos.price else None
                     ev = Event(kind="SELL", price=live_px, usd=0.0,
-                               regime=strat.regime, outcome_pct=outcome,
-                               msg=f"K85 real-time SL: live ${live_px:.6g} ≤ SL ${sl:.6g} "
-                                   f"(intra-bar crash — sebelumnya menunggu bar close)")
+                               regime=strat.regime, outcome_pct=outcome, msg=exit_reason)
                     ev.ctx = {"exit_mode": "k85_live", "k85_tracked": True}
                     _journal_write(token16, meta.get("symbol", token16[:8]),
                                    strat.regime, ev, ctx=ev.ctx, cfg=cfg)
