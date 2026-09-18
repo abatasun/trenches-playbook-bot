@@ -213,6 +213,64 @@ def _open_positions_count() -> int:
 _K82_DEFAULT_CONFIG = RegimeConfig()  # K82: default sizing params
 
 
+# ── K84 fix (18/09, keputusan user) ─────────────────────────────────────────
+# GMGN security gate SEMUA regime sebelum entry (playbook risk filter
+# #3/#5): top-10 holder concentration + bundler rate + honeypot/rug.
+# Bukti: 12 posisi rugi total -90..-100% di journal = pola rug klasik
+# yang lolos entry gate lama. GMGN security data: via trenches.gmgn.
+GMGN_TOP10_MAX = 0.60          # playbook: >0.6 = discard
+GMGN_BUNDLER_MAX = 0.30        # bundle buy ratio tinggi = bundled supply
+_GMGN_CACHE: dict = {}         # token16 -> (ts, GmgnSecurity)
+_GMGN_CACHE_TTL = 24 * 3600.0  # security data jarang berubah — cache 24j
+
+
+def _gmgn_security_cached(token_full: str, chain: str = "robinhood"):
+    """K84 — GMGN security dgn cache 24j (hemat kuota CLI)."""
+    import time as _t
+    key = token16_ = token_full[:16]
+    rec = _GMGN_CACHE.get(key)
+    if rec and (_t.time() - rec[0]) < _GMGN_CACHE_TTL:
+        return rec[1]
+    try:
+        from trenches.gmgn import gmgn_security
+        sec = gmgn_security(token_full, chain=chain)
+    except Exception:
+        return None
+    _GMGN_CACHE[key] = (_t.time(), sec)
+    return sec
+
+
+def _apply_gmgn_security_gate(ev: Event, token16: str, token_full: str | None,
+                              chain: str = "robinhood") -> Event:
+    """K84 — tolak entry bila GMGN security menunjukkan rug-pattern:
+    honeypot, rug_ratio tinggi, top10 concentration >60%, bundler >30%.
+    GMGN tidak tersedia / data None = gate LEWATI (fail-open, dgn NOTE)."""
+    if ev.kind != "BUY" or not token_full:
+        return ev
+    sec = _gmgn_security_cached(token_full, chain)
+    if sec is None:
+        return ev
+    reasons = []
+    if sec.is_honeypot:
+        reasons.append("honeypot")
+    if sec.rug_ratio is not None and sec.rug_ratio > 0.3:
+        reasons.append(f"rug_ratio {sec.rug_ratio:.2f}")
+    if sec.top10_holder_rate is not None and sec.top10_holder_rate > GMGN_TOP10_MAX:
+        reasons.append(f"top10 {sec.top10_holder_rate*100:.0f}%")
+    if sec.bundler_rate is not None and sec.bundler_rate > GMGN_BUNDLER_MAX:
+        reasons.append(f"bundler {sec.bundler_rate*100:.0f}%")
+    if sec.sell_tax is not None and sec.sell_tax > 0.10:
+        reasons.append(f"sell_tax {sec.sell_tax*100:.0f}%")
+    if reasons:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: K84 GMGN security gate — {', '.join(reasons)} "
+                         f"(playbook risk filter #3/#5)")
+    return ev
+
+
+_K82_DEFAULT_CONFIG = RegimeConfig()  # K82: default sizing params
+
+
 def _apply_max_open_gate(ev: Event, open_count: int,
                          max_open: int | None = None) -> Event:
     """K82 — blok BUY bila posisi paralel >= max_open (config)."""
@@ -1544,6 +1602,15 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         gated_cd = _apply_cooldown_d_gate(ev, token[:16])
                         if gated_cd.kind == "NOTE":
                             ev = gated_cd
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
+                    # K84 fix: GMGN security gate (honeypot/top10/bundler/rug)
+                    if ev.kind == "BUY":
+                        gated_k84 = _apply_gmgn_security_gate(ev, token[:16], token)
+                        if gated_k84.kind == "NOTE":
+                            ev = gated_k84
                             is_skip_note = True
                             _last_note[token] = ev.msg
                             if strat.pos is not None:
