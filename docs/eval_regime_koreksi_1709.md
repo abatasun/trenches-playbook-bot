@@ -27,3 +27,17 @@ LESSON: selalu verifikasi satuan kolom journal sebelum agregasi.
 - EVAL CYCLE RESET (keputusan user): 21/09 = eval#1 baru, 28/09 = eval#2 baru
   → T3 keputusan dari 2 eval baru dgn K81 aktif.
 - Estimasi dampak: PnL +$145 → +$3.264 (hanya dgn 1 aturan cooldown).
+
+
+## K84 (18/09, keputusan user): GMGN SECURITY GATE — playbook risk filter #3/#5
+- Implement: _apply_gmgn_security_gate() di engine.py — hook SEBELUM K81 gate.
+- Filter: honeypot / rug_ratio>0.3 / top10_holder_rate>0.6 / bundler_rate>0.3
+  / sell_tax>0.10 → NOTE SKIP entry (dengan alasan spesifik di journal).
+- Fail-open: GMGN tidak tersedia/data None → gate lewati (jangan matikan bot).
+- Cache 24j per token (hemat kuota gmgn-cli).
+- 9 regression tests passed. Full suite: 339 passed. Commit 3f6d500.
+- Regime_live restarted (watchdog) — K84 LIVE.
+- Basis: playbook risk filter #3 (top-10 concentration) & #5 (bundled supply)
+  — jawaban pola 12 rugi total -90..-100% journal.
+- NOTE: chain mapping utk GMGN CLI: robinhood chain mungkin perlu verifikasi
+  parameter chain (default 'robinhood' — kalau GMGN tidak support, gate fail-open).
