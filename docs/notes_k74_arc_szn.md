@@ -206,3 +206,16 @@ RELEVANSI FLEET:
 - watchlist kandidat: $LONG (memestock #1, MC 1/5 ARGUS), ArcDEXScan (no token = airdrop play)
 - @BasedBot = copytrading ARC (catat: bila suatu saat perlu tooling)
 - actfunxyz = RUGGED → tambah ke daftar hindari
+
+
+## ARC LP INTELLIGENCE (19/09): scan live Mint/IncreaseLiquidity events
+- Window: blok 21619598-21624729 (±1-2 jam), 125 LP events (68 Mint + 57 IncLiq).
+- Ranking wallet LP aktif:
+  1. 0x39654a85a4c05127f5fd6ed22caec077a0fb1377 — 55 mints (dominan), kontrak
+     LP-bot tight-range (target K78 tracker), pools ARGUS/USDC.
+  2. 0xc84bb45d43cd25d02b83b4c085eaa4e08da8f473 — 10 mints, kontrak, pools
+     cirBTC/USDC + USDC/EURC + WETH/USDC = STABLE/BTC LP konservatif.
+     Kandidat watchlist LP intelligence (observasi pola pool & range).
+  3. 0xc0d7b5c7d57abeccb244ce9b74be7e5ae2ec8f50, 0x2743b771659fd9ce13970d7367e7e84af6a31049,
+     0x300f5f2861ef0d9d3c6b812797c0a4c8b15c86a8 — masing2 1 mint ( ocasional).
+- Insight: LP ARC didominasi kontrak/bot (81% mints dari 2 bot). EOA manual hampir nol.
