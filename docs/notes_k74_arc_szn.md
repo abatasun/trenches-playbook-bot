@@ -219,3 +219,20 @@ RELEVANSI FLEET:
   3. 0xc0d7b5c7d57abeccb244ce9b74be7e5ae2ec8f50, 0x2743b771659fd9ce13970d7367e7e84af6a31049,
      0x300f5f2861ef0d9d3c6b812797c0a4c8b15c86a8 — masing2 1 mint ( ocasional).
 - Insight: LP ARC didominasi kontrak/bot (81% mints dari 2 bot). EOA manual hampir nol.
+
+
+## KOREKSI ARC LP INTELLIGENCE (19/09, koreksi user)
+- 0x39654a85... = NFPM (Nonfungible Position Manager) protokol Uniswap V3
+  di ARC — BUKAN wallet pemain. Parsing owner sebelumnya SALAH (ambil dari
+  data word; yang benar = ownerOf(tokenId) per posisi).
+- 0xc84bb45d... = juga NFPM (periphery lain). Keduanya infrastruktur.
+- OWNER POSISI ASLI (via ownerOf, 88 tokenId / 5000 blok):
+  0x826d695e64a44c0347982eda6d3183f12eb1ac4f — 39 posisi (kontrak bot wrapper)
+  0x4a893fd3c527edbab8f8580fd92b0ede9c19dc7e — 3
+  0xe20e4297759597da75c8998ee76ec900600ad920 — 3
+  0x4c3b5f970d35fb4d7d2d4b883a82fce93b0ec86b — 2
+  + 13 wallet lain 1 posisi (17 owner unik).
+- Rotasi LP sangat cepat: 92 IncLiq vs 343 DecLiq (5000 blok); posisi aktif
+  dari sample = 0 (semua sudah ditutup < beberapa jam).
+- LESSON: event Mint V3 owner = DATA word pertama; NFPM IncreaseLiquidity
+  owner tidak ada di event — wajib ownerOf() per tokenId.
