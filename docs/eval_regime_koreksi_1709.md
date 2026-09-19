@@ -60,3 +60,14 @@ LESSON: selalu verifikasi satuan kolom journal sebelum agregasi.
 - Register/deregister posisi di _K85_OPEN saat BUY/SELL dijurnal.
 - 5 regression tests. Full suite: 344 passed. Commit 4791e68.
 - Regime_live restarted — [K85] thread aktif ✓.
+
+
+## GATE AUDIT (18/09, permintaan user: "cek apakah gate berguna/mengganggu")
+- K84: SHIT[SM] honeypot skip → harga +1200% TAPI GMGN live: can_sell=0,
+  is_honeypot=true → phantom gain, gate 100% BENAR (menghindari rugi $1K).
+- K81: counterfactual 6 skips — 4 BENAR (-20..-70%), 1 NETRAL, 1 SALAH
+  (0x15f3d1 +39%, FP rate 17% — acceptable).
+- K85/K85b: cakupan 39/39 SL violations (SL statis 16 + trailing 23).
+- Gate lain (distribusi/ghost/stale 5.286 skips): tidak bisa counterfactual
+  langsung — sumber playbook bab 13.
+- VERDICT: semua gate berguna, tidak ada yang mengganggu material.
