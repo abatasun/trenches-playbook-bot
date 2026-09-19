@@ -71,3 +71,14 @@ LESSON: selalu verifikasi satuan kolom journal sebelum agregasi.
 - Gate lain (distribusi/ghost/stale 5.286 skips): tidak bisa counterfactual
   langsung — sumber playbook bab 13.
 - VERDICT: semua gate berguna, tidak ada yang mengganggu material.
+
+
+## PROFIT-LOCK AUDIT (18/09, permintaan user: "takut gate menahan profit")
+- Sisi entry (K81/K84/K82): TIDAK menahan profit — counterfactual valid.
+- Sisi exit yang menahan profit:
+  1. Trailing bar-based: 54 posisi giveback >30pp (worst MFE +235% →
+     exit +15%). FIX = K85b trailing live ✓ LIVE.
+  2. TP fixed +40%: 3 kasus (ORBIO +194%→+13%, 0x89314d +235%→+15%,
+     0x52f380 +166%→-8%), profit hilang $5.756 (MFE hindsight upper-bound).
+- K86 kandidat (pasca-eval #1): kurangi/hapus TP fixed utk C_POSTPUMP,
+  andalkan trailing live. TUNDA — baseline eval Senin harus stabil.
