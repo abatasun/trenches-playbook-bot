@@ -1267,6 +1267,14 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                     outcome = (live_px / pos.price - 1) * 100 if pos.price else None
                     ev = Event(kind="SELL", price=live_px, usd=0.0,
                                regime=strat.regime, outcome_pct=outcome, msg=exit_reason)
+                    # K85-fix: hitung MFE dari trail_peak live (peak tracking)
+                    # supaya evaluasi tidak bolong data (17/20 exits tanpa MFE).
+                    try:
+                        _peak = getattr(pos, "trail_peak", None)
+                        if _peak and pos.price:
+                            ev.mfe_pct = (_peak / pos.price - 1) * 100
+                    except Exception:
+                        pass
                     ev.ctx = {"exit_mode": "k85_live", "k85_tracked": True}
                     _journal_write(token16, meta.get("symbol", token16[:8]),
                                    strat.regime, ev, ctx=ev.ctx, cfg=cfg)
