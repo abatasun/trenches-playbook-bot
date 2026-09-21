@@ -236,3 +236,17 @@ RELEVANSI FLEET:
   dari sample = 0 (semua sudah ditutup < beberapa jam).
 - LESSON: event Mint V3 owner = DATA word pertama; NFPM IncreaseLiquidity
   owner tidak ada di event — wajib ownerOf() per tokenId.
+
+
+## ROBINHOOD CHAIN POOL SCAN (19/09): LP aktif + APR
+- 9.295 swap events / 6000 blok. Pool top:
+  0x52e65b17 WETH/USDG (V4!) — 4.034 swaps, volume $3.57M USDG,
+  TVL $15M (sisi USDG). Avg swap $885, median $143.
+- APR est: 100-150% (fee 0.035-0.3%, window 0.5-6j).
+- Pool lain: WETH/USDG x3 (357/261/216), WETH/AI 321, GME/USDG 309,
+  WETH/BRUNO 254.
+- INSIGHT: pool teraktif = BLUE CHIP pair (WETH/USDG), bukan memecoin!
+  IL rendah + fee flow konsisten = profil LP paling konservatif.
+- 0x7a351689 revert = V4 singleton pattern (poolId di topics, bukan address).
+- Lessoni teknis: Robinhood V4 pool Swap event = 5 data words (bukan 3),
+  amount1 = USDG side (6 dec, signed).
