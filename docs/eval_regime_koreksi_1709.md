@@ -82,3 +82,24 @@ LESSON: selalu verifikasi satuan kolom journal sebelum agregasi.
      0x52f380 +166%→-8%), profit hilang $5.756 (MFE hindsight upper-bound).
 - K86 kandidat (pasca-eval #1): kurangi/hapus TP fixed utk C_POSTPUMP,
   andalkan trailing live. TUNDA — baseline eval Senin harus stabil.
+
+
+## EVAL #1 REGIME (21/09): FORMAL FAIL + DIAGNOSIS POST-GUARD
+- Window 15-21/09: n=68 | WR 29.4% | PF 1.14 | PnL +$1.488
+- GATE: PF 1.14 ✗ | WR 29.4% ✗ | n ✓ → TIDAK LOLOS
+- Tren PF: 0.85 → 1.08 → 1.14 (perbaikan konsisten, belum cukup)
+- WR 40% gate tidak cocok utk tail-hunting (struktur 30%±) — revisi gate = keputusan user
+
+## DIAGNOSIS POST-GUARD MERAH (19-21/09, n=20, -$2.268)
+- 17 exit via K85 real-time (median -15.2%), 3 timeout (-8.3%)
+- Semua C_POSTPUMP; hold time median 1.3j vs pre 3.9j
+- K85 exits exit cepat saat trailing trigger — posisi tidak sempat rebound
+- 17/20 SELL TANPA MFE (bug: K85 exit tidak menulis mfe) → FIXED (142b5e2)
+- Faktor pasar: token baru 3/hari (vs 100 di launch) — likuiditas kering
+- Pre-guard 16-18/09 pembanding: n=38 +$4.820 WR 36.8% (dibantu jackpot 17/09)
+
+## KEPUTUSAN
+- Eval #2: 28/09 — window 22-28/09 post-guard murni
+- Jangan panik-ubah strategi; loss leak sudah ditambal (0 violations)
+- Kandidat: revisi gate WR (keputusan user), K85b tuning trailing confirm,
+  K88 real-time SL mirror+sniper
