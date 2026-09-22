@@ -117,3 +117,17 @@ LESSON: selalu verifikasi satuan kolom journal sebelum agregasi.
 6. Field completeness: sempurna (0 kosong).
 VERDICT: angka utama VALID 3 sumber; error semua minor/non-blocking;
 journal sehat utk eval #2 28/09.
+
+
+## STATUS PENUTUP SESI (23/09, keputusan user: "Oke" — freeze sampai eval #2)
+- MFE fix (24bd53d) terverifikasi aktif: process restart 00:58:03 (16d
+  setelah commit); bukti journal 0x51377f mfe=2.27 terisi ✓
+- FREEZE Protokol: TIDAK ada perubahan engine sampai eval #2 (28/09).
+  Data eval #2 = murni post-guard, semua guard aktif (K81/K82/K84/K85b).
+- Desain disiapkan (dokumen saja, tanpa sentuh engine):
+  K88 = real-time SL mirror+sniper; K80b = partial-exit outcome;
+  K86 = TP fixed vs trailing live.
+- Faktor pasar: discovery 17 token/24j (vs 100 saat launch) — jika
+  lanjut, eval #2 sulit; opsi syarat pasar aktif utk gate T3 = keputusan
+  user saat eval.
+- NEXT: eval #2 Senin 28/09 — verdict T3 dari window 22-28/09 murni.
