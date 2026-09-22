@@ -131,3 +131,15 @@ journal sehat utk eval #2 28/09.
   lanjut, eval #2 sulit; opsi syarat pasar aktif utk gate T3 = keputusan
   user saat eval.
 - NEXT: eval #2 Senin 28/09 — verdict T3 dari window 22-28/09 murni.
+
+
+## KEPUTUSAN DARURAT (22/09, keputusan user: pilihan A — potong semua)
+- 3 posisi sniper open dipotong di harga live (pair likuiditas terbesar):
+  MONEYDOG  entry $0.0004853 → exit $0.0003937  PnL -$188.75
+  CAP       entry $0.0000887 → exit $0.0000208  PnL -$765.56
+  DRILL     entry $0.3735   → exit $0.1258    PnL -$663.19
+  TOTAL PnL cut: -$1.617.50 (paper)
+- State updated: positions kosong, closed_positions += 3 (dgn exit_reason
+  'K88 manual cut').
+- Alasan: posisi menggantung 8 hari tanpa SL; loss memburuk tiap hari;
+  keputusan A = akui loss, fokus ke depan dgn K88 aktif.
