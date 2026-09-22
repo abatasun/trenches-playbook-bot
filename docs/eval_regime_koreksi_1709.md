@@ -143,3 +143,19 @@ journal sehat utk eval #2 28/09.
   'K88 manual cut').
 - Alasan: posisi menggantung 8 hari tanpa SL; loss memburuk tiap hari;
   keputusan A = akui loss, fokus ke depan dgn K88 aktif.
+
+
+## MIRROR REVIEW (22/09): wallet signal performance
+- Mirror TIDAK punya per-posisi PnL di journal (kontrak pnl_usd=0) —
+  WR/PF bot mirror tidak bisa dihitung langsung (butuh K80b-style pembukuan).
+- Wallet signal performance (1.224 SELL signals, 16 wallet):
+  agregat -$1.580 (-0.2%) = breakeven.
+  Top: scan4-asteroid +40.9% (+$18.688), scan4-if +3.3%, scan4-fido +2.5%.
+  Bottom: scan4-asi -$11.384 (vol terbesar $356K!), anon -30.9%,
+  Saint_pablo123 -26.5%, HunterOnlyETH -27.5%.
+- Dashboard paper: realized +$81.765, unrealized +$1.619.563 (kertas).
+- Spot check 12 posisi terbaru: 3 profit, 5 loss ringan, 4 loss berat
+  (-43..-88%), 3 unverifiable.
+- REKOMENDASI pasca-eval: mirror selektif (hanya wallet terbukti:
+  scan4-asteroid/if/fido) + K88 SL; delist wallet sinyal negatif
+  (scan4-asi, anon, Saint_pablo123, HunterOnlyETH).
