@@ -1,0 +1,45 @@
+{
+ "token": "0x1981d61ae4b015a2c049a5a330625c742aae1e18",
+ "symbol": "LIKE",
+ "pool_address": "0x71f3b4f7fc23ce4322745960be2e07d09ab401b1657b65aaf49e2ef83b4fcebb",
+ "now_ts": 1789697838.7074077,
+ "pool_created_ts": null,
+ "mcap_usd": 20528.0,
+ "liquidity_usd": 20543.23,
+ "migrated": false,
+ "bars_4h": [
+  [
+   1789617600,
+   2.4997677708216e-05,
+   2.50259132724443e-05,
+   2.0486305912304e-05,
+   2.06019154017833e-05,
+   2955.6228422996805
+  ]
+ ],
+ "holders": 8,
+ "top10": null,
+ "liq_history": [
+  20543.23,
+  20543.23,
+  20543.23,
+  20543.23,
+  20543.23,
+  20543.23,
+  20543.23,
+  20543.23,
+  20543.23,
+  20543.23
+ ],
+ "holders_history": [
+  8,
+  8,
+  8,
+  8,
+  8,
+  8
+ ],
+ "strategy_pos": null,
+ "strategy_regime": null,
+ "launchpad": "longxyz"
+}

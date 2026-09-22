@@ -83,3 +83,10 @@ ts,kind,pool_price,position_value,capital,fee_period,il_period,equity,hodl_equit
 1789389044,TICK,602.66155424,5671.66,252.28,0.28,-3.42,5923.94,5680.64,243.30,
 1789389044,TICK,602.66155424,5671.66,252.28,0.28,-3.42,5923.94,5680.64,243.30,competitor pool unggul terdeteksi
 1789389044,COPY_WATCH,602.66155424,5671.66,252.28,0.28,-3.42,5923.94,5680.64,243.30,copy-farm kandidat (whale LP): 148 token SM-discovery aktif — observasi
+1789483817,TICK,695.82882297,6094.31,253.66,1.38,-8.24,6347.97,6095.05,252.92,
+1789483817,TICK,695.82882297,6094.31,253.66,1.38,-8.24,6347.97,6095.05,252.92,competitor pool unggul terdeteksi
+1789483817,COPY_WATCH,695.82882297,6094.31,253.66,1.38,-8.24,6347.97,6095.05,252.92,copy-farm kandidat (whale LP): 150 token SM-discovery aktif — observasi
+1790057745,TICK,668.69429058,5974.30,253.72,0.06,-0.69,6228.02,5974.36,253.66,
+1790057745,MIGRATE,668.69429058,5974.30,253.72,0.06,-0.69,6228.02,5974.36,253.66,"migrate pool → NET/USDG 0.90% (unggul 19850% x3 scan, cost $35.85) — K35"
+1790057745,MIGRATE,668.69429058,5974.30,253.72,0.06,-0.69,6228.02,5974.36,253.66,"migrate pool → NET/USDG 0.90% (unggul 19850% x3 scan, cost $35.85) — K35 competitor pool unggul terdeteksi"
+1790057745,COPY_WATCH,668.69429058,5974.30,253.72,0.06,-0.69,6228.02,5974.36,253.66,copy-farm kandidat (whale LP): 167 token SM-discovery aktif — observasi

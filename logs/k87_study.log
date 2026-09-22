@@ -1,0 +1,23 @@
+[K87] kandidat: 576 token
+[K87] progress 25/576
+[K87] progress 50/576
+[K87] progress 75/576
+[K87] progress 100/576
+[K87] progress 125/576
+[K87] progress 150/576
+[K87] progress 175/576
+[K87] progress 200/576
+[K87] progress 225/576
+[K87] progress 250/576
+[K87] progress 275/576
+[K87] progress 300/576
+[K87] progress 325/576
+[K87] progress 350/576
+[K87] progress 375/576
+
+[K87] SELESAI: 384 token dianalisis, 79 error
+  token dgn stage 10x+  : 78
+  token dgn stage 100x+ : 23
+  consistent climbers (retrace<50%/stage): 0
+  output: C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\data\k87_climb_study.csv
+  contoh error: ['0x0d389c: bar kurang (0)', '0x0f2ca1: bar kurang (0)', '0x10cc6b: bar kurang (0)', '0x23d641: bar kurang (0)', '0x3bc5b1: bar kurang (0)']

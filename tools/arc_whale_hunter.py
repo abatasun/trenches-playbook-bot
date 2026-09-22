@@ -57,7 +57,9 @@ def argus_manual():
     return [{
         "symbol": "ARGUS", "name": "Argus (launchpad native)",
         "token": "0xece5ca8bf9220718e5727754026757512212cb3c",
-        "pool": None,  # pool di-resolve runtime via getLogs
+        # FIX: pool asli dari K78 tracker (arc_lp_profit.py). Resolusi via Transfer
+        # logs menghasilkan alamat salah → 0 swap. Pool ini terbukti 169 swap/2000 blk.
+        "pool": "0x6a3bacaa6493734c1ac221ebf42cf530a96c1e02",
         "liquidityEth": 99999999,
     }]
 
@@ -92,7 +94,7 @@ def main():
     extras = extra_watchlist_pools() + argus_manual()
     seen_pools = set()
     merged = []
-    for t in tokens + extras:
+    for t in extras + tokens:  # extras dulu: pool manual (ARGUS) harus lolos slice top-14
         p = (t.get("pool") or "").lower()
         if p and p not in seen_pools:
             seen_pools.add(p)

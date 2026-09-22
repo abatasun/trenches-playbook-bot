@@ -80,7 +80,9 @@ def main():
     for a, d in st["lp"].items():
         net_usdc = d["usdc_in"] - d["usdc_out"]
         rows.append((net_usdc, a, d))
-    rows.sort(reverse=True)
+    # K78 fix: sort by aktivitas (mints+burns) desc, lalu net — bukan net saja.
+    # Net flow negatif (bot aktif) sebelumnya terdorong keluar top-6 oleh wallet ghost 0.0.
+    rows.sort(key=lambda r: (r[2]["mints"] + r[2]["burns"], r[0]), reverse=True)
     print(f"{'WALLET':<44} {'net USDC':>14} {'mints':>6} {'burns':>6}")
     for net, a, d in rows[:6]:
         if d["mints"]+d["burns"] > 0:

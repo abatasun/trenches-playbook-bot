@@ -1,0 +1,39 @@
+{
+ "token": "0x7110ae860287d3212d0ec16a6d05bef4c9e727b8",
+ "symbol": "AX",
+ "pool_address": "0x56d984452afa3d22ac44ed260d7ca95b6c9ae94b1bbc65d7dbccffbb8391e71d",
+ "now_ts": 1790039863.3936841,
+ "pool_created_ts": null,
+ "mcap_usd": 3254.0,
+ "liquidity_usd": 0.74,
+ "migrated": false,
+ "bars_4h": [
+  [
+   1790020800,
+   4.3994795e-06,
+   1.0313986e-05,
+   4.3994795e-06,
+   9.8947347e-06,
+   4855.3212875
+  ],
+  [
+   1790035200,
+   9.8947347e-06,
+   2.5154252e-05,
+   3.9644601e-06,
+   3.9644601e-06,
+   72154.41221345
+  ]
+ ],
+ "holders": 28,
+ "top10": null,
+ "liq_history": [
+  0.74
+ ],
+ "holders_history": [
+  28
+ ],
+ "strategy_pos": null,
+ "strategy_regime": null,
+ "launchpad": "pons_v2"
+}

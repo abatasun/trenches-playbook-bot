@@ -1,0 +1,8 @@
+progress 30/178
+progress 60/178
+!!! DIFF: ao -> Incorrect password
+progress 90/178
+progress 120/178
+progress 150/178
+ENUMERATION COMPLETE
+VALID/DIFF: [('ao', 'Incorrect password')]

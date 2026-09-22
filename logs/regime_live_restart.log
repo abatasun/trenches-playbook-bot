@@ -1,0 +1,9 @@
+Regime Engine v2 — 49 token | capital $1,000/token
+PAPER ONLY. Ctrl+C untuk stop.
+
+[start] discovery persisten dimuat: 367 token
+[02:15] scan tiered: fast=25 slow=347 (proses 372)
+[02:15] [state] posisi NUDES di-restore (entry $0.003625, D_MIGRATED)
+[02:15] 🔴 [D_MIGRATED] SELL NUDES @ $0.004018 | trailing 20% dari peak (exit-only)
+[02:15] [state] posisi 0x657bd0 di-restore (entry $0.000140, C_POSTPUMP)
+[02:15] 🔴 [C_POSTPUMP] SELL 0x657bd0 @ $0.000074 | trailing 15% dari peak (exit-only)

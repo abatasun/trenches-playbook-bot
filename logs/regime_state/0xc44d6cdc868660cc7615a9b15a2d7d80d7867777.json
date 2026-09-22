@@ -2,7 +2,7 @@
  "token": "0xc44d6cdc868660cc7615a9b15a2d7d80d7867777",
  "symbol": "\ud83c\udf05\ud83d\udeb6\ud83d\udc69\u2615\ud83d\udc40\ud83d\ude0a\ud83d\udc68\ud83c\udf38\ud83e\udd1d[SM]",
  "pool_address": "0x1df51693A6dA5ED0D33C45343ae2A3A29210103e",
- "now_ts": 1789430525.5792768,
+ "now_ts": 1789484168.1913216,
  "pool_created_ts": null,
  "mcap_usd": 4463.0,
  "liquidity_usd": 9812.91,
@@ -22,9 +22,18 @@
  "liq_history": [
   9812.91,
   9812.91,
+  9812.91,
+  9812.91,
+  9812.91,
+  9812.91,
+  9812.91,
   9812.91
  ],
  "holders_history": [
+  3,
+  3,
+  3,
+  3,
   3,
   3
  ],

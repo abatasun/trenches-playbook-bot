@@ -351,12 +351,6 @@
 "symbol": "0x05a3d1",
 "pool": "robinhood_0x27ccf0a6d1ee74840220715bcca7d3b01e0d33aa30d0259b47ae1585b3f4c071"
 },
-"0xe51aa1200d170b42a67fb425e982741726412604": {
-"symbol": "APES[SM]",
-"pool": "0xe51aa1200d170b42a67fb425e982741726412604",
-"src": "smartmoney",
-"net_usd": 314
-},
 "0x5759a852243a56a48853af1d28fd4e0f33747c9b": {
 "symbol": "18932[SM]",
 "pool": "0x5759a852243a56a48853af1d28fd4e0f33747c9b",
@@ -373,37 +367,13 @@
 "symbol": "0x4c24e2",
 "pool": "robinhood_0xfba6412871e09dafd9ad12e0aa234f1360f1e79e0c0e3472eebb5959fec31902"
 },
-"0x6be97d7e5b91ef872e8aa336eb680617f792a6b9": {
-"symbol": "HotAir[SM]",
-"pool": "0x6be97d7e5b91ef872e8aa336eb680617f792a6b9",
-"src": "smartmoney",
-"net_usd": 389
-},
-"0x8d842267136cc3047ee3b1e14064861263acb2d5": {
-"symbol": "USEFUL[SM]",
-"pool": "0x8d842267136cc3047ee3b1e14064861263acb2d5",
-"src": "smartmoney",
-"net_usd": 355
-},
 "0xb9e75a12de07c55c1496b36dcdac55764440b8c8": {
 "symbol": "0xb9e75a",
 "pool": "robinhood_0x2993b198be37bd7f53c64dc1c13ebf1330c9d61e65a1abe058c3b4d7a2643016"
 },
-"0x659c44ee0fa8b9a815340c95b11008ce9b0664c7": {
-"symbol": "DMI[SM]",
-"pool": "0x659c44ee0fa8b9a815340c95b11008ce9b0664c7",
-"src": "smartmoney",
-"net_usd": 483
-},
 "0xc6e8c393d46b685c2fb2177f759f2b16eb7a7d54": {
 "symbol": "0xc6e8c3",
 "pool": "robinhood_0xc2ca0dd44db644172aab774574c0ed6292995552eef8f57fcd7995409fa524d3"
-},
-"0xce5f8df5ed751ef09bdb87024675170a2cd31e18": {
-"symbol": "KEKIUS[SM]",
-"pool": "0xce5f8df5ed751ef09bdb87024675170a2cd31e18",
-"src": "smartmoney",
-"net_usd": 2174
 },
 "0x798c78cfed90f5636c49303779c8b8484cea1e18": {
 "symbol": "FRIES[SM]",
@@ -455,12 +425,6 @@
 "src": "smartmoney",
 "net_usd": 1223
 },
-"0xf55f8e05aa8af406e6361fe9a28db62f8b0116b8": {
-"symbol": "psyopcat[SM]",
-"pool": "0xf55f8e05aa8af406e6361fe9a28db62f8b0116b8",
-"src": "smartmoney",
-"net_usd": 600
-},
 "0xfa89ed9d12bf74add8253ddfaa426c4d8a0fa603": {
 "symbol": "SLINK[SM]",
 "pool": "0xfa89ed9d12bf74add8253ddfaa426c4d8a0fa603",
@@ -471,12 +435,6 @@
 "symbol": "0xe7534e",
 "pool": "robinhood_0xe436b5264fcace2f2a98ed4e3ebc83e1ca4d01b3fe70b9d43da394c74cd2aa3d"
 },
-"0xac3d4ea57cbcd9d2605525e70036c98f0618a56e": {
-"symbol": "motion[SM]",
-"pool": "0xac3d4ea57cbcd9d2605525e70036c98f0618a56e",
-"src": "smartmoney",
-"net_usd": 477
-},
 "0x71dff63057274f5d20330c5f18b5922b97660f9c": {
 "symbol": "0x71dff6",
 "pool": "robinhood_0x78bdbce662c16905bf7a11cad2a7bb0ca99a0b26910a7ab7a9c04c9e57ebb870"
@@ -484,12 +442,6 @@
 "0x507b6f349a80114097a67b8b4677367acc15b220": {
 "symbol": "0x507b6f",
 "pool": "robinhood_0x78c5655cf64d5dcc13d3db21d0d72b460b4b360251618efcd21ab32a14c5fab4"
-},
-"0xf92bc7f81a898d7181446c034ac0a4c33a41005a": {
-"symbol": "\u72d7\u5e01[SM]",
-"pool": "0xf92bc7f81a898d7181446c034ac0a4c33a41005a",
-"src": "smartmoney",
-"net_usd": 444
 },
 "0xab093def657f15df31b33922a95e047add645b29": {
 "symbol": "0xab093d",
@@ -504,18 +456,6 @@
 "pool": "0x6635c082c14b4206751600d96fe50428815c9fa9",
 "src": "smartmoney",
 "net_usd": 2100
-},
-"0x32f1231ce895f990f0e71bf9cfaada80e57268db": {
-"symbol": "Tremor[SM]",
-"pool": "0x32f1231ce895f990f0e71bf9cfaada80e57268db",
-"src": "smartmoney",
-"net_usd": 661
-},
-"0xd2dd6f8a8a321a03cb0a2a7c9b7e66b5d3def24f": {
-"symbol": "Quiver[SM]",
-"pool": "0xd2dd6f8a8a321a03cb0a2a7c9b7e66b5d3def24f",
-"src": "smartmoney",
-"net_usd": 378
 },
 "0x2f219c706e052dc25372a0c59dcc2afe0cab12f3": {
 "symbol": "0x2f219c",
@@ -552,12 +492,6 @@
 "pool": "0x254ccfd4241f46d91b6b0715d1fb3bfb8386d833",
 "src": "smartmoney",
 "net_usd": 1459
-},
-"0x9565828b1c141aad90e0fa7220c75c3ca72ddaf1": {
-"symbol": "GRACE[SM]",
-"pool": "0x9565828b1c141aad90e0fa7220c75c3ca72ddaf1",
-"src": "smartmoney",
-"net_usd": 498
 },
 "0x64c2cc275e3a09cb8c63e8633e0473ef0a1612a4": {
 "symbol": "ATLAS[SM]",
@@ -623,12 +557,6 @@
 "symbol": "0x218d0d",
 "pool": "robinhood_0x98bf0831d402b2547b67ded1ecae8783103f1415c2ead093b6e7e9e2b4ef80f2"
 },
-"0x8053aa09fc179ba5d36724735669dd5fed130e58": {
-"symbol": "NAUT[SM]",
-"pool": "0x8053aa09fc179ba5d36724735669dd5fed130e58",
-"src": "smartmoney",
-"net_usd": 409
-},
 "0xe1e5f00a9b0255ca4df85b3130ee0f77d15acc2d": {
 "symbol": "0xe1e5f0",
 "pool": "robinhood_0xd44d41fff9964b78dda4e434b926e86e23c03018c20dee7bf5be833fae3bb704"
@@ -655,12 +583,6 @@
 "symbol": "0x5ec9cd",
 "pool": "robinhood_0xa6df276fad7c8532d44701a4bd80678770cbe5bd91eb5e02c39fc2e9cb9d0895"
 },
-"0x54833d103e0de17cb57f4f70576e26b7764e83be": {
-"symbol": "HASH[SM]",
-"pool": "0x54833d103e0de17cb57f4f70576e26b7764e83be",
-"src": "smartmoney",
-"net_usd": 691
-},
 "0x942e390b0d316c897336620da42a2f2a340f93ec": {
 "symbol": "0x942e39",
 "pool": "robinhood_0x34a4956d5535b9ee3662f2b78cb8a28e3220900f1c182365e756ad61e63e79d7"
@@ -671,12 +593,6 @@
 "src": "smartmoney",
 "net_usd": 359
 },
-"0x7c591c160b8d902963dbfca003d218ec36a42c2f": {
-"symbol": "AGI[SM]",
-"pool": "0x7c591c160b8d902963dbfca003d218ec36a42c2f",
-"src": "smartmoney",
-"net_usd": 300
-},
 "0xb1f8bafb97d40a011715c1ba8a822030b20bbd81": {
 "symbol": "0xb1f8ba",
 "pool": "robinhood_0x6341bb9623bf753aaea89751665c4531865a7bbcb8a8cde9c9b83f2b9f4fcd8b"
@@ -686,12 +602,6 @@
 "pool": "0xbc799896383558a9b685c9a3353c1060e6431e18",
 "src": "smartmoney",
 "net_usd": 729
-},
-"0xf4dba7a14467b59e45a06f8600a7c0db26677192": {
-"symbol": "Starman[SM]",
-"pool": "0xf4dba7a14467b59e45a06f8600a7c0db26677192",
-"src": "smartmoney",
-"net_usd": 656
 },
 "0x9897416b57ceabded1bb0a8ba29ddb6d708f4e1c": {
 "symbol": "CYBERBEER[SM]",
@@ -712,18 +622,6 @@
 "0xafa57c4c5a72d36530c8e816ad6e9a5947941536": {
 "symbol": "0xafa57c",
 "pool": "robinhood_0x24c019d39cbc8549ae4fc3baf03fc65919a1ed3dbf4d6278ef1df5429fb91f25"
-},
-"0x750e3e310ffe27b21fad96d13168e19309b6ab9d": {
-"symbol": "DIME[SM]",
-"pool": "0x750e3e310ffe27b21fad96d13168e19309b6ab9d",
-"src": "smartmoney",
-"net_usd": 3439
-},
-"0xdbe974577705ddf12715ffa72b91c20ba7160693": {
-"symbol": "NYAN[SM]",
-"pool": "0xdbe974577705ddf12715ffa72b91c20ba7160693",
-"src": "smartmoney",
-"net_usd": 380
 },
 "0x829b217ad539ccc53b18e53c63873333650e60f9": {
 "symbol": "0x829b21",
@@ -746,13 +644,6 @@
 "pool": "robinhood_0x4a922c8dc34270ebbbc48d8209d082c420bfa6e15e99cff18a56b5c1826edee0",
 "ts": 1788807175.3343847
 },
-"0x3e9acf49c8ba588a337ff184962d752aae379419": {
-"symbol": "FIBS[SM]",
-"pool": "0x3e9acf49c8ba588a337ff184962d752aae379419",
-"src": "smartmoney",
-"ts": 1788814327.235669,
-"net_usd": 795
-},
 "0x86923f96303d656e4aa86d9d42d1e57ad2023fdc": {
 "symbol": "AMD[SM]",
 "pool": "0x86923f96303d656e4aa86d9d42d1e57ad2023fdc",
@@ -766,13 +657,6 @@
 "src": "smartmoney",
 "ts": 1788828931.2725935,
 "net_usd": 2638
-},
-"0xbea34e39e673f7eac85faf29940e0265768b72c1": {
-"symbol": "UPS[SM]",
-"pool": "0xbea34e39e673f7eac85faf29940e0265768b72c1",
-"src": "smartmoney",
-"ts": 1788828931.2963915,
-"net_usd": 483
 },
 "0x319c5b3f8e46b70cb00769bc8020b4c08ddbc182": {
 "symbol": "0x319c5b",
@@ -825,13 +709,6 @@
 "ts": 1788862274.7205281,
 "net_usd": 1232
 },
-"0x06685ee5c1b2464dd2f57def8cda570bf3684355": {
-"symbol": "SACKS[SM]",
-"pool": "0x06685ee5c1b2464dd2f57def8cda570bf3684355",
-"src": "smartmoney",
-"ts": 1788868337.825834,
-"net_usd": 550
-},
 "0x81e770ba8343232b6f200209bf9a2c1430c2dea1": {
 "symbol": "VEYA[SM]",
 "pool": "0x81e770ba8343232b6f200209bf9a2c1430c2dea1",
@@ -839,24 +716,10 @@
 "ts": 1788868337.8764703,
 "net_usd": 483
 },
-"0x6a3869b5246b8ef40ed915cf54c6d6a7b1bffc6c": {
-"symbol": "qINU[SM]",
-"pool": "0x6a3869b5246b8ef40ed915cf54c6d6a7b1bffc6c",
-"src": "smartmoney",
-"ts": 1788868337.9327114,
-"net_usd": 375
-},
 "0x2a6347b604b0183dc6239e255f9328cfc62d8de7": {
 "symbol": "0x2a6347",
 "pool": "robinhood_0x324c98e2dea1ef9d828c4391f040cfdbd7025403bbb3ebbc4c3f2fea51a6259c",
 "ts": 1788871941.9315186
-},
-"0x6618f23d787ba9933a04c7cd4219dcef541c4b01": {
-"symbol": "RTRD[SM]",
-"pool": "0x6618f23d787ba9933a04c7cd4219dcef541c4b01",
-"src": "smartmoney",
-"ts": 1788874441.712175,
-"net_usd": 865
 },
 "0x5942e47cc8057ac76a779f7499cd762cdd335b48": {
 "symbol": "0x5942e4",
@@ -874,13 +737,6 @@
 "src": "smartmoney",
 "ts": 1788890142.8541234,
 "net_usd": 798
-},
-"0x0b73e7b3a5ce657bebe3e6ea44322b2d993f1e18": {
-"symbol": "BUDDY[SM]",
-"pool": "0x0b73e7b3a5ce657bebe3e6ea44322b2d993f1e18",
-"src": "smartmoney",
-"ts": 1788897763.2018812,
-"net_usd": 1923
 },
 "0xf4085b61840b6312926402cc010963e2423b8de8": {
 "symbol": "PIP[SM]",
@@ -941,18 +797,6 @@
 "pool": "robinhood_0x775440ef797d94fafde9c5096f5080e872aedde1509ae4e2c22ce5237b6ed3b5",
 "ts": 1788944402.841717
 },
-"0x27ad95a20d4a20b0d5ade08346155e78af5955e5": {
-"symbol": "BOXES[SM]",
-"pool": "0x27ad95a20d4a20b0d5ade08346155e78af5955e5",
-"src": "smartmoney",
-"ts": 1788953019.2459595,
-"net_usd": 915
-},
-"0xaee120c50a0a212b071d71483aea4b4a8e9179f3": {
-"symbol": "0xaee120",
-"pool": "robinhood_0x971c0991aa8be71674e520e880887b17b2b9bf7602779818db612d1656d11898",
-"ts": 1788956623.9837818
-},
 "0xd479edd55508fd841b9f1d889d30384ab50d34cb": {
 "symbol": "ROB[SM]",
 "pool": "0xd479edd55508fd841b9f1d889d30384ab50d34cb",
@@ -960,24 +804,10 @@
 "ts": 1788959142.8289773,
 "net_usd": 999
 },
-"0xabd8d2277c959fc145ba482a73f25f24437b84af": {
-"symbol": "ROBOSHARE[SM]",
-"pool": "0xabd8d2277c959fc145ba482a73f25f24437b84af",
-"src": "smartmoney",
-"ts": 1788959142.8472502,
-"net_usd": 483
-},
 "0x50ec3b65691a911be049cd0d2d6e639cd1cfdb9b": {
 "symbol": "0x50ec3b",
 "pool": "robinhood_0xb55521ccb74daa7730dd5183af1e86b4d3cb6409ba99423d24435acb0243bdd6",
 "ts": 1788962748.1210606
-},
-"0x6ede0b7c123ccfef40963d472aeac6f6ce2d57a6": {
-"symbol": "Moolah[SM]",
-"pool": "0x6ede0b7c123ccfef40963d472aeac6f6ce2d57a6",
-"src": "smartmoney",
-"ts": 1788965257.1234396,
-"net_usd": 1779
 },
 "0x9aa0c0ca88e6ae43a3d229afc373c0b9f2b53521": {
 "symbol": "0x9aa0c0",
@@ -995,13 +825,6 @@
 "src": "smartmoney",
 "ts": 1788971478.1028082,
 "net_usd": 532
-},
-"0xd13d117620aec7aa0c1568dff4a09dd43a5bd929": {
-"symbol": "SHER[SM]",
-"pool": "0xd13d117620aec7aa0c1568dff4a09dd43a5bd929",
-"src": "smartmoney",
-"ts": 1788981138.1082144,
-"net_usd": 813
 },
 "0xe6864e4630d4d7a0cad2e61f6bc2c0dcad777712": {
 "symbol": "LINK[SM]",
@@ -1024,18 +847,6 @@
 "ts": 1788987447.0704308,
 "net_usd": 1652
 },
-"0x7b8863f0af76154d35c6b0f548afad450b29e07f": {
-"symbol": "DKNG[SM]",
-"pool": "0x7b8863f0af76154d35c6b0f548afad450b29e07f",
-"src": "smartmoney",
-"ts": 1788987447.0920417,
-"net_usd": 1330
-},
-"0x923cf92860f7e84f525051dfec371888be51ed6b": {
-"symbol": "0x923cf9",
-"pool": "robinhood_0xe0bcfd7018d560d017507c2ea7f6c2a43a9efa23865874289cb68abfa2d57c3e",
-"ts": 1788997344.6441405
-},
 "0x2e8c31162b855a2ffa90f6f8634643ad6f111e18": {
 "symbol": "AI[SM]",
 "pool": "0x2e8c31162b855a2ffa90f6f8634643ad6f111e18",
@@ -1049,13 +860,6 @@
 "src": "smartmoney",
 "ts": 1788999973.9567223,
 "net_usd": 1130
-},
-"0x8661d72cc48eaba11510f46dca6453e5c1603472": {
-"symbol": "Tomo[SM]",
-"pool": "0x8661d72cc48eaba11510f46dca6453e5c1603472",
-"src": "smartmoney",
-"ts": 1788999973.9887073,
-"net_usd": 427
 },
 "0xd111d37ba471fbe1c038976c8c51560bb0ee2335": {
 "symbol": "0xd111d3",
@@ -1086,34 +890,15 @@
 "pool": "robinhood_0x3c8b091a934fb769da969e84fffc3eb09e69ad389d3a20617ea34f87dc3ea022",
 "ts": 1789013400.2006874
 },
-"0x144d41672c7fc15fe483f44d23e9d25f400a55f6": {
-"symbol": "Brian[SM]",
-"pool": "0x144d41672c7fc15fe483f44d23e9d25f400a55f6",
-"src": "smartmoney",
-"ts": 1789016249.5516636,
-"net_usd": 492
-},
 "0x7f2673ba3d0679224a65b70aefe84f9e6a3cc376": {
 "symbol": "0x7f2673",
 "pool": "robinhood_0x459c1b3043b2969b0c15207bee8617efa09c5e9e1bd04c45324b2de11129c1d7",
 "ts": 1789019853.9887047
 },
-"0x4d1a96b7f567b0672a407683fa6e8ecc448402dc": {
-"symbol": "0x4d1a96",
-"pool": "robinhood_0xb05abbc7b3ab5b63a73d0022f040a1f789cb2c69ac1f2fb4f76781a06dc1571a",
-"ts": 1789026245.7785528
-},
 "0x6a50f139f3ed4c9c7bda0d067c5ed09de1eebbea": {
 "symbol": "0x6a50f1",
 "pool": "robinhood_0xf7880051b1964f764735590223e68cdd353e0eeb7afd2171c5fd0b72769c3265",
 "ts": 1789026245.7868776
-},
-"0x4c21dfca9f520aa42424693f94ae425db1df34f2": {
-"symbol": "STOATRADE[SM]",
-"pool": "0x4c21dfca9f520aa42424693f94ae425db1df34f2",
-"src": "smartmoney",
-"ts": 1789029030.3191557,
-"net_usd": 600
 },
 "0x7e12ba6d3dd47c18cf07d1a74dd068196e00cdc0": {
 "symbol": "Elon[SM]",
@@ -1150,20 +935,6 @@
 "ts": 1789068506.6883078,
 "net_usd": 1928
 },
-"0x1a87253ff9692c43977fc23705c317710d959b76": {
-"symbol": "SQZ[SM]",
-"pool": "0x1a87253ff9692c43977fc23705c317710d959b76",
-"src": "smartmoney",
-"ts": 1789068506.7093005,
-"net_usd": 703
-},
-"0xd8a16f0331b1109e975dffdc730ecf9987f167d6": {
-"symbol": "ORVIA[SM]",
-"pool": "0xd8a16f0331b1109e975dffdc730ecf9987f167d6",
-"src": "smartmoney",
-"ts": 1789068506.74075,
-"net_usd": 627
-},
 "0x1b241f52e1eb8aa9c890c743b2b83fb0729d3537": {
 "symbol": "SHELL[SM]",
 "pool": "0x1b241f52e1eb8aa9c890c743b2b83fb0729d3537",
@@ -1181,26 +952,12 @@
 "pool": "robinhood_0x827534609c9f74fc7d950b91e268d22419611e8a1d7a557dec6716cba11ee605",
 "ts": 1789072111.0166698
 },
-"0x2563d0c7bb72488a4b521043fba397a0da526469": {
-"symbol": "WENDY[SM]",
-"pool": "0x2563d0c7bb72488a4b521043fba397a0da526469",
-"src": "smartmoney",
-"ts": 1789075144.2293544,
-"net_usd": 360
-},
 "0x54b463e9f765c4fcb18a1be1e6b33d0f6abab401": {
 "symbol": "REDCAT[SM]",
 "pool": "0x54b463e9f765c4fcb18a1be1e6b33d0f6abab401",
 "src": "smartmoney",
 "ts": 1789081742.2521763,
 "net_usd": 2242
-},
-"0xf290c8a7ebcaa329f965ba1ea7f45e67d006053a": {
-"symbol": "STK[SM]",
-"pool": "0xf290c8a7ebcaa329f965ba1ea7f45e67d006053a",
-"src": "smartmoney",
-"ts": 1789081742.2817345,
-"net_usd": 925
 },
 "0x3c68382e757193f6ddd12a72dcf0adf93c961769": {
 "symbol": "0x3c6838",
@@ -1211,13 +968,6 @@
 "symbol": "0x22d141",
 "pool": "robinhood_0x3b7b78fc4bc377d6d7e8eae25e982c1d7ee875e54bb45f5c9bda0b9606601593",
 "ts": 1789085345.7602978
-},
-"0x43f5b05782d1665ff60c2bdb91676eed8a7b9140": {
-"symbol": "AI16ZZZ[SM]",
-"pool": "0x43f5b05782d1665ff60c2bdb91676eed8a7b9140",
-"src": "smartmoney",
-"ts": 1789101537.3913164,
-"net_usd": 887
 },
 "0x4eb990547bce4a982432ca88cf5fae7eed1a2d35": {
 "symbol": "0x4eb990",
@@ -1267,26 +1017,12 @@
 "ts": 1789131755.2386885,
 "net_usd": 314
 },
-"0xe1f79562ca5460ea695073b54beaed307770c744": {
-"symbol": "agi16z[SM]",
-"pool": "0xe1f79562ca5460ea695073b54beaed307770c744",
-"src": "smartmoney",
-"ts": 1789138379.9815836,
-"net_usd": 736
-},
 "0x4224903a7aa82e34a0637bd46205f5c79bc36e99": {
 "symbol": "INFERNET[SM]",
 "pool": "0x4224903a7aa82e34a0637bd46205f5c79bc36e99",
 "src": "smartmoney",
 "ts": 1789138380.0124512,
 "net_usd": 505
-},
-"0xb8b0621a15536d7a8acc761d452d049e2c3513d4": {
-"symbol": "MARRONA[SM]",
-"pool": "0xb8b0621a15536d7a8acc761d452d049e2c3513d4",
-"src": "smartmoney",
-"ts": 1789138380.0449686,
-"net_usd": 332
 },
 "0xcfdf6651df7f41be2776e05be3e80fdb35984d23": {
 "symbol": "LUWAMFLY[SM]",
@@ -1323,20 +1059,6 @@
 "ts": 1789162426.1970956,
 "net_usd": 897
 },
-"0xc264a7b76934a5f08a70796853e04946d6e07cbf": {
-"symbol": "\ud83c\udf59[SM]",
-"pool": "0xc264a7b76934a5f08a70796853e04946d6e07cbf",
-"src": "smartmoney",
-"ts": 1789162426.2345355,
-"net_usd": 582
-},
-"0x12de88caf327d0f08d355f5ae2a8eaadac036692": {
-"symbol": "MEMEMAN[SM]",
-"pool": "0x12de88caf327d0f08d355f5ae2a8eaadac036692",
-"src": "smartmoney",
-"ts": 1789162426.2711046,
-"net_usd": 405
-},
 "0xa909dd593195aabfbe1f53e089b2a3a50d8ddcf4": {
 "symbol": "0xa909dd",
 "pool": "robinhood_0xcaaff2d4a913751029f25212cc69d7cece11abef056624459d0eacad22d92b9b",
@@ -1360,13 +1082,6 @@
 "symbol": "0xa8a9b0",
 "pool": "robinhood_0x2a41b7902846f7072aba07b12da54acb91589b68adcf36ccbbddf045f155362b",
 "ts": 1789179380.8233526
-},
-"0x30f962ca937655138708e4188f116bbd5cbb1e18": {
-"symbol": "TEAPOT[SM]",
-"pool": "0x30f962ca937655138708e4188f116bbd5cbb1e18",
-"src": "smartmoney",
-"ts": 1789182287.6053677,
-"net_usd": 815
 },
 "0x958eb2a02a2db8b8988a85f9bb1c2a026b11acfe": {
 "symbol": "MM[SM]",
@@ -1394,13 +1109,6 @@
 "symbol": "0x031820",
 "pool": "robinhood_0xda0165b50b75c22f7887a157a9891ee68407261788bd99864b8999bb4c0a2400",
 "ts": 1789197044.5771604
-},
-"0xce3aea602a85897e5899dba1265a10fc67b81245": {
-"symbol": "MOODENG[SM]",
-"pool": "0xce3aea602a85897e5899dba1265a10fc67b81245",
-"src": "smartmoney",
-"ts": 1789200333.127228,
-"net_usd": 370
 },
 "0x63ee32ac3077d1fbd8a77ebba2a6ed4b8e9c1e18": {
 "symbol": "0x63ee32",
@@ -1438,13 +1146,6 @@
 "ts": 1789214408.69975,
 "net_usd": 556
 },
-"0x4a4caceb90114525a612fd3a265e9cc72680cdf7": {
-"symbol": "KRONUS[SM]",
-"pool": "0x4a4caceb90114525a612fd3a265e9cc72680cdf7",
-"src": "smartmoney",
-"ts": 1789214408.7343209,
-"net_usd": 501
-},
 "0x10b409f69989bc34e36a5105874f6d64e3eb0bff": {
 "symbol": "Maple[SM]",
 "pool": "0x10b409f69989bc34e36a5105874f6d64e3eb0bff",
@@ -1463,13 +1164,6 @@
 "src": "smartmoney",
 "ts": 1789225878.654342,
 "net_usd": 3586
-},
-"0x3305fe37029e8d541c7fa1f0525bb3e7144fab76": {
-"symbol": "HUMANCOIN[SM]",
-"pool": "0x3305fe37029e8d541c7fa1f0525bb3e7144fab76",
-"src": "smartmoney",
-"ts": 1789225878.6971438,
-"net_usd": 508
 },
 "0x50bd58cffeeeafb5883b9a1360397ab006954883": {
 "symbol": "AI[SM]",
@@ -1516,11 +1210,6 @@
 "ts": 1789233214.753818,
 "net_usd": 309
 },
-"0x9e410f73143c08a6a61db99075ba77895b4ce858": {
-"symbol": "0x9e410f",
-"pool": "robinhood_0xc2110f58c8143b981bac231b71ac5cc3bb32f8badff16768db6895104a787151",
-"ts": 1789236820.4093642
-},
 "0xa605875d620753f4fb06024b788b2b6552a81e18": {
 "symbol": "FTR[SM]",
 "pool": "0xa605875d620753f4fb06024b788b2b6552a81e18",
@@ -1528,45 +1217,10 @@
 "ts": 1789240535.557127,
 "net_usd": 10420
 },
-"0x790387a9de514aba1f20b6484600b28bac4562c9": {
-"symbol": "BANANA[SM]",
-"pool": "0x790387a9de514aba1f20b6484600b28bac4562c9",
-"src": "smartmoney",
-"ts": 1789240535.589633,
-"net_usd": 1060
-},
-"0x8efa89f28978ff3c594acc1fcb85b79f521a1e18": {
-"symbol": "SPOOKS[SM]",
-"pool": "0x8efa89f28978ff3c594acc1fcb85b79f521a1e18",
-"src": "smartmoney",
-"ts": 1789240535.6232715,
-"net_usd": 965
-},
-"0xb7ad3d8dfce6c4d4ef32781623fda02652ae4d9f": {
-"symbol": "GPU[SM]",
-"pool": "0xb7ad3d8dfce6c4d4ef32781623fda02652ae4d9f",
-"src": "smartmoney",
-"ts": 1789240535.6593108,
-"net_usd": 910
-},
 "0x1537fee0675e85a9b3f01938a56c9e6ed6941e18": {
 "symbol": "0x1537fe",
 "pool": "robinhood_0xb661a58b43e0bda2925f4d86ae715397e9f9cf1d0dc496f08d8b33fb469850ec",
 "ts": 1789244137.7931619
-},
-"0x330b9117333179e9182e60cc78a58969fbdbe9bc": {
-"symbol": "ARENA[SM]",
-"pool": "0x330b9117333179e9182e60cc78a58969fbdbe9bc",
-"src": "smartmoney",
-"ts": 1789247993.4676511,
-"net_usd": 1312
-},
-"0x390cb235c2c491316f97e6dffaffad4f58601e18": {
-"symbol": "DACHSHUND[SM]",
-"pool": "0x390cb235c2c491316f97e6dffaffad4f58601e18",
-"src": "smartmoney",
-"ts": 1789247993.4999926,
-"net_usd": 595
 },
 "0xe27501d787d647cc82a5b4a7eafd5750386f1b77": {
 "symbol": "0xe27501",
@@ -1610,13 +1264,6 @@
 "pool": "robinhood_0xd0b67281198cd3bf9afcf23d29732813fdf65c6b33eecc0bc8e5dfdb8cbe9c00",
 "ts": 1789278574.5201018
 },
-"0xa419d183b40122103c238223768ca362b3c77f0c": {
-"symbol": "\u5495\u5495\u560e\u560e[SM]",
-"pool": "0xa419d183b40122103c238223768ca362b3c77f0c",
-"src": "smartmoney",
-"ts": 1789282290.7215357,
-"net_usd": 444
-},
 "0xe339a891d14fafd37af44a3c9f227856268a1620": {
 "symbol": "\u4e2d\u56fd\u5236\u9020[SM]",
 "pool": "0xe339a891d14fafd37af44a3c9f227856268a1620",
@@ -1628,13 +1275,6 @@
 "symbol": "0x6f1a92",
 "pool": "robinhood_0x2954c406b6dbe9cd025c27b0abeb5d2f6a3d16a95cb0d703514f5d2ec753cd70",
 "ts": 1789297788.6038587
-},
-"0x2776e2ed77ed7ab157bd93b71599436df32535b1": {
-"symbol": "CAD[SM]",
-"pool": "0x2776e2ed77ed7ab157bd93b71599436df32535b1",
-"src": "smartmoney",
-"ts": 1789301301.257038,
-"net_usd": 1175
 },
 "0x22dea6d519ab4fa109e41db213c31f5720da25f2": {
 "symbol": "\u7f57\u5bbe\u4fa0[SM]",
@@ -1648,38 +1288,10 @@
 "pool": "robinhood_0x5c017bd0ac69089e5f8415aa388e01786824bf83f8e3a7071a3dfa149a5bd848",
 "ts": 1789304911.14037
 },
-"0x65c77fa2770ddab10c01fbad3ce6f7746c301e18": {
-"symbol": "OPAI[SM]",
-"pool": "0x65c77fa2770ddab10c01fbad3ce6f7746c301e18",
-"src": "smartmoney",
-"ts": 1789308703.1782005,
-"net_usd": 1442
-},
-"0xab15cbb6b9e3d44e673a7e11af784b56df230cf9": {
-"symbol": "AI[SM]",
-"pool": "0xab15cbb6b9e3d44e673a7e11af784b56df230cf9",
-"src": "smartmoney",
-"ts": 1789308703.2043738,
-"net_usd": 612
-},
 "0x724a163f0081fa1771590dda9b55edde2c5b823a": {
 "symbol": "0x724a16",
 "pool": "robinhood_0x4c25338827fb1227ee9d021320f8c282d613ecf8180cbfdf3e27e5a764c978ff",
 "ts": 1789312319.6971812
-},
-"0x43bad7b2b38e7e1ed8584b3bc494bd3adc04bba5": {
-"symbol": "0x[SM]",
-"pool": "0x43bad7b2b38e7e1ed8584b3bc494bd3adc04bba5",
-"src": "smartmoney",
-"ts": 1789315723.192422,
-"net_usd": 1525
-},
-"0xb2166baf97255e24d098a2b2a8eff487932b4f89": {
-"symbol": "\u6c38\u7eed\u5408\u7ea6[SM]",
-"pool": "0xb2166baf97255e24d098a2b2a8eff487932b4f89",
-"src": "smartmoney",
-"ts": 1789315723.2189703,
-"net_usd": 922
 },
 "0x77b857e8445baa484b49c28d225fc16538be3be8": {
 "symbol": "NINA[SM]",
@@ -1692,13 +1304,6 @@
 "symbol": "0xf50cef",
 "pool": "robinhood_0x15645306225545e19ec7b5755cf83d059336c2979753caea28ecb06e5cdfb9e4",
 "ts": 1789319328.941643
-},
-"0x618aaa58bc455a703e9af86456fe4391544d1e18": {
-"symbol": "VC[SM]",
-"pool": "0x618aaa58bc455a703e9af86456fe4391544d1e18",
-"src": "smartmoney",
-"ts": 1789327799.4590795,
-"net_usd": 359
 },
 "0xbc18d0b1d039107fc74ea97c333da6323b87723d": {
 "symbol": "0xbc18d0",
@@ -1726,13 +1331,6 @@
 "symbol": "0x9bc795",
 "pool": "robinhood_0x2b5dd0c34a4a8092d50147f3482f5e27d60a1ec52776f44983795fd77e54f40c",
 "ts": 1789345749.5388772
-},
-"0x44496de872a3e1473851c5d002a381781bd11e18": {
-"symbol": "CHIIINA[SM]",
-"pool": "0x44496de872a3e1473851c5d002a381781bd11e18",
-"src": "smartmoney",
-"ts": 1789349185.3070574,
-"net_usd": 1497
 },
 "0x5f22f87723240963d2f516bcb7c1f099d4c27126": {
 "symbol": "SGT[SM]",
@@ -1780,20 +1378,6 @@
 "pool": "robinhood_0x378b102395b2c4f9a9ebe650b5b501d0810c60126f886107d8812ca7ff7f9f91",
 "ts": 1789365240.6672962
 },
-"0x6aa3565b01c005bb74b3d26409e34e9f8e5f8485": {
-"symbol": "$SIDE[SM]",
-"pool": "0x6aa3565b01c005bb74b3d26409e34e9f8e5f8485",
-"src": "smartmoney",
-"ts": 1789368983.1876886,
-"net_usd": 398
-},
-"0xda2ac33a2c0489d767026ecda408b323e76f1e18": {
-"symbol": "ALIENLNU[SM]",
-"pool": "0xda2ac33a2c0489d767026ecda408b323e76f1e18",
-"src": "smartmoney",
-"ts": 1789376476.8360069,
-"net_usd": 1269
-},
 "0x46d7b18f7c0a946298ce7ae400df5384bf5addef": {
 "symbol": "0x46d7b1",
 "pool": "robinhood_0x83c21859372fe334c6bebfdc32b32a09fd5ae714931f5208d7c02c821919721d",
@@ -1804,20 +1388,6 @@
 "pool": "robinhood_0x1a74e037ff06e6169d62e45320e2823c5e0722cb19116b94bb37f7ffcb6d243b",
 "ts": 1789389051.1155608
 },
-"0xf1f8f1346a19bf443fedf213b29886b4690e1e18": {
-"symbol": "NC[SM]",
-"pool": "0xf1f8f1346a19bf443fedf213b29886b4690e1e18",
-"src": "smartmoney",
-"ts": 1789403601.6248114,
-"net_usd": 1127
-},
-"0xb0ff609a9d310c90dcdce9de7c02f6d2801809d8": {
-"symbol": "POLLY[SM]",
-"pool": "0xb0ff609a9d310c90dcdce9de7c02f6d2801809d8",
-"src": "smartmoney",
-"ts": 1789403601.6594443,
-"net_usd": 876
-},
 "0x0e6d1ebb33f3b8f2d09bacf3b1a1d5c581110c33": {
 "symbol": "0x0e6d1e",
 "pool": "robinhood_0xb6def6d637789005292efddbf739a2c39b522f95b12279bbe68317f140c551e9",
@@ -1827,20 +1397,6 @@
 "symbol": "0x48874a",
 "pool": "robinhood_0xd0d9efdfcdd07a5d19adbda97ed29f965d193821",
 "ts": 1789407209.0301278
-},
-"0xc44d6cdc868660cc7615a9b15a2d7d80d7867777": {
-"symbol": "\ud83c\udf05\ud83d\udeb6\ud83d\udc69\u2615\ud83d\udc40\ud83d\ude0a\ud83d\udc68\ud83c\udf38\ud83e\udd1d[SM]",
-"pool": "0xc44d6cdc868660cc7615a9b15a2d7d80d7867777",
-"src": "smartmoney",
-"ts": 1789411019.1613107,
-"net_usd": 564
-},
-"0xf0b4e61d1bad51625d93825bf49a293f87b5a265": {
-"symbol": "SPEC[SM]",
-"pool": "0xf0b4e61d1bad51625d93825bf49a293f87b5a265",
-"src": "smartmoney",
-"ts": 1789418608.9144833,
-"net_usd": 361
 },
 "0xc0d6457c16cc70d6790dd43521c899c87ce02f35": {
 "symbol": "0xc0d645",
@@ -1856,5 +1412,905 @@
 "symbol": "0x97acf6",
 "pool": "robinhood_0xe3f68cd77901c4bcb5a7d9757d99c852ee866460861daff01526fd12f509c1ed",
 "ts": 1789429730.67839
+},
+"0x88ad8ddf1e3898412146a534538d418c6f8a9062": {
+"symbol": "0x88ad8d",
+"pool": "robinhood_0xc73f3cd3fb68288e63f008e08ef69caa0437224e420963c6aeb4526178e87ad9",
+"ts": 1789443292.3222587
+},
+"0x828c38b9ac8e0933ead14a6c0318d4494e127777": {
+"symbol": "0x828c38",
+"pool": "robinhood_0xfa5645456ed202bf71cf044e87ff3710de650c8b",
+"ts": 1789443292.330674
+},
+"0x948647a06a6422dceea3711297f82aef68ec641c": {
+"symbol": "0x948647",
+"pool": "robinhood_0x2f4d1a75c5c884e70fd17a737a6b62bc008248fcbb2c31276adc1a3f1528b3bf",
+"ts": 1789443292.3386703
+},
+"0x39dc5d59771bd73f9e3658b0da27578ece2b783a": {
+"symbol": "HASHPAD[SM]",
+"pool": "0x39dc5d59771bd73f9e3658b0da27578ece2b783a",
+"src": "smartmoney",
+"ts": 1789446970.2219203,
+"net_usd": 428
+},
+"0xee5576fa1bcaa380e591d01245f406f3f384eb01": {
+"symbol": "DTF[SM]",
+"pool": "0xee5576fa1bcaa380e591d01245f406f3f384eb01",
+"src": "smartmoney",
+"ts": 1789454457.390843,
+"net_usd": 2114
+},
+"0xb8aad220341ed8d9558d4aea2d96a677813dcccc": {
+"symbol": "ji[SM]",
+"pool": "0xb8aad220341ed8d9558d4aea2d96a677813dcccc",
+"src": "smartmoney",
+"ts": 1789454457.4174829,
+"net_usd": 771
+},
+"0xebb112a154b458803c8d1d0c06963427aaa4a1a3": {
+"symbol": "0xebb112",
+"pool": "robinhood_0x28ae856174895a7150cad4a3b4eda61964a495a590ff3ef98584f1c05790cd50",
+"ts": 1789458066.7640398
+},
+"0xab528169dcc80d68837a33b1e2b866bb7d7ee301": {
+"symbol": "0xab5281",
+"pool": "robinhood_0xa6c834246ed663033703a0eff3e75b6139d6b6e608cdc3c3693ae8e401317d6d",
+"ts": 1789465354.609455
+},
+"0xcc50404bd4219245eae40415d6bab679180f7f7e": {
+"symbol": "0xcc5040",
+"pool": "robinhood_0xe052e30aab03360c62acc51561b84a7a04056164ca1aafb5f244958c6cd00056",
+"ts": 1789465354.6186595
+},
+"0x5be01789bbb5609868a21f41af3b1c1d0b03232e": {
+"symbol": "Lab[SM]",
+"pool": "0x5be01789bbb5609868a21f41af3b1c1d0b03232e",
+"src": "smartmoney",
+"ts": 1789474833.2414775,
+"net_usd": 592
+},
+"0xb36945f50171658503c6f35fe55b6129d9f173b5": {
+"symbol": "ACORN[SM]",
+"pool": "0xb36945f50171658503c6f35fe55b6129d9f173b5",
+"src": "smartmoney",
+"ts": 1789474833.2703822,
+"net_usd": 366
+},
+"0x4a0e65a3eccec6dbe60ae065f2e7bb85fae35eea": {
+"symbol": "SPCX[SM]",
+"pool": "0x4a0e65a3eccec6dbe60ae065f2e7bb85fae35eea",
+"src": "smartmoney",
+"ts": 1789494335.0025837,
+"net_usd": 1114
+},
+"0x48dc7cac0c77fdda9ce107ffaa1780930afc24cc": {
+"symbol": "JANITOR[SM]",
+"pool": "0x48dc7cac0c77fdda9ce107ffaa1780930afc24cc",
+"src": "smartmoney",
+"ts": 1789494335.0302494,
+"net_usd": 952
+},
+"0xf7894d31d569e6330592d346ecfefdf4257f3ec1": {
+"symbol": "0xf7894d",
+"pool": "robinhood_0x1efb6a4a5abebe078b2f09ef21ad64d5e1eb180b89fb939ed032b4383d358b6c",
+"ts": 1789497944.120864
+},
+"0x28c5cf814cffca7a96a111c2e699b8ca8e78b304": {
+"symbol": "0x28c5cf",
+"pool": "robinhood_0x4db64fba2e12b9940b0ff6005bec6d0803371390e8bdeedb4dde051be98668f3",
+"ts": 1789497944.1304963
+},
+"0x84baff039dfb04bc18801a9a6cc1558f7d84c630": {
+"symbol": "EXAMCN[SM]",
+"pool": "0x84baff039dfb04bc18801a9a6cc1558f7d84c630",
+"src": "smartmoney",
+"ts": 1789501704.766261,
+"net_usd": 1154
+},
+"0x657bd0541f2e8f89bdb85bcd91589695ca24b85a": {
+"symbol": "0x657bd0",
+"pool": "robinhood_0xbb8845ca525e0a55ba0d3e6e719b2e35761ac61154eec83e9465111bb1301097",
+"ts": 1789512771.0325422
+},
+"0x5078b8a31ea44e9445f71b0ce6d68af63a6d78ef": {
+"symbol": "0x5078b8",
+"pool": "robinhood_0x797f37a8167c36396da23987b83509e9ed5817925ec007949f2a32613ccd3c86",
+"ts": 1789520210.7038743
+},
+"0xdf09edb6b7c7de7c8472e243d78681b71aced3de": {
+"symbol": "0xdf09ed",
+"pool": "robinhood_0x0bca8b92ebd747eabac5add200f068e30cda1bd9a4ba3b5caad04f5f17383dc3",
+"ts": 1789520210.7134042
+},
+"0xc0c0e37b6c72abcccbf784c890acd7a42b5dc2c1": {
+"symbol": "FLYBLOCKS[SM]",
+"pool": "0xc0c0e37b6c72abcccbf784c890acd7a42b5dc2c1",
+"src": "smartmoney",
+"ts": 1789536983.3321974,
+"net_usd": 850
+},
+"0xb1e9b822b81bbbdab375f7f4d86e44fa04d12b07": {
+"symbol": "PONSBOT[SM]",
+"pool": "0xb1e9b822b81bbbdab375f7f4d86e44fa04d12b07",
+"src": "smartmoney",
+"ts": 1789544328.7395334,
+"net_usd": 1394
+},
+"0x91a2dae9699f0b82540b5886b0d8759c22820ba3": {
+"symbol": "0x91a2da",
+"pool": "robinhood_0x40a433930370f6cdf0a78debc2c6dd599c23bd428c0d67dd8b5373e4f101557f",
+"ts": 1789547937.2696645
+},
+"0x50d812299221bc2bdc72ae9f27c5129c1c6c1e18": {
+"symbol": "0x50d812",
+"pool": "robinhood_0x97a00e1d21194cdc01e7c57f4287933f40e466fe80b34d12ae055d5330c3add5",
+"ts": 1789555164.412671
+},
+"0x941ae714ec6d8130c7b75d67160ca08f1e7d11dd": {
+"symbol": "DELL[SM]",
+"pool": "0x941ae714ec6d8130c7b75d67160ca08f1e7d11dd",
+"src": "smartmoney",
+"ts": 1789564685.1320224,
+"net_usd": 666
+},
+"0xaaca8cd0e85f7c7d9620ca0ec49e87312522679e": {
+"symbol": "0xaaca8c",
+"pool": "robinhood_0x030b3aa0d7fe7b0cf120931956b67f4ae8c4ac323e9455af2eec586af5128f59",
+"ts": 1789575668.9217348
+},
+"0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec": {
+"symbol": "NVDA[SM]",
+"pool": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+"src": "smartmoney",
+"ts": 1789579351.164925,
+"net_usd": 1098
+},
+"0x4a3fea61cd1c3f6ded65524765620b6dfe601e18": {
+"symbol": "CUPCAKE[SM]",
+"pool": "0x4a3fea61cd1c3f6ded65524765620b6dfe601e18",
+"src": "smartmoney",
+"ts": 1789579351.202696,
+"net_usd": 512
+},
+"0xc701ddc5276c8386c714c3a5f3e2d21740ce1c79": {
+"symbol": "FOMODOM[SM]",
+"pool": "0xc701ddc5276c8386c714c3a5f3e2d21740ce1c79",
+"src": "smartmoney",
+"ts": 1789579351.2426972,
+"net_usd": 397
+},
+"0x33e95e548646e674778195a00c995d6213ea977b": {
+"symbol": "0x33e95e",
+"pool": "robinhood_0x8dabf19a93da0e1fe59b655fd800151b52fbc79b4995dead08f079eff83a0576",
+"ts": 1789582959.2548277
+},
+"0xdc45b71d7203c2e8baafc43a19bca0eb993bb54e": {
+"symbol": "DARK[SM]",
+"pool": "0xdc45b71d7203c2e8baafc43a19bca0eb993bb54e",
+"src": "smartmoney",
+"ts": 1789586840.6293032,
+"net_usd": 2020
+},
+"0x9b23573b156b52565012f5ce02cdf60afbaa70be": {
+"symbol": "PENG[SM]",
+"pool": "0x9b23573b156b52565012f5ce02cdf60afbaa70be",
+"src": "smartmoney",
+"ts": 1789586840.660202,
+"net_usd": 490
+},
+"0xb11766322d5958551025597389e1e33ed4df0ba3": {
+"symbol": "SPIDERBRA[SM]",
+"pool": "0xb11766322d5958551025597389e1e33ed4df0ba3",
+"src": "smartmoney",
+"ts": 1789600209.0222538,
+"net_usd": 563
+},
+"0x76912652a3ba152f506157f2d1072804ccf7dcd7": {
+"symbol": "0x769126",
+"pool": "robinhood_0xf7a56632dc25c499e6585bf31385f58edf5c046b7baab9646619efa93d040611",
+"ts": 1789603815.4748912
+},
+"0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344": {
+"symbol": "USO[SM]",
+"pool": "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344",
+"src": "smartmoney",
+"ts": 1789614718.2637277,
+"net_usd": 1018
+},
+"0xd9510867d59b84ff815d349759a64236f996ff4b": {
+"symbol": "0xd95108",
+"pool": "robinhood_0x611589ad8abd944589bd7c2256520fd06b2dc05423b3746ca7ddbdef5f8221f5",
+"ts": 1789625713.6058128
+},
+"0x43b07d15ce533bec5476d70c22a78a1b2b662155": {
+"symbol": "MRNA[SM]",
+"pool": "0x43b07d15ce533bec5476d70c22a78a1b2b662155",
+"src": "smartmoney",
+"ts": 1789635365.5384822,
+"net_usd": 1878
+},
+"0x4caf2e6ec0fcbef77314566a9884643512ef8bfc": {
+"symbol": "MDOG[SM]",
+"pool": "0x4caf2e6ec0fcbef77314566a9884643512ef8bfc",
+"src": "smartmoney",
+"ts": 1789635365.5804594,
+"net_usd": 379
+},
+"0xc23317490b24d6e53c0137ed5d0d2ae565674bcb": {
+"symbol": "0xc23317",
+"pool": "robinhood_0xf2a3ca11b555a5cb95f77ceb92affc6ead220f5c441230644c2cf8f435952253",
+"ts": 1789638973.839538
+},
+"0x9cb595fbb3601dc0ef80e87921dc4ffd9307aba3": {
+"symbol": "0x9cb595",
+"pool": "robinhood_0x15cdc3dbc951a9d4a5a39098811fa4481a6e8a19c32cefd82a1e97a1a4f171be",
+"ts": 1789638973.8517423
+},
+"0xfd82d8db539b6ace0d50815845133767e24f1e18": {
+"symbol": "ASTEROID[SM]",
+"pool": "0xfd82d8db539b6ace0d50815845133767e24f1e18",
+"src": "smartmoney",
+"ts": 1789642495.4850745,
+"net_usd": 8919
+},
+"0x6e7c924b9150ddf1cdb73b58b4285d10cd65690b": {
+"symbol": "MOUSE[SM]",
+"pool": "0x6e7c924b9150ddf1cdb73b58b4285d10cd65690b",
+"src": "smartmoney",
+"ts": 1789642495.51583,
+"net_usd": 537
+},
+"0x0779369854d3ecdea927206718ffd7730c67b71f": {
+"symbol": "0x077936",
+"pool": "robinhood_0x9116440ebd86be5f0b850524a0d52a97399c68027d3590fa3526e1039dda2240",
+"ts": 1789646103.3268652
+},
+"0x46f3c721d8ce66865bc7d598b3b8ba7fd6badaac": {
+"symbol": "LuluDior[SM]",
+"pool": "0x46f3c721d8ce66865bc7d598b3b8ba7fd6badaac",
+"src": "smartmoney",
+"ts": 1789650032.1625555,
+"net_usd": 412
+},
+"0x0c3959c0e934d6cf9d10377c6862f9493ea361ea": {
+"symbol": "BACK[SM]",
+"pool": "0x0c3959c0e934d6cf9d10377c6862f9493ea361ea",
+"src": "smartmoney",
+"ts": 1789657821.9722278,
+"net_usd": 1194
+},
+"0x25b80cc2ab073ed85a42634908e3bdb396bed4b1": {
+"symbol": "WIKILEAKS[SM]",
+"pool": "0x25b80cc2ab073ed85a42634908e3bdb396bed4b1",
+"src": "smartmoney",
+"ts": 1789657822.052321,
+"net_usd": 450
+},
+"0x22eb9f1c5385ed74257da42d8021916c2d837135": {
+"symbol": "SHIT[SM]",
+"pool": "0x22eb9f1c5385ed74257da42d8021916c2d837135",
+"src": "smartmoney",
+"ts": 1789671776.3068473,
+"net_usd": 1763
+},
+"0x00f57f155aaf03a48acd929b156fb8de239a1e18": {
+"symbol": "CONDOM[SM]",
+"pool": "0x00f57f155aaf03a48acd929b156fb8de239a1e18",
+"src": "smartmoney",
+"ts": 1789671776.3383727,
+"net_usd": 1014
+},
+"0x2fc7f9e2911f20b2c4660d2aef808aa91bddb3d3": {
+"symbol": "0x2fc7f9",
+"pool": "robinhood_0xe6925f7bdedf22c2714c749d0ff208ce9e4bc1540938fa2b9ab2379486322edd",
+"ts": 1789673519.6486194
+},
+"0x5163a30998247abfa295926dcef7d194f68dc11b": {
+"symbol": "ACT[SM]",
+"pool": "0x5163a30998247abfa295926dcef7d194f68dc11b",
+"src": "smartmoney",
+"ts": 1789684481.2938933,
+"net_usd": 974
+},
+"0x63ffd4aa844f4befcee1b4606e467d1d209a926b": {
+"symbol": "0x63ffd4",
+"pool": "robinhood_0x2a4e49b6f4026be2d9c4cc273f389d986256e27b18950a8967d1daa095b27978",
+"ts": 1789688090.7832615
+},
+"0x2c9f6e2cfd7cca3ce5874f7deea84ba99b581e18": {
+"symbol": "CABUROG[SM]",
+"pool": "0x2c9f6e2cfd7cca3ce5874f7deea84ba99b581e18",
+"src": "smartmoney",
+"ts": 1789691997.2768528,
+"net_usd": 1201
+},
+"0x8288c0767ee22fa952c6d2e4585d7a53d5f8400a": {
+"symbol": "RAID[SM]",
+"pool": "0x8288c0767ee22fa952c6d2e4585d7a53d5f8400a",
+"src": "smartmoney",
+"ts": 1789691997.357773,
+"net_usd": 521
+},
+"0xe0f9efe76a0d0fb4e63c25a7283f220fc90e2364": {
+"symbol": "0xe0f9ef",
+"pool": "robinhood_0x42f604012f3e188000826cf48dece3924e093e4055ccb94666c94a31ebf685bf",
+"ts": 1789695606.3340178
+},
+"0xec262a75e413fafd0df80480274532c79d42da09": {
+"symbol": "MSTR[SM]",
+"pool": "0xec262a75e413fafd0df80480274532c79d42da09",
+"src": "smartmoney",
+"ts": 1789708175.493014,
+"net_usd": 2468
+},
+"0xf441068b5dc1a6cd8b5849dfeaff7e86c75aac45": {
+"symbol": "FOSO[SM]",
+"pool": "0xf441068b5dc1a6cd8b5849dfeaff7e86c75aac45",
+"src": "smartmoney",
+"ts": 1789708175.573133,
+"net_usd": 502
+},
+"0x0d4ed27a906a0774474b200cc5392019facd2a47": {
+"symbol": "0x0d4ed2",
+"pool": "robinhood_0x671a4facda8106bd5a16bc7f8b0790099ea17644",
+"ts": 1789711785.334376
+},
+"0x7aa999d9bf5547571569c24ba14edb899ad60a3e": {
+"symbol": "WORMBRAIN[SM]",
+"pool": "0x7aa999d9bf5547571569c24ba14edb899ad60a3e",
+"src": "smartmoney",
+"ts": 1789715800.1498647,
+"net_usd": 877
+},
+"0xafa55843fd89cc3c103e26482e96ed15315a4ba3": {
+"symbol": "JERRY[SM]",
+"pool": "0xafa55843fd89cc3c103e26482e96ed15315a4ba3",
+"src": "smartmoney",
+"ts": 1789715800.1935983,
+"net_usd": 736
+},
+"0x15f3d1ba06aeeb26470bf4995305f58082a20859": {
+"symbol": "0x15f3d1",
+"pool": "robinhood_0xb9df693f613984a573930b0f39205d7d54819fb8045a514b9cec8149d0bb8d63",
+"ts": 1789719407.1607082
+},
+"0x1615c7761f08be4b52db72ca461a24ac268a2415": {
+"symbol": "POOF[SM]",
+"pool": "0x1615c7761f08be4b52db72ca461a24ac268a2415",
+"src": "smartmoney",
+"ts": 1789732237.3286057,
+"net_usd": 2849
+},
+"0x768dd756f3c7bb024a3f7b4057f2ba16e620f755": {
+"symbol": "CHEQUE[SM]",
+"pool": "0x768dd756f3c7bb024a3f7b4057f2ba16e620f755",
+"src": "smartmoney",
+"ts": 1789732237.3602073,
+"net_usd": 347
+},
+"0x4bf52e03cd2e9d984561fa59d4e68b6ccb9ff7de": {
+"symbol": "KELPRR[SM]",
+"pool": "0x4bf52e03cd2e9d984561fa59d4e68b6ccb9ff7de",
+"src": "smartmoney",
+"ts": 1789732237.4041147,
+"net_usd": 320
+},
+"0x09305d262c033c16f7c89d3af083c1d834ac036c": {
+"symbol": "0x09305d",
+"pool": "robinhood_0xd92c77063d643cf9cac168c11f23f774a49b2679e165975e2b57ba153e5a1100",
+"ts": 1789749933.8306344
+},
+"0x1258af9d5e3f2a31e585711966ac295b64ddf6a5": {
+"symbol": "0x1258af",
+"pool": "robinhood_0xe9ebfff0ccc09a45eb684f67bf41d3a7d382cc2e04b908cfaeb929b76d70530d",
+"ts": 1789757406.46375
+},
+"0x232cdfc415d10b673845d83dc02ba2eabe7e30d1": {
+"symbol": "IF[SM]",
+"pool": "0x232cdfc415d10b673845d83dc02ba2eabe7e30d1",
+"src": "smartmoney",
+"ts": 1789761762.338167,
+"net_usd": 1794
+},
+"0xc322305e79337300b59ff48389f8c9a1d9e0de76": {
+"symbol": "RATTERY[SM]",
+"pool": "0xc322305e79337300b59ff48389f8c9a1d9e0de76",
+"src": "smartmoney",
+"ts": 1789761762.370809,
+"net_usd": 484
+},
+"0x7c651ee2f3c1c456ac3afc483b834c823649a0e2": {
+"symbol": "0x7c651e",
+"pool": "robinhood_0x58269d3b9947ce19a6d17ad676ead1900edb920251a53c1dc707df03f276c7b4",
+"ts": 1789765372.9425
+},
+"0xaafa939486b7fd5b00119a49559d62175d40c2ea": {
+"symbol": "CREA[SM]",
+"pool": "0xaafa939486b7fd5b00119a49559d62175d40c2ea",
+"src": "smartmoney",
+"ts": 1789769686.5600836,
+"net_usd": 305
+},
+"0x5d102d1e69e77591d486aa4f663b3645151bbdf6": {
+"symbol": "0x5d102d",
+"pool": "robinhood_0x02d356acd227e12a9573f0499f133c6e3b0af1c9",
+"ts": 1789773294.6341455
+},
+"0xd93a1603807d6180929517c85c616945c23e9675": {
+"symbol": "OZZY[SM]",
+"pool": "0xd93a1603807d6180929517c85c616945c23e9675",
+"src": "smartmoney",
+"ts": 1789785977.6155806,
+"net_usd": 508
+},
+"0x4756411befc5f9d8ff3f569eab7090cb75324a5f": {
+"symbol": "ELON[SM]",
+"pool": "0x4756411befc5f9d8ff3f569eab7090cb75324a5f",
+"src": "smartmoney",
+"ts": 1789785977.656327,
+"net_usd": 508
+},
+"0xeaf7a3494d21bc9da98bb2852871a65a5c2874c1": {
+"symbol": "VLAD[SM]",
+"pool": "0xeaf7a3494d21bc9da98bb2852871a65a5c2874c1",
+"src": "smartmoney",
+"ts": 1789785977.7023933,
+"net_usd": 508
+},
+"0xa92768863a55d8a0591709f7f5e594a249d36ea3": {
+"symbol": "0xa92768",
+"pool": "robinhood_0x90b75d6e9ac1e7efc3154c89e155121f7d7c0e54ebbd3dbba379650deb64d41e",
+"ts": 1789789588.193207
+},
+"0xde3dcf834e1aca1229b22120cd11c4302134f4b8": {
+"symbol": "QKEY[SM]",
+"pool": "0xde3dcf834e1aca1229b22120cd11c4302134f4b8",
+"src": "smartmoney",
+"ts": 1789793600.1914136,
+"net_usd": 1455
+},
+"0x1ae8d87e56bc1ef9c4b8f48b0d1e7c0726c60bb7": {
+"symbol": "PRYSMC[SM]",
+"pool": "0x1ae8d87e56bc1ef9c4b8f48b0d1e7c0726c60bb7",
+"src": "smartmoney",
+"ts": 1789793600.2266092,
+"net_usd": 942
+},
+"0x73306b090d14fbd28c5b1ca18cc4dc24943fa5d9": {
+"symbol": "ELON[SM]",
+"pool": "0x73306b090d14fbd28c5b1ca18cc4dc24943fa5d9",
+"src": "smartmoney",
+"ts": 1789793600.2755659,
+"net_usd": 589
+},
+"0xfce6091fd6c5f612e999cedd2c50952e621de7dc": {
+"symbol": "TREE[SM]",
+"pool": "0xfce6091fd6c5f612e999cedd2c50952e621de7dc",
+"src": "smartmoney",
+"ts": 1789801533.338792,
+"net_usd": 425
+},
+"0xce6b10ab6059b0404cb88b2c42130cdefa0bf0a1": {
+"symbol": "OZZY[SM]",
+"pool": "0xce6b10ab6059b0404cb88b2c42130cdefa0bf0a1",
+"src": "smartmoney",
+"ts": 1789801533.3816497,
+"net_usd": 309
+},
+"0xd17c81cb01d44cc6e822936e8f098960001b47d2": {
+"symbol": "0xd17c81",
+"pool": "robinhood_0xc19d1d77bfdaeb66c285a17286d325062c1cd0c7ce88c1fe60ef70797ee8f215",
+"ts": 1789805140.4475822
+},
+"0x1e87e82a4aa577e5449c13e9ec7ba9535016e9b4": {
+"symbol": "0x1e87e8",
+"pool": "robinhood_0x3feac7b87597b5a5149052abd9571650f75b8e3a02626fd19d8ee916a0dc7ca0",
+"ts": 1789805140.456347
+},
+"0x3b558f2094d9476513a08a19daebfbaecc87203a": {
+"symbol": "ANTS[SM]",
+"pool": "0x3b558f2094d9476513a08a19daebfbaecc87203a",
+"src": "smartmoney",
+"ts": 1789809348.6902514,
+"net_usd": 482
+},
+"0x39866a2de16e6985f73d3ca1d251b8b6670ffb77": {
+"symbol": "HAVOC[SM]",
+"pool": "0x39866a2de16e6985f73d3ca1d251b8b6670ffb77",
+"src": "smartmoney",
+"ts": 1789823575.6689043,
+"net_usd": 587
+},
+"0x385307be7df9b45f55f8be72e0cf8b36466813ee": {
+"symbol": "0x385307",
+"pool": "robinhood_0x54a1731018d4494793bd6d0ea0bdfd5f7fae46e0c7d4fecca5dc904b6f434c90",
+"ts": 1789827183.657196
+},
+"0x6249519883b8d7ccf915dfcd6c0442984dae9d24": {
+"symbol": "0x624951",
+"pool": "robinhood_0x43fea2e267164122909aa6336cd89142df28027aba8ed0c81d414a4e953e86e8",
+"ts": 1789827183.6670623
+},
+"0xb911f04a24a9f6234537829290335e623ee71e18": {
+"symbol": "URANUS[SM]",
+"pool": "0xb911f04a24a9f6234537829290335e623ee71e18",
+"src": "smartmoney",
+"ts": 1789831287.1887593,
+"net_usd": 647
+},
+"0xb827ec080b1bf5002dbf796b0fca9e239409407d": {
+"symbol": "0xb827ec",
+"pool": "robinhood_0x76936e190ac32ca6e6801c0f03b59b52fa76701a4621abac91fcfb7dcdfb7d3d",
+"ts": 1789834976.9835851
+},
+"0xebd79ceada7a7798ee75727671581dda5a9e88e4": {
+"symbol": "0xebd79c",
+"pool": "robinhood_0x371659127ab80de9deb674b4d08b44da03d092e8bdaa6aee9717cb4f7d1ed190",
+"ts": 1789834976.9937077
+},
+"0xd7321801caae694090694ff55a9323139f043b88": {
+"symbol": "JUGGERNAU[SM]",
+"pool": "0xd7321801caae694090694ff55a9323139f043b88",
+"src": "smartmoney",
+"ts": 1789839277.6113515,
+"net_usd": 2170
+},
+"0x49e7389f49074c2f9a47b59b42eda27b1dbe4025": {
+"symbol": "XEN[SM]",
+"pool": "0x49e7389f49074c2f9a47b59b42eda27b1dbe4025",
+"src": "smartmoney",
+"ts": 1789839277.672704,
+"net_usd": 1544
+},
+"0xe9e5cfdca8fbee1f68a7c92d7316331d1aab5fb9": {
+"symbol": "CATCH[SM]",
+"pool": "0xe9e5cfdca8fbee1f68a7c92d7316331d1aab5fb9",
+"src": "smartmoney",
+"ts": 1789839277.7414732,
+"net_usd": 1063
+},
+"0xef82ddc566653699b89c3afe123559a75aaa2976": {
+"symbol": "0xef82dd",
+"pool": "robinhood_0x229da7b0c376132113a48878fe680519265e9e93c45a17ae1569047c2dc4bd26",
+"ts": 1789842886.7756844
+},
+"0x2aa5bcab85d4a04d2379b2cd11cd47108f7f7d07": {
+"symbol": "0x2aa5bc",
+"pool": "robinhood_0x07a863df384d6f8e33d5f944e6bf01fa6fe44a3e7a609ffbbafa9ed46ebed231",
+"ts": 1789842886.7857442
+},
+"0x0805b1409d4eb5d8699bc5bd4f3970c37422a659": {
+"symbol": "ARGO[SM]",
+"pool": "0x0805b1409d4eb5d8699bc5bd4f3970c37422a659",
+"src": "smartmoney",
+"ts": 1789847518.8708458,
+"net_usd": 709
+},
+"0x6b1ca8209a695b27835964c00ac398f5d4f87a22": {
+"symbol": "0x6b1ca8",
+"pool": "robinhood_0xdcd61e8d9a2d6502d66a8c0764e1aa89dfac2a9ad64fcf21f9ef44423383a513",
+"ts": 1789851127.389237
+},
+"0xd9db30bb0d2b8d2eae3826a1372117e058791e18": {
+"symbol": "MOO[SM]",
+"pool": "0xd9db30bb0d2b8d2eae3826a1372117e058791e18",
+"src": "smartmoney",
+"ts": 1789861927.691309,
+"net_usd": 3306
+},
+"0x5ba31b25a1aa4b85d4402894602edd3f9c8e3d7a": {
+"symbol": "SAITAMA I[SM]",
+"pool": "0x5ba31b25a1aa4b85d4402894602edd3f9c8e3d7a",
+"src": "smartmoney",
+"ts": 1789861927.7283363,
+"net_usd": 621
+},
+"0xedbf91223639800bcd5756815caf908df3b890be": {
+"symbol": "0xedbf91",
+"pool": "robinhood_0xff7b3bd2db34d9ed8160e6dedf1d448777abaa1fa6fc8a31144930a1a656fd92",
+"ts": 1789865533.8212287
+},
+"0x21da55fb0aa6af5f27bc3c08d90ee3e83fa73483": {
+"symbol": "0x21da55",
+"pool": "robinhood_0xe02b71133a946a688a1240260b9796a9be829dd3d0be7ade714f167025264db0",
+"ts": 1789865533.8308742
+},
+"0x99544c92856bbba2982980333dd61ac325421337": {
+"symbol": "PAWSINU[SM]",
+"pool": "0x99544c92856bbba2982980333dd61ac325421337",
+"src": "smartmoney",
+"ts": 1789869933.621438,
+"net_usd": 632
+},
+"0x4d066ab4d924b7b3d01c6ecbfc142efe33aeb7fa": {
+"symbol": "0x4d066a",
+"pool": "robinhood_0x671b0a6a58ddd96af8b3927aa3d44d6c8cb074120e0b2a55dbe662b36bf915c6",
+"ts": 1789873540.9529288
+},
+"0x3620232e6ef914e41621263c12282e2bca2fcc30": {
+"symbol": "0x362023",
+"pool": "robinhood_0x9a1f8edf4ab88c1c345489629117dff56f7e65f826b135d34c0c44a17f792d08",
+"ts": 1789873540.9628603
+},
+"0x954f81c9bdce955619e8533bc5fdd9d0503cf8b4": {
+"symbol": "0x954f81",
+"pool": "robinhood_0x775cb537a7c654da2096299b3990a668dbbfe100d0042e940884165643b989ab",
+"ts": 1789873540.9733007
+},
+"0x204652a8a7a14ff7ab5c3329462e5dae9caff60b": {
+"symbol": "0x204652",
+"pool": "robinhood_0x276f90b94cdd5b3d7f620fccf7cb8ff0093f51cbc3007c84ad302de620ca4401",
+"ts": 1789881551.4690218
+},
+"0x7210afea4a4df412e9275a7153d091ce7612a55d": {
+"symbol": "0x7210af",
+"pool": "robinhood_0x20519ebcabaab101c1734ae1ad3c37d9f58a552a9bf1ea9c9cf1e19a81bcdc2d",
+"ts": 1789881551.48019
+},
+"0xee9a89fadf3894fed75bf312f9252f770e287f5a": {
+"symbol": "0xee9a89",
+"pool": "robinhood_0x95338de905beb044cfdc0da12efa814f2085cbb3135ad30784d7bc51e108fca6",
+"ts": 1789881551.489223
+},
+"0x7185780c3908e9dcbcc388a80193c8ee73c3237d": {
+"symbol": "ELIZA[SM]",
+"pool": "0x7185780c3908e9dcbcc388a80193c8ee73c3237d",
+"src": "smartmoney",
+"ts": 1789886047.208422,
+"net_usd": 1152
+},
+"0x8decfde3686c6ae7830800caf4cb2b95fc4c7a7c": {
+"symbol": "Shame[SM]",
+"pool": "0x8decfde3686c6ae7830800caf4cb2b95fc4c7a7c",
+"src": "smartmoney",
+"ts": 1789886047.244065,
+"net_usd": 657
+},
+"0xd0df90e65e8ec70660a57a95e93145cf3e9d2b56": {
+"symbol": "BURN[SM]",
+"pool": "0xd0df90e65e8ec70660a57a95e93145cf3e9d2b56",
+"src": "smartmoney",
+"ts": 1789886047.2897937,
+"net_usd": 474
+},
+"0xa2eca2db1b65d6f2d14b91e7fb518db5ebc6df50": {
+"symbol": "0xa2eca2",
+"pool": "robinhood_0xacebeddc07063bd9aec08b91f19bcd9a10b88f6980c5f59ad08b6d87a9e85021",
+"ts": 1789903877.2503812
+},
+"0x5f80b7d540efd1327d022b30f516ae7ffa590adf": {
+"symbol": "CLASSIFIE[SM]",
+"pool": "0x5f80b7d540efd1327d022b30f516ae7ffa590adf",
+"src": "smartmoney",
+"ts": 1789908064.3656154,
+"net_usd": 1611
+},
+"0xd8695d52c6642716d22d3a8cd93bf0a94e3e8e93": {
+"symbol": "TPAY[SM]",
+"pool": "0xd8695d52c6642716d22d3a8cd93bf0a94e3e8e93",
+"src": "smartmoney",
+"ts": 1789908064.402563,
+"net_usd": 308
+},
+"0x3c173f9cdd56ba7dbb05bcde63c6c0fc4a061e18": {
+"symbol": "WARCAT[SM]",
+"pool": "0x3c173f9cdd56ba7dbb05bcde63c6c0fc4a061e18",
+"src": "smartmoney",
+"ts": 1789908064.4489284,
+"net_usd": 301
+},
+"0x7510318677cf4c0e02100d76bb201b1c17ee1e18": {
+"symbol": "SHAME[SM]",
+"pool": "0x7510318677cf4c0e02100d76bb201b1c17ee1e18",
+"src": "smartmoney",
+"ts": 1789916065.1556766,
+"net_usd": 1386
+},
+"0xd81b8d8388df122caf967f5f15efa93d4b740a12": {
+"symbol": "ARBISTOCK[SM]",
+"pool": "0xd81b8d8388df122caf967f5f15efa93d4b740a12",
+"src": "smartmoney",
+"ts": 1789916065.1932094,
+"net_usd": 342
+},
+"0xdec8eadbe856d73b32f9117c2cddc757233656aa": {
+"symbol": "MACHINE[SM]",
+"pool": "0xdec8eadbe856d73b32f9117c2cddc757233656aa",
+"src": "smartmoney",
+"ts": 1789938592.648803,
+"net_usd": 1291
+},
+"0x95b551c94a2457b597e4838457effb4731880411": {
+"symbol": "0x95b551",
+"pool": "robinhood_0xdd62283eaa53784680f7d19760a4305ef7c7e4806b158cc0cef9f4926e8d768d",
+"ts": 1789942202.583511
+},
+"0x8828690b296f2a8eda186a640d1345b250536da2": {
+"symbol": "0x882869",
+"pool": "robinhood_0xa6f5fdfec46803407081111f98be7a4235e11d4b53a3bf8fa3d1cc05d6b1b474",
+"ts": 1789942202.5955026
+},
+"0x96bd24fd4bb097606963879727ffdf3f2996d03c": {
+"symbol": "KIND[SM]",
+"pool": "0x96bd24fd4bb097606963879727ffdf3f2996d03c",
+"src": "smartmoney",
+"ts": 1789946232.842331,
+"net_usd": 585
+},
+"0xdf0992e440dd0be65bd8439b609d6d4366bf1cb5": {
+"symbol": "CRCL[SM]",
+"pool": "0xdf0992e440dd0be65bd8439b609d6d4366bf1cb5",
+"src": "smartmoney",
+"ts": 1789954002.9558027,
+"net_usd": 2090
+},
+"0x00ca30aad368e1cd5dd9736b2c2db1101f30b8d8": {
+"symbol": "0x00ca30",
+"pool": "robinhood_0xf6b8694ff537fa7d453a3d6abda8d211d1de3db067c66d0936fc292561e47e9e",
+"ts": 1789957608.6417928
+},
+"0x0a574aae41da077713ba32aa05ca151c8759e2f6": {
+"symbol": "0x0a574a",
+"pool": "robinhood_0x51958cce8f6eee392b53c22005325e94ad605c24ed46f5d6fb225a69f8f9bd36",
+"ts": 1789965316.282632
+},
+"0x6321652a74d131db483bff0ec88b98b523e283b8": {
+"symbol": "SNOW[SM]",
+"pool": "0x6321652a74d131db483bff0ec88b98b523e283b8",
+"src": "smartmoney",
+"ts": 1789975568.3022163,
+"net_usd": 2154
+},
+"0x1f8831066c9b39077bafd0b92045e6afc6eb1de9": {
+"symbol": "0x1f8831",
+"pool": "robinhood_0xfc4091047d13246e258b1683174cdd6119e56c7f6cbb0aa7a18b93ed3d06867b",
+"ts": 1789979197.0564609
+},
+"0xe02c53d448a62067b2ac10ed70f5bc6c29471386": {
+"symbol": "0xe02c53",
+"pool": "robinhood_0xc2322605f92ab672c42d05c56f0ca3c09d0c8a471d7e6d8122ca9b42885fce61",
+"ts": 1789979197.066053
+},
+"0x430a8b3664e864962367ece80e44604d1cfba9b0": {
+"symbol": "0x430a8b",
+"pool": "robinhood_0x30db4fc91fbce7e156b30a44c732dc114fbfd28801e74ce8682d76c6e1b7bb82",
+"ts": 1789979197.0756042
+},
+"0xd81057fdf94ed006339ad33118b9c202c7e0b874": {
+"symbol": "0xd81057",
+"pool": "robinhood_0x5a76c573afe9e546ccda3a24bc1b1a0129f8492cd3215ce3b30cc20c11f8236a",
+"ts": 1789986684.6025152
+},
+"0x9411673acad2ff68810713cbc04e029c8d636fe6": {
+"symbol": "CATWIFFEA[SM]",
+"pool": "0x9411673acad2ff68810713cbc04e029c8d636fe6",
+"src": "smartmoney",
+"ts": 1789999047.6462507,
+"net_usd": 530
+},
+"0xd441d42a4204baf4e977e455a1725575e5bcfb52": {
+"symbol": "ZECLAUNCH[SM]",
+"pool": "0xd441d42a4204baf4e977e455a1725575e5bcfb52",
+"src": "smartmoney",
+"ts": 1789999047.749988,
+"net_usd": 343
+},
+"0xceb9a7c4ec7bf0ee14bac1f16c97571bc22db979": {
+"symbol": "CLASH[SM]",
+"pool": "0xceb9a7c4ec7bf0ee14bac1f16c97571bc22db979",
+"src": "smartmoney",
+"ts": 1790014156.3798919,
+"net_usd": 393
+},
+"0x2dcabd142a7f36945df628cb1e8fd2eea3c698c7": {
+"symbol": "AN1[SM]",
+"pool": "0x2dcabd142a7f36945df628cb1e8fd2eea3c698c7",
+"src": "smartmoney",
+"ts": 1790028172.156489,
+"net_usd": 1037
+},
+"0x51377fe2ad6137e323500c9db71bb63b867cecab": {
+"symbol": "0x51377f",
+"pool": "robinhood_0x9f13c53fd8a739b22872366017207845bdb633c09443e82d48630fed492311cb",
+"ts": 1790031777.9585764
+},
+"0x5e55f18453545d0d4314c5106a2d8db934298e95": {
+"symbol": "DEED[SM]",
+"pool": "0x5e55f18453545d0d4314c5106a2d8db934298e95",
+"src": "smartmoney",
+"ts": 1790035439.8901763,
+"net_usd": 3387
+},
+"0x3d40cef9f3186eec44404e3e3429fa0d71486ba3": {
+"symbol": "Underdog[SM]",
+"pool": "0x3d40cef9f3186eec44404e3e3429fa0d71486ba3",
+"src": "smartmoney",
+"ts": 1790035439.9315305,
+"net_usd": 2426
+},
+"0xed97b68ae1be330963eb161a11beb1cf5fe71ba3": {
+"symbol": "museic[SM]",
+"pool": "0xed97b68ae1be330963eb161a11beb1cf5fe71ba3",
+"src": "smartmoney",
+"ts": 1790035439.9814458,
+"net_usd": 996
+},
+"0x7110ae860287d3212d0ec16a6d05bef4c9e727b8": {
+"symbol": "AX[SM]",
+"pool": "0x7110ae860287d3212d0ec16a6d05bef4c9e727b8",
+"src": "smartmoney",
+"ts": 1790035440.02962,
+"net_usd": 949
+},
+"0xc72b96e0e48ecd4dc75e1e45396e26300bc39681": {
+"symbol": "INTC[SM]",
+"pool": "0xc72b96e0e48ecd4dc75e1e45396e26300bc39681",
+"src": "smartmoney",
+"ts": 1790035440.0774102,
+"net_usd": 893
+},
+"0x27ff852b425de3ca64603dade5d672c8ba4c6ae1": {
+"symbol": "Merps[SM]",
+"pool": "0x27ff852b425de3ca64603dade5d672c8ba4c6ae1",
+"src": "smartmoney",
+"ts": 1790076696.3406444,
+"net_usd": 2532
+},
+"0xf1b266c11f68bc936f218ad20712c4feb3e61e18": {
+"symbol": "OPEN[SM]",
+"pool": "0xf1b266c11f68bc936f218ad20712c4feb3e61e18",
+"src": "smartmoney",
+"ts": 1790076696.3899589,
+"net_usd": 739
+},
+"0x55d598f8b2c3528e47062b760d6fc66cfd2a2578": {
+"symbol": "0x55d598",
+"pool": "robinhood_0xc8b416104e0b4bd5e5e14489f90ac807b67300e2",
+"ts": 1790080315.4846761
+},
+"0xbb77b9086caec884e4ad89f7f7b47b45e7233cdc": {
+"symbol": "CLUB[SM]",
+"pool": "0xbb77b9086caec884e4ad89f7f7b47b45e7233cdc",
+"src": "smartmoney",
+"ts": 1790084910.4424887,
+"net_usd": 1077
+},
+"0xc8488be2e4f430420a364e64f4d8af428b74d903": {
+"symbol": "0xc8488b",
+"pool": "robinhood_0x46d3902d85b818e03901676f3898177936e08b4c30de4d1c2dd6fea80bb0fe32",
+"ts": 1790088553.2263925
+},
+"0x6a603bcd27c2913dc76802bd0f4f136ca7253cf0": {
+"symbol": "0x6a603b",
+"pool": "robinhood_0xf8a1468fca4504e3f1f62c324afd9cf41345e7d3e7a1a7cd11a3e86236f7cea8",
+"ts": 1790088553.2364707
+},
+"0x835ccfe1d27c6cbba23539f31a694e321f3af2e4": {
+"symbol": "QRM[SM]",
+"pool": "0x835ccfe1d27c6cbba23539f31a694e321f3af2e4",
+"src": "smartmoney",
+"ts": 1790093492.861668,
+"net_usd": 2023
+},
+"0x648bf8a42d4546fdb9c840cb6ed78379e80bb0dd": {
+"symbol": "QPULL[SM]",
+"pool": "0x648bf8a42d4546fdb9c840cb6ed78379e80bb0dd",
+"src": "smartmoney",
+"ts": 1790093492.9113545,
+"net_usd": 1499
+},
+"0x6f3d7f33b3bb92c2bf5e918cf9959a78aca11be8": {
+"symbol": "SPRAG[SM]",
+"pool": "0x6f3d7f33b3bb92c2bf5e918cf9959a78aca11be8",
+"src": "smartmoney",
+"ts": 1790093492.9633763,
+"net_usd": 329
+},
+"0xfa31d04462746aaa24bc7e5626403e09e4b106ec": {
+"symbol": "0xfa31d0",
+"pool": "robinhood_0x432733840e61898919abd6850d94e2a708621d82fa84656cea0db33142f610a3",
+"ts": 1790097127.8449907
 }
 }

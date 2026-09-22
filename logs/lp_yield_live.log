@@ -169,3 +169,28 @@ PAPER ONLY. Ctrl+C untuk stop.
 LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
 PAPER ONLY. Ctrl+C untuk stop.
 
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[21:50:16] TICK | px=695.828823 | equity=$6,347.97 | vsHODL=$+252.92 | fee=+1.38 il=-8.24 
+  [POOL-SCAN] pool NET lain lebih menguntungkan:
+    NET/USDG 0.90% liq=$344,706 vol24=$2,309,556 est share $361.69/hari (aktif: $18.57/hari)
+    NET/USDG 0.90% liq=$136,249 vol24=$867,350 est share $343.76/hari (aktif: $18.57/hari)
+    NET/USDG 0.90% liq=$50,868 vol24=$91,915 est share $97.57/hari (aktif: $18.57/hari)
+  [K35] streak 2/3 (adv 1848%)
+[21:50:21] next tick in 6 jam
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[21:53:38] fetch gagal (Gecko+DexScreener) — retry 5 menit
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[13:10:43] fetch gagal (Gecko+DexScreener) — retry 5 menit
+[13:15:45] TICK | px=668.694291 | equity=$6,228.02 | vsHODL=$+253.66 | fee=+0.06 il=-0.69 
+  [POOL-SCAN] pool NET lain lebih menguntungkan:
+    NET/USDG 0.90% liq=$177,409 vol24=$655,444 est share $199.5/hari (aktif: $0.75/hari)
+    NET/USDG 0.90% liq=$199,361 vol24=$504,922 est share $136.77/hari (aktif: $0.75/hari)
+    NET/USDG 0.90% liq=$321,125 vol24=$745,143 est share $125.19/hari (aktif: $0.75/hari)
+[13:15:48] migrate pool → NET/USDG 0.90% (unggul 19850% x3 scan, cost $35.85) — K35
+[13:15:48] next tick in 6 jam

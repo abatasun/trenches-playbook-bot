@@ -1,0 +1,33 @@
+{
+ "token": "0x648bf8a42d4546fdb9c840cb6ed78379e80bb0dd",
+ "symbol": "QPULL",
+ "pool_address": "0xf41f4a305b46de606243418143e018e33f1a430c8428da8f585f6f4622758938",
+ "now_ts": 1790100650.8128984,
+ "pool_created_ts": null,
+ "mcap_usd": 136305.0,
+ "liquidity_usd": 176876.09,
+ "migrated": false,
+ "bars_4h": [
+  [
+   1790092800,
+   7.15353034131124e-05,
+   0.000239239777294074,
+   5.80830685640103e-05,
+   0.00013652212519073,
+   182666.17036683802
+  ]
+ ],
+ "holders": 196,
+ "top10": null,
+ "liq_history": [
+  162003.71,
+  176876.09
+ ],
+ "holders_history": [
+  187,
+  196
+ ],
+ "strategy_pos": null,
+ "strategy_regime": null,
+ "launchpad": null
+}

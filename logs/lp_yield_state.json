@@ -1,19 +1,19 @@
 {
-  "capital_usdc": 252.28321670898086,
+  "capital_usdc": 217.8703068341577,
   "position": {
     "usdc_in": 6000.0,
     "token_net": 0.0,
     "token_usdg": 0.0,
-    "entry_price_net_usd": 674.459279551314,
-    "last_rebalance_ts": 1788809073.935402
+    "entry_price_net_usd": 668.694290581586,
+    "last_rebalance_ts": 1790057745.167948
   },
   "peak_equity_usd": 6721.685550726116,
   "started_ts": 1788111268.1239116,
-  "updated_ts": 1789389047.8477335,
-  "last_tick_ts": 1789389044.4344845,
+  "updated_ts": 1790057748.4762175,
+  "last_tick_ts": 1790057745.167948,
   "rebalance_count": 3,
-  "migrate_streak": 1,
-  "migrate_candidate": "NET/USDG 0.90%",
-  "fee_accrued_usd": 252.28321670898086,
-  "il_accrued_usd": 8.983973475462335
+  "migrate_streak": 0,
+  "migrate_candidate": "",
+  "fee_accrued_usd": 253.7161203586459,
+  "il_accrued_usd": 0.055031178774697764
 }
