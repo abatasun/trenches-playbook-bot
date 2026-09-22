@@ -103,3 +103,17 @@ LESSON: selalu verifikasi satuan kolom journal sebelum agregasi.
 - Jangan panik-ubah strategi; loss leak sudah ditambal (0 violations)
 - Kandidat: revisi gate WR (keputusan user), K85b tuning trailing confirm,
   K88 real-time SL mirror+sniper
+
+
+## JOURNAL AUDIT (22/09, permintaan user: "cek apakah ada error")
+1. Duplicates: 100 NOTE duplikat legacy era 09/01-14 (double-start pra-K71d);
+   duplikat BUY/SELL = 0 → PnL aman; tidak terulang sejak 09/14.
+2. Timestamp order: monoton ✓
+3. BUY/SELL balance: 5 open normal + 1 phantom (0x5d2e81cb, 19 hari, dust).
+4. K80: angka utama terkonfirmasi; 100 contract violations = partial exit
+   (outcome dihitung vs entry pertama, usd = actual flow) → PnL akurat,
+   outcome% per-baris misleading → K80b kandidat perbaikan.
+5. MFE corrupt: 5 baris legacy pra-K51 (tidak pengaruhi PnL).
+6. Field completeness: sempurna (0 kosong).
+VERDICT: angka utama VALID 3 sumber; error semua minor/non-blocking;
+journal sehat utk eval #2 28/09.
