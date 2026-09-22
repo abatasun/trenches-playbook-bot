@@ -159,3 +159,15 @@ journal sehat utk eval #2 28/09.
 - REKOMENDASI pasca-eval: mirror selektif (hanya wallet terbukti:
   scan4-asteroid/if/fido) + K88 SL; delist wallet sinyal negatif
   (scan4-asi, anon, Saint_pablo123, HunterOnlyETH).
+
+
+## RED FLAG INVESTIGASI (23/09): wallet 0x7d035446 + lpagent.io
+- User lihat winrate/PF/APR besar di app.lpagent.io (platform pihak ketiga)
+- On-chain Robinhood scan: 0 LP activity (Mint/IncLiq/V4 ModifyLiquidity)
+  dalam 20 hari; EOA, native balance 0; ERC20 transfers = 2; swap = 0.
+- lpagent.io = platform pihak ketiga tidak dikenal; portfolio page butuh
+  login; API tidak bisa diverifikasi independen.
+- ⚠️ RED FLAG: angka besar di platform + on-chain kosong = pola signal
+  seller / potential drainer bait.
+- REKOMENDASI ke user: jangan connect/approve wallet di situs tsb;
+  revoke.cash kalau pernah connect; minta tx hash sebagai bukti.
