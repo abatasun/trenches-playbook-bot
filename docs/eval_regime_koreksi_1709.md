@@ -171,3 +171,18 @@ journal sehat utk eval #2 28/09.
   seller / potential drainer bait.
 - REKOMENDASI ke user: jangan connect/approve wallet di situs tsb;
   revoke.cash kalau pernah connect; minta tx hash sebagai bukti.
+
+
+## COPY-LP WALLET RANKING ATTEMPT (23/09): 9 wallet dicek
+- 0x42aa1ac7, 0x88cf4a2a, 0x393c83ba, 0x76450fe6 (target config),
+  0x50e8ec44, 0xb969b361, 0x500485ee, 0xc119e959, 0xe2f8fc4d
+- Scan: Mint V3 owner=wallet (300K+2M blok) = 0 semua; NFPM NFT mint
+  langsung ke wallet = 0 semua → LP dibuat via kontrak intermediary.
+- Wallet stats: 0x50e8ec44 saldo 92.77 native (terbesar); 0xe2f8fc4d
+  18.167 tx (teraktif); 0x76450fe6 15.651 tx + 2.98 native.
+- Bot copy log: HANYA 0x76450fe6 pernah dicopy (416 copied/318 closed,
+  success 98.3%) — 8 wallet lain tanpa data PnL.
+- Kontrak tercatat config.ts: NFPM RH = 0x58daec31, PoolManager target
+  copy = 0x73991a25 (owner di Mint events pool V4 WETH/USDG!).
+- KESIMPULAN: ranking WR/PF/APR antar wallet butuh indexer/Plataform
+  data atau paper-copy masing2. Minta screenshot PnL user utk lanjut.
