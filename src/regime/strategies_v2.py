@@ -236,6 +236,12 @@ class PostPumpStrategy(RegimeStrategy):
                 return Event(kind="NOTE", price=bar.close, regime=self.regime,
                              msg=f"SKIP entry: distribusi terdeteksi ({self.lower_high_count} lower-highs, bab 13 Type-2)")
             if self.absorb >= c.c_absorb_bars and bar.low > self.low_since:
+                # K89: mcap gate — mcap live dari state (bukan snapshot saat strategi dibuat)
+                live_mcap = getattr(self, "_live_mcap_usd", 0.0) or self.mcap
+                if c.c_entry_min_mcap and live_mcap < c.c_entry_min_mcap:
+                    return Event(kind="NOTE", price=bar.close, regime=self.regime,
+                                 msg=f"SKIP entry K89: mcap ${live_mcap:,.0f} < ${c.c_entry_min_mcap:,.0f} "
+                                     f"(mcap<$164K WR14% -$16.7K sejak Sept)")
                 entry_px = bar.close
                 self.pos = OpenPosition(price=entry_px, ts=bar.ts,
                                         tp_px=entry_px * (1 + c.c_tp_keep / 100),

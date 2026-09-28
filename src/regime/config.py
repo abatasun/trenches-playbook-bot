@@ -51,6 +51,10 @@ class RegimeConfig:
     c_cutloss_bars: int = 2                 # umur minimum sebelum evaluasi
     c_cutloss_mfe_pct: float = 10.0         # MFE threshold: belum pernah +10%
     c_cutloss_exit_pct: float = 12.0        # exit di -12% (bukan tunggu SL -35%)
+    # K89 (26/09): mcap gate entry C — journal Sept n=312: mcap <$164K WR 14% (-$16.7K),
+    # $170K-1M WR 31% (breakeven), >$1M WR 47% (+$5.4K). Gate $500K = buffer di atas
+    # band bocor; hanya blok entry BARU, posisi terbuka tetap dikelola.
+    c_entry_min_mcap: float = 500_000.0
     # K30 (04/09): swap exit style — hasil A/B counterfactual MFE:
     # C: TP+40 fixed -\$1.781 vs trailing 20% +\$3.960 (n=60, MFE-based, discounted)
     # B: 0 TP hit, trailing saja -\$646 → tambah TP +30% (sim +\$724)

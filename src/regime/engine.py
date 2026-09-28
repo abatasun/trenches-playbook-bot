@@ -392,6 +392,31 @@ def _apply_c_fomo_gate(ev: Event, holders_delta: float | None,
     return ev
 
 
+def _apply_c_quality_gate(ev: Event, mcap_usd: float | None,
+                           holders_delta: float | None,
+                           min_mcap_usd: float = 1_000_000.0) -> Event:
+    """K90 — C_POSTPUMP quality gate: mcap ≥ $1M DAN Δholders > 0.
+
+    Backtest honest K90 (docs/backtest_gate_c_2709.md, n=300, feature diukur
+    SAAT BUY — tanpa look-ahead): baseline C net -$13.820 PF 0.73 (n=300);
+    gate mcap≥$1M+Δholders>0 → net +$26 PF 1.00 WR 45% (n=42, blocked 258).
+    Sumber fitur sama dgn journal (st.mcap_usd, holders_history delta 3-titik).
+    Fail-open: data tidak ada → lolos (konsisten dgn gaya gate K37/K44).
+    Pure, testable."""
+    if ev.kind != "BUY" or ev.regime != "C_POSTPUMP":
+        return ev
+    if mcap_usd is not None and mcap_usd < min_mcap_usd:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: mcap ${mcap_usd/1e6:.2f}M < "
+                         f"${min_mcap_usd/1e6:.1f}M (micro post-pump — K90: "
+                         f"WR 24% PF 0.55 di kelas ini)")
+    if holders_delta is not None and holders_delta <= 0:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: holders Δ{holders_delta:+.0f} ≤ 0 "
+                         f"(distribusi pasca-pump — K90)")
+    return ev
+
+
 def _apply_d_entry_cap_gate(ev: Event, token16: str,
                             max_entries: int = D_MAX_ENTRIES_PER_TOKEN) -> Event:
     """K26 — BUY D_MIGRATED diblok bila token sudah >=max_entries entry D
@@ -463,6 +488,55 @@ def _apply_b_quality_gate(ev: Event, mcap_usd: float | None,
         return Event(kind="NOTE", price=ev.price, regime=ev.regime,
                      msg=f"SKIP entry: B quality — vol_ratio {vol_ratio:.2f} < 1.0 "
                          f"(8/8 loss, kasus 0x714442 -38.7% x2)")
+    return ev
+
+
+# ── K91 fix (28/09) — D_MIGRATED quality gate ─────────────────────────────
+# Analisis faktor 66 close D_MIGRATED (01-18/09, paper):
+#  (a) vol_ratio terbawah 1/3: WR 27%, avg -8,37% → terbawah-tertil monoton
+#      (tengah +1,95%, atas +30,52%). Threshold 1.0 = bawah b1/3 historis
+#      (setara K23 B gate; 8/8 loss di B dengan vol<1.0).
+#  (b) jam malam (22:00-07:00 WIB): n=26 avg -0,05% vs siang +13,29% —
+#      likuiditas tipis, cluster 5 SL 02/09 05:38-07:21.
+# Keduanya default ON; set d_quality_gate=false di config utk disable.
+D_MIN_VOL_RATIO = 1.0
+D_NIGHT_START_H = 22   # WIB
+D_NIGHT_END_H = 7      # WIB
+
+
+def _apply_d_quality_gate(ev: Event, vol_ratio: float | None) -> Event:
+    """K91 — BUY D_MIGRATED diblok bila vol_ratio lemah ATAU jam malam.
+    Pure, testable. Exit posisi existing TIDAK terpengaruh (hanya entry)."""
+    if ev.kind != "BUY" or ev.regime != "D_MIGRATED":
+        return ev
+    if vol_ratio is not None and vol_ratio < D_MIN_VOL_RATIO:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: D quality (K91) — vol_ratio {vol_ratio:.2f} "
+                         f"< {D_MIN_VOL_RATIO} (terbawah-tertil: WR 27% avg -8,4%)")
+    # jam lokal machine = WIB (SE Asia)
+    h = time.localtime().tm_hour
+    if h >= D_NIGHT_START_H or h < D_NIGHT_END_H:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: D quality (K91) — jam malam {h:02d}:xx "
+                         f"(22-07: avg -0,05% vs siang +13,3%)")
+    return ev
+
+
+# ── K92 fix (28/09) — C_POSTPUMP night gate ────────────────────────────────
+# Analisis faktor 294 close C_POSTPUMP (exec C): jam malam (22-07 WIB)
+# n=135 WR 24% avg -9,47% vs siang n=159 avg -0,12% — pola sama dgn D (K91),
+# magnitudo lebih besar. Entry malam = biaya terbesar C setelah mcap mikro
+# (sudah ditangani K90 gate mcap>=1M). Hanya entry; exit existing tetap jalan.
+def _apply_c_night_gate(ev: Event) -> Event:
+    """K92 — BUY C_POSTPUMP diblok jam malam (22:00-07:00 WIB).
+    Pure, testable. Exit posisi existing TIDAK terpengaruh (hanya entry)."""
+    if ev.kind != "BUY" or ev.regime != "C_POSTPUMP":
+        return ev
+    h = time.localtime().tm_hour
+    if h >= D_NIGHT_START_H or h < D_NIGHT_END_H:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: C night gate (K92) — jam malam {h:02d}:xx "
+                         f"(22-07: n=135 WR 24% avg -9,5% vs siang -0,1%)")
     return ev
 
 
@@ -1329,6 +1403,30 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
     cfg = cfg or RegimeConfig()
     _journal_init()
 
+    # K81-persist: restore _RECENT_EXITS dari journal (anti bypass cooldown setelah restart)
+    try:
+        import csv as _csv
+        jpath = ROOT / "logs" / "regime_journal.csv"
+        if jpath.exists():
+            cutoff = time.time() - REENTRY_COOLDOWN_S - 3600  # buffer 1 jam
+            with open(jpath, newline="", encoding="utf-8-sig") as fh:
+                for row in _csv.DictReader(fh):
+                    try:
+                        if row.get("event_kind") != "SELL":
+                            continue
+                        ts = float(row.get("ts") or 0)
+                        if ts < cutoff:
+                            continue
+                        tok16 = (row.get("token") or "")[:16]
+                        out = float(row.get("outcome_pct") or 0.0)
+                        if tok16:
+                            _record_exit_for_cooldown(tok16, out, ts)
+                    except (ValueError, TypeError):
+                        continue
+            print(f"K81-persist: {len(_RECENT_EXITS)} recent-exits di-restore dari journal")
+    except Exception as _e:
+        print(f"K81-persist gagal (non-fatal): {_e}")
+
     # universe dari major_dip universe (MAJOR) + collect watchlist MICRO/MID
     from major_dip.universe import discover_major_pools
     majors = discover_major_pools(cfg)
@@ -1565,6 +1663,9 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                 if any(v is None for v in _last_bar[:5]):
                     continue  # bar korup (field None dari fetch) — skip, jangan crash
                 bar = Bar4H(*_last_bar)
+                # K89: perbarui mcap live utk gate entry C (state selalu fresh per cycle)
+                if hasattr(strat, "_live_mcap_usd"):
+                    strat._live_mcap_usd = st.mcap_usd or 0.0
                 ev = strat.on_bar(bar)
 
                 # K13/K30b: live-exit monitor (SL tanpa konfirmasi; TP/trail
@@ -1712,6 +1813,24 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             _last_note[token] = ev.msg
                             if strat.pos is not None:
                                 strat.pos = None
+                    # K91 fix: D quality gate (vol_ratio lemah / jam malam)
+                    if ev.kind == "BUY":
+                        gated_dq = _apply_d_quality_gate(ev, ctx.get("vol_ratio"))
+                        if gated_dq.kind == "NOTE":
+                            ev = gated_dq
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
+                    # K92 fix: C night gate (jam malam 22-07)
+                    if ev.kind == "BUY":
+                        gated_cn = _apply_c_night_gate(ev)
+                        if gated_cn.kind == "NOTE":
+                            ev = gated_cn
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
                     # K84 fix: GMGN security gate (honeypot/top10/bundler/rug)
                     if ev.kind == "BUY":
                         gated_k84 = _apply_gmgn_security_gate(ev, token[:16], token)
@@ -1753,6 +1872,16 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         gated37 = _apply_c_fomo_gate(ev, ctx.get("holders_delta"))
                         if gated37.kind == "NOTE":
                             ev = gated37
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
+                    # K90: C quality gate (mcap≥$1M + Δholders>0 — backtest K90)
+                    if ev.kind == "BUY" and ev.regime == "C_POSTPUMP":
+                        gated_q = _apply_c_quality_gate(ev, st.mcap_usd,
+                                                        ctx.get("holders_delta"))
+                        if gated_q.kind == "NOTE":
+                            ev = gated_q
                             is_skip_note = True
                             _last_note[token] = ev.msg
                             if strat.pos is not None:
