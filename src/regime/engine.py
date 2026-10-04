@@ -783,8 +783,13 @@ def _dexscreener_snapshot(token_addr: str, pool_hint: str | None = None,
     fdv = float(best.get("fdv") or best.get("marketCap") or 0)
     px = float(best.get("priceUsd") or 0)
     h24 = float((best.get("volume") or {}).get("h24") or 0)
+    # K93 (05/10): pairCreatedAt (ms epoch) → pool_created_ts. Jalur Gecko pool
+    # kena 429 (kuota per-IP) → fallback DexScreener TIDAK pernah mengisi
+    # pool_created_ts → age_s()=None → regime D (migrated via launchpad+72j) &
+    # A_EARLY mati total (bukti: 643/704 state created=None, D terakhir 17/09).
     return {"price": px, "mcap": fdv, "liq": liq, "vol24": h24,
-            "pair": best.get("pairAddress"), "dex": best.get("dexId")}
+            "pair": best.get("pairAddress"), "dex": best.get("dexId"),
+            "created_ms": best.get("pairCreatedAt")}
 
 
 # ---------- data fetch ----------
@@ -851,6 +856,14 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
         px, mcap, liq = ds["price"], ds["mcap"], ds["liq"]
         pool = ds.get("pair") or pool
         rel = f"{cfg.network}_{tok_hint}"
+        # K93 (05/10): DexScreener pairCreatedAt (ms) → pool_created_ts. Ini satu-
+        # satunya sumber umur pool saat Gecko 429 (jalur yg jalan hampir selalu).
+        try:
+            _cms = ds.get("created_ms")
+            if _cms:
+                pool_created_ts = float(_cms) / 1000.0
+        except (TypeError, ValueError):
+            pool_created_ts = None
 
     if _ghost:
         # K24: ghost token — harga live tidak valid, tapi state tetap dibuat
