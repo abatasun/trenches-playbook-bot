@@ -12,7 +12,7 @@ from pathlib import Path
 from .base import Event
 from .classifier import classify
 from .config import RegimeConfig
-from .state import TokenState, load_token_state, save_token_state, trim_bars
+from .state import TokenState, load_token_state, save_token_state, trim_bars, STATE_DIR
 from .strategies_v2 import EarlyStrategy, PostPumpStrategy
 from .strategies_bd import MomentumStrategy, MigratedStrategy
 
@@ -679,6 +679,131 @@ def _tg_send(text: str) -> None:
         pass
 
 
+
+
+# ---------- K94 (05/10): watchdog starvasi lane D — nempel di cycle, 0 proses baru ----------
+# Root cause 08/09–05/10: `pool_created_ts` tak pernah terisi saat fetch jatuh ke
+# fallback DexScreener (Gecko pool API 429 per-IP) → age_s()=None → `migrated` tak
+# pernah True → lane D_MIGRATED NOL entry 18 hari TANPA satu pun alarm. Fix K93
+# mengisi umur pool dari DexScreener `pairCreatedAt`. K94 = jaring supaya kelas
+# kegagalan itu tidak pernah lagi senyap. Desain sengaja:
+#   • 0 proses/jadwal baru — menempel di engine yg sudah jalan (keluhan user:
+#     watchdog proses terpisah = beban tambahan). Biaya ±1-2 CPU-detik / 6 jam.
+#   • ambang & rate-limit bisa di-override → bisa diuji tanpa network (fixtures).
+#   • fail-open: error apa pun tidak boleh mengganggu cycle.
+K94_MARKER = ROOT / "logs" / "regime_k94_alert.json"
+K94_WARMUP_S = 6 * 3600    # jangan menilai sebelum 1 sweep penuh (~4-5 jam) selesai
+K94_MIN_CYCLE = 4
+K94_REPEAT_S = 24 * 3600   # episode sama: ingatkan maks 1x/hari (anti-spam)
+K94_COV_MIN = 0.50         # coverage `pool_created_ts` dianggap sehat
+K94_DAYS = 7               # jendela hitung BUY D_MIGRATED
+
+
+def _k94_stats(state_dir, tokens, journal: Path, now: float, days: int = K94_DAYS):
+    """Read-only. Hitung (cov, tot, cand, d_buy, d_last) utk watchdog lane D.
+
+    `tokens` = universe yang BENAR-BENAR dipindai (bukan semua file state — ada
+    257 file warisan di luar discovery; kalau dihitung, coverage mentok ~46% dan
+    alarm palsu terus). cov = punya pool_created_ts; cand = punya umur >72j
+    (kandidat siap jadi D_MIGRATED); d_buy/d_last = BUY D_MIGRATED di journal.
+    """
+    cov = tot = cand = 0
+    for tok in tokens:
+        p = Path(state_dir) / f"{tok}.json"
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        tot += 1
+        cts = d.get("pool_created_ts")
+        if cts:
+            cov += 1
+            try:
+                if now - float(cts) > 72 * 3600:
+                    cand += 1
+            except (TypeError, ValueError):
+                pass
+    d_buy = 0
+    d_last = 0.0
+    cutoff = now - days * 86400
+    try:
+        with open(journal, "r", encoding="utf-8", errors="ignore", newline="") as fh:
+            for row in csv.DictReader(fh):
+                if (row.get("event_kind") or "").strip() != "BUY":
+                    continue
+                if (row.get("regime") or "").strip() != "D_MIGRATED":
+                    continue
+                try:
+                    ts = float(row.get("ts") or 0)
+                except (TypeError, ValueError):
+                    continue
+                if ts > d_last:
+                    d_last = ts
+                if ts >= cutoff:
+                    d_buy += 1
+    except (FileNotFoundError, OSError):
+        pass
+    return cov, tot, cand, d_buy, d_last
+
+
+def _k94_tick(cycle_no: int, t_start: float, *, tokens=None, state_dir=None,
+              journal=None, marker=None, tg=None) -> str | None:
+    """K94: deteksi lane D kelaparan → alert TG. Return teks alert atau None.
+
+    Starvasi = (0 BUY D_MIGRATED dlm jendela & ADA kandidat umur>72j) ATAU
+    coverage pool_created_ts < K94_COV_MIN. Transisi sehat→sakit → ingatkan
+    segera; sehat lagi → reset marker supaya episode berikutnya tidak tertunda.
+    """
+    now = time.time()
+    state_dir = Path(state_dir) if state_dir else STATE_DIR
+    journal = Path(journal) if journal else JOURNAL
+    marker = Path(marker) if marker else K94_MARKER
+    tokens = list(tokens) if tokens is not None else []
+    if not tokens:
+        return None
+    mk: dict = {}
+    try:
+        mk = json.loads(marker.read_text(encoding="utf-8"))
+    except Exception:
+        mk = {}
+    if now - float(mk.get("last_check") or 0) < 900:  # maks 1x/15 mnt
+        return None
+    if (now - t_start) < K94_WARMUP_S or cycle_no < K94_MIN_CYCLE:
+        return None
+
+    cov, tot, cand, d_buy, d_last = _k94_stats(state_dir, tokens, journal, now)
+    covpct = (cov / tot) if tot else 0.0
+    starved = (d_buy == 0 and cand > 0) or (tot > 0 and covpct < K94_COV_MIN)
+    last_alert = float(mk.get("last_alert") or 0)
+    out = {"last_check": now, "last_alert": last_alert, "cov": cov, "tot": tot,
+           "cand": cand, "d_buy": d_buy}
+    try:
+        if not starved:
+            if last_alert:
+                print(f"[{time.strftime('%H:%M')}] [K94] lane D sehat kembali "
+                      f"(cov {cov}/{tot}, BUY {K94_DAYS}h={d_buy}) — alarm di-reset")
+                out["last_alert"] = 0.0
+            marker.write_text(json.dumps(out, indent=0), encoding="utf-8")
+            return None
+        if now - last_alert < K94_REPEAT_S:
+            marker.write_text(json.dumps(out, indent=0), encoding="utf-8")
+            return None
+        _last = (time.strftime("%d/%m %H:%M", time.localtime(d_last))
+                 if d_last else ">7 hari / tak ada")
+        txt = (f"⚠️ [K94] LANE D STARVASI (regime engine hidup tapi D nol)\n"
+               f"• BUY D_MIGRATED {K94_DAYS} hari: {d_buy} (terakhir {_last})\n"
+               f"• coverage pool_created_ts: {cov}/{tot} ({covpct*100:.1f}%) "
+               f"— ambang {K94_COV_MIN*100:.0f}%\n"
+               f"• kandidat umur>72j (siap jadi D): {cand}\n"
+               f"Akar masalah lazim: Gecko pool 429 → fallback DexScreener tanpa "
+               f"created (lihat fix K93 di src/regime/engine.py)")
+        print(f"[{time.strftime('%H:%M')}] {txt}")
+        (tg or _tg_send)(txt)
+        out["last_alert"] = now
+        marker.write_text(json.dumps(out, indent=0), encoding="utf-8")
+        return txt
+    except Exception:
+        return None  # fail-open: watchdog tidak boleh mengganggu cycle
 
 
 def tok_addr(st, rel: str) -> str:
@@ -1480,6 +1605,11 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
     # K46-speed: tiered scan state
     _cycle_no = 0
     _rot_idx = 0
+    _t_start = time.time()  # K94: umur proses → warmup watchdog starvasi lane D
+    print(f"[start] K94 watchdog starvasi lane D aktif "
+          f"(warmup {K94_WARMUP_S/3600:.0f}j, cycle>={K94_MIN_CYCLE}, "
+          f"cov_min {K94_COV_MIN:.0%}, repeat {K94_REPEAT_S/3600:.0f}j, "
+          f"window {K94_DAYS}h) — 0 proses baru, nempel di cycle")
     # K46c: fail counter per token (discovery mati → prune setelah 3 cycle gagal)
     _fail_count: dict = {}
     _disc_file = ROOT / "logs" / "regime_discovery.json"  # K48: hoist — line 1113
@@ -1983,6 +2113,12 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
         n_pos = sum(1 for s in strategies.values() if s is not None and getattr(s, "pos", None))
         print(f"[{time.strftime('%H:%M')}] cycle done | tracked={n_ok}/{len(universe)} "
               f"| posisi terbuka={n_pos} | next tick 60m")
+        # K94 (05/10): watchdog starvasi lane D — nempel di proses ini (0 proses baru).
+        try:
+            _k94_tick(_cycle_no, _t_start, tokens=list(universe.keys()))
+        except Exception as _e94:
+            print(f"[{time.strftime('%H:%M')}] [K94] check gagal (fail-open): "
+                  f"{str(_e94)[:80]}")
         # K28: smart-money flow discovery — 1 call gmgn-cli per cycle.
         # Token dgn SM net-buy besar (>= $300, >= 2 wallet, 6j) & belum di
         # universe → masuk radar (K10: discovery edge +26,7%).
