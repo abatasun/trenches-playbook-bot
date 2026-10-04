@@ -1609,7 +1609,7 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
     print(f"[start] K94 watchdog starvasi lane D aktif "
           f"(warmup {K94_WARMUP_S/3600:.0f}j, cycle>={K94_MIN_CYCLE}, "
           f"cov_min {K94_COV_MIN:.0%}, repeat {K94_REPEAT_S/3600:.0f}j, "
-          f"window {K94_DAYS}h) — 0 proses baru, nempel di cycle")
+          f"window {K94_DAYS}d) — 0 proses baru, nempel di cycle")
     # K46c: fail counter per token (discovery mati → prune setelah 3 cycle gagal)
     _fail_count: dict = {}
     _disc_file = ROOT / "logs" / "regime_discovery.json"  # K48: hoist — line 1113
