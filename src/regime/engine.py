@@ -220,6 +220,7 @@ _K82_DEFAULT_CONFIG = RegimeConfig()  # K82: default sizing params
 # yang lolos entry gate lama. GMGN security data: via trenches.gmgn.
 GMGN_TOP10_MAX = 0.60          # playbook: >0.6 = discard
 GMGN_BUNDLER_MAX = 0.30        # bundle buy ratio tinggi = bundled supply
+_UNIT_BAND = 50.0              # K92b/K43: band sanity rasio px (live vs entry/bar)
 _GMGN_CACHE: dict = {}         # token16 -> (ts, GmgnSecurity)
 _GMGN_CACHE_TTL = 24 * 3600.0  # security data jarang berubah — cache 24j
 
@@ -1357,6 +1358,17 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                                    strat.regime, ev, ctx=ev.ctx, cfg=cfg)
                     strat.pos = None
                     _K85_OPEN.pop(token16, None)
+                    # fix 04/10: bersihkan state file DI TITIK EXIT, jangan nunggu cycle
+                    # berikutnya. Dulu `strategy_pos` ditulis ulang hanya kalau token itu
+                    # masih discan di cycle berikutnya → token yang keluar watchlist
+                    # tetap tampak "open" di logs/regime_state (kasus CRADLE 0x285a9d:
+                    # SELL 15:50, file tetap bilang open @14:53 → viewer TG + alert
+                    # near-SL menampilkan posisi hantu).
+                    try:
+                        st.strategy_pos = None
+                        save_token_state(st)
+                    except Exception:
+                        pass
                     engine_globals = globals()
                     engine_globals["_OPEN_BY_TOKEN"][token16] = max(0, engine_globals["_OPEN_BY_TOKEN"].get(token16, 1) - 1)
                     try:
@@ -1698,9 +1710,21 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                                     _entry_px = float(_pj[-1]["price"])
                             except Exception:
                                 pass
+                        # K92b: sanity live px saat SELL — feed junk (REVENUE
+                        # 705918%, NUTFLEX -69% dianulir) dianulir di sini.
                         if _entry_px and st._live_px:
-                            ev.price = st._live_px
-                            ev.outcome_pct = (st._live_px / _entry_px - 1) * 100
+                            _ratio_live = st._live_px / _entry_px
+                            if _ratio_live > 50.0 or _ratio_live < 0.02:
+                                # feed junk → fallback harga bar (unit konsisten
+                                # dgn entry; jangan jurnal outcome phantom)
+                                ev.price = _last_bar[4]
+                                ev.outcome_pct = (_last_bar[4] / _entry_px - 1) * 100
+                                ev.msg = (f"{ev.msg} [K92b live-px junk "
+                                          f"{_ratio_live:.0f}x → bar fallback]")
+                                ev.ctx["k92b_live_px_rejected"] = _ratio_live
+                            else:
+                                ev.price = st._live_px
+                                ev.outcome_pct = (st._live_px / _entry_px - 1) * 100
                             # K54c: usd harus ikut outcome final — sebelumnya usd
                             # tetap dihitung dari harga BAR (usd = capital × bar-outcome),
                             # sementara outcome_pct di-overwrite dgn live → kolom usd

@@ -6,6 +6,7 @@ TIDAK berisi logika strategy. Classifier & strategies membacanya.
 from __future__ import annotations
 
 import json
+import os
 import time
 from dataclasses import dataclass, field, asdict, fields
 from pathlib import Path
@@ -126,7 +127,13 @@ def save_token_state(st: TokenState) -> None:
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     p = STATE_DIR / f"{st.token}.json"
     try:
-        p.write_text(json.dumps(st.to_dict(), indent=1), encoding="utf-8")
+        # fix 04/10: tulis ATOMIK (tmp + os.replace). Sejak K85 watch loop juga
+        # menulis state (exit intra-bar), dua thread bisa menyentuh file yang sama;
+        # torn write → json.loads gagal → load_token_state balik None → strategy_pos
+        # hilang (pola FAMI 03/09). os.replace atomik di Windows.
+        tmp = p.with_name(p.name + ".tmp")
+        tmp.write_text(json.dumps(st.to_dict(), indent=1), encoding="utf-8")
+        os.replace(tmp, p)
     except Exception as e:
         print(f"[state] gagal save {st.token[:10]}: {str(e)[:60]}")
 
