@@ -20,6 +20,8 @@ data/*_state.json
 data/gmgn_cache_info.json
 data/gmgn_cache_kline.json
 data/*.pre_rotation_*
+data/follow_wallets.json
+data/copylp_mints.json
 
 # Live runner state & journal (bisa di-regenerate)
 logs/live_state/

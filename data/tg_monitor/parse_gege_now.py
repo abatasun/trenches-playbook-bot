@@ -1,6 +1,6 @@
 import re, json, os, html
 
-REP = 'C:/Users/akunp/.cursor/projects/empty-window/trenches-playbook-bot'
+REP = 'D:/bots/trenches-playbook-bot'
 H = os.path.join(REP, 'data', 'tg_monitor', 'gg_now2.html')
 CACHE = os.path.join(REP, 'data', 'tg_monitor', 'seen_gegemage.json')
 
