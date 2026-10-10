@@ -16,7 +16,8 @@
 |---|---|---|
 | C1 `money.py` | **SELESAI 2026-10-10** | `src/regime/money.py` + `tests/test_money.py` (18 tes); `pytest tests -q` → **554 passed, 2 skipped**; engine belum mengimpor modul ini (nol risiko) |
 | C2 baca on-chain (`rpc.py`+`abi.py`+`token_meta.py`+`onchain_price.py`+CLI) | **SELESAI 2026-10-10 · SUDAH DI-COMMIT** (hash: `git log --oneline -1 --grep C1+C2`) | 4 modul + `tools/c_onchain_selftest.py`; **7 file tes baru**; `pytest tests -q` → **642 passed, 2 skipped** (+88); engine belum mengimpor (grep kosong = nol risiko) |
-| C3–C5 | belum | — |
+| C3 (shadow ke jurnal, aditif) | **KODE SELESAI 10/10** | belum aktif — **menunggu restart engine** (approval) |
+| C4–C5 | belum | — |
 
 Dua pitfall yang ketemu saat C1 (wajib diingat di C2+):
 1. **`tick` Uniswap = FLOOR(log₁,₀₀₀₁ harga)** → dua jalur harga (sqrtPriceX96 vs tick) hanya bisa sepakat sampai **1 tick = 0,01 %**. Terukur di fixture: −0,0003 % … −0,0087 %. Ambang lebih ketat dari itu akan gagal palsu.
@@ -90,7 +91,7 @@ Perbandingan vs DexScreener (anchor ETH/USD dari DS = **$2.486,51**; quote pool 
 |---|---|---|---|
 | **C1** | `money.py`: uang exact (Decimal/skala int) + harga dari sqrtPrice/tick | tidak | tidak (modul baru + tes) |
 | **C2** | `rpc.py` + `token_meta.py` + `onchain_price.py` + CLI self-test | ya (read-only) | tidak |
-| **C3** | Shadow: tulis `px_onchain`,`dev_pct`,`block_number` ke jurnal; gate K98 `dev>2 %` **shadow** | ya | **belum** (shadow) |
+| **C3** | Shadow: tulis `px_onchain`,`dev_pct`,`block_number` ke jurnal; gate K98 `dev>2 %` **shadow** | ya | **SELESAI (kode) 10/10** — 7 kolom aditif + `logs/regime_onchain_shadow.jsonl`; gate tetap **NOL**; aktif setelah restart |
 | **C4** | Impact **EXIT** + `est_impact` sadar-decimals | ya | belum (shadow) |
 | **C5** | Rekonsiliasi: `eth_call` quote/simulasi → bandingkan fill vs pool pada block+N | ya | belum |
 | **C6** | (DITUNDA) eksekusi on-chain nyata — keputusan + key terpisah, di luar dokumen ini | — | — |
@@ -197,3 +198,31 @@ python tools/pnl_net.py && python tools/journal_validator.py
 - Tidak mengubah gate `distribution_blocked`, trail 15 %, K50.
 - Tidak mengubah keputusan ENTRY/EXIT sebelum ada bukti OOS.
 - Tidak memodifikasi `logs/regime_state/*.json` (read-only).
+
+---
+
+## 9. LOG EKSEKUSI C4 & C5 (2026-10-10, selesai)
+
+**C4 — impact ENTRY+EXIT + kedalaman tervalidasi**
+- Modul baru: `src/regime/impact.py` (27 tes), `src/regime/pool_depth.py` (19 tes);
+  `tools/c4_depth_live.py` (bukti live M1 vs M2) → `logs/c4_depth_proof_20261010_1308.json`.
+- Wiring: `shadow_onchain.py` + `depth_reader` opsional (aditif JSONL), flag
+  `shadow_depth_enabled` default **False** (config), `tests/test_shadow_onchain.py` +7 tes.
+- Bukti: v4 `getLiquidity` = 2,9277e22 utk 4 pool berbeda → **tidak sah**; v3 `liquidity()`
+  tak konsisten dgn slot0 (L nyata ≈ 2,7e16 vs 1,43e18) → sumber rantai sah = **replay log Swap**;
+  rasio `m2/(ds/4)` = 0,5028·0,5059·0,5068 (stabil) ⇒ depth_m2 ≈ ds_liq/8.
+- Impact terukur vs gate (skala $1k): 0xd8a01cde 1,372 % vs gate 0,94 % (2,1×);
+  0x7d6436da 2,363 % vs 2,27 %; 0x34d0dc12 0,0054 % vs 0,40 % (gate konservatif).
+  ⇒ cap K33 **TIDAK** diubah (wajib OOS split-waktu).
+
+**C5 — rekonsiliasi harga**
+- `src/regime/recon.py` (16 tes) + `tools/c5_recon.py` → `logs/c5_recon_20261010_1312.json`.
+- REPRO: 8/8 sampel C3 dibaca ulang pada block tercatat = **IDENTIK (dev 0,000000 %)** ⇒
+  `eth_call` historis (≥3.000 blok mundur) tersedia; "block+N" layak.
+- FILL: 1 baris jurnal → dev +1,0674 % > HARD 1,0 % ⇒ SUSPECT, jalur N±300 OK ⇒
+  konsisten dgn verdict `FAIL` jurnal. Temuan: kolom `token` jurnal terpotong 16 char
+  ⇒ alat pakai prefiks + guard ambiguitas (opsi permanen: kolom `onchain_pool`, skema 30→31).
+
+**Suite:** `741 passed, 2 skipped` (dari 672) — nol regresi. Engine lama tetap jalan (pid 11464,
+09:58:52); **belum restart** (C4 flag mati ⇒ nol perubahan perilaku).
+
