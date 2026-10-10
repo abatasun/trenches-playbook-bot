@@ -45,13 +45,17 @@ def _state_dir(tmp: Path, created: dict) -> Path:
 
 
 def _journal(tmp: Path, rows) -> Path:
-    """rows = [(ts, regime, event_kind)]."""
+    """rows = [(ts, regime, event_kind)].
+
+    10/10: ditulis dgn BOM (utf-8-sig) supaya fixture = PRODUKSI. Sebelum ini
+    semua fixture tanpa BOM → bug d_buy=0 di _k94_stats lolos 5 hari.
+    """
     p = tmp / "regime_journal.csv"
     body = "".join(
         f"{ts},{tok},{sym},{reg},{kind},0.0,0.0,,\r\n"
         for (ts, reg, kind), (tok, sym) in
         zip(rows, [("0xaa", "AAA")] * len(rows)))
-    p.write_text(JHEAD + body, encoding="utf-8")
+    p.write_text(JHEAD + body, encoding="utf-8-sig")
     return p
 
 
@@ -202,3 +206,148 @@ def test_young_tokens_are_not_candidates(tmp_path):
     created = {t: NOW - 1 * DAY for t in toks}          # umur 1 hari
     txt, sent = _tick(tmp_path, tokens=toks, created=created, rows=[])
     assert txt is None and sent == []
+
+
+# ═══════════ K94b — DIAGNOSIS: alert wajib sebut PENYEBAB skip ══════════════
+# Keluhan nyata (05/10): alert "LANE D STARVASI" menuduh Gecko 429/DexScreener
+# padahal coverage sudah 83% — akar sebenarnya gate entry (K24 ghost / K9 basi /
+# K91 quality). Tes di bawah mengunci perilaku baru: bucket skip + hint dinamis.
+
+def _journal_msg(tmp: Path, rows) -> Path:
+    """rows = [(ts, regime, event_kind, msg)] — msg tanpa koma. Ditulis dgn BOM."""
+    p = tmp / "regime_journal.csv"
+    body = "".join(f"{ts},0xaa,AAA,{reg},{kind},0.0,0.0,,{msg}\r\n"
+                   for ts, reg, kind, msg in rows)
+    p.write_text(JHEAD + body, encoding="utf-8-sig")
+    return p
+
+
+def _tick_msg(tmp, *, tokens, created, rows, marker=None, cycle=CYCLES,
+              uptime=READY_UP):
+    """Varian _tick yg menulis msg di journal (utk uji diagnosis)."""
+    sent = []
+    txt = engine._k94_tick(
+        cycle, NOW - uptime,
+        tokens=tokens,
+        state_dir=_state_dir(tmp, created),
+        journal=_journal_msg(tmp, rows),
+        marker=marker if marker is not None else _marker(tmp),
+        tg=sent.append)
+    return txt, sent
+
+
+def test_k94b_alert_names_skip_reasons_not_stale_gecko_hint(tmp_path):
+    msgs = ["Rabbit SKIP entry: ghost token (bukan base/quote pool, hapus?)"] * 3
+    msgs += ["X SKIP entry: D quality (K91) — vol_ratio 0.44 < 1.0"] * 2
+    msgs += ["Y SKIP entry: bar 4h stale 400j > 6j (data kline tidak ada)"]
+    rows = [(NOW - 3600, "D_MIGRATED", "NOTE", m) for m in msgs]
+    txt, sent = _tick_msg(tmp_path, tokens=["0xaa"],
+                          created={"0xaa": NOW - 100 * DAY}, rows=rows)
+    assert txt is not None and len(sent) == 1
+    assert "kandidat bars 4h segar (<6j): 0/1" in txt
+    assert "K24 ghost token (bukan base/quote pool) 3" in txt
+    assert "K91 D quality (vol_ratio/jam malam) 2" in txt
+    assert "K9 bars 4h basi 1" in txt
+    assert "Gecko pool 429" not in txt          # hint usang TIDAK dipakai lagi
+    assert "prune/repair identitas token" in txt  # hint = blocker dominan (K24)
+
+
+def test_k94b_fresh_bars_counted_separately(tmp_path):
+    d = tmp_path / "regime_state"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "0xaa.json").write_text(json.dumps({
+        "token": "0xaa", "pool_created_ts": NOW - 100 * DAY,
+        "migrated": True, "bars_4h": [[NOW - 3600, 1, 1, 1, 1, 1]]}),
+        encoding="utf-8")
+    sent = []
+    txt = engine._k94_tick(CYCLES, NOW - READY_UP, tokens=["0xaa"], state_dir=d,
+                           journal=_journal_msg(tmp_path, []),
+                           marker=_marker(tmp_path), tg=sent.append)
+    assert txt is not None
+    assert "kandidat bars 4h segar (<6j): 1/1" in txt
+
+
+def test_k94b_coverage_low_keeps_gecko_hint(tmp_path):
+    txt, _ = _tick_msg(tmp_path, tokens=["0xaa"], created={"0xaa": None},
+                       rows=[(NOW - 3600, "D_MIGRATED", "NOTE", "A SKIP entry: X")])
+    assert txt is not None
+    assert "Gecko pool 429" in txt              # pemicu = coverage, bukan gate
+
+
+def test_k94b_k91_dominant_flagged_by_design(tmp_path):
+    rows = [(NOW - 3600, "D_MIGRATED", "NOTE",
+             "X SKIP entry: D quality (K91) — vol_ratio 0.33 < 1.0")] * 5
+    txt, _ = _tick_msg(tmp_path, tokens=["0xaa"],
+                       created={"0xaa": NOW - 100 * DAY}, rows=rows)
+    assert "BY-DESIGN" in txt and "vol_ratio" in txt
+
+
+def test_k94b_no_skip_no_fresh_points_to_kline(tmp_path):
+    txt, _ = _tick_msg(tmp_path, tokens=["0xaa"],
+                       created={"0xaa": NOW - 100 * DAY}, rows=[])
+    assert txt is not None
+    assert "cek kline fetcher" in txt
+
+
+def test_k94b_skips_outside_window_or_other_regime_ignored(tmp_path):
+    rows = [(NOW - 9 * DAY, "D_MIGRATED", "NOTE", "X SKIP entry: ghost token"),
+            (NOW - 3600, "C_POSTPUMP", "NOTE", "Y SKIP entry: ghost token"),
+            (NOW - 3600, "C_POSTPUMP", "BUY", "Z masuk")]     # BUY lane lain ≠ lane D
+    txt, _ = _tick_msg(tmp_path, tokens=["0xaa"],
+                       created={"0xaa": NOW - 100 * DAY}, rows=rows)
+    assert "tak ada SKIP tercatat" in txt
+
+
+def test_k94b_skip_buckets_fail_safe_on_junk(tmp_path):
+    """Journal rusak/kolom aneh → hitung 0, tidak meledak."""
+    p = tmp_path / "regime_journal.csv"
+    p.write_text("ts,token,symbol,regime,event_kind,price,usd,outcome_pct,msg\r\n"
+                 "bukan-angka,0xaa,AAA,D_MIGRATED,NOTE,0,0,,\r\n", encoding="utf-8")
+    n, sk = engine._k94_skips(p, NOW)
+    assert n == 0 and sk == []
+    assert engine._k94_skips(tmp_path / "tidak-ada.csv", NOW) == (0, [])
+
+
+def test_k94b_bom_journal_still_counts(tmp_path):
+    """Regresi 05/10: journal produksi diawali BOM → kolom jadi '\\ufeffts'.
+
+    Dgn encoding utf-8 biasa ts jatuh ke 0 → semua baris terbuang → n=0
+    (alert selalu bilang 'tak ada SKIP'). Wajib utf-8-sig.
+    """
+    p = tmp_path / "regime_journal.csv"
+    body = (JHEAD + f"{NOW - 3600},0xaa,AAA,D_MIGRATED,NOTE,0.0,0.0,,"
+            "X SKIP entry: ghost token (bukan base/quote pool, hapus?)\r\n")
+    p.write_text(body, encoding="utf-8-sig")               # ← BOM
+    n, sk = engine._k94_skips(p, NOW)
+    assert n == 1, f"BOM bikin ts tak kebaca (n={n})"
+    assert sk and sk[0][0].startswith("K24 ghost")
+    assert sk[0][1] == 1
+
+
+# ═══════════════ K94c (10/10) — bug kembar: d_buy buta BOM ══════════════════
+# Ditemukan saat audit 10/10: _k94_skips sudah di-fix 05/10 (utf-8-sig) tapi
+# _k94_stats MASIH utf-8 → row.get("ts")=None → d_buy SELALU 0 di produksi
+# (terbukti: journal nyata d_buy=0 vs 49 dgn sig). Konsekuensi: syarat starvasi
+# (d_buy==0 & cand>0) selalu True → alarm "LANE D STARVASI" positif palsu
+# permanen. Tes ini menembak LEWAT _k94_tick (bukan _k94_skips) dgn journal
+# ber-BOM, jadi jalur itu tak bisa lagi lolos tanpa fix.
+
+def test_k94c_d_buy_counted_through_tick_on_bom_journal(tmp_path):
+    mk = _marker(tmp_path)
+    txt, sent = _tick(tmp_path, tokens=["0xaa"],
+                      created={"0xaa": NOW - 100 * DAY},
+                      rows=[(NOW - 2 * DAY, "D_MIGRATED", "BUY")], marker=mk)
+    assert txt is None and sent == [], "sehat (ada BUY D 2h lalu) → wajib senyap"
+    d = json.loads(mk.read_text())
+    assert d["d_buy"] == 1, f"d_buy buta BOM (d={d})"
+    assert d["last_alert"] == 0.0
+
+
+def test_k94c_bom_d_buy_outside_window_is_zero(tmp_path):
+    """Kontrol: BUY D di luar jendela tetap dihitung 0 → alert sah."""
+    mk = _marker(tmp_path)
+    txt, _ = _tick(tmp_path, tokens=["0xaa"],
+                   created={"0xaa": NOW - 100 * DAY},
+                   rows=[(NOW - 20 * DAY, "D_MIGRATED", "BUY")], marker=mk)
+    assert txt is not None and "LANE D STARVASI" in txt
+    assert json.loads(mk.read_text())["d_buy"] == 0

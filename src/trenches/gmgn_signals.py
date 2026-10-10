@@ -17,7 +17,7 @@ from pathlib import Path
 
 from .gmgn_enrich import _cmd, _run
 
-JOURNAL = Path(r"C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot"
+JOURNAL = Path(r"D:\bots\trenches-playbook-bot"
                r"\logs\gmgn_signals.jsonl")
 
 

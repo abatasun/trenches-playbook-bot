@@ -19,7 +19,7 @@ import subprocess
 import time
 from dataclasses import dataclass, field, asdict
 
-ROOT = (r"C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot")
+ROOT = (r"D:\bots\trenches-playbook-bot")
 GMGN = r"C:\Users\akunp\AppData\Roaming\npm\gmgn-cli.cmd"
 WALLETS_FILE = os.path.join(ROOT, "data", "follow_wallets.json")
 STATE_FILE = os.path.join(ROOT, "data", "follow_paper_state.json")
@@ -234,6 +234,10 @@ def run_tick(wallets: list[dict] | None = None, state_path: str = STATE_FILE,
     st = load_state(state_path)
     all_rows = []
     for w in (wallets or load_wallets()):
+        # Entry freeze: wallet dengan entry_frozen=true tidak membuka posisi mirror baru,
+        # tapi posisi yang sudah open tetap diikuti close-nya.
+        if w.get("entry_frozen"):
+            continue
         try:
             rows = process_wallet_tick(w["addr"], w.get("twitter") or "anon", st)
         except Exception as e:

@@ -2,7 +2,7 @@
 """Posisi OPEN mirror — live PnL per token (K71j)."""
 import csv, json, os, time, urllib.request
 
-ROOT = r"C:/Users/akunp/.cursor/projects/empty-window/trenches-playbook-bot"
+ROOT = r"D:/bots/trenches-playbook-bot"
 capital = 1000.0
 
 # 1. Kumpulkan posisi dari journal (FIFO per wallet+token)

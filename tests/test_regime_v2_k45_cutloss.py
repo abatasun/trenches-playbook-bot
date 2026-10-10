@@ -17,9 +17,20 @@ from regime.strategies_v2 import PostPumpStrategy
 
 
 class Bar:
+    """Bar fixture — ts WAJIB naik tiap bar.
+
+    FIX 07/10 (`base._tick_bar`): `bars` hanya naik saat bar 4h BARU
+    (`bar.ts != last_bar_ts`). Fixture lama (ts=0 semua) bikin bars mentok 0
+    → gerbang K45 `bars >= c_cutloss_bars` (2) tak pernah lulus → tes merah
+    padahal kode benar (live: baris "cut-loss dini 12%" ada di jurnal).
+    """
+
+    _ts = 0
+
     def __init__(self, o, h, l, c, vol=1000.0):
         self.open, self.high, self.low, self.close, self.volume = o, h, l, c, vol
-        self.ts = 0
+        Bar._ts += 14400                      # +4 jam per bar (kline 4h)
+        self.ts = Bar._ts
 
 
 def _mk():

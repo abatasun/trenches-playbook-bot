@@ -45,6 +45,24 @@ class TokenState:
     strategy_regime: str | None = None  # regime saat posisi dibuka
     launchpad: str | None = None        # GMGN launchpad (persist — sekali deteksi)
 
+    # [B 07/10] sumber bar terakhir: gecko (per-pool) | gmgn (per-token) | prev (basi).
+    # Verifikator butuh ini — basis dari GMGN tak terikat pool (kelas MARIO/FAMI).
+    bar_src: str = ""
+
+    # [A 07/10] LANE SHADOW C — posisi C yang TIDAK dieksekusi tapi tetap dilacak.
+    # Field TERPISAH dari strategy_pos supaya tool/verifier/health lama tak melihatnya
+    # sebagai posisi nyata (tak memakan slot K82, tak masuk ledger utama).
+    shadow_pos: dict | None = None
+
+    # [a 07/10] bar terakhir yg sudah dihitung gate ENTRY (per key: demand_d/absorb_early/…).
+    # Dipersist supaya "n bar" tidak reset ke 0 tiap restart engine (WARN PERSIST hilang).
+    gate_ts: dict = field(default_factory=dict)
+
+    # [DIAG 07/10] jejak posisi terakhir yang ditutup (post-mortem basis tp/price).
+    # Wajib jadi field dataclass: from_dict() memfilter key tak dikenal.
+    last_closed_pos: dict | None = None
+    last_closed_ts: float | None = None
+
     # --- derived helpers (pure) ---
     def age_s(self) -> float | None:
         if self.pool_created_ts is None:

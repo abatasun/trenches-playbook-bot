@@ -6,7 +6,7 @@ import os, json, time, urllib.request, ssl
 from collections import defaultdict
 from datetime import datetime
 
-ROOT = r"C:/Users/akunp/.cursor/projects/empty-window/trenches-playbook-bot"
+ROOT = r"D:/bots/trenches-playbook-bot"
 STATE = os.path.join(ROOT, "data", "arc_lp_profit_state.json")
 RPC = "https://rpc.mainnet.arc.io"
 API = "https://arc-api-production-ef9c.up.railway.app/api/tokens"

@@ -14,7 +14,7 @@ def test_watchdog_has_anti_race():
 
 def test_engine_single_source_of_truth():
     # config flags terkunci (K71c batch)
-    cfg = open(r"C:/Users/akunp/.cursor/projects/empty-window/trenches-playbook-bot/src/regime/config.py",
+    cfg = open(r"D:/bots/trenches-playbook-bot/src/regime/config.py",
                encoding="utf-8", errors="ignore").read()
     assert "b_mom_entry_disabled: bool = True" in cfg
     assert "early_sl_pct: float = -25.0" in cfg

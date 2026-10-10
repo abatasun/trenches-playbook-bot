@@ -18,12 +18,12 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot")
+ROOT = Path(r"D:\bots\trenches-playbook-bot")
 LOGS = ROOT / "logs"
 STATE_DIR = LOGS / "live_state"
 JOURNAL = LOGS / "live_journal.csv"
 POOLS_DIR = ROOT / "data" / "pools"
-VENV = Path(r"C:\Users\akunp\.cursor\projects\empty-window\eth-usdc-base-bot\.venv\Scripts\python.exe")
+VENV = Path(r"D:\bots\eth-usdc-base-bot\.venv\Scripts\python.exe")
 
 # Ambang
 STATE_MAX_AGE_S = 3600 * 3  # state harus update < 3 jam

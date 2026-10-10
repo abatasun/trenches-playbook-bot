@@ -12,7 +12,7 @@ import collections
 import datetime
 import urllib.request
 
-sys.path.insert(0, r"C:/Users/akunp/.cursor/projects/empty-window/trenches-playbook-bot/src")
+sys.path.insert(0, r"D:/bots/trenches-playbook-bot/src")
 from follower import logwatcher as lw
 
 WALLET = "0xcce921455f07b3c655d75b2db4a5a681ecbab1b2"

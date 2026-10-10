@@ -6,11 +6,27 @@ import sys, os, json, time, urllib.request, ssl
 from collections import defaultdict
 import datetime
 
-ROOT = r"C:/Users/akunp/.cursor/projects/empty-window/trenches-playbook-bot"
+_HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("TRENCHES_ROOT") or os.path.dirname(_HERE)  # dulu hardcode ke repo basi
 STATE = os.path.join(ROOT, "data", "arc_whale_state.json")
 RPC = "https://rpc.mainnet.arc.io"
 API = "https://arc-api-production-ef9c.up.railway.app/api/tokens"
-TG_ENV = r"C:/Users/akunp/.cursor/projects/empty-window/eth-usdc-base-bot/.env"
+# cari .env pertama yang benar-benar punya TELEGRAM_BOT_TOKEN (repo ini, lalu legacy)
+TG_ENV_CANDIDATES = [os.path.join(ROOT, ".env"),
+                     r"D:/bots/eth-usdc-base-bot/.env"]
+
+
+def _pick_tg_env():
+    for p in TG_ENV_CANDIDATES:
+        try:
+            if os.path.exists(p) and "TELEGRAM_BOT_TOKEN=" in open(p, encoding="utf-8", errors="ignore").read():
+                return p
+        except OSError:
+            pass
+    return TG_ENV_CANDIDATES[0]
+
+
+TG_ENV = _pick_tg_env()
 SWAP_TOPIC = "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
 # NOTE: swap topic penuh diambil dari logs pool kemarin — pakai prefix match
 ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
@@ -63,6 +79,22 @@ def argus_manual():
         "liquidityEth": 99999999,
     }]
 
+def api_tokens():
+    """Daftar token ARC dari arcscreener API — retry; [] kalau API mati
+    (dulu: satu IncompleteRead = tool crash total)."""
+    last = None
+    for i in range(3):
+        try:
+            req = urllib.request.Request(API, headers={"User-Agent":"Mozilla/5.0","Accept":"application/json"})
+            data = json.loads(urllib.request.urlopen(req, timeout=25, context=ctx).read())
+            return data if isinstance(data, list) else (data.get("tokens") or [])
+        except Exception as e:
+            last = e
+            time.sleep(2 * (i + 1))
+    print(f"  [API] token list gagal ({str(last)[:60]}) — lanjut pakai pool manual saja")
+    return []
+
+
 def extra_watchlist_pools():
     """Pool tambahan manual (mis. ARGUS launchpad token) — diambil dari
     arcscreener by symbol."""
@@ -87,9 +119,7 @@ def main():
         st = json.load(open(STATE, encoding="utf-8"))
     now = time.time()
     print(f"[ARC-WHALE v2] run {datetime.datetime.now().strftime('%d/%m %H:%M')}")
-    req = urllib.request.Request(API, headers={"User-Agent":"Mozilla/5.0","Accept":"application/json"})
-    tokens = json.loads(urllib.request.urlopen(req, timeout=25, context=ctx).read())
-    tokens = tokens if isinstance(tokens, list) else tokens.get("tokens") or []
+    tokens = api_tokens()
     tokens.sort(key=lambda t: -float(t.get("liquidityEth") or 0))
     extras = extra_watchlist_pools() + argus_manual()
     seen_pools = set()

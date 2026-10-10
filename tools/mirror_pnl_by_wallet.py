@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """PnL per wallet mirror — untuk RUN_MIRROR_WINDOW.bat (K71i)."""
 import csv, os
-ROOT = r"C:/Users/akunp/.cursor/projects/empty-window/trenches-playbook-bot"
+ROOT = r"D:/bots/trenches-playbook-bot"
 capital = 1000.0
 path = os.path.join(ROOT, "logs", "follower_journal.csv")
 w = {}

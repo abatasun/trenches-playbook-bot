@@ -23,7 +23,7 @@ import time
 import urllib.request
 from dataclasses import asdict, dataclass
 
-ROOT = (r"C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot")
+ROOT = (r"D:\bots\trenches-playbook-bot")
 GMGN = r"C:\Users\akunp\AppData\Roaming\npm\gmgn-cli.cmd"
 JOURNAL = os.path.join(ROOT, "logs", "follower_journal.csv")  # jalur C masuk journal sama
 STATE_FILE = os.path.join(ROOT, "data", "insider_sniper_state.json")

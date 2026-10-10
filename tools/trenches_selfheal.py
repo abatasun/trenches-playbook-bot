@@ -8,7 +8,7 @@ import sys
 import time
 from pathlib import Path
 
-STATE_DIR = Path(r"C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\logs\live_state")
+STATE_DIR = Path(r"D:\bots\trenches-playbook-bot\logs\live_state")
 STATE_MAX_AGE_S = 3600 * 3  # 3 jam
 
 

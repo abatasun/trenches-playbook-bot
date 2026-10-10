@@ -17,7 +17,7 @@ import time
 import urllib.request
 from collections import defaultdict
 
-ROOT = (r"C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot")
+ROOT = (r"D:\bots\trenches-playbook-bot")
 JOURNAL = os.path.join(ROOT, "logs", "follower_journal.csv")
 STATE_FILE = os.path.join(ROOT, "data", "follow_paper_state.json")
 LW_JOURNAL = os.path.join(ROOT, "logs", "logwatcher_journal.csv")

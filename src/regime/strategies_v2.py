@@ -86,7 +86,8 @@ class EarlyStrategy(RegimeStrategy):
                 self.low_since = bar.low  # reset ke low bar retrace pertama (lesson Major Dip)
                 self.absorb = 0
             if bar.low > self.low_since:
-                self.absorb += 1
+                if self._new_bar(bar, "absorb_early"):   # FIX B2 07/10 (dulu per-sweep)
+                    self.absorb += 1
             else:
                 self.low_since = bar.low
                 self.absorb = 0
@@ -101,7 +102,7 @@ class EarlyStrategy(RegimeStrategy):
 
     def _manage_early(self, bar) -> Event | None:
         e = self.pos
-        e.bars += 1
+        self._tick_bar(bar)
         self._update_mfe(bar)
         if bar.low <= e.sl_px:
             return self._exit(bar, e.sl_px, f"SL -35% (avg ${e.price:.6f})")
@@ -117,8 +118,8 @@ class EarlyStrategy(RegimeStrategy):
         tp1_px = e.price * (1 + self.cfg.early_tp_pct[0] / 100)
         if bar.high >= tp1_px:
             return self._exit(bar, tp1_px, f"TP1 +{self.cfg.early_tp_pct[0]:.0f}%")
-        if e.bars >= 42:
-            return self._exit(bar, bar.close, "timeout 42 bar")
+        if self._is_timeout(bar):
+            return self._exit(bar, bar.close, f"timeout {e.max_bars} bar")
         return None
 
 
@@ -148,12 +149,15 @@ class PostPumpStrategy(RegimeStrategy):
 
     def on_bar(self, bar) -> Event | None:
         ev = self._on_bar_inner(bar)
-        cur = getattr(self, "_cur_rejection", False)
-        if cur and not getattr(self, "_prev_rejection", False):
-            self.lower_high_count += 1
-            if self.lower_high_count >= 2:
-                self.distribution_blocked = True
-        self._prev_rejection = cur
+        # FIX B2 07/10: transisi rejection dievaluasi HANYA saat bar 4h baru —
+        # bar yang sama disuap berulang bikin transisi palsu/terlewat.
+        if self._new_bar(bar, "lhc"):
+            cur = getattr(self, "_cur_rejection", False)
+            if cur and not getattr(self, "_prev_rejection", False):
+                self.lower_high_count += 1
+                if self.lower_high_count >= 2:
+                    self.distribution_blocked = True
+            self._prev_rejection = cur
         return ev
 
     def _on_bar_inner(self, bar) -> Event | None:
@@ -166,7 +170,7 @@ class PostPumpStrategy(RegimeStrategy):
 
         if self.pos:
             e = self.pos
-            e.bars += 1
+            self._tick_bar(bar)
             self._update_mfe(bar)
             # K30: trailing 20% dari peak (menggantikan TP-only) — data MFE:
             # 45% trade C sempat >=+40%, 20% di zona +15-40 yang dulu tersia-siakan
@@ -197,7 +201,7 @@ class PostPumpStrategy(RegimeStrategy):
                 return self._exit(bar, e.sl_px, f"SL {sl:.0f}%")
             if e.tp_px is not None and bar.high >= e.tp_px:
                 return self._exit(bar, e.tp_px, f"TP +{c.c_tp_keep:.0f}%")
-            if e.bars >= c.c_max_hold_bars:
+            if self._is_timeout(bar):
                 return self._exit(bar, bar.close, f"timeout {c.c_max_hold_bars} bar")
             return None
 
@@ -228,7 +232,8 @@ class PostPumpStrategy(RegimeStrategy):
         retr = 1 - bar.close / self.peak
         if retr * 100 >= retr_th:
             if bar.low > self.low_since:
-                self.absorb += 1
+                if self._new_bar(bar, "absorb_c"):   # FIX B2 07/10 (dulu per-sweep)
+                    self.absorb += 1
             else:
                 self.low_since = bar.low
                 self.absorb = 0

@@ -19,6 +19,10 @@ for name in ("D_MIN_VOL_RATIO", "D_NIGHT_START_H", "D_NIGHT_END_H"):
     assert m, f"{name} not found"
     ns[name] = float(m.group(1)) if "." in m.group(1) else int(m.group(1))
 
+m = re.search(r"^K91_ENABLED\s*=\s*(True|False)", src, re.M)
+assert m, "K91_ENABLED tidak ditemukan di engine"
+ns["K91_ENABLED"] = (m.group(1) == "True")
+
 m = re.search(r"def _apply_d_quality_gate.*?\n(?=def )", src, re.S)
 assert m, "K91 gate not found"
 exec(m.group(0), ns)
@@ -36,19 +40,27 @@ def buy(regime="D_MIGRATED"):
     return Event(kind="BUY", price=1.0, usd=1000, regime=regime)
 
 # ---- K91 ----
-# 1. non-D pass-through (C tak tersentuh K91)
+# 1. KEADAAN LIVE: bila K91_ENABLED=False (08/10) -> semua BUY D lolos
+if not ns["K91_ENABLED"]:
+    for _vr in (0.2, 0.8, None, 1.5):
+        assert g91(buy(), _vr).kind == "BUY", _vr
+    print("  K91: DIMATIKAN di source -> pass-through diverifikasi (4 kasus)")
+# 2. LOGIKA gate tetap diuji (saklar dinyalakan lokal) supaya tidak membusuk
+ns["K91_ENABLED"] = True
+# non-D pass-through (C tak tersentuh K91)
 assert g91(buy("C_POSTPUMP"), 0.5).kind == "BUY"
-# 2. vol lemah -> NOTE
+# vol lemah -> NOTE
 r = g91(buy(), 0.8)
 assert r.kind == "NOTE" and "vol_ratio" in r.msg, r.msg
-# 3. vol kuat -> lanjut ke cek jam (hasil tergantung jam sekarang)
+# vol kuat -> lanjut ke cek jam (hasil tergantung jam sekarang)
 r = g91(buy(), 1.5)
 assert (r.kind == "NOTE") == is_night, (r.kind, h_now)
-# 4. fail-open vol=None -> lanjut ke cek jam
+# fail-open vol=None -> lanjut ke cek jam
 r = g91(buy(), None)
 assert (r.kind == "NOTE") == is_night, (r.kind, h_now)
-# 5. SELL pass-through
+# SELL pass-through
 assert g91(Event(kind="SELL", regime="D_MIGRATED"), 0.1).kind == "SELL"
+ns["K91_ENABLED"] = False
 
 # ---- K92 ----
 # 6. non-C pass-through
@@ -59,4 +71,5 @@ assert (r.kind == "NOTE" and "night gate" in r.msg) if is_night else (r.kind == 
 # 8. SELL pass-through
 assert g92(Event(kind="SELL", regime="C_POSTPUMP")).kind == "SELL"
 
-print(f"PASS: 8 assertions K91/K92 gates (jam mesin {h_now:02d}:xx, night={is_night})")
+print(f"PASS: 8 assertions K91/K92 gates (jam mesin {h_now:02d}:xx, night={is_night}, "
+      f"K91_ENABLED={ns['K91_ENABLED']})")

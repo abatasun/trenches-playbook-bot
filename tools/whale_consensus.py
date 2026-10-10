@@ -8,18 +8,27 @@
 Sumber: transfer logs per whale (7 hari) → agregasi token → ranking.
 Bukan ukuran dana — ukuran JUMLAH WHALE YANG SETUJU.
 """
+import os
 import sys
 import json
 import time
 import collections
 import urllib.request
 
-sys.path.insert(0, r"C:/Users/akunp/.cursor/projects/empty-window/trenches-playbook-bot/src")
+# ROOT = repo tempat script ini berada (dulu hardcode ke repo basi empty-window)
+_HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("TRENCHES_ROOT") or os.path.dirname(_HERE)
+_SRC = None
+for _cand in (os.path.join(ROOT, "src"),
+              r"D:/bots/trenches-playbook-bot/src"):
+    if os.path.isdir(_cand):
+        sys.path.insert(0, _cand)
+        _SRC = _cand
+        break
 from follower import logwatcher as lw
 
-ROOT = r"C:/Users/akunp/.cursor/projects/empty-window/trenches-playbook-bot"
 TRANSFER = lw.TOPIC_TRANSFER
-STATE = ROOT + "/data/whale_track_state.json"
+STATE = os.path.join(ROOT, "data", "whale_track_state.json")
 DAYS = 7
 CHUNK = 20000
 

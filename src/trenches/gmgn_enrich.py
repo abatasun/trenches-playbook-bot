@@ -38,6 +38,57 @@ def _run(args: list[str], timeout: int = 45) -> dict | None:
         return None
 
 
+
+# ---------- TTL disk-cache (hemat kuota IP: GMGN limit per-IP) ----------
+# Token info dipanggil ULANG tiap cycle untuk token yang sama. Bukti log shim
+# 04/10 (9,1 jam): 952 call token info / 426 alamat unik → cache 6 jam potong 55%.
+# Override: GMGN_CACHE_OFF=1 | GMGN_INFO_TTL_S=<detik> | GMGN_CACHE_FILE=<path>
+_CACHE_OFF = str(os.environ.get("GMGN_CACHE_OFF", "")).lower() in ("1", "true", "yes")
+_INFO_TTL_S = float(os.environ.get("GMGN_INFO_TTL_S", "21600"))     # 6 jam
+_CACHE_MAX = 1500
+_CACHE_PATH = Path(os.environ.get("GMGN_CACHE_FILE") or
+                   (Path(__file__).resolve().parents[2] / "data" / "gmgn_cache_info.json"))
+
+
+def _cache_all() -> dict:
+    try:
+        d = json.loads(_CACHE_PATH.read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def _cache_get(cat: str, key: str, ttl_s: float):
+    if _CACHE_OFF:
+        return None
+    ent = _cache_all().get(f"{cat}|{key}")
+    if not isinstance(ent, dict):
+        return None
+    if (time.time() - float(ent.get("ts") or 0)) > ttl_s:
+        return None
+    return ent.get("data")
+
+
+def _cache_put(cat: str, key: str, data) -> None:
+    if _CACHE_OFF or data is None:
+        return
+    c = _cache_all()                      # baca-segar → aman antar-proses
+    c[f"{cat}|{key}"] = {"ts": time.time(), "data": data}
+    if len(c) > _CACHE_MAX:
+        for k in sorted(c, key=lambda k: (c[k] or {}).get("ts") or 0)[:len(c) - _CACHE_MAX]:
+            c.pop(k, None)
+    try:
+        _CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        tmp = _CACHE_PATH.with_suffix(".tmp")
+        tmp.write_text(json.dumps(c, separators=(",", ":")), encoding="utf-8")
+        tmp.replace(_CACHE_PATH)
+    except Exception:
+        pass
+
+
+def _log_hit(cat: str, key: str) -> None:
+    print(f"[gmgn-cache] HIT {cat} {key} — 0 call ke GMGN")
+
 def enrich_token(token_address: str, chain: str = "robinhood",
                  with_holders: bool = False) -> dict | None:
     """Kumpulkan data enrichment GMGN untuk 1 token (info + pool [+ holders]).
@@ -54,7 +105,14 @@ def enrich_token(token_address: str, chain: str = "robinhood",
       - holder_count, total_top10_rate
       - distribusi: holder tags (bundle/rat/sniper/fresh/fomo counts) + suspicious
     """
-    info = _run(["token", "info", "--chain", chain, "--address", token_address, "--raw"])
+    _ck = f"{chain}:{token_address.lower()}"
+    info = _cache_get("info", _ck, _INFO_TTL_S)
+    if info is not None:
+        _log_hit("token info", _ck)
+    else:
+        info = _run(["token", "info", "--chain", chain, "--address", token_address, "--raw"])
+        if info:
+            _cache_put("info", _ck, info)
     if not info:
         return None
 
@@ -76,6 +134,11 @@ def enrich_token(token_address: str, chain: str = "robinhood",
     out["top10_rate"] = _f(dev.get("top_10_holder_rate"))
     out["launchpad"] = info.get("launchpad_platform")
     out["fund_from"] = dev.get("fund_from") or ""
+    # K96 (06/10): harga token dari payload GMGN — sumber INDEPENDEN dari feed
+    # pool (DexScreener/Gecko). Dipakai gate engine utk deteksi feed yg
+    # sebenarnya berisi harga QUOTE token (kasus 0x385f4f: bar $2.78 = harga AMC,
+    # token sebenarnya $0.0175 → SL live palsu -99.4%).
+    out["price"] = _gmgn_px(info.get("price"))
 
     if with_holders:
         h = _run(["token", "holders", "--chain", chain, "--address", token_address,
@@ -151,6 +214,30 @@ def _f(v) -> float | None:
         return float(v) if v is not None else None
     except (TypeError, ValueError):
         return None
+
+
+def _gmgn_px(v) -> float | None:
+    """Harga dari payload GMGN. GMGN kadang kirim {'price': '0.0174'} (dict)
+    atau skalar langsung — tangani dua-duanya (K96)."""
+    if isinstance(v, dict):
+        return _f(v.get("price"))
+    return _f(v)
+
+
+def token_price_cached(token_address: str, chain: str = "robinhood"):
+    """K96 — harga token dari cache GMGN info (0 call API). Return (px, ts).
+
+    Sumber INDEPENDEN dari feed pool (DexScreener/Gecko). Kalau cache kosong /
+    harga tidak ada → (None, ts) supaya pemanggil bisa fail-open.
+    """
+    try:
+        ent = _cache_all().get(f"info|{chain}:{token_address.lower()}") or {}
+    except Exception:
+        return None, 0.0
+    ts = _f(ent.get("ts")) or 0.0
+    d = ent.get("data") or {}
+    px = _gmgn_px(d.get("price")) if isinstance(d, dict) else None
+    return px, ts
 
 
 def _i(v) -> int | None:

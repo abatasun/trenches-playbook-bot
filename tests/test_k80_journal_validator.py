@@ -43,6 +43,17 @@ class TestContract:
         assert rep["sells"] == 0
         assert rep["summary"]["n"] == 0
 
+    def test_sell_tanpa_outcome_dihitung_cacat(self):
+        """[10/10] SELL tanpa outcome_pct (FAMI $0) = baris cacat, bukan close."""
+        rows = [_buy(), {"event_kind": "SELL", "outcome_pct": "", "usd": 0.0,
+                         "symbol": "FAMI", "entry_cost_pct": "0.32",
+                         "exit_cost_pct": "1.05"},
+                _sell(50.0, 500.0)]
+        rep = validate_journal(rows)
+        assert rep["degenerate_rows"] == 1
+        assert rep["summary"]["n"] == 1
+        assert rep["summary"]["cost_usd"] == 35.0   # baris sehat tanpa ec/xc → fallback 3,5%
+
     def test_pf_calculation(self):
         """PF = gross_win / gross_loss."""
         rows = [_buy(), _sell(50.0, 500.0), _sell(-25.0, -250.0), _sell(-25.0, -250.0)]

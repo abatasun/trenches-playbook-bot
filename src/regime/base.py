@@ -28,6 +28,7 @@ class OpenPosition:
     mfe_pct: float = 0.0             # max favorable excursion sejak entry (%)
     mfe_bars: int = 0                # bar ke berapa MFE tercapai (bars_to_MFE utk kajian time-stop)
     entry_cost_pct: float | None = None  # estimasi all-in entry cost (%) — di-set engine saat BUY
+    last_bar_ts: float = 0.0         # FIX 07/10: ts bar 4h terakhir yg SUDAH dihitung (anti hitung-per-sweep)
 
 
 class RegimeStrategy:
@@ -56,6 +57,59 @@ class RegimeStrategy:
             e.mfe_pct = mfe
             e.mfe_bars = e.bars
 
+    def _tick_bar(self, bar) -> None:
+        """FIX 07/10 — counter `bars` naik HANYA saat bar 4h BARU.
+
+        Sebelumnya `e.bars += 1` tiap cycle, sementara engine menyuap bar
+        tertutup TERAKHIR setiap cycle (engine.py:2011) → `bars` = jumlah
+        sweep (~2x bar 4h) → horizon time-stop `84 bar` nyata 5,5 hari
+        (maksud 14) & bergantung jumlah token (non-deterministik).
+        `last_bar_ts` ikut ter-persist via asdict(OpenPosition)."""
+        e = self.pos
+        if e is None:
+            return
+        ts = getattr(bar, "ts", None)
+        if ts and float(ts) != float(e.last_bar_ts or 0.0):
+            e.bars += 1
+            e.last_bar_ts = float(ts)
+
+    def _new_bar(self, bar, key: str = "gate") -> bool:
+        """FIX B2 07/10 — True HANYA sekali per bar 4h BARU (bucket ts berubah).
+
+        Gate konfirmasi ("absorb n bar" / "demand bertahan n bar") dulu naik tiap
+        SWEEP: engine menyuap bar tertutup TERAKHIR tiap cycle (engine.py:2011) →
+        n "bar" nyata ~n/2,5 jam & bergantung jumlah token (sweep ≈60 mnt).
+        Sengaja +1 per bar yang DIAMATI (bukan selisih bucket): kalau feed
+        bolong, gate tidak "diam-diam" lulus tanpa data."""
+        ts = getattr(bar, "ts", None)
+        if not ts:
+            return False
+        try:
+            ts = float(ts)
+        except Exception:
+            return False
+        d = self.__dict__.setdefault("_gate_ts", {})
+        if ts == float(d.get(key, 0.0) or 0.0):
+            return False
+        d[key] = ts
+        return True
+
+    def _is_timeout(self, bar) -> bool:
+        """Time-stop: `bars >= max_bars` ATAU hard-cap jam dinding (max_bars x 4j)
+        dihitung dari ts BAR (bukan time.time()) → aman utk replay/backtest dan
+        tetap berlaku saat jendela kline bolong (bars tidak maju)."""
+        e = self.pos
+        if e is None:
+            return False
+        if e.bars >= e.max_bars:
+            return True
+        try:
+            if e.max_bars and e.ts and (float(bar.ts) - float(e.ts)) >= e.max_bars * 14400:
+                return True
+        except Exception:
+            pass
+        return False
+
     def _exit(self, bar, px: float, msg: str) -> Event:
         e = self.pos
         outcome = px / e.price - 1
@@ -71,11 +125,11 @@ class RegimeStrategy:
 
     def _manage_common(self, bar) -> Event | None:
         e = self.pos
-        e.bars += 1
+        self._tick_bar(bar)
         self._update_mfe(bar)
         if bar.low <= e.sl_px:
             return self._exit(bar, e.sl_px, f"SL {e.sl_px:.6f}")
-        if e.bars >= e.max_bars:
+        if self._is_timeout(bar):
             return self._exit(bar, bar.close, f"timeout {e.max_bars} bar")
         return None
 
@@ -103,7 +157,7 @@ class ExitOnlyStrategy(RegimeStrategy):
         e = self.pos
         if e is None:
             return None
-        e.bars += 1
+        self._tick_bar(bar)
         self._update_mfe(bar)
         # K50: cut-loss dini (param K45, sama dgn PostPumpStrategy) — cek
         # SEBELUM trailing/SL. Hanya sekali (flag) agar tidak re-cut di bar
@@ -129,6 +183,6 @@ class ExitOnlyStrategy(RegimeStrategy):
             return self._exit(bar, e.sl_px, f"SL (exit-only)")
         if e.tp_px is not None and bar.high >= e.tp_px:
             return self._exit(bar, e.tp_px, "TP (exit-only)")
-        if e.bars >= e.max_bars:
+        if self._is_timeout(bar):
             return self._exit(bar, bar.close, f"timeout {e.max_bars} bar (exit-only)")
         return None

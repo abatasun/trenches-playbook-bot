@@ -20,6 +20,10 @@ STATE_DIR = ROOT / "logs" / "regime_state"
 JOURNAL = ROOT / "logs" / "regime_journal.csv"
 OUT = ROOT / "logs" / "regime_dashboard.html"
 
+sys.path.insert(0, str(ROOT / "tools"))
+from journal_sidecar import load_corrections, usd_real            # noqa: E402
+_CORR = load_corrections()                       # KOREKSI 09/10: sidecar otoritatif
+
 
 def collect():
     open_pos, closed = [], []
@@ -96,7 +100,11 @@ def collect():
                         # K79 koreksi 17/09: pnl_usd = kolom 'usd' journal (PnL signed asli).
                         # Dulu: 10.0×outcome_pct (asumsi modal $1000) — inflasi ~100x krn 'usd'
                         # pada SELL = PnL signed, bukan modal. Verifikasi: implied capital median $1000.
-                        "outcome_pct": float(s["outcome_pct"]), "pnl_usd": round(float(s.get("usd") or 0.0), 2),
+                        "outcome_pct": float(s["outcome_pct"]),
+                        # KOREKSI 09/10: kolom usd bisa phantom (unit feed) -> sidecar otoritatif
+                        "pnl_usd": round(usd_real(_CORR, int(s["ts"]), tok_full,
+                                                  float(s.get("usd") or 0.0)), 2),
+                        "pnl_written": round(float(s.get("usd") or 0.0), 2),
                         "exit_msg": s["msg"], "ts_exit": int(s["ts"]),
                     })
     return open_pos, closed

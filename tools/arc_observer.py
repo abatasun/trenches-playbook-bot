@@ -5,11 +5,11 @@ Output: snapshot harian + alert TG utk token baru (<24j) & deployer berulang."""
 import sys, os, json, time, urllib.request
 from datetime import datetime
 
-sys.path.insert(0, r"C:/Users/akunp/.cursor/projects/empty-window/trenches-playbook-bot/src")
-ROOT = r"C:/Users/akunp/.cursor/projects/empty-window/trenches-playbook-bot"
+sys.path.insert(0, r"D:/bots/trenches-playbook-bot/src")
+ROOT = r"D:/bots/trenches-playbook-bot"
 STATE = os.path.join(ROOT, "data", "arc_observer_state.json")
 API = "https://arc-api-production-ef9c.up.railway.app/api/tokens"
-TG_ENV = r"C:/Users/akunp/.cursor/projects/empty-window/eth-usdc-base-bot/.env"
+TG_ENV = r"D:/bots/eth-usdc-base-bot/.env"
 
 def tg_send(msg):
     token, chat = "", ""

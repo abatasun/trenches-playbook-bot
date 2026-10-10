@@ -8,7 +8,7 @@ Regime B: MOMENTUM CONTINUATION (PDF bab 24 #2)
 Regime D: MIGRATED (PDF bab 3-D)
   Trigger: launchpad → AMM migration, demand bertahan 3 bar post-migration
   Entry: close >= migration_price*0.95 selama 3 bar
-  Exit: trailing 20%, hard SL -20%, max 14 hari
+  Exit: trailing 15% (K-P2 09/10; dulu 20%), hard SL -20%, max 14 hari
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ class MomentumStrategy(RegimeStrategy):
         c = self.cfg
         if self.pos:
             e = self.pos
-            e.bars += 1
+            self._tick_bar(bar)
             e.trail_peak = max(e.trail_peak, bar.high)
             self._update_mfe(bar)
             # SL hard dulu
@@ -40,7 +40,7 @@ class MomentumStrategy(RegimeStrategy):
             if e.bars >= 1 and bar.close < trail_px:
                 return self._exit(bar, bar.close, f"trailing {c.mom_trail_pct:.0f}% dari peak")
             # timeout
-            if e.bars >= c.mom_max_hold_bars:
+            if self._is_timeout(bar):
                 return self._exit(bar, bar.close, f"timeout {c.mom_max_hold_bars} bar")
             return None
 
@@ -76,7 +76,7 @@ class MigratedStrategy(RegimeStrategy):
         c = self.cfg
         if self.pos:
             e = self.pos
-            e.bars += 1
+            self._tick_bar(bar)
             e.trail_peak = max(e.trail_peak, bar.high)
             self._update_mfe(bar)
             if bar.low <= e.sl_px:
@@ -87,7 +87,7 @@ class MigratedStrategy(RegimeStrategy):
             trail_px = e.trail_peak * (1 - c.d_trail_pct / 100)
             if e.bars >= 1 and bar.close < trail_px:
                 return self._exit(bar, bar.close, f"trailing {c.d_trail_pct:.0f}% dari peak")
-            if e.bars >= c.d_max_hold_bars:
+            if self._is_timeout(bar):
                 return self._exit(bar, bar.close, f"timeout {c.d_max_hold_bars} bar")
             return None
 
@@ -106,7 +106,8 @@ class MigratedStrategy(RegimeStrategy):
             self.demand_bars = 0  # crash di tengah = demand TIDAK bertahan (bab 13)
             return None
         if bar.close >= self.migration_price * 0.95:
-            self.demand_bars += 1
+            if self._new_bar(bar, "demand_d"):   # FIX B2 07/10 (dulu per-sweep)
+                self.demand_bars += 1
             if self.demand_bars >= c.d_demand_hold_bars:
                 entry_px = bar.close
                 self.pos = OpenPosition(

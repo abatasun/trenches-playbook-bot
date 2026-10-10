@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 
 import urllib.request
 
-ROOT = (r"C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot")
+ROOT = (r"D:\bots\trenches-playbook-bot")
 RPC = "https://rpc.mainnet.chain.robinhood.com"
 WALLETS_FILE = os.path.join(ROOT, "data", "follow_wallets.json")
 JOURNAL = os.path.join(ROOT, "logs", "logwatcher_journal.csv")
