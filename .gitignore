@@ -18,6 +18,12 @@ data/pools_noneligible/
 # Live runner state & journal (bisa di-regenerate)
 logs/live_state/
 logs/live_journal.csv
+# State runtime engine per-token (ditulis tiap siklus -> churn ribuan baris git status)
+logs/regime_state/
+logs/*.tmp
+# Backup manual (arsip ada di disk, bukan di git)
+*.bak_*
+*.bak-*
 
 # Env / secrets
 .env
