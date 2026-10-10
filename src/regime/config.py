@@ -11,6 +11,14 @@ class RegimeConfig:
     # --- universe gate (semua regime) ---
     min_liquidity_usd: float = 5_000.0
     min_mcap_usd: float = 50_000_000.0  # utk discover_major_pools (Regime C-MAJOR)
+    # --- K33/R1 (10/10): cap price-impact ENTRY (bukan liq, bukan gate distribusi) ---
+    # Relasi: est_impact = usd/(2*liq)*100 ; ec = 0.3 + 2*est_impact.
+    # Cap 5,0% (lama) → ec sah s/d ~10,3% (lihat 52 close ec>=5% Σ−$3.150).
+    # Cap 1,1% ⟺ ec <= 2,5% → satu-satunya ambang yg OOS-positif di DUA dataset
+    # (replay OOS path-sama + jurnal-wide sidecar-aware n=429; Okt n=36 Σ+$932 vs
+    # baseline −$265). Naikkan nilai = longgarkan. Rollback = 1 konstanta + restart.
+    # Alat bukti: tools/entry_cost_ab_replay.py | tes: tests/test_k33_impact_config.py
+    max_impact_pct: float = 1.1
 
     # --- Regime A: EARLY DISCOVERY (umur <72j & mcap <$5M) — trenches FROZEN ---
     early_max_age_s: float = 72 * 3600.0
@@ -46,8 +54,10 @@ class RegimeConfig:
     c_absorb_bars: int = 3                   # bar 4h
     c_max_hold_bars: int = 24                # K71c: 4 hari (was 42/7d — floating terbukti merah -6.7% avg)
     # K45: cut-loss dini — posisi C yang setelah 2 bar belum pernah +10% → exit -12%.
-    # Sim journal: 14 SL "tidak pernah bangun" net -$3.700 (hemat cut dini ~$3.220);
-    # false-positive nyaris nol (1 dari 41 win sempat MFE<10).
+    # [D3 09/10] Klaim lama "hemat cut dini ~$3.220" sudah MATI — basisnya LABEL, bukan fill.
+    # Ablasi fill-based: Σ(fill − label) famili stop = −$1.095 → cut ≈ SL yang ia cegah (K13b).
+    # Yang bocor bukan gate-nya tapi LATENSI deteksi (cut hanya dievaluasi di on_bar 4 jam →
+    # fill sudah pergi). JANGAN disable; latensi diukur forward oleh tools/shadow_latency_probe.py.
     c_cutloss_bars: int = 2                 # umur minimum sebelum evaluasi
     c_cutloss_mfe_pct: float = 10.0         # MFE threshold: belum pernah +10%
     c_cutloss_exit_pct: float = 12.0        # exit di -12% (bukan tunggu SL -35%)
@@ -66,8 +76,17 @@ class RegimeConfig:
 
     # --- Regime D: MIGRATED (launchpad→AMM, demand bertahan) ---
     d_demand_hold_bars: int = 3              # close > migration*0.95, vol tidak collapse
-    d_trail_pct: float = 20.0
+    d_trail_pct: float = 15.0                # K-P2 09/10: 20→15 (replay A/B path-sama OOS: D Sep p=0,008 / Okt p=0,029; alat tools/trail_ab_replay.py)
     d_sl_pct: float = -20.0
+    # --- [C 07/10] K97: gate basis ENTRY vs harga PASAR (DexScreener) ---
+    gate_entry_enforce: bool = False   # False = SHADOW (catat saja, entry tetap jalan)
+    gate_dev_pct: float = 5.0          # ambang |dev| basis vs pool bot (%)
+    # --- [A 07/10] LANE SHADOW C_POSTPUMP ---
+    # True = entry C TIDAK dieksekusi; posisinya tetap dilacak di lane terpisah
+    # (state field `shadow_pos` + logs/regime_shadow_journal.csv) supaya ledger
+    # yang dieksekusi bersih (D-only) sementara data C tetap terkumpul.
+    # Rollback: set False + restart (satu flag).
+    c_entry_disabled: bool = True   # [A 07/10 AKTIF] entry C ditahan → lane shadow
     d_max_hold_bars: int = 84                # 14 hari
 
     # --- eksekusi ---
@@ -84,3 +103,19 @@ class RegimeConfig:
     k85_watch_interval_s: float = 180.0
     interval_s: float = 4 * 3600.0           # bar 4h
     geckoterminal_base: str = "https://api.geckoterminal.com/api/v2"
+
+    # --- [C3 10/10] shadow harga on-chain (BACA-SAJA, nol gate) ---
+    # Mengisi kolom aditif jurnal (px_onchain/dev_onchain_pct/dev_usd_pct/
+    # onchain_kind/onchain_block/onchain_hash/onchain_verdict) + append
+    # logs/regime_onchain_shadow.jsonl. Rollback: set False + restart (1 flag).
+    # Jatah waktu/siklus dibatasi supaya loop trading tak pernah tersandera RPC.
+    shadow_onchain_enabled: bool = True
+    shadow_onchain_budget_s: float = 30.0     # total detik baca RPC per siklus
+    shadow_onchain_ttl_s: float = 900.0       # umur sampel yg masih boleh ditempel ke jurnal
+    shadow_onchain_timeout_s: float = 6.0     # timeout per HTTP RPC
+    shadow_onchain_token_meta: str = ""       # path cache decimals/symbol ("" = default)
+
+    # --- [C4 10/10] kedalaman/impact dari replay log `Swap` (BACA-SAJA, nol gate) ---
+    # Aditif ke logs/regime_onchain_shadow.jsonl saja (skema jurnal TIDAK berubah).
+    # Default False: wajib restart untuk menyalakan. Rollback: False + restart.
+    shadow_depth_enabled: bool = True          # [C4 10/10 AKTIF: restart utk aktif]
