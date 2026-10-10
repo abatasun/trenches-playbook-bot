@@ -14,6 +14,12 @@ htmlcov/
 data/pools/*.csv
 !data/pools/.gitkeep
 data/pools_noneligible/
+# State runtime + cache bot (ditulis terus tiap siklus; salinan LENGKAP ada di disk) — 2026-10-10
+data/_archive/
+data/*_state.json
+data/gmgn_cache_info.json
+data/gmgn_cache_kline.json
+data/*.pre_rotation_*
 
 # Live runner state & journal (bisa di-regenerate)
 logs/live_state/
