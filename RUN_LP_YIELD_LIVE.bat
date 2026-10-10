@@ -3,7 +3,7 @@ REM LP Yield Bot - Live Paper Runner (24/7)
 REM Pool: NET/USDG 1.5% (Robinhood Chain) | capital $6,000 | PAPER ONLY
 chcp 65001 >nul
 title LP Yield Bot (paper)
-cd /d C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot
+cd /d D:\bots\trenches-playbook-bot
 
 :loop
 echo [LP Yield] Live Paper Runner starting (24/7)

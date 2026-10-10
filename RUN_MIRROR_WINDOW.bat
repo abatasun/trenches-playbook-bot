@@ -1,7 +1,7 @@
 @echo off
 title Mirror Bot Live Monitor
 chcp 65001 >nul
-cd /d C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot
+cd /d D:\bots\trenches-playbook-bot
 :loop
 cls
 echo ============================================================

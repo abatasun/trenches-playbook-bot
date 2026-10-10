@@ -3,7 +3,11 @@ REM Regime Engine v2 - Live Paper Runner (24/7) - SATU bot utuh PDF playbook
 REM Universe: RH chain (MAJOR + MICRO/MID watchlist) | capital $1,000/token | PAPER ONLY
 chcp 65001 >nul
 title Regime Engine (paper)
-cd /d C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot
+cd /d D:\bots\trenches-playbook-bot
+
+REM [09/10] Saklar risk-cap K82 (env dibaca engine). 30 = default = perilaku
+REM tak berubah. Set 12 = keputusan RISIKO murni (bukan alpha) -> butuh restart.
+if not defined RISK_MAX_OPEN set RISK_MAX_OPEN=30
 
 :loop
 echo [Regime] Engine v2 starting (24/7)

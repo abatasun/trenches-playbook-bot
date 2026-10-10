@@ -3,7 +3,7 @@ REM Major Dip Reclaim - Live Paper Runner (24/7)
 REM Universe: MAJOR RH (mcap>$50M liq>$500K) | capital $1,000 | PAPER ONLY
 chcp 65001 >nul
 title Major Dip Reclaim (paper)
-cd /d C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot
+cd /d D:\bots\trenches-playbook-bot
 
 :loop
 echo [Major Dip] Live Paper Runner starting (24/7)

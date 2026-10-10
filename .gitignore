@@ -53,6 +53,8 @@ _quarantine_*/
 # Arsip scratch (dump terminal/output) — isinya ada di disk
 logs/_archive/
 logs/archive/
+# Arsip tes v1 (file .bak, tak dikoleksi pytest) — isinya ada di disk
+tests/archived_v1/
 
 # Env / secrets
 .env
