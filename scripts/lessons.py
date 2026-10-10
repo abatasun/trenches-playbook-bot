@@ -17,8 +17,8 @@ import json
 import time
 from pathlib import Path
 
-BASE = Path(r"C:\Users\akunp\.cursor\projects\empty-window\eth-usdc-base-bot")
-TRN = Path(r"C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot")
+BASE = Path(r"D:\bots\eth-usdc-base-bot")
+TRN = Path(r"D:\bots\trenches-playbook-bot")
 LESSONS_DIR = TRN / "data" / "lessons"
 LESSONS_DIR.mkdir(parents=True, exist_ok=True)
 

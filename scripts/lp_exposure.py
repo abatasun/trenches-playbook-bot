@@ -11,8 +11,8 @@ import json
 import time
 from pathlib import Path
 
-ETH_BASE = Path(r"C:\Users\akunp\.cursor\projects\empty-window\eth-usdc-base-bot")
-TRN_BASE = Path(r"C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot")
+ETH_BASE = Path(r"D:\bots\eth-usdc-base-bot")
+TRN_BASE = Path(r"D:\bots\trenches-playbook-bot")
 
 # Harga fallback terakhir (diperbarui dari Gecko saat fetch berhasil; kalau gagal
 # pakai harga terakhir yang tersimpan di file harga agar laporan tetap jalan)
