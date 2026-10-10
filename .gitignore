@@ -24,6 +24,8 @@ logs/*.tmp
 # Backup manual (arsip ada di disk, bukan di git)
 *.bak_*
 *.bak-*
+# Karantina arsip (mis. cache K95 nama salah) — isinya ada di disk
+_quarantine_*/
 
 # Env / secrets
 .env
