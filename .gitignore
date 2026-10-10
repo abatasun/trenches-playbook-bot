@@ -18,6 +18,30 @@ data/pools_noneligible/
 # Live runner state & journal (bisa di-regenerate)
 logs/live_state/
 logs/live_journal.csv
+# Telemetri runtime (ditulis terus oleh bot/engine tiap siklus) — 2026-10-10
+# CATATAN: logs/regime_journal.csv + sidecar corrections.csv TETAP di-track (bukti otoritatif)
+logs/*.log
+logs/*.log.*
+logs/*.jsonl
+logs/k16_*
+logs/k17_*
+logs/follower_journal.csv
+logs/logwatcher_journal.csv
+logs/lp_yield_journal.csv
+logs/lp_yield_state.json
+logs/runner_stdout.log
+logs/regime_dashboard.html
+logs/regime_discovery.json
+logs/regime_entry_gate.csv
+logs/regime_exit_diag.csv
+logs/regime_exit_diag_legacy_*
+logs/regime_exit_diag_v1_*
+logs/regime_k94_alert.json
+logs/regime_shadow_journal.csv
+logs/regime_token_meta.json
+logs/regime_verify.csv
+logs/regime_verify_legacy_*
+logs/shadow_latency_state.json
 # State runtime engine per-token (ditulis tiap siklus -> churn ribuan baris git status)
 logs/regime_state/
 logs/*.tmp
