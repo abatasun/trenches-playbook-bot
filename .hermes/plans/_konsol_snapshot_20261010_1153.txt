@@ -1,0 +1,82 @@
+TS=20261010_1153
+FILES_WITH_PATH=45
+PROC_ON_C=(none)
+
+=== files ===
+C:\Users\akunp\AppData\Local\hermes\scripts\br_watchdog.py
+C:\Users\akunp\AppData\Local\hermes\scripts\consensus_allchain_tick.py
+C:\Users\akunp\AppData\Local\hermes\scripts\dcf_daily_summary.py
+C:\Users\akunp\AppData\Local\hermes\scripts\dcf_watchdog.py
+C:\Users\akunp\AppData\Local\hermes\scripts\follower_paper_tick.py
+C:\Users\akunp\AppData\Local\hermes\scripts\k10_trigger_check.py
+C:\Users\akunp\AppData\Local\hermes\scripts\k15_whale_watch.py
+C:\Users\akunp\AppData\Local\hermes\scripts\k16_sl_recovery.py
+C:\Users\akunp\AppData\Local\hermes\scripts\k17_wallet_accum.py
+C:\Users\akunp\AppData\Local\hermes\scripts\k17_whale_hunter.py
+C:\Users\akunp\AppData\Local\hermes\scripts\k8_snapshot.py
+C:\Users\akunp\AppData\Local\hermes\scripts\live_eval.py
+C:\Users\akunp\AppData\Local\hermes\scripts\logwatcher_tick.py
+C:\Users\akunp\AppData\Local\hermes\scripts\lp_rebalance_alert.py
+C:\Users\akunp\AppData\Local\hermes\scripts\lp_yield_watchdog.py
+C:\Users\akunp\AppData\Local\hermes\scripts\major_dip_watchdog.py
+C:\Users\akunp\AppData\Local\hermes\scripts\orphan_positions_watch.py
+C:\Users\akunp\AppData\Local\hermes\scripts\regime_quick_watch.py
+C:\Users\akunp\AppData\Local\hermes\scripts\smartmoney_eval.py
+C:\Users\akunp\AppData\Local\hermes\scripts\smartmoney_study.py
+C:\Users\akunp\AppData\Local\hermes\scripts\smartmoney_watch.py
+C:\Users\akunp\AppData\Local\hermes\scripts\swing_daily_summary.py
+C:\Users\akunp\AppData\Local\hermes\scripts\swing_mfe_mae.py
+C:\Users\akunp\AppData\Local\hermes\scripts\swing_watchdog.py
+C:\Users\akunp\AppData\Local\hermes\scripts\trenches_audit.py
+C:\Users\akunp\AppData\Local\hermes\scripts\trenches_monitor.py
+C:\Users\akunp\AppData\Local\hermes\scripts\trenches_selfheal.py
+C:\Users\akunp\AppData\Local\hermes\scripts\wif_analyze.py
+C:\Users\akunp\AppData\Local\hermes\scripts\wif_watch.py
+C:\Users\akunp\AppData\Local\hermes\scripts\x_alpha_monitor.py
+D:\bots\eth-usdc-base-bot\archived_bots\RUN_DCF_PAPER_STARTUP.bat
+D:\bots\eth-usdc-base-bot\MONITOR.bat
+D:\bots\eth-usdc-base-bot\RUN_3BOTS.bat
+D:\bots\eth-usdc-base-bot\RUN_DCF_PAPER.bat
+D:\bots\eth-usdc-base-bot\RUN_SWING_CONTINUE.bat
+D:\bots\eth-usdc-base-bot\RUN_SWING_PAPER.bat
+D:\bots\eth-usdc-base-bot\scripts\audit_asset_rotation.py
+D:\bots\eth-usdc-base-bot\scripts\br_watchdog.py
+D:\bots\eth-usdc-base-bot\scripts\dcf_daily_summary.py
+D:\bots\eth-usdc-base-bot\scripts\dcf_watchdog.py
+D:\bots\eth-usdc-base-bot\scripts\swing_daily_summary.py
+D:\bots\eth-usdc-base-bot\scripts\swing_mfe_mae.py
+D:\bots\eth-usdc-base-bot\scripts\swing_watchdog.py
+D:\bots\trenches-playbook-bot\scripts\lessons.py
+D:\bots\trenches-playbook-bot\scripts\lp_exposure.py
+
+=== git status (D:/bots/eth-usdc-base-bot) ===
+D logs/asset_rotation_state.json
+ M logs/asset_rotation_trades.csv
+ M logs/swing_paper.csv
+ M logs/swing_state.json
+ D scripts/_per_fold_usd.py
+ D scripts/_totals.py
+ D scripts/backtest_scalp.py
+ D scripts/run_rsi_ema_scalper.bat
+ D scripts/run_scalp_bot.bat
+ D scripts/smoke_scalp.py
+ M scripts/swing_watchdog.py
+?? MONITOR.bat.bak_konsol_20261010_1153
+?? RUN_3BOTS.bat.bak_konsol_20261010_1153
+?? RUN_ALL.bat
+?? RUN_DCF_PAPER.bat
+?? RUN_DCF_PAPER.bat.bak_konsol_20261010_1153
+?? RUN_SWING_CONTINUE.bat.bak_konsol_20261010_1153
+?? RUN_SWING_PAPER.bat
+?? RUN_SWING_PAPER.bat.bak_konsol_20261010_1153
+?? STOP_ALL.bat
+?? archived_bots/
+?? scripts/_download_5m.py
+?? scripts/audit_asset_rotation.py.bak_konsol_20261010_1153
+?? scripts/br_watchdog.py.bak_konsol_20261010_1153
+?? scripts/dcf_daily_summary.py.bak_konsol_20261010_1153
+?? scripts/dcf_watchdog.py.bak_konsol_20261010_1153
+?? scripts/stop_all_bots.py
+?? scripts/swing_daily_summary.py.bak_konsol_20261010_1153
+?? scripts/swing_mfe_mae.py.bak_konsol_20261010_1153
+?? scripts/swing_watchdog.py.bak_konsol_20261010_1153
