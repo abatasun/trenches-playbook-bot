@@ -1,0 +1,70 @@
+{
+ "ts": 1791612759.3407435,
+ "repro": [
+  {
+   "symbol": "0x732530",
+   "pool": "0x741f621217cd4989114852b70eb84419ea42b99b434a75534e5809901b650a89",
+   "kind": "v4",
+   "block": 84769413,
+   "px_recorded": "2.034499610479169e-05",
+   "px_reread": "0.00002034499610479169011589211556",
+   "pool_reread": "0x741f621217cd4989114852b70eb84419ea42b99b434a75534e5809901b650a89",
+   "kind_reread": "v4",
+   "dev_pct": "5.6963449372548604680049684376231103227945900E-16",
+   "verdict": "IDENTIK",
+   "ok": true,
+   "reasons": []
+  },
+  {
+   "symbol": "0xfad17d",
+   "pool": "0x7d6436da4505ad6fc9c2876bedf2b40b465e3b6ebe6c39c3de31675a034d54d5",
+   "kind": "v4",
+   "block": 84769694,
+   "px_recorded": "0.0003076624546108612",
+   "px_reread": "0.0003076624546108612115946091264",
+   "pool_reread": "0x7d6436da4505ad6fc9c2876bedf2b40b465e3b6ebe6c39c3de31675a034d54d5",
+   "kind_reread": "v4",
+   "dev_pct": "3.76861360644903446693633623128387751257569100E-15",
+   "verdict": "IDENTIK",
+   "ok": true,
+   "reasons": []
+  },
+  {
+   "symbol": "0x14a64d",
+   "pool": "0x3c49c1b3555e35cad29fdb76339612670b16d20a0f85e2c9eb73fe5e0d742d7f",
+   "kind": "v4",
+   "block": 84769989,
+   "px_recorded": "1.33019689929429e-05",
+   "px_reread": "0.00001330196899294290066561722766",
+   "pool_reread": "0x3c49c1b3555e35cad29fdb76339612670b16d20a0f85e2c9eb73fe5e0d742d7f",
+   "kind_reread": "v4",
+   "dev_pct": "5.00390000918758890167596493707190658446205600E-15",
+   "verdict": "IDENTIK",
+   "ok": true,
+   "reasons": []
+  }
+ ],
+ "fill": [
+  {
+   "ts": "1791607786",
+   "symbol": "0x7eebda",
+   "token": "0x7eebda046d451b",
+   "kind": "v3",
+   "block": "84730631",
+   "fill": "0.00253254",
+   "px_onchain": "0.002505793964",
+   "fill_verdict": "SUSPECT",
+   "dev_pct": "1.06736772393310785387461329202882539946927575885883968072300",
+   "clamp_px": "0.002505793964",
+   "ok": false,
+   "path": [
+    "0.002505793963512411787020439970",
+    "0.002505793963512411787020439970",
+    "0.002554111846148507783283687329"
+   ],
+   "path_verdict": "OK",
+   "path_ok": true,
+   "verdict": "SUSPECT"
+  }
+ ]
+}

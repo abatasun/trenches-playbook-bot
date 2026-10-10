@@ -1,0 +1,14 @@
+{
+"buys": [
+"1790762958_0x94641b97010608_BUY",
+"1790916911_0x238e40b75ae78a_BUY"
+],
+"sells": [
+"1790764550_0x94641b97010608_SELL",
+"1790929177_0x238e40b75ae78a_SELL"
+],
+"cards": {
+"0x94641b97010608": "D:\\bots\\trenches-playbook-bot\\docs\\note_vrax_0x94641b_entry_3009.md",
+"0x238e40b75ae78a": "D:\\bots\\trenches-playbook-bot\\docs\\pattern_notes\\20261002_238E40_238e40.md"
+}
+}

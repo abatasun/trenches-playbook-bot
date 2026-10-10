@@ -50,6 +50,9 @@ logs/*.tmp
 *.bak-*
 # Karantina arsip (mis. cache K95 nama salah) — isinya ada di disk
 _quarantine_*/
+# Arsip scratch (dump terminal/output) — isinya ada di disk
+logs/_archive/
+logs/archive/
 
 # Env / secrets
 .env

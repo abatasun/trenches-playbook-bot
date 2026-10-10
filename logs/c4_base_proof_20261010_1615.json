@@ -1,0 +1,50 @@
+[
+ {
+  "token16": "0x9cb595fbb3601d",
+  "kind": "v4",
+  "side": "base",
+  "src": "px_api(pendekatan)",
+  "dec": null,
+  "err": "quote other: tanpa desimal base"
+ },
+ {
+  "token16": "0x12d5ee7917ca43",
+  "kind": "v4",
+  "side": "base",
+  "src": "px_api(pendekatan)",
+  "dec": 18,
+  "err": "NoHopAvailable: eth_getLogs gagal (5 hop): semua hop sedang cooldown"
+ },
+ {
+  "token16": "0x6a50f139f3ed4c",
+  "kind": "v4",
+  "side": "base",
+  "src": "px_api(pendekatan)",
+  "dec": 18,
+  "err": "NoHopAvailable: eth_getLogs gagal (5 hop): semua hop sedang cooldown"
+ },
+ {
+  "token16": "0x9cb595fbb3601d",
+  "kind": "v4",
+  "side": "base",
+  "src": "px_api(pendekatan)",
+  "dec": 18,
+  "err": "NoHopAvailable: eth_getLogs gagal (5 hop): semua hop sedang cooldown"
+ },
+ {
+  "token16": "0x12d5ee7917ca43",
+  "kind": "v4",
+  "side": "base",
+  "src": "px_api(pendekatan)",
+  "dec": 18,
+  "err": "NoHopAvailable: eth_getLogs gagal (5 hop): semua hop sedang cooldown"
+ },
+ {
+  "token16": "0x6a50f139f3ed4c",
+  "kind": "v4",
+  "side": "base",
+  "src": "px_api(pendekatan)",
+  "dec": 18,
+  "err": "NoHopAvailable: eth_getLogs gagal (5 hop): semua hop sedang cooldown"
+ }
+]

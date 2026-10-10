@@ -1,0 +1,7 @@
+data_row,file_line,ts,token,symbol,kind,usd_as_written,usd_real,reason
+18446,18448,1791525401,0x385f4f8ae47651,0x385f4f,SELL,235154.19,0.0,K92b2 phantom: live+bar px 236x entry (unit feed)
+645,647,1788394449,0xdce5c6317222c5,$1,SELL,-999.80,0.0,"unit-mismatch entry (pre-guard): exit/entry=0.00023, mcap stabil -> bukan rugi nyata; guard ENTRY kini SKIP"
+694,696,1788419406,0xdce5c6317222c5,$1,SELL,-999.60,0.0,"unit-mismatch entry (pre-guard): exit/entry=0.00037, mcap stabil -> bukan rugi nyata; guard ENTRY kini SKIP"
+946,948,1788496358,0xcd1cca2b3d0a11,Rabbit,SELL,-1000.00,0.0,"unit-mismatch entry (pre-guard): exit/entry=0.00003, mcap stabil -> bukan rugi nyata; guard ENTRY kini SKIP"
+1862,1864,1788673452,0x8d1612b4b78ebf,RKST[SM],SELL,-1000.00,0.0,"unit-mismatch entry (pre-guard): exit/entry=0.00003, mcap stabil -> bukan rugi nyata; guard ENTRY kini SKIP"
+1948,1950,1788689147,0x8d1612b4b78ebf,RKST[SM],SELL,-1000.00,0.0,"unit-mismatch entry (pre-guard): exit/entry=0.00004, mcap stabil -> bukan rugi nyata; guard ENTRY kini SKIP"

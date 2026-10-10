@@ -1,0 +1,226 @@
+[
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0x04263541986025755033c507d2c02863354abe64236878f3455b7d72ad9cce27.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0x04263541986025755033c507d2c02863354abe64236878f3455b7d72ad9cce27.json",
+  "bytes": 12635,
+  "sha256": "0c6901e8412a66911b7b6f4e15b2686b32e5bac942d24a60aba6070619035169",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T10:16:14"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0x0518a330f0eae03ce2ee56855c8c9884223ac6a4c41421d4b8767f579b89f867.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0x0518a330f0eae03ce2ee56855c8c9884223ac6a4c41421d4b8767f579b89f867.json",
+  "bytes": 15957,
+  "sha256": "a45fc47f268ff0ebfbf4d850b9c5ef0539c4628f36e565dc5a03984f443b50f5",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:37:49"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0x056b42e26a9ffa9d09684ab2ed95f60a113d152881ac5b0c65e71205658a7ab9.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0x056b42e26a9ffa9d09684ab2ed95f60a113d152881ac5b0c65e71205658a7ab9.json",
+  "bytes": 12797,
+  "sha256": "339dab6296e7c4b3a0d82cb9a8eaf499afc2f1b5edaa9e512a17da03008a62ea",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:38:22"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0x093af755db0f7b0570da44c61a5a8915d39f8ab0dd3b7e7ce0771980a9639142.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0x093af755db0f7b0570da44c61a5a8915d39f8ab0dd3b7e7ce0771980a9639142.json",
+  "bytes": 15733,
+  "sha256": "4cd9591e0b0218e2de5e3b9edaaf1055d01efdf3157357a34c27997175bcd6d6",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T05:54:59"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0x0ea9875beb651f3779ea167fbb7124db5b6a05eae0b750f25ce9909368948dfb.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0x0ea9875beb651f3779ea167fbb7124db5b6a05eae0b750f25ce9909368948dfb.json",
+  "bytes": 13225,
+  "sha256": "787c1b917792d9214399666de8726576091836649a534ae82b8e7e2744168f49",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-02T23:21:07"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0x17e3cd4ed56de44f256f1ae8dcd73900b0a61594a4523eb58f0764b57a257167.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0x17e3cd4ed56de44f256f1ae8dcd73900b0a61594a4523eb58f0764b57a257167.json",
+  "bytes": 15606,
+  "sha256": "b877fa2b3d282d88f01225b2218fd681ab986123be2e8e5bc9f892fa0619c1b0",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:40:46"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0x27d571bc11c2c59ea7c913b2f845ab5afb99149f93c32841775325bac4b2d2df.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0x27d571bc11c2c59ea7c913b2f845ab5afb99149f93c32841775325bac4b2d2df.json",
+  "bytes": 14745,
+  "sha256": "be77d02bfe855f3393d3aaf06310e94000b32a637b010add8c1cc21ae26c68c9",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:41:31"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0x2b063d199f67e3af33a3622c69af94e73824f8c0fbdb2357620fe8b7b569d6ee.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0x2b063d199f67e3af33a3622c69af94e73824f8c0fbdb2357620fe8b7b569d6ee.json",
+  "bytes": 16064,
+  "sha256": "2c15b1a558b0ac12b856268b98c561f1a1d1dcc4d433754e8d680aceac27520d",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:41:59"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0x2c2a754cf5416edf5a815d489927b3b815f4c5a7fc78d4765003fcb696549b75.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0x2c2a754cf5416edf5a815d489927b3b815f4c5a7fc78d4765003fcb696549b75.json",
+  "bytes": 15619,
+  "sha256": "44f5e42a74def09fc3e5fbb6920c7512984eb142619b6e4f0d85bde8717b5041",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:42:24"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0x508ab5b7a7b447598017eba58530c2a2a5d647b8074a2dc85aa533dfbed4d543.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0x508ab5b7a7b447598017eba58530c2a2a5d647b8074a2dc85aa533dfbed4d543.json",
+  "bytes": 11907,
+  "sha256": "fef7954e063745d6e0f90a33b6029dda875e80c7bafe0d545a82e42c336cbef6",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:43:10"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0x590dcb6a87828bf688b48089a62239b693378f1fb64d2286e6a399ed8c005fdf.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0x590dcb6a87828bf688b48089a62239b693378f1fb64d2286e6a399ed8c005fdf.json",
+  "bytes": 15278,
+  "sha256": "79060dd58378c8196670202852c633510a92f3aed6ec064fc594042af909250b",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:44:20"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0x6ad6aa41fed2528a76979a615e3c5f3e0ab494f5abc5e1c15362ad6151187a43.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0x6ad6aa41fed2528a76979a615e3c5f3e0ab494f5abc5e1c15362ad6151187a43.json",
+  "bytes": 12700,
+  "sha256": "c6a57d0a0bc989bfe5b0f52c84cc543a5a9511feaab6bbf36cd8b9338f04cb62",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T10:24:21"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0x7ec4a638b2c948c041712dc51e77b2d54429450abb24227b4259376872a6bd88.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0x7ec4a638b2c948c041712dc51e77b2d54429450abb24227b4259376872a6bd88.json",
+  "bytes": 12665,
+  "sha256": "fb8da564bedf92faa4609a258c020f2adf27aa9fd442b05618517bbf8158e16d",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-09-20T08:26:44"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0x88fbd9768ccf1bf77d6946afa1b2f3ce79e02a4566ca8a3d5ba78ab04e8ef27f.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0x88fbd9768ccf1bf77d6946afa1b2f3ce79e02a4566ca8a3d5ba78ab04e8ef27f.json",
+  "bytes": 15845,
+  "sha256": "41273b5912f0be44fe4f5c6f6c9ac4b80dfb015cf898233ab17eda70adb3269e",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:47:41"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0x8ac36987d40850e6767bd4de37b376224a779f4caa0a86051c05eb3b9b0451c8.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0x8ac36987d40850e6767bd4de37b376224a779f4caa0a86051c05eb3b9b0451c8.json",
+  "bytes": 16018,
+  "sha256": "0c8be7ebf87a6b2b38a17fb4bba3a34788ed34ad63e36e821104d68444a5c0cc",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:48:10"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0xb1366b0e846956a4b39ec73009f7d0d39372fda85799122e09c029af98fee7b4.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0xb1366b0e846956a4b39ec73009f7d0d39372fda85799122e09c029af98fee7b4.json",
+  "bytes": 12761,
+  "sha256": "899451077361ef4e012dee169d3ba4ade6b9ce697bac0afba12890d6173726b2",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:50:08"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0xcb30901873dfce397b8373413ce5e42f2246cca005a93f0bd9336c14269efec6.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0xcb30901873dfce397b8373413ce5e42f2246cca005a93f0bd9336c14269efec6.json",
+  "bytes": 12829,
+  "sha256": "b74a8fb36c97e9463afc02549a46a3d99f0f82455bb5cdedde5219bbfbbf4de1",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:51:01"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0xcbdfea90430a30ee4469c9902e120a77e7c7e4711d5643671c1d1957f2f1ce27.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0xcbdfea90430a30ee4469c9902e120a77e7c7e4711d5643671c1d1957f2f1ce27.json",
+  "bytes": 14887,
+  "sha256": "4e582974c76a585ddeb16b19177749a55fff1359ca82b5909b92d2a41af0cb59",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:51:25"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0xcc31c5acf0db55d391a9d97171c6bcc549ec7974540e84dddaaf0cabd3384697.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0xcc31c5acf0db55d391a9d97171c6bcc549ec7974540e84dddaaf0cabd3384697.json",
+  "bytes": 16068,
+  "sha256": "6de55026367d3fabea7253eb192190f666cad6d63d0aacc54e15d590ebc01fc6",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:51:54"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0xcd51086ef5c5426d3f412020749161035b5b4291dcf4fba30ef74b56e0b8addd.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0xcd51086ef5c5426d3f412020749161035b5b4291dcf4fba30ef74b56e0b8addd.json",
+  "bytes": 15712,
+  "sha256": "5146f61461279af955870b2d51bdbbff32cf07028a73dcab2b696912e8cb52bf",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:52:23"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0xcde4d35e341901bc0308c2ffc789448ccd0f238a59597fe702e6710484b9c370.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0xcde4d35e341901bc0308c2ffc789448ccd0f238a59597fe702e6710484b9c370.json",
+  "bytes": 15672,
+  "sha256": "924bbdbc1ee098f702e189bd2809be80376d5688ff2a51b97df4efade51e4ff0",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:52:48"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0xd1c2f6cb178a165a643deae8752098dea08d51b6170cd8e36e196ef03dc74751.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0xd1c2f6cb178a165a643deae8752098dea08d51b6170cd8e36e196ef03dc74751.json",
+  "bytes": 12602,
+  "sha256": "ebcec728e4590c619c0489f023464494993bb5e9709d38663f9bfa11b208283f",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:53:21"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0xd2638a3fa0d4439c1e7457fe7e735701c15ae34900d348657baf50d833d8f827.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0xd2638a3fa0d4439c1e7457fe7e735701c15ae34900d348657baf50d833d8f827.json",
+  "bytes": 10366,
+  "sha256": "af5acc8d43c3e92329deb3178f4a955cb9b8644dfb563f12a45a45d3b4f76b74",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-03T06:03:15"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0xd33c8fd38b06e989cdbd4dffdefab71c4bdd415b24964c8d69e38ff35b068f92.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0xd33c8fd38b06e989cdbd4dffdefab71c4bdd415b24964c8d69e38ff35b068f92.json",
+  "bytes": 15453,
+  "sha256": "06e4cfbffee39ff578496fc90a631e657b5b26a1127fb3e3755747f8545e7d83",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-03T06:04:06"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0xee0d95c4644e0847eca78d5f5333abe1ab798b159fdd01712327258a755d4423.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0xee0d95c4644e0847eca78d5f5333abe1ab798b159fdd01712327258a755d4423.json",
+  "bytes": 14839,
+  "sha256": "d1e95c19d32c3a6e35291be793223adb559def762cb50750e8a219c550329342",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:55:37"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0xf6c9f0a8bf94ecda6751465a3097bc4c69914421126d2cbc3df723e36b8cf47b.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0xf6c9f0a8bf94ecda6751465a3097bc4c69914421126d2cbc3df723e36b8cf47b.json",
+  "bytes": 12458,
+  "sha256": "f8473c693f90d6ecac29622e18b0b56e172ec0d8ed7ccad14273d637ae1dce2d",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T10:34:42"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0xf7579d2f662922c92c526cf1ce7f2793c98f87223148ab3f4a372ee7de328413.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0xf7579d2f662922c92c526cf1ce7f2793c98f87223148ab3f4a372ee7de328413.json",
+  "bytes": 15978,
+  "sha256": "8997e35a401b0980952081095e9966fbef6e891b77cccdd076c263f653da2a93",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:56:23"
+ },
+ {
+  "from": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state\\0xf995afbcf406c641a5185ba2330cfef8ec0fd7502f06d638798c48e78e6e9dac.json",
+  "to": "D:\\bots\\trenches-playbook-bot\\logs\\regime_state_ghost_archive_20261005\\0xf995afbcf406c641a5185ba2330cfef8ec0fd7502f06d638798c48e78e6e9dac.json",
+  "bytes": 15632,
+  "sha256": "6ce9caf9ca8131a668cfd5109725e360185a0e02603384aa23157cca88ffcfa6",
+  "reason": "state token-id bukan alamat 20-byte (poolId V4) \u2014 ghost K24",
+  "mtime": "2026-10-05T16:56:51"
+ }
+]
