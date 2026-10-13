@@ -227,7 +227,7 @@ def _apply_liq_gate(ev: Event, liquidity_usd: float, min_liq: float,
             return Event(kind="NOTE", price=ev.price, regime=ev.regime,
                          msg=f"SKIP entry: price impact est {est_impact:.1f}% "
                              f"(${trade_usd:,.0f} di pool ${liquidity_usd:,.0f}) "
-                             f"> cap {max_impact_pct:.1f}% — K33")
+                             f"> cap {max_impact_pct:.1f}% — K33/K98")
     return ev
 
 

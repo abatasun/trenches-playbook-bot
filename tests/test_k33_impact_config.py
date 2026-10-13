@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
-"""K33/R1 (10/10) — cap price-impact entry WAJIB dibaca dari config, bukan literal.
+"""K33/R1 (10/10) + K98 (14/10) — cap price-impact ENTRY WAJIB dibaca dari config.
 
-Konteks keputusan: replay OOS path-sama + jurnal-wide (sidecar-aware, n=429)
-menunjukkan hanya ambang ec <= 2,5% (<=> max_impact 1,1%) yang OOS-positif di
-dua dataset. Karena itu cap 5,0% diturunkan ke 1,1% DAN dijadikan parameter
-config supaya bisa di-rollback satu konstanta + restart.
+Konteks keputusan K98: replay 185 pasangan BUY->SELL bebas-look-ahead (ec diukur
+saat ENTRY, tools/entry_cost_ab_replay.py --rule filter) menunjukkan dose-response
+monoton (ec 0-1% PF 2,13 / 1-1,5% PF 1,93 / 1,5-2,5% PF 0,74 / 2,5-4% PF 0,51 /
+>4% PF 0,46). Sweep split-waktu: T=1,5% argmax in-sample Sep (Σ+$5.072 vs −$1.971)
+dan OOS Okt membaik (Σ−$988 vs −$2.804). Karena itu cap 1,1% diturunkan ke 0,6%
+(⟺ ec <= 1,5%), tetap satu konstanta config supaya rollback = 1 angka + restart.
 
 Relasi yang diuji: est_impact = usd/(2*liq)*100 ; ec = 0.3 + 2*est_impact.
 """
@@ -23,9 +25,9 @@ def _ev(kind="BUY", price=1.0, usd=1000.0):
 
 
 # ═════════ config sebagai sumber kebenaran ═════════
-def test_config_has_impact_cap_1_1():
-    """Nilai aktif = 1,1% (keputusan R1 10/10), reversible satu konstanta."""
-    assert RegimeConfig().max_impact_pct == 1.1
+def test_config_has_impact_cap_0_6():
+    """Nilai aktif = 0,6% (keputusan K98 14/10), reversible satu konstanta."""
+    assert RegimeConfig().max_impact_pct == 0.6
 
 
 def test_config_is_frozen():
@@ -45,43 +47,44 @@ def test_engine_call_site_passes_config_value():
         "engine harus mengoper cfg.max_impact_pct ke _apply_liq_gate"
 
 
-# ═════════ efek perilaku pada batas 1,1% ═════════
+# ═════════ efek perilaku pada batas 0,6% (K98) ═════════
 def test_boundary_just_above_cap_blocked():
-    """usd $1.000 di pool $45.000 → impact 1,111% > 1,1% → NOTE SKIP."""
-    out = engine._apply_liq_gate(_ev(), 45_000.0, 5_000.0,
+    """usd $1.000 di pool $80.000 → impact 0,625% > 0,6% → NOTE SKIP."""
+    out = engine._apply_liq_gate(_ev(), 80_000.0, 5_000.0,
                                  trade_usd=1000.0,
                                  max_impact_pct=RegimeConfig().max_impact_pct)
     assert out.kind == "NOTE", out
     assert "price impact" in out.msg
-    assert "cap 1.1%" in out.msg          # label log harus jujur (bukan "cap 1%")
+    assert "cap 0.6%" in out.msg          # label log harus jujur (bukan "cap 1%")
+    assert "K33/K98" in out.msg           # penanda aturan aktif
 
 
 def test_boundary_just_below_cap_passes():
-    """usd $1.000 di pool $45.455 → impact 1,0999% <= 1,1% → lolos."""
-    out = engine._apply_liq_gate(_ev(), 45_455.0, 5_000.0,
+    """usd $1.000 di pool $85.000 → impact 0,588% <= 0,6% → lolos."""
+    out = engine._apply_liq_gate(_ev(), 85_000.0, 5_000.0,
                                  trade_usd=1000.0,
                                  max_impact_pct=RegimeConfig().max_impact_pct)
     assert out.kind == "BUY", out
 
 
-def test_cap_equivalent_to_ec_2_5():
-    """Cap 1,1% <=> entry_cost (ec) <= 2,5% pada batas liquditas acuan."""
-    liq = 45_455.0
+def test_cap_equivalent_to_ec_1_5():
+    """Cap 0,6% <=> entry_cost (ec) <= 1,5% pada batas likuiditas acuan."""
+    liq = 83_333.3333
     est = 1000.0 / (liq * 2) * 100
     ec = engine.estimate_cost_pct(1000.0, liq)
-    assert abs(est - 1.1) < 5e-3, est
-    assert abs(ec - 2.5) < 1e-2, ec
+    assert abs(est - 0.6) < 5e-3, est
+    assert abs(ec - 1.5) < 1e-2, ec
     assert abs(ec - (0.3 + 2 * est)) < 1e-9
 
 
-def test_pool_45k_now_blocked_was_allowed_before():
-    """Pool $45K: dulu lolos (impact 1,11% < 5%), sekarang ditolak → inti R1."""
-    old = engine._apply_liq_gate(_ev(), 45_000.0, 5_000.0, trade_usd=1000.0,
-                                 max_impact_pct=5.0)
-    new = engine._apply_liq_gate(_ev(), 45_000.0, 5_000.0, trade_usd=1000.0,
+def test_pool_83k_now_blocked_was_allowed_under_k33():
+    """Inti K98: pool $83.000 (impact 0,602%) lolos di cap 1,1% tapi ditolak di 0,6%."""
+    old = engine._apply_liq_gate(_ev(), 83_000.0, 5_000.0, trade_usd=1000.0,
                                  max_impact_pct=1.1)
-    assert old.kind == "BUY"
-    assert new.kind == "NOTE"
+    new = engine._apply_liq_gate(_ev(), 83_000.0, 5_000.0, trade_usd=1000.0,
+                                 max_impact_pct=0.6)
+    assert old.kind == "BUY", old
+    assert new.kind == "NOTE", new
 
 
 # ═════════ backward-compat: fungsi murni tetap 5,0% bila tak dioper ═════════
@@ -96,11 +99,11 @@ def test_pure_default_unchanged():
 def test_liq_gate_still_first_with_new_cap():
     """Liq < min tetap menang duluan atas impact (pesan 'liquidity')."""
     out = engine._apply_liq_gate(_ev(), 4_000.0, 20_000.0, trade_usd=1000.0,
-                                 max_impact_pct=1.1)
+                                 max_impact_pct=0.6)
     assert out.kind == "NOTE" and "liquidity" in out.msg
 
 
 def test_sell_untouched_with_new_cap():
     out = engine._apply_liq_gate(_ev("SELL"), 4_000.0, 20_000.0, trade_usd=1000.0,
-                                 max_impact_pct=1.1)
+                                 max_impact_pct=0.6)
     assert out.kind == "SELL"

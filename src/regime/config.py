@@ -12,13 +12,22 @@ class RegimeConfig:
     min_liquidity_usd: float = 5_000.0
     min_mcap_usd: float = 50_000_000.0  # utk discover_major_pools (Regime C-MAJOR)
     # --- K33/R1 (10/10): cap price-impact ENTRY (bukan liq, bukan gate distribusi) ---
+    # --- K98 (14/10): KETATKAN cap 1,1% → 0,6% (amandemen K33, bukti replay baru) ---
     # Relasi: est_impact = usd/(2*liq)*100 ; ec = 0.3 + 2*est_impact.
-    # Cap 5,0% (lama) → ec sah s/d ~10,3% (lihat 52 close ec>=5% Σ−$3.150).
-    # Cap 1,1% ⟺ ec <= 2,5% → satu-satunya ambang yg OOS-positif di DUA dataset
-    # (replay OOS path-sama + jurnal-wide sidecar-aware n=429; Okt n=36 Σ+$932 vs
-    # baseline −$265). Naikkan nilai = longgarkan. Rollback = 1 konstanta + restart.
-    # Alat bukti: tools/entry_cost_ab_replay.py | tes: tests/test_k33_impact_config.py
-    max_impact_pct: float = 1.1
+    # Riwayat: cap 5,0% (lama) → ec sah s/d ~10,3% (52 close ec>=5% Σ−$3.150);
+    # R1 10/10 turunkan ke 1,1% ⟺ ec <= 2,5%.
+    # K98: dose-response monoton di 185 pasangan BUY→SELL bebas-look-ahead (ec diukur
+    # saat ENTRY): ec 0-1% n=35 Σ+$3.324 PF 2,13 | 1-1,5% n=11 Σ+$907 PF 1,93 |
+    # 1,5-2,5% n=42 Σ−$1.342 PF 0,74 | 2,5-4% n=38 Σ−$3.198 PF 0,51 | >4% n=59 Σ−$4.466 PF 0,46.
+    # Sweep split-waktu (in-sample Sep → OOS Okt): T=1,5% = argmax Sep (Σ+$5.072 vs
+    # −$1.971) dan OOS Okt juga membaik (Σ−$988 vs −$2.804, Δ+$1.816). Robust: OOS
+    # datar −$706..−$988 utk T 0,8–1,5% → dipilih 1,5% (=impact 0,6%), bukan 0,8%
+    # (milih pakai OOS = cherry-pick). Catatan jujur: OOS keep masih Σ negatif —
+    # K98 memotong rugi (~62% entry Okt ditolak), BUKAN pembuat laba.
+    # Naikkan nilai = longgarkan. Rollback = 1 konstanta (1.1) + restart.
+    # Alat bukti: tools/entry_cost_ab_replay.py --rule filter (freeze 185 pasangan,
+    # split 2026-10-01) | tes: tests/test_k33_impact_config.py
+    max_impact_pct: float = 0.6
 
     # --- Regime A: EARLY DISCOVERY (umur <72j & mcap <$5M) — trenches FROZEN ---
     early_max_age_s: float = 72 * 3600.0
