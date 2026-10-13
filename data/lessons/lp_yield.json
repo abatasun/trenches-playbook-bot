@@ -35,7 +35,14 @@
    "source": "retrospective_weekly",
    "status": "ACTIVE",
    "created": "2026-09-14"
+  },
+  {
+   "text": "LP Yield MINGGU INI NOL DATA: 0 baris 7 hari, last tick 23/09 07:47 (19,1 hari) — mengonfirmasi lesson 14/09 'runner mati'. 3 sinyal independen: journal beku, task terjadwal Disabled, tidak ada tick baru. IL kumulatif 39,29 < 3x fee 457,89 → TIDAK ada bendera kerugian LP; masalahnya runner tidak jalan (reaktivasi butuh keputusan user).",
+   "evidence": "logs/lp_yield_journal.csv: 94 baris, Σfee 457,89 Σil 39,29, 0 baris 7 hari; schtasks LP/LP Watchdog Disabled",
+   "source": "retrospective_weekly",
+   "status": "ACTIVE",
+   "created": "2026-10-12"
   }
  ],
- "updated": "2026-09-14 09:05"
+ "updated": "2026-10-12 09:08"
 }

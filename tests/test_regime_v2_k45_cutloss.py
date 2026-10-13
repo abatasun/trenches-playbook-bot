@@ -62,7 +62,11 @@ def test_weak_position_cut_early():
 def test_strong_position_not_cut():
     """Bar1 naik ke MFE>=10% → cut dini tidak pernah terpicu."""
     s, cfg = _mk()
-    b1 = Bar(0.0100, 0.0112, 0.0098, 0.0110)   # MFE 12% >= 10
+    # [K-P4 13/10] low 0,0098 DULU aman karena trail dinilai pada CLOSE; kini trail
+    # intra-bar (low <= level) sehingga wick 0,0098 (trail 10% dari peak 0,0112 =
+    # 0,01008) akan menutup posisi lewat TRAIL — bukan lewat cut K50 yang diuji di
+    # sini. Low dinaikkan ke 0,0102 agar tes tetap spesifik menguji cut dini.
+    b1 = Bar(0.0100, 0.0112, 0.0102, 0.0110)   # MFE 12% >= 10 (bukan cut-loss)
     s.on_bar(b1)
     assert s.pos is not None
     assert s.pos.mfe_pct >= 10

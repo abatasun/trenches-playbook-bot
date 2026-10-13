@@ -23,6 +23,9 @@ data/*.pre_rotation_*
 data/follow_wallets.json
 data/copylp_mints.json
 
+# State cron (churn) — 14/10
+logs/kp4_realisasi_state.json
+
 # Live runner state & journal (bisa di-regenerate)
 logs/live_state/
 logs/live_journal.csv

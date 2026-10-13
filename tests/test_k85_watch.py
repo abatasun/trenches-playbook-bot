@@ -24,8 +24,19 @@ class _Strat:
 
 class TestK85:
     def test_config_has_interval(self):
+        """K85c (13/10): 180 s → 90 s (drift fill-vs-level jalur K85 terukur negatif)."""
         c = RegimeConfig()
-        assert c.k85_watch_interval_s == 180.0
+        assert c.k85_watch_interval_s == 90.0
+
+    def test_interval_knob_dipakai_loop(self, monkeypatch, capsys):
+        """Interval dari cfg benar-benar dipakai loop (bukan angka mati di engine)."""
+        import threading
+        engine._K85_OPEN.clear()
+        c = RegimeConfig(k85_watch_interval_s=45.0)
+        stop = threading.Event()
+        stop.set()
+        engine._k85_watch_loop(c, stop_event=stop)
+        assert "(interval 45s)" in capsys.readouterr().out
 
     def test_fetch_price_invalid_addr(self):
         """Address tidak valid (bukan 42 char) → None tanpa API call."""

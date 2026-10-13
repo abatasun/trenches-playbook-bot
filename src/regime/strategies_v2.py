@@ -183,7 +183,6 @@ class PostPumpStrategy(RegimeStrategy):
                                       f"(MFE {e.mfe_pct:.0f}%<{c.c_cutloss_mfe_pct:.0f}% "
                                       f"setelah {e.bars} bar) — K45")
             if e.trail_pct:
-                e.trail_peak = max(e.trail_peak, bar.high)
                 # K68: MFE-aware trailing — peak cepat (<=k68_fast_peak_bars)
                 # = trailing agresif (fast_trail_pct), bukan 15% standar
                 eff_trail = e.trail_pct
@@ -194,9 +193,13 @@ class PostPumpStrategy(RegimeStrategy):
                     eff_trail = self.cfg.k68_fast_trail_pct / 100
                     trail_tag = f"{self.cfg.k68_fast_trail_pct:.0f}% K68"
                 trail_px = e.trail_peak * (1 - eff_trail)
-                if e.bars >= 1 and bar.close < trail_px:
-                    return self._exit(bar, bar.close,
+                # K-P4 (13/10): trigger INTRA-BAR (low <= level), fill di level; peak
+                # diperbarui SETELAH cek agar urutan intra-bar tidak ambigu.
+                if e.bars >= 1 and bar.low <= trail_px:
+                    return self._exit(bar, trail_px,
                                       f"trailing {trail_tag} dari peak (K30)")
+                if bar.high > e.trail_peak:
+                    e.trail_peak = bar.high
             if bar.low <= e.sl_px:
                 return self._exit(bar, e.sl_px, f"SL {sl:.0f}%")
             if e.tp_px is not None and bar.high >= e.tp_px:

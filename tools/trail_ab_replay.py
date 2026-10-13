@@ -29,13 +29,29 @@ fnum = lambda x: float(str(x).replace("$", "").replace(",", ".")) if x not in (N
 clean = lambda m: re.sub(r"^\s*\[[^\]]*\]\s*", "", (m or "")).strip()
 
 
-def sim(bars, ep, retr, tp=None, fill="level"):
-    """MODE trail: TP tp (di level) lalu trailing retr dari peak."""
+def sim(bars, ep, retr, tp=None, fill="level", order="peak-first"):
+    """MODE trail: TP tp (di level) lalu trailing retr dari peak.
+
+    order:
+      peak-first  (default, histori): peak diperbarui dgn high bar INI dulu, baru
+                  dicek low/close bar ini → level bisa berasal dari peak bar yang
+                  SAMA dgn trough → ambigu urutan intra-bar (optimistis).
+      check-first : level dihitung dari peak SEBELUM bar ini (path tak ambigu),
+                  peak baru diperbarui setelah pengecekan. Ini yang meniru
+                  trailing stop nyata & dipakai engine sejak K-P4.
+    """
     peak = ep
     for b in bars:
         h, l, c = b[2], b[3], b[4]
         if tp and h >= ep * (1 + tp):
             return tp * 100.0
+        if order == "check-first":
+            lvl = peak * (1 - retr)
+            if (l <= lvl) if fill == "level" else (c < lvl):
+                return (lvl / ep - 1) * 100.0 if fill == "level" else (c / ep - 1) * 100.0
+            if h > peak:
+                peak = h
+            continue
         if h > peak:
             peak = h
         lvl = peak * (1 - retr)
@@ -73,11 +89,12 @@ def sim_cut(bars, ep, cut_pct, cut_bars, cut_mfe, trail, sl, tp, fill="level"):
     return (bars[-1][4] / ep - 1) * 100.0
 
 
-def arm(bars, ep, rule, a, b, tp, fill):
+def arm(bars, ep, rule, a, b, tp, fill, order="peak-first"):
     if rule == "cutloss":
         return (sim_cut(bars, ep, a[0], a[1], a[2], a[3], a[4], tp, fill),
                 sim_cut(bars, ep, b[0], b[1], b[2], b[3], b[4], tp, fill))
-    return sim(bars, ep, a[0] / 100.0, tp, fill), sim(bars, ep, b[0] / 100.0, tp, fill)
+    return (sim(bars, ep, a[0] / 100.0, tp, fill, order),
+            sim(bars, ep, b[0] / 100.0, tp, fill, order))
 
 
 def sign_test(wins, losses):
@@ -138,12 +155,12 @@ def load_freeze(path):
     return d.get("pairs") or [], d.get("skip") or {}, (d.get("meta") or d)
 
 
-def report(pairs, skip, la, lb, only_cut, rule, a, b, tp, fill):
+def report(pairs, skip, la, lb, only_cut, rule, a, b, tp, fill, order="peak-first"):
     print(f"sample dipakai: {len(pairs)} | dilewati: {skip}")
     if not pairs:
         return {}
-    res = [{**p, "a": arm(p["bars"], p["ep"], rule, a, b, tp, fill)[0],
-            "b": arm(p["bars"], p["ep"], rule, a, b, tp, fill)[1]} for p in pairs]
+    res = [{**p, "a": arm(p["bars"], p["ep"], rule, a, b, tp, fill, order)[0],
+            "b": arm(p["bars"], p["ep"], rule, a, b, tp, fill, order)[1]} for p in pairs]
     agg = {}
     def block(g, name):
         S = lambda f: sum(r[f] * 10 for r in g)
@@ -187,6 +204,9 @@ def main():
     ap.add_argument("--sl", type=float, default=-20.0)
     ap.add_argument("--tp", type=float, default=40.0, help="0 = tanpa cap")
     ap.add_argument("--fill", choices=("level", "close"), default="level")
+    ap.add_argument("--order", choices=("peak-first", "check-first"), default="peak-first",
+                    help="urutan intra-bar: peak-first=histori (ambigu bar sama), "
+                         "check-first=level dari peak bar SEBELUMNYA (dipakai engine K-P4)")
     ap.add_argument("--only-cut", action="store_true")
     ap.add_argument("--freeze", help="tulis snapshot pasangan+bar (WAJIB utk reproducibility)")
     ap.add_argument("--in", dest="fin", help="baca snapshot beku, jangan baca state live")
@@ -224,7 +244,8 @@ def main():
         la, lb = f"trail {a[0]:.0f}%", f"trail {b[0]:.0f}%"
     print(f"rule={x.rule} fill={x.fill} split={x.split} envelope: trail {x.trail:.0f}% SL {x.sl:.0f}% TP {x.tp:.0f}%"
           + (f" cut_bars={x.cut_bars} cut_mfe={x.cut_mfe:.0f}%" if x.rule == "cutloss" else ""))
-    agg = report(pairs, skip, la, lb, x.only_cut, x.rule, a, b, tp, x.fill)
+    print(f"order={x.order}" + ("" if x.rule == "trail" else " (cutloss: order peak-first tetap)"))
+    agg = report(pairs, skip, la, lb, x.only_cut, x.rule, a, b, tp, x.fill, x.order)
     if x.json:
         print(json.dumps(dict(agg=agg, skip=skip, n=len(pairs))))
     return 0

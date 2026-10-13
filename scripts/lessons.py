@@ -77,7 +77,8 @@ def _read_csv_rows(path: Path, days: int = 7) -> list[dict]:
     cutoff = time.time() - days * 86400
     out = []
     try:
-        for row in csv.DictReader(open(path, newline="", encoding="utf-8", errors="ignore")):
+        for row in csv.DictReader(open(path, newline="", encoding="utf-8-sig",
+                                       errors="ignore")):
             ts_raw = row.get("ts") or row.get("ts_utc") or "0"
             try:
                 ts = float(ts_raw)
@@ -159,6 +160,58 @@ def retrospective_weekly() -> str:
             add_lesson("lp_yield",
                        f"IL (${ils:.2f}) jauh melebihi fee (${fees:.2f}) minggu ini — LP makin merugi vs HODL",
                        f"fee ${fees:.2f} vs IL ${ils:.2f}", "retrospective_weekly")
+
+    # ── Regime (lane paling aktif; ditambahkan 12/10 — modul ini buta ke sini
+    #    selama 6 minggu padahal satu-satunya journal yang tumbuh) ──
+    reg_j = TRN / "logs" / "regime_journal.csv"
+    if reg_j.exists():
+        try:
+            import sys as _sys
+            _tp = str(TRN / "tools")
+            if _tp not in _sys.path:
+                _sys.path.insert(0, _tp)
+            import pnl_net as _pn                      # sumber tunggal: sidecar + biaya
+            from journal_sidecar import load_corrections, usd_real
+            _corr = load_corrections()
+            _rows = _read_csv_rows(reg_j, 7)
+            _sells = [r for r in _rows if (r.get("event_kind") or "") == "SELL"
+                      and (r.get("outcome_pct") or "").strip()
+                      and abs(float(r.get("outcome_pct") or 0)) <= 10000.0]
+            _all = _pn.scan(str(reg_j))
+            if _sells:
+                _gross = _net = 0.0
+                _fb = 0
+                for r in _sells:
+                    _u = float(usd_real(_corr, r.get("ts"), r.get("token") or "",
+                                        float(r.get("usd") or 0)))
+                    _cp, _is_fb = _pn.cost_pct_of(r)
+                    _fb += 1 if _is_fb else 0
+                    _gross += _u
+                    _net += _pn.net_of(_u, _cp)
+                report.append(
+                    f"Regime: {len(_sells)} SELL 7 hari | bruto ${_gross:+.2f} | "
+                    f"NET ${_net:+.2f} | tanpa kolom biaya {_fb}/{len(_sells)}")
+                report.append(
+                    f"Regime all-time: n={_all['n']} NETO ${_all['net']:+.2f} "
+                    f"(fallback {_all['n_fallback']}, cacat {_all['n_degenerate']})")
+                if _fb and (_fb >= 3 or _fb / len(_sells) > 0.10):
+                    add_lesson("regime",
+                               f"Data-integrity biaya: {_fb}/{len(_sells)} SELL 7 hari tanpa "
+                               f"entry_cost_pct/exit_cost_pct → NET dipaksa fallback 3,5% "
+                               f"(NET jadi terlalu optimis). Cek jalur exit yang melewati blok biaya.",
+                               f"{_fb}/{len(_sells)} baris kosong; all-time fallback "
+                               f"{_all['n_fallback']}/{_all['n']}", "retrospective_weekly")
+                if _net < 0:
+                    add_lesson("regime",
+                               f"NET lane regime 7 hari negatif (${_net:+.2f} dari {len(_sells)} SELL) — "
+                               f"cek biaya all-in: biaya tinggi menggerus edge, bukan cuma rasio win",
+                               f"bruto ${_gross:+.2f} vs NET ${_net:+.2f} (n={len(_sells)})",
+                               "retrospective_weekly")
+            else:
+                report.append(f"Regime: tidak ada SELL 7 hari (all-time n={_all['n']}, "
+                              f"NETO ${_all['net']:+.2f})")
+        except Exception as _e:                       # jangan bikin lane lain gagal
+            report.append(f"Regime: gagal dibaca ({type(_e).__name__}: {str(_e)[:60]})")
 
     # ── Breakout: pastikan tetap paused bila tak ada journal ──
     br = _read_csv_rows(BASE / "logs" / "breakout_journal.csv", 7) if (BASE / "logs" / "breakout_journal.csv").exists() else []

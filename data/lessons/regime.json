@@ -63,7 +63,63 @@
    "source": "live paper regime engine day-2",
    "status": "ACTIVE",
    "created": "2026-09-01"
+  },
+  {
+   "text": "PnL MINGGU 05-12/10 (angka otoritatif): 55 SELL — 49 D_MIGRATED, 2 C_POSTPUMP, 2 A_EARLY, 2 DEAD. Σusd_real -3.130,57 | ΣNET -7.018,17 (17 baris fallback 3,5%) | hit NET 23,6% | rt biaya p50 7,74%, p90 18,74%. Termasuk 1 baris WRITE-OFF orphan FAMI -1.035,00 (approved user 06/10) → NET trading-saja -5.983,17. Minggu sebelumnya hanya 3 SELL ΣNET +1.226,24: aktivitas naik 18x, hasil berbalik negatif.",
+   "evidence": "tools/pnl_net.py (n=477, NETO -28.680,23) + perhitungan 7 hari sidecar-aware; minggu-1 = 3 SELL",
+   "source": "retrospective_weekly",
+   "status": "ACTIVE",
+   "created": "2026-10-12"
+  },
+  {
+   "text": "EDGE D_MIGRATED TERHAPUS DALAM 1 MINGGU: D_MIGRATED satu-satunya lane NET positif jangka panjang (sebelum minggu ini ΣNET +4.499,13 dari n=79) — minggu ini 49 SELL ΣNET -4.971,72 → all-time menjadi -472,59 (n=128). Penyebab utama BUKAN rasio win (bruto minggu -1.449,22) melainkan biaya: 53% SELL minggu ini rt>4% (pre-K33, token tipis). Konsekuensi: lane yang jadi tumpuan edge runtuh saat volume entry naik.",
+   "evidence": "per-lane ΣNET (pnl_net): D_MIGRATED all-time -472,59 = minggu -4.971,72 + sisa +4.499,13; n=49 SELL",
+   "source": "retrospective_weekly",
+   "status": "ACTIVE",
+   "created": "2026-10-12"
+  },
+  {
+   "text": "K33 (cap price-impact ENTRY, aktif 10/10) TERBUKTI BEKERJA di data live: 25/25 BUY setelah 10/10 punya entry_cost_pct ≤2,48% (p50 1,30%), vs sebelum 10/10: p50 harian 0,44-5,22% dan 30-50% BUY/hari >2,5%. Tidak ada satu pun entry pasca-K33 melewati cap. Lanjut pantau 1-2 minggu apakah penurunan biaya ini ikut menaikkan NET (belum bisa disimpulkan dari 2 hari).",
+   "evidence": "distribusi ec BUY per hari dari journal (pre-10/10: n=455, p50 1,79%, 36,5% >2,5%; post-10/10: n=25, max 2,48%)",
+   "source": "retrospective_weekly",
+   "status": "ACTIVE",
+   "created": "2026-10-12"
+  },
+  {
+   "text": "EKOR RISIKO EXIT: 58 dari 473 SELL non-karantina (12,3%) exit lebih buruk dari -35% dan 21 (4,4%) exit ≤-50% — SL/trailing TIDAK menjamin level exit (gap antar tick / likuiditas hilang). Contoh terbaru 12/10 0xf05bcf: exit_only 'trailing 20% dari peak' tapi fill -80,22% (px_onchain OK, pool v4) — MFE tercatat hanya +14,8%. Kelas yang sama juga muncul di C_POSTPUMP historis (19 dari 21 ekor). CATATAN: mekanisme belum diverifikasi (kandidat: monitor K13 terlewat / gap harga antar poll) → jangan ubah parameter sebelum kausal jelas.",
+   "evidence": "21 SELL ≤-50% non-karantina; 58 SELL ≤-35%; 4 di antaranya ≤-80%; bukti baris journal 0xf05bcf ts 1791768081",
+   "source": "retrospective_weekly",
+   "status": "ACTIVE",
+   "created": "2026-10-12"
+  },
+  {
+   "text": "DATA-INTEGRITY: 17 dari 55 SELL minggu ini (30,9%) tidak punya entry_cost_pct/exit_cost_pct → biaya eksekusi dipaksa fallback 3,5% dan tidak terukur; 13 di antaranya jalur D_MIGRATED (all-time 71/479=14,8%, dominan C_POSTPUMP 50 + D_MIGRATED 15). Ini kelas bug yang sama dengan lesson ar_v2: field proteksi/biaya WAJIB dicopy saat state di-rebuild per tick. Perlu audit jalur D_MIGRATED/ExitOnly sebelum angka NET dianggap final.",
+   "evidence": "hitung baris SELL tanpa ec/xc: 7d 17/55 (D_MIGRATED 13, C_POSTPUMP 2, A_EARLY 2); all-time 71/479",
+   "source": "retrospective_weekly",
+   "status": "ACTIVE",
+   "created": "2026-10-12"
+  },
+  {
+   "text": "K16 SL-RECOVERY (n=50 SL event/30 hari, memenuhi ambang n>=30): recovery-rate turun 27,7% (10/10) → 23,3% (11/10). Artinya ~1 dari 4 token yang kena SL sempat pulih di atas harga exit. BELUM cukup dasar melebarkan SL: yang diukur hanya 'harga kembali', belum EV (biaya hold + peluang hilang); ikuti disiplin k89_eval_plan (1 variabel, paired study). Status: PANTAU, usul perubahan parameter butuh persetujuan user.",
+   "evidence": "logs/k16_sl_recovery.jsonl 47 run; run terakhir n_events=50 n_pulih=10 rate=23,3% (11/10 20:21)",
+   "source": "retrospective_weekly",
+   "status": "ACTIVE",
+   "created": "2026-10-12"
+  },
+  {
+   "text": "Data-integrity biaya: 18/56 SELL 7 hari tanpa entry_cost_pct/exit_cost_pct → NET dipaksa fallback 3,5% (NET jadi terlalu optimis). Cek jalur exit yang melewati blok biaya.",
+   "evidence": "18/56 baris kosong; all-time fallback 72/479",
+   "source": "retrospective_weekly",
+   "status": "ACTIVE",
+   "created": "2026-10-12"
+  },
+  {
+   "text": "NET lane regime 7 hari negatif ($-7003.78 dari 56 SELL) — cek biaya all-in: biaya tinggi menggerus edge, bukan cuma rasio win",
+   "evidence": "bruto $-3255.28 vs NET $-7003.78 (n=56)",
+   "source": "retrospective_weekly",
+   "status": "ACTIVE",
+   "created": "2026-10-12"
   }
  ],
- "updated": "2026-09-01"
+ "updated": "2026-10-12 14:40"
 }

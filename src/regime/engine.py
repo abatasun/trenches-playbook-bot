@@ -12,6 +12,7 @@ from pathlib import Path
 from .base import Event
 from .classifier import classify
 from .config import RegimeConfig
+from .labels import classify_exit_reason as _classify_exit
 from .state import TokenState, load_token_state, save_token_state, trim_bars, STATE_DIR
 from .strategies_v2 import EarlyStrategy, PostPumpStrategy
 from .strategies_bd import MomentumStrategy, MigratedStrategy
@@ -29,6 +30,16 @@ _OPEN_BY_TOKEN: dict = {}
 ONCHAIN_COLS = ("px_onchain", "dev_onchain_pct", "dev_usd_pct", "onchain_kind",
                 "onchain_block", "onchain_hash", "onchain_verdict", "onchain_pool")
 _JOURNAL_NCOL: dict = {}      # cache {path: panjang header} — jaga baris sejajar
+
+# K99 (14/10) higiene jurnal — kolom ADITIF di UJUNG (blok C3 tidak bergeser):
+#   entry_ctx_json : snapshot kondisi SAAT ENTRY (json) dibawa ke baris SELL
+#   exit_reason    : label MESIN (TP/SL/SL_LIVE/TRAIL/TRAIL_LIVE/CUT_EARLY/TIME/OTHER)
+# Konsumen tak boleh lagi mengelompokkan trade dari string manusia di `msg`
+# (bukti 14/10: 343/395 baris ber-label TP pra-K-P4 realisasinya <20%).
+EXIT_META_COLS = ("entry_ctx_json", "exit_reason")
+_ENTRY_CTX_KEYS = ("mcap_usd", "vol_ratio", "holders_delta", "retrace_pct",
+                   "lower_high_count", "absorb_bars", "entry_cost_pct",
+                   "est_price_impact_pct", "gate", "gate_dev")
 _SHADOW_ONCHAIN = None        # di-set di run_forever; None = fitur mati (fail-safe)
 
 
@@ -168,7 +179,9 @@ def _journal_init():
                     (["px_onchain", "dev_onchain_pct", "dev_usd_pct", "onchain_kind",
                       "onchain_block", "onchain_hash", "onchain_verdict"],
                      "onchain_verdict"),                      # [C3 10/10]
-                    (["onchain_pool"], "onchain_pool")]        # [C4 10/10] alamat pool UTUH
+                    (["onchain_pool"], "onchain_pool"),        # [C4 10/10] alamat pool UTUH
+                    (["entry_ctx_json", "exit_reason"],        # [K99 14/10] higiene label/ctx
+                     "exit_reason")]
             for _cols, _marker in _mig:
                 try:
                     with open(JOURNAL, encoding="utf-8", errors="ignore") as _f:
@@ -197,7 +210,7 @@ def _journal_init():
                                     "entry_cost_pct", "exit_cost_pct", "bars_to_mfe", "mfe_pct",
                                     "executor_regime",
                                     "holders_at_exit", "liq_ratio_exit", "vol_ratio_exit",
-                                    *ONCHAIN_COLS])
+                                    *ONCHAIN_COLS, *EXIT_META_COLS])
 
 
 def estimate_cost_pct(usd: float, liquidity_usd: float | None) -> float:
@@ -206,6 +219,73 @@ def estimate_cost_pct(usd: float, liquidity_usd: float | None) -> float:
     liq = liquidity_usd or 0
     impact = (usd / liq * 100) if liq > 0 else 0.0
     return 0.3 + impact
+
+
+# ---------- K99 (14/10) higiene ctx/label jurnal ----------
+def entry_ctx_snapshot(ctx: dict | None) -> dict:
+    """Snapshot kondisi ENTRY dari ctx (murni, hanya kunci yg ADA nilainya).
+
+    Sengaja TIDAK mengisi nilai default: kolom kosong = lane memang tidak
+    menghitung besaran itu saat entry (jujur kosong), bukan diisi nilai exit
+    (yang bikin bucket waktu salah — kasus ts SELL dipakai sbg waktu entry).
+    """
+    out = {}
+    for k in _ENTRY_CTX_KEYS:
+        v = (ctx or {}).get(k)
+        if v is None or v == "":
+            continue
+        if isinstance(v, bool) or not isinstance(v, (int, float)):
+            out[k] = v
+            continue
+        try:
+            out[k] = round(float(v), 4)
+        except Exception:
+            out[k] = v
+    return out
+
+
+def set_entry_ctx(pos, ctx: dict | None) -> None:
+    """Simpan snapshot entry ke pos — HANYA sekali (pos baru = dict kosong)."""
+    if pos is None or getattr(pos, "entry_ctx", None):
+        return
+    snap = entry_ctx_snapshot(ctx)
+    if snap:
+        try:
+            pos.entry_ctx = snap
+        except Exception:
+            pass
+
+
+def exit_entry_ctx_json(pos) -> str:
+    """JSON snapshot entry utk baris SELL ("" bila lane tidak punya snapshot)."""
+    snap = getattr(pos, "entry_ctx", None) or {}
+    if not isinstance(snap, dict) or not snap:
+        return ""
+    try:
+        return json.dumps(snap, separators=(",", ":"), ensure_ascii=False)
+    except Exception:
+        return ""
+
+
+def _exit_reason_of(ev: Event) -> str:
+    """Label MESIN utk baris SELL (kosong utk BUY/NOTE)."""
+    try:
+        return _classify_exit(ev.msg) if ev.kind == "SELL" else ""
+    except Exception:
+        return ""
+
+
+def _entry_ctx_json_of(pos) -> str:
+    """Ambil entry_ctx_json dari pos ATAU dict pos (state json)."""
+    if isinstance(pos, dict):
+        snap = pos.get("entry_ctx") or {}
+        if not isinstance(snap, dict) or not snap:
+            return ""
+        try:
+            return json.dumps(snap, separators=(",", ":"), ensure_ascii=False)
+        except Exception:
+            return ""
+    return exit_entry_ctx_json(pos)
 
 
 def _apply_liq_gate(ev: Event, liquidity_usd: float, min_liq: float,
@@ -1029,7 +1109,8 @@ def _journal_write(token: str, symbol: str, regime: str, ev: Event,
                 ev.regime,
                 ctx.get("holders_at_exit", ""), ctx.get("liq_ratio_exit", ""),
                 ctx.get("vol_ratio_exit", ""),
-                *_onchain_cols(t)]))
+                *_onchain_cols(t),
+                ctx.get("entry_ctx_json", ""), _exit_reason_of(ev)]))
 
 
 # ---------- [A 07/10] LANE SHADOW C ----------
@@ -1062,6 +1143,8 @@ def _shadow_journal_write(token: str, symbol: str, regime: str, ev: Event,
                 _sh_first = _f.readline()
             if "onchain_verdict" not in _sh_first:
                 _journal_append_columns(list(ONCHAIN_COLS), path=SHADOW_JOURNAL)
+            if "exit_reason" not in _sh_first:               # [K99 14/10]
+                _journal_append_columns(list(EXIT_META_COLS), path=SHADOW_JOURNAL)
         except Exception:                                    # noqa: BLE001
             pass
         if ev.kind == "SELL" and ev.outcome_pct is not None and cfg is not None:
@@ -1082,7 +1165,8 @@ def _shadow_journal_write(token: str, symbol: str, regime: str, ev: Event,
                 ev.regime,
                 ctx.get("holders_at_exit", ""), ctx.get("liq_ratio_exit", ""),
                 ctx.get("vol_ratio_exit", ""),
-                *_onchain_cols(token[:16])]))
+                *_onchain_cols(token[:16]),
+                ctx.get("entry_ctx_json", ""), _exit_reason_of(ev)]))
     except Exception as _e:
         print("[shadow] GAGAL tulis jurnal:", type(_e).__name__, str(_e)[:60], flush=True)
 
@@ -2044,6 +2128,40 @@ def _fetch_whale_tape_flow(min_net_usd: float = 50_000.0,
 
 
 # ---------- main loop ----------
+def _cost_ctx_extra(pos, st, cfg, outcome_pct) -> dict:
+    """FIX-A (12/10) — ctx biaya all-in utk jalur exit di LUAR main loop (K85).
+
+    Blok biaya di main loop (ec saat BUY, xc saat SELL) tidak pernah dilewati
+    oleh thread K85 (_k85_watch_loop) karena jalur itu menulis jurnal sendiri.
+    Akibatnya tiap baris SELL K85 punya entry_cost_pct/exit_cost_pct kosong →
+    pnl_net.py memaksa FALLBACK_RT_PCT 3,5% dan NET mingguan salah.
+    Bukti 12/10: 18/57 SELL 7 hari kosong, 16 di antaranya msg "K85 real-time".
+    Pure & defensive: field apa pun yang tak tersedia cukup dilewati.
+    """
+    out = {}
+    try:
+        ec = getattr(pos, "entry_cost_pct", None)
+        if ec is not None:
+            out["entry_cost_pct"] = round(float(ec), 2)
+    except Exception:
+        pass
+    # K99: kondisi entry dibawa ke baris SELL jalur K85 juga (dulu hanya jalur bar)
+    try:
+        _ej = _entry_ctx_json_of(pos)
+        if _ej:
+            out["entry_ctx_json"] = _ej
+    except Exception:
+        pass
+    try:
+        liq = float(getattr(st, "liquidity_usd", 0) or 0)
+        if liq > 0:
+            out["exit_cost_pct"] = round(
+                estimate_cost_pct(cfg.capital_usd * (1 + (outcome_pct or 0) / 100.0), liq), 2)
+    except Exception:
+        pass
+    return out
+
+
 def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
     """K85 (18/09, keputusan user) — real-time SL watch loop.
 
@@ -2056,7 +2174,7 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
     """
     from .base import Event
     import threading
-    interval = getattr(cfg, "k85_watch_interval_s", 180.0)
+    interval = getattr(cfg, "k85_watch_interval_s", 90.0)
     print(f"[K85] real-time SL watch loop aktif (interval {interval:.0f}s)")
     while True:
         try:
@@ -2083,6 +2201,20 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                     if live_px < live_peak * (1 - trail):
                         exit_reason = (f"K85 real-time trailing: ${live_px:.6g} < "
                                        f"peak ${live_peak:.6g} - {trail*100:.0f}% (intra-bar)")
+                # [SHADOW-EXIT 13/10] bayangan aturan exit alternatif (LQ/TR8-12/NOMFE)
+                # LOG-ONLY: hanya append logs/regime_shadow_exit.jsonl, nol efek ke
+                # keputusan. Dipanggil SEBELUM cek exit supaya baris rekan tetap
+                # tercatat walau engine juga exit di cycle ini. Fail-open.
+                try:
+                    from .shadow_exit import observe as _shadow_observe
+                    _shadow_observe(cfg, st, token16, meta.get("symbol", token16[:8]),
+                                    live_px=live_px,
+                                    entry_px=getattr(pos, "price", None),
+                                    peak_px=(getattr(pos, "trail_peak", None) or live_px),
+                                    trail_pct=trail, bars=getattr(pos, "bars", None),
+                                    lane=("shadow" if token16 in _SHADOW_TOKENS else "live"))
+                except Exception:
+                    pass
                 if exit_reason:
                     outcome = (live_px / pos.price - 1) * 100 if pos.price else None
                     ev = Event(kind="SELL", price=live_px, usd=0.0,
@@ -2098,6 +2230,9 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                             _ctx["mfe_pct"] = round(_mfe, 2)
                     except Exception:
                         pass
+                    # FIX-A (12/10): jalur K85 = thread luar main loop → blok biaya
+                    # ctx ec/xc di main loop terlewat. Panggil eksplisit di sini.
+                    _ctx.update(_cost_ctx_extra(pos, st, cfg, outcome))
                     ev.ctx = _ctx
                     _journal_write(token16, meta.get("symbol", token16[:8]),
                                    strat.regime, ev, ctx=ev.ctx, cfg=cfg)
@@ -2155,6 +2290,39 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
 
 
 _K85_OPEN: dict = {}  # token16 -> {st, strat, meta, token_full} — diisi main loop
+
+
+def _k85_register(token16: str, token_full: str, st, strat, meta: dict | None = None,
+                  src: str = "cycle") -> bool:
+    """[FIX-C 13/10] Daftarkan posisi terbuka ke registry K85 (real-time SL watch).
+
+    Latar: registrasi lama HANYA terjadi di event BUY (main loop, blok
+    `if ev.kind == "BUY" and not _sh_on`). Akibatnya posisi hasil RESTORE
+    pasca-restart tidak pernah masuk registry → monitor SL real-time
+    (thread _k85_watch_loop, interval 180s) melewatinya; posisi warisan
+    hanya dijaga jalur bar 4 jam + K13 live-exit. Kasus f05bcf: −80,2%
+    (12/10 08:21) — SL $0,00012588 ditembus tanpa penutupan real-time.
+
+    Kontrak: murni & defensif. False bila (a) token pendek/kosong,
+    (b) strat/posisi kosong, (c) lane SHADOW (st.shadow_pos) — posisi
+    shadow tidak boleh dipakai jalur exit nyata, (d) token_full bukan
+    42 char. Idempoten: re-register = overwrite entry (objek sama tiap
+    cycle, tanpa sampah). TIDAK pernah raise.
+    """
+    try:
+        if not token16 or len(str(token16)) < 8:
+            return False
+        if not token_full or len(str(token_full)) != 42:
+            return False
+        if strat is None or getattr(strat, "pos", None) is None:
+            return False
+        if getattr(st, "shadow_pos", None):
+            return False
+        _K85_OPEN[str(token16)] = {"st": st, "strat": strat, "meta": meta or {},
+                                   "token_full": str(token_full), "k85_src": str(src)}
+        return True
+    except Exception:
+        return False
 
 
 def _k85_fetch_price(token_full: str) -> float | None:
@@ -2402,6 +2570,10 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         ex.pos = old.pos
                         ex.regime = new_regime
                         strategies[token] = ex
+                        # [FIX-C 13/10] registry K85 masih menunjuk objek strategi
+                        # LAMA; setelah handover yang aktif = exit-only. Ganti
+                        # sekarang supaya monitor SL membaca posisi yg benar.
+                        _k85_register(token[:16], st.token, st, ex, meta, src="handover")
                         print(f"[{time.strftime('%H:%M')}] 🔀 [state] posisi {meta['symbol']} "
                               f"({old_regime}→{new_regime}) dibawa exit-only (param asal dipertahankan)")
                     else:
@@ -2452,6 +2624,20 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             _ok = {f.name for f in _dcf(OpenPosition)}
                             strat_new.pos = OpenPosition(**{k: v for k, v in _sp.items() if k in _ok})
                             strat_new.regime = st.strategy_regime or new_regime
+                            # K-P3 (13/10): trail posisi BERJALAN disamakan dgn cfg lane.
+                            # Tanpa ini posisi warisan tetap memakai trail beku era
+                            # entry (0,20/0,15) di watcher K85 → hasil A/B trail 10%
+                            # (ALL Δ+$8.530 p=0,000; laporan oos_ab_test_wr_pf_20261013.md)
+                            # tidak berlaku untuk posisi yang sudah terbuka.
+                            try:
+                                from regime.base import refresh_lane_trail as _rt
+                                if _rt(cfg, strat_new.pos, strat_new.regime):
+                                    print(f"[{time.strftime('%H:%M')}] [K-P3] {meta['symbol']} "
+                                          f"trail disamakan ke cfg lane {strat_new.regime}: "
+                                          f"{strat_new.pos.trail_pct*100:.0f}% "
+                                          f"(entry {strat_new.pos.price:.6g})")
+                            except Exception:
+                                pass
                             print(f"[{time.strftime('%H:%M')}] [state] posisi {meta['symbol']} di-restore "
                                   f"(entry ${strat_new.pos.price:.6f}, {st.strategy_regime})")
                         except Exception as e:
@@ -2482,6 +2668,27 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                 strat = strategies[token]
                 if strat is None:
                     continue
+                # [FIX-C 13/10] CELAH REGISTRASI K85 — sebelumnya registry _K85_OPEN
+                # hanya diisi di event BUY, jadi posisi hasil RESTORE pasca-restart
+                # (dan posisi yang dipindah exit-only saat regime change) TIDAK
+                # terdaftar → thread K85 (real-time SL, 180s) melewatinya dan
+                # posisi warisan cuma dijaga bar 4 jam + K13 (kasus f05bcf −80,2%).
+                # Daftarkan tiap cycle selama posisi masih hidup: idempoten, lane
+                # shadow (st.shadow_pos) & posisi kosong dilewati. Cetak SEKALI per
+                # token saat pertama masuk (observabilitas, tanpa spam).
+                try:
+                    if getattr(strat, "pos", None) is not None:
+                        _tk16 = token[:16]
+                        _already = _tk16 in _K85_OPEN
+                        if _k85_register(_tk16, st.token, st, strat, meta, src="cycle") and not _already:
+                            try:
+                                _sl_txt = f"${float(strat.pos.sl_px):.6g}"
+                            except Exception:
+                                _sl_txt = "?"
+                            print(f"[{time.strftime('%H:%M')}] 🛡 [K85] {meta.get('symbol', _tk16)} "
+                                  f"masuk registry real-time SL (restore/cycle, SL {_sl_txt})")
+                except Exception:
+                    pass
 
                 # feed bar terakhir (bar tertutup terbaru) — keputusan live yang dijurnal
                 if not st.bars_4h:
@@ -2515,10 +2722,14 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                                 and not getattr(st, "_unit_mismatch", False)):
                             _ev_live = _live_sl_exit(st, strat, st._live_px)
                             if _ev_live is not None:
+                                # K99 (14/10): ctx entry ikut walau jalur bypass main loop
+                                _ej55 = _entry_ctx_json_of(strat.pos)
                                 strat.pos = None
                                 _journal_write(st.token, getattr(st, "symbol", ""),
                                                getattr(st, "regime", "")
-                                               or strat.__class__.__name__, _ev_live)
+                                               or strat.__class__.__name__, _ev_live,
+                                               ctx=({"entry_ctx_json": _ej55} if _ej55 else None),
+                                               cfg=cfg)
                                 print("[FIX55c] %s: exit LIVE saat bar basi — %s"
                                       % (getattr(st, "symbol", "?"),
                                          str(getattr(_ev_live, "msg", ""))[:70]))
@@ -2539,6 +2750,24 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                 # K89: perbarui mcap live utk gate entry C (state selalu fresh per cycle)
                 if hasattr(strat, "_live_mcap_usd"):
                     strat._live_mcap_usd = st.mcap_usd or 0.0
+                # [SHADOW-EXIT 13/10] bayangan aturan exit alternatif —
+                # LOG-ONLY, nol pengaruh ke keputusan. Jalur ini menempuh posisi
+                # yang TIDAK terdaftar di _K85_OPEN (mis. hasil restore pasca
+                # restart — registrasi K85 hanya terjadi saat event BUY);
+                # sisanya ditempuh loop K85. Dedupe internal per (token,rule,entry).
+                try:
+                    if getattr(strat, "pos", None) is not None:
+                        from .shadow_exit import observe as _shadow_observe
+                        _shadow_observe(
+                            cfg, st, token[:16], meta.get("symbol", token[:8]),
+                            live_px=(getattr(st, "_live_px", None) or bar.close),
+                            entry_px=strat.pos.price,
+                            peak_px=getattr(strat.pos, "trail_peak", None),
+                            trail_pct=getattr(strat.pos, "trail_pct", None),
+                            bars=getattr(strat.pos, "bars", None),
+                            lane=("shadow" if token[:16] in _SHADOW_TOKENS else "live"))
+                except Exception:
+                    pass
                 ev = strat.on_bar(bar)
                 # [C3 10/10] SHADOW on-chain: sampel harga pool dari NODE sebelum
                 # baris jurnal siklus ini ditulis (posisi terbuka / event BUY-SELL)
@@ -2701,6 +2930,13 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         xc = estimate_cost_pct(
                             cfg.capital_usd * (1 + ev.outcome_pct / 100), st.liquidity_usd)
                         ctx["exit_cost_pct"] = round(xc, 2)
+                        # K99 (14/10): kondisi ENTRY (snapshot pra-exit) ikut di baris SELL.
+                        # Sumber: _pos_pre_d (posisi SEBELUM keluar) → fallback state/pos.
+                        _pc = locals().get("_pos_pre_d") or (st.strategy_pos or None)
+                        _ej = _entry_ctx_json_of(_pc) or _entry_ctx_json_of(
+                            getattr(strat, "pos", None))
+                        if _ej:
+                            ctx["entry_ctx_json"] = _ej
                     # K51: perilaku on-chain SELAMA posisi (utk kajian TP exit):
                     # holders & liq & vol snapshot saat SELL + delta vs entry.
                     # Sumber: holders_history/liq_history (11 titik/cycle di state)
@@ -2886,6 +3122,11 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                     _merged.update(ctx)
                     ctx = _merged
                     ev.ctx = ctx
+                    # K99 (14/10): snapshot kondisi ENTRY disimpan di pos — dibawa ke
+                    # baris SELL (kolom entry_ctx_json) supaya studi exit punya kondisi
+                    # entry tanpa look-ahead & tanpa salah bucket waktu (ts SELL).
+                    if ev.kind == "BUY":
+                        set_entry_ctx(getattr(strat, "pos", None), ctx)
                     # [A 07/10] LANE SHADOW C: entry C yang lolos SEMUA gate tidak dieksekusi,
                     # dipindah ke lane shadow (state.shadow_pos + jurnal terpisah).
                     _sh_new = False

@@ -46,7 +46,11 @@ class RegimeConfig:
     mom_close_near_peak_pct: float = 90.0     # close > peak*90%
     mom_vol_expand: float = 1.2              # vol 3 bar > avg*1.2
     mom_liq_rising_bars: int = 2             # liq naik 2 bar berturut
-    mom_trail_pct: float = 15.0              # trailing stop 15% dari peak-after-entry
+    # K-P3 (13/10): 15→10. A/B replay path-sama OOS (tools/trail_ab_replay.py, freeze
+    # logs/_replay_freeze_konsol13.json, n=174): trail 10% vs 15% ALL Δ+$8.530 p=0,000
+    # (Sep +6.177 / Okt +2.353), tetap menang walau fill=close (Δ+3.846 p=0,003).
+    # Laporan: logs/archive/oos_ab_test_wr_pf_20261013.md. Rollback = 1 konstanta + restart.
+    mom_trail_pct: float = 10.0              # trailing stop 10% dari peak-after-entry
     mom_sl_pct: float = -15.0                # hard SL
     mom_max_hold_bars: int = 84              # 14 hari (bar 4h)
 
@@ -78,14 +82,14 @@ class RegimeConfig:
     # C: TP+40 fixed -\$1.781 vs trailing 20% +\$3.960 (n=60, MFE-based, discounted)
     # B: 0 TP hit, trailing saja -\$646 → tambah TP +30% (sim +\$724)
     # D: TP +40% opsional (sim +\$1.100) — trailing tetap
-    c_trail_pct: float = 15.0              # K42: 20→15 (sim 187 trade: C +$502 vs +$292; MFE p50=33 deket trail lama)              # C trailing 20% dari peak (menggantikan TP-only)
+    c_trail_pct: float = 10.0              # K-P3 13/10: 15→10 (A/B OOS C Sep Δ+5.367 p=0,000; lane C kini shadow-only)  # K42: 20→15 (sim 187 trade: C +$502 vs +$292)
     c_tp_keep: float = 40.0                # C TP tetap: high >= tp → exit (lompatan cepat)
     mom_tp_pct: float = 30.0               # B TP +30% fixed (mengunci satu-bar pump)
     d_tp_pct: float = 40.0                 # D TP +40% fixed (trailing tetap)
 
     # --- Regime D: MIGRATED (launchpad→AMM, demand bertahan) ---
     d_demand_hold_bars: int = 3              # close > migration*0.95, vol tidak collapse
-    d_trail_pct: float = 15.0                # K-P2 09/10: 20→15 (replay A/B path-sama OOS: D Sep p=0,008 / Okt p=0,029; alat tools/trail_ab_replay.py)
+    d_trail_pct: float = 10.0                # K-P3 13/10: 15→10 (ALL Δ+$8.530 p=0,000; D Okt n=56 $-647→+$1.405)  # K-P2 09/10: 20→15 (D Sep p=0,008 / Okt p=0,029)
     d_sl_pct: float = -20.0
     # --- [C 07/10] K97: gate basis ENTRY vs harga PASAR (DexScreener) ---
     gate_entry_enforce: bool = False   # False = SHADOW (catat saja, entry tetap jalan)
@@ -109,7 +113,15 @@ class RegimeConfig:
     # K85 (18/09): real-time SL watch — cek harga open positions antar-bar.
     # Celah intra-bar crash: 39 posisi (10.8%) loss > SL, -$17.5K vs -$11.6K
     # kalau SL tepat → +$5.991. Interval 180s (hemat API, cukup cepat vs crash).
-    k85_watch_interval_s: float = 180.0
+    # K85c (13/10): 180 → 90 s. Alasan BERBASIS PENGUKURAN, bukan teori:
+    #   tools/kp4_realisasi.py (n=97 exit) → drift fill-vs-level jalur K85
+    #   med −4,52% (TRAIL) / −23,08% (SL), Σ biaya +5,47k$ = biaya JEDA POLL,
+    #   sedangkan jalur bar (K-P4) 0,00%. Jadi knob paling murah = perpendek jeda.
+    #   Risiko dipra-cek: DexScreener 429 = 1 baris dari 38.434 baris log; beban
+    #   watcher 41 posisi/90 s ≈ 27 req/menit vs plafon ~300/menit (≈9%).
+    #   Tidak adaptif (satu variabel saja) + fail-closed: fetch gagal → lewati
+    #   cycle, posisi TIDAK diexit paksa.
+    k85_watch_interval_s: float = 90.0
     interval_s: float = 4 * 3600.0           # bar 4h
     geckoterminal_base: str = "https://api.geckoterminal.com/api/v2"
 
@@ -128,3 +140,13 @@ class RegimeConfig:
     # Aditif ke logs/regime_onchain_shadow.jsonl saja (skema jurnal TIDAK berubah).
     # Default False: wajib restart untuk menyalakan. Rollback: False + restart.
     shadow_depth_enabled: bool = True          # [C4 10/10 AKTIF: restart utk aktif]
+
+    # --- [SHADOW-EXIT 13/10] bayangan aturan exit alternatif (LOG-ONLY, nol gate) ---
+    # Menulis logs/regime_shadow_exit.jsonl: baris "would-exit" saat kandidat aturan
+    # terpicu (LQ=likuiditas ambruk, TR8/TR10/TR12=trailing lebih rapat, NOMFE=posisi mati).
+    # TIDAK mengubah keputusan trading. Rollback: False + restart (1 flag).
+    # Analisis: tools/shadow_exit_report.py (join dgn jurnal, OOS split-waktu).
+    shadow_exit_enabled: bool = True
+    shadow_exit_lq_thr: float = 0.60           # liq_now/liq_awal ≤ ini → kandidat keluar
+    shadow_exit_trails: tuple = (8.0, 10.0, 12.0)
+    shadow_exit_nomfe_pct: float = 10.0        # bars≥2 & MFE < ini → kandidat keluar

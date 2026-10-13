@@ -28,6 +28,10 @@ class OpenPosition:
     mfe_pct: float = 0.0             # max favorable excursion sejak entry (%)
     mfe_bars: int = 0                # bar ke berapa MFE tercapai (bars_to_MFE utk kajian time-stop)
     entry_cost_pct: float | None = None  # estimasi all-in entry cost (%) — di-set engine saat BUY
+    entry_ctx: dict = field(default_factory=dict)  # K99 (14/10): snapshot ctx SAAT ENTRY
+    #   (mcap/vol_ratio/retrace/absorb/lower_high/holders_delta) — dibawa ke baris SELL
+    #   supaya studi exit punya kondisi entry tanpa look-ahead. Kosong = lane tidak
+    #   menghitungnya saat entry (jujur kosong, BUKAN diisi nilai exit).
     last_bar_ts: float = 0.0         # FIX 07/10: ts bar 4h terakhir yg SUDAH dihitung (anti hitung-per-sweep)
 
 
@@ -134,6 +138,54 @@ class RegimeStrategy:
         return None
 
 
+# ---------- K-P3 (13/10): trail terkini per lane dari cfg ----------
+_LANE_TRAIL_ATTR = {"D_MIGRATED": "d_trail_pct", "B_MOMENTUM": "mom_trail_pct",
+                    "C_POSTPUMP": "c_trail_pct"}
+
+
+def lane_trail_pct(cfg, regime: str) -> float | None:
+    """Trail (%) yang BERLAKU untuk lane menurut cfg — BUKAN nilai beku saat entry.
+
+    K-P3 13/10: posisi hasil restore/exit-only dulu memakai `trail_pct` yang tersimpan
+    di state (0,20 era awal / 0,15 era P2) sehingga dua jalur exit TIDAK sinkron —
+    jalur bar 4 jam memakai cfg, sedangkan watcher K85 (intra-bar, 180 s) memakai
+    nilai beku itu. Akibatnya hasil A/B trail 10% tak pernah benar-benar berlaku
+    pada posisi yang sedang berjalan. Return persen (mis. 10.0) atau None bila lane
+    tidak memakai trailing.
+    """
+    attr = _LANE_TRAIL_ATTR.get(str(regime or "").upper())
+    if not attr:
+        return None
+    try:
+        v = getattr(cfg, attr, None)
+        return float(v) if v else None
+    except Exception:
+        return None
+
+
+def refresh_lane_trail(cfg, pos, regime: str) -> bool:
+    """Samakan `pos.trail_pct` dgn cfg lane. True bila nilai berubah.
+
+    Dipakai engine saat restore/handover posisi berjalan. Hanya menyentuh
+    `trail_pct` (sl_px/tp_px/trail_peak/peak-tracking TIDAK diubah). Idempoten.
+    """
+    if pos is None:
+        return False
+    pct = lane_trail_pct(cfg, regime)
+    if pct is None:
+        return False
+    new = pct / 100.0
+    old = getattr(pos, "trail_pct", None)
+    if old is not None:
+        try:
+            if abs(float(old) - new) < 1e-12:
+                return False
+        except Exception:
+            pass
+    pos.trail_pct = new
+    return True
+
+
 class ExitOnlyStrategy(RegimeStrategy):
     """K4 fix — kelola posisi warisan lintas-regime dgn param ASAL (frozen).
 
@@ -174,11 +226,26 @@ class ExitOnlyStrategy(RegimeStrategy):
                                   f"(MFE {e.mfe_pct:.0f}%<{getattr(cfg, 'c_cutloss_mfe_pct', 10.0):.0f}% "
                                   f"setelah {e.bars} bar) — K50 exit-only")
         if e.trail_pct is not None:
-            e.trail_peak = max(e.trail_peak, bar.high)
+            # K-P4 (13/10): trigger INTRA-BAR (`bar.low <= trail_px`) dengan fill DI LEVEL
+            # trail — konsisten dengan SL (`low <= sl_px` → sl_px). Semantik lama
+            # (`bar.close < trail_px`, fill bar close) menunda exit sampai bar 4 jam TUTUP.
+            # URUTAN PENTING: level dihitung dari peak SEBELUM bar ini, cek, BARU perbarui
+            # peak. Kalau peak bar ini dipakai lebih dulu, level bisa berasal dari high bar
+            # yang sama dengan low yang menembusnya → urutan intra-bar ambigu & optimistis.
+            # Bukti A/B path-sama (tools/trail_ab_replay.py, freeze _replay_freeze_konsol13.json,
+            # split OOS 01/10, `--order check-first`, trail 10%, envelope SL -20%/TP +40%, n=174):
+            #   fill close: ALL −$13.936,2 (Sep −10.690,1 / Okt −3.246,1)
+            #   fill level: ALL  +$1.428,9 (Sep   −487,8 / Okt +1.916,8) → Δ +$15.365,1
+            #   per lane Okt: D_MIGRATED −$2.254,1 → +$1.697,4 ; Sep C_POSTPUMP −$8.841,2 → +$984,7
+            # Laporan: logs/archive/oos_ab_test_wr_pf_20261013.md
+            # Catatan: 'level' = batas optimis nol-latensi; di live harga jurnal tetap
+            # ditimpa harga LIVE asli (K13b) + watcher K85 (180 s) sebagai jalur real-time.
             trail_px = e.trail_peak * (1 - e.trail_pct)
-            if e.bars >= 1 and bar.close < trail_px:
-                return self._exit(bar, bar.close,
+            if e.bars >= 1 and bar.low <= trail_px:
+                return self._exit(bar, trail_px,
                                   f"trailing {e.trail_pct*100:.0f}% dari peak (exit-only)")
+            if bar.high > e.trail_peak:
+                e.trail_peak = bar.high
         if bar.low <= e.sl_px:
             return self._exit(bar, e.sl_px, f"SL (exit-only)")
         if e.tp_px is not None and bar.high >= e.tp_px:

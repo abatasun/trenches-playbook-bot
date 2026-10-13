@@ -72,8 +72,27 @@ def test_k91_forward_tanpa_phantom():
     assert "semua D (forward)" in out
 
 
-def test_dashboard_pnl_usd_terkoreksi(jsc):
+def test_dashboard_pnl_usd_terkoreksi(tmp_path, monkeypatch):
+    """[FIX 13/10] Fixture deterministik.
+
+    Versi lama membaca JURNAL LIVE lalu menuntut baris phantom 0x385f4f
+    (ts=1791525401) ada di daftar closed. Baris itu DIHAPUS dari jurnal live
+    12/10 (cleanup junk row) + 7 baris artefak QUOTE-pool dinetralkan (usd->0)
+    -> tes lama gagal bukan karena regresi kode, tapi karena data live berubah.
+    Sekarang: jurnal + sidecar sementara -> tetap menguji jalur kode usd_real
+    (phantom tidak boleh dihitung sebagai profit) tanpa bergantung data live.
+    """
     dash = _load("regime_dashboard_t", TOOLS / "regime_dashboard.py")
+    tok = "0x385f4f8ae47651ce5f58f5265395a669f8281e18"
+    j = tmp_path / "regime_journal.csv"
+    j.write_text(
+        "ts,event_kind,token,symbol,regime,price,usd,outcome_pct,msg\n"
+        f"{PHANTOM_TS - 3600},BUY,{tok},0x385f4f,D_MIGRATED,1.0,1000.0,,entry\n"
+        f"{PHANTOM_TS},SELL,{tok},0x385f4f,D_MIGRATED,236.0,{PHANTOM_USD},10.0,phantom\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(dash, "JOURNAL", j)
+    monkeypatch.setattr(dash, "_CORR", {(PHANTOM_TS, tok[:16].lower()): 0.0})
     _op, closed = dash.collect()
     ph = [c for c in closed if c["ts_exit"] == PHANTOM_TS]
     assert ph, "baris phantom harus ada di daftar closed"

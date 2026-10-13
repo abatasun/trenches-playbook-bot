@@ -27,7 +27,6 @@ class MomentumStrategy(RegimeStrategy):
         if self.pos:
             e = self.pos
             self._tick_bar(bar)
-            e.trail_peak = max(e.trail_peak, bar.high)
             self._update_mfe(bar)
             # SL hard dulu
             if bar.low <= e.sl_px:
@@ -37,8 +36,12 @@ class MomentumStrategy(RegimeStrategy):
                 return self._exit(bar, e.tp_px, f"TP +{c.mom_tp_pct:.0f}%")
             # trailing 15% dari peak-after-entry
             trail_px = e.trail_peak * (1 - c.mom_trail_pct / 100)
-            if e.bars >= 1 and bar.close < trail_px:
-                return self._exit(bar, bar.close, f"trailing {c.mom_trail_pct:.0f}% dari peak")
+            # K-P4 (13/10): trigger INTRA-BAR (low <= level), fill di level — konsisten dgn SL.
+            # Bukti A/B path-sama: lihat catatan lengkap di base.py (ExitOnlyStrategy).
+            if e.bars >= 1 and bar.low <= trail_px:
+                return self._exit(bar, trail_px, f"trailing {c.mom_trail_pct:.0f}% dari peak")
+            if bar.high > e.trail_peak:
+                e.trail_peak = bar.high
             # timeout
             if self._is_timeout(bar):
                 return self._exit(bar, bar.close, f"timeout {c.mom_max_hold_bars} bar")
@@ -77,7 +80,6 @@ class MigratedStrategy(RegimeStrategy):
         if self.pos:
             e = self.pos
             self._tick_bar(bar)
-            e.trail_peak = max(e.trail_peak, bar.high)
             self._update_mfe(bar)
             if bar.low <= e.sl_px:
                 return self._exit(bar, e.sl_px, f"SL {c.d_sl_pct:.0f}%")
@@ -85,8 +87,11 @@ class MigratedStrategy(RegimeStrategy):
             if e.tp_px is not None and bar.high >= e.tp_px:
                 return self._exit(bar, e.tp_px, f"TP +{c.d_tp_pct:.0f}%")
             trail_px = e.trail_peak * (1 - c.d_trail_pct / 100)
-            if e.bars >= 1 and bar.close < trail_px:
-                return self._exit(bar, bar.close, f"trailing {c.d_trail_pct:.0f}% dari peak")
+            # K-P4 (13/10): trigger INTRA-BAR (low <= level), fill di level
+            if e.bars >= 1 and bar.low <= trail_px:
+                return self._exit(bar, trail_px, f"trailing {c.d_trail_pct:.0f}% dari peak")
+            if bar.high > e.trail_peak:
+                e.trail_peak = bar.high
             if self._is_timeout(bar):
                 return self._exit(bar, bar.close, f"timeout {c.d_max_hold_bars} bar")
             return None

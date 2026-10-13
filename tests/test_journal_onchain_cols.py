@@ -24,6 +24,14 @@ ROW23 = ("1700000000,0x7eebda046d3c12,SYM,A,BUY,0.001,1000.00,,buy,1,2,3,4,5,"
          "60000,a,b,c,d,A,e,f,g")
 TOK = "0x7eebda046d3c1234567890abcdef1234567890ab"
 
+# K99 (14/10): blok aditif ke-2 di ujung (entry_ctx_json, exit_reason) — jumlah
+# kolom dihitung dari konstanta engine, bukan angka sihir (tes tak perlu disunting
+# tiap kali ada blok kolom aditif baru).
+N_ONCHAIN = len(engine.ONCHAIN_COLS)
+N_EXIT_META = len(engine.EXIT_META_COLS)
+N_TAIL = N_ONCHAIN + N_EXIT_META
+NCOL = 23 + N_TAIL
+
 
 def write_journal(path, hdr=HDR23, rows=(ROW23,)):
     with open(path, "w", newline="", encoding="utf-8") as f:
@@ -87,11 +95,12 @@ def test_migrasi_tambah_kolom_onchain_pad_baris_lama(tmp_path, monkeypatch):
     monkeypatch.setattr(engine, "JOURNAL", jp)
     engine._journal_init()
     rows = rows_of(jp)
-    assert len(rows[0]) == 31
-    assert rows[0][23:] == list(engine.ONCHAIN_COLS)
-    assert all(len(r) == 31 for r in rows[1:]), [len(r) for r in rows[1:]]
+    assert len(rows[0]) == NCOL
+    assert rows[0][23:23 + N_ONCHAIN] == list(engine.ONCHAIN_COLS)
+    assert rows[0][23 + N_ONCHAIN:] == list(engine.EXIT_META_COLS)
+    assert all(len(r) == NCOL for r in rows[1:]), [len(r) for r in rows[1:]]
     assert rows[1][:23] == ROW23.split(",")          # nilai lama utuh
-    assert rows[1][23:] == [""] * 8                  # kolom baru kosong
+    assert rows[1][23:] == [""] * N_TAIL             # kolom baru kosong
 
 
 def test_migrasi_gagal_tidak_merusak_jurnal(tmp_path, monkeypatch, capsys):
@@ -139,8 +148,9 @@ def test_journal_write_tanpa_sampler_tetap_sejajar(tmp_path, monkeypatch):
     engine._journal_write(TOK, "SYM", "A", Event(kind="BUY", price=0.001, usd=1000.0,
                                                 msg="t", regime="A"))
     rows = rows_of(jp)
-    assert len(rows[-1]) == len(rows[0]) == 31
-    assert rows[-1][23:] == [""] * 8
+    assert len(rows[-1]) == len(rows[0]) == NCOL
+    assert rows[-1][23:23 + N_ONCHAIN] == [""] * N_ONCHAIN
+    assert rows[-1][23 + N_ONCHAIN:] == ["", ""]
 
 
 def test_journal_write_isi_kolom_onchain_dari_sampler(tmp_path, monkeypatch):
@@ -153,8 +163,8 @@ def test_journal_write_isi_kolom_onchain_dari_sampler(tmp_path, monkeypatch):
     engine._journal_write(TOK, "SYM", "A", Event(kind="BUY", price=0.001, usd=1000.0,
                                                 msg="t", regime="A"))
     row = rows_of(jp)[-1]
-    assert len(row) == 31
-    assert row[23:] == stub.vals
+    assert len(row) == NCOL
+    assert row[23:23 + N_ONCHAIN] == stub.vals
     assert row[9] == ""                               # kolom lain tak bergeser
 
 
@@ -190,7 +200,7 @@ def test_shadow_journal_skema_sinkron(tmp_path, monkeypatch):
                                                         usd=1000.0, msg="t", regime="C"))
     rows = rows_of(sp)
     assert "onchain_verdict" in rows[0][-1] or "onchain_verdict" in rows[0]
-    assert len(rows[0]) == 31 and len(rows[-1]) == 31, (len(rows[0]), len(rows[-1]))
+    assert len(rows[0]) == NCOL and len(rows[-1]) == NCOL, (len(rows[0]), len(rows[-1]))
 
 
 # ----------------------------------------------------------------- hook engine
@@ -241,14 +251,14 @@ HDR30 = HDR23 + "," + ",".join(so.COLS[:-1])
 ROW30 = ROW23 + ",0.0026,+0.01,+0.05,v4,84613349,0xab,OK"
 
 
-def test_journal_init_header_31_dan_berisi_pool(tmp_path, monkeypatch):
+def test_journal_init_header_lengkap_dan_berisi_pool(tmp_path, monkeypatch):
     j = tmp_path / "j.csv"
     write_journal(j)
     monkeypatch.setattr(engine, "JOURNAL", j)
     engine._journal_init()
     r = rows_of(j)
-    assert len(r[0]) == 31 and r[0][-1] == "onchain_pool"
-    assert len(r[1]) == 31
+    assert len(r[0]) == NCOL and r[0][-3] == "onchain_pool" and r[0][-1] == "exit_reason"
+    assert len(r[1]) == NCOL
 
 
 def test_migrasi_7_ke_8_kolom_onchain(tmp_path, monkeypatch):
@@ -257,5 +267,6 @@ def test_migrasi_7_ke_8_kolom_onchain(tmp_path, monkeypatch):
     monkeypatch.setattr(engine, "JOURNAL", j)
     engine._journal_init()
     r = rows_of(j)
-    assert len(r[0]) == 31 and r[0][-1] == "onchain_pool"
+    assert len(r[0]) == NCOL and r[0][-3] == "onchain_pool"
     assert r[1][29] == "OK" and r[1][30] == ""
+    assert r[1][NCOL - 2:] == ["", ""]                # K99: blok exit meta kosong
