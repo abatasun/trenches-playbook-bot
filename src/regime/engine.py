@@ -1855,6 +1855,60 @@ def filter_token_idents(data: dict) -> tuple:
     return clean, dropped
 
 
+# ---------- K100: posisi terbuka wajib selalu di universe (anti-zombie) ----------
+# Latar 14/10: 4 posisi open (GOOGL[SM]/AI/KUDO/PROLOGUE, ~$4.000) hilang dari
+# discovery universe setelah restart — feed discovery/SM berhenti melapor token
+# itu, dan persistensi K14 hanya melindungi discovery, bukan token ber-posisi.
+# Akibat: exit (trail/TP/SL/time-stop) tidak pernah diproses (state beku s/d
+# 131 jam) dan posisi tidak masuk registry K85. Fix: tiap cycle bangun daftar
+# token dgn strategy_pos terbuka dari state files dan INJECT ke universe.
+
+def _k100_open_position_universe(state_dir=None) -> dict:
+    """Pindai state files → {token: {"symbol","pool"}} utk posisi terbuka.
+
+    Murni & defensif: dir hilang/kosong → {}, file corrupt / nama bukan
+    alamat token 20-byte / state tanpa strategy_pos → skip. Shadow-only
+    (strategy_pos None tapi shadow_pos ada) TIDAK dihitung — jalur exit
+    nyata bukan untuk lane shadow.
+    """
+    try:
+        from .state import STATE_DIR as _SD
+        sd = Path(state_dir) if state_dir else _SD
+        if not sd.exists():
+            return {}
+        out: dict = {}
+        for f in sd.glob("*.json"):
+            tok = f.stem
+            if not is_token_ident(tok):
+                continue
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if not isinstance(d, dict) or not d.get("strategy_pos"):
+                continue
+            out[tok] = {"symbol": str(d.get("symbol") or tok[:8]), "pool": str(d.get("pool_address") or tok)}
+        return out
+    except Exception:
+        return {}
+
+
+def _k100_inject_open_positions(universe: dict, state_dir=None) -> list:
+    """Tambah token ber-posisi yang hilang ke universe. Return daftar yang
+    BENAR-BENAR ditambah (token yang sudah ada JANGAN ditimpa meta-nya).
+    Fail-open: error apa pun tidak pernah menghentikan loop."""
+    added: list = []
+    try:
+        for tok, meta in _k100_open_position_universe(state_dir).items():
+            if tok in universe:
+                continue
+            universe[tok] = meta
+            added.append(tok)
+    except Exception:
+        pass
+    return added
+
+
 def discover_new_pools(cfg, max_new: int = 16) -> list:
     """Discovery token BARU utk Regime A (PDF bab 3-A): trending pools RH,
     kandidat = pool muda <72 jam. Return [{token,symbol,pool,age_h}].
@@ -2463,6 +2517,14 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
             _disc_data = json.loads(_disc_file.read_text(encoding="utf-8")) if _disc_file.exists() else {}
         except Exception:
             pass
+        # K100: token dgn POSISI TERBUKA wajib selalu di universe — feed
+        # discovery/SM bisa berhenti melapor token itu (wallet sold, rotasi),
+        # dan tanpa ini exit-nya tidak pernah diproses (kasus 14/10: 4 posisi
+        # zombie 23-131 jam). Fail-open, jangan timpa meta yang sudah ada.
+        _k100_added = _k100_inject_open_positions(universe)
+        if _k100_added:
+            print(f"[{time.strftime('%H:%M')}] 🧷 [K100] {len(_k100_added)} token ber-posisi "
+                  f"di-inject ke universe: {', '.join(t[:10] for t in _k100_added)}")
         # ── DISCOVERY Regime A (PDF bab 3-A): token baru <72j, 1 call/cycle ──
         for np in discover_new_pools(cfg):
             if np["token"] in universe or np["token"] in _discovered:
