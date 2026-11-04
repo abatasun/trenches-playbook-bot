@@ -42,7 +42,8 @@ def _ev(kind="BUY", regime="D_MIGRATED", price=1.0):
 # ---------- K129 ----------
 
 def test_k129_flag_on_disables_d_entry():
-    s = eng._make_strategy("D_MIGRATED", _cfg(), _ST(), 1000.0)
+    # logika pause tetap diuji (saklar lokal ON) meski live kini nyala lagi
+    s = eng._make_strategy("D_MIGRATED", _cfg(d_entry_disabled=True), _ST(), 1000.0)
     assert s is None, "flag d_entry_disabled=True harus return None"
 
 
@@ -59,7 +60,9 @@ def test_k129_c_lane_unaffected():
 
 def test_k129_config_defaults():
     c = RegimeConfig()
-    assert c.d_entry_disabled is True
+    # [04/11 operator] K129 dicabut: entry D nyala lagi + K136 vol-gate aktif.
+    assert c.d_entry_disabled is False
+    assert c.d_vol_gate is True
     assert c.reentry_d_profit_guard is True
     # anti-clobber: lane lain tetap sesuai keputusan sebelumnya
     assert c.a_early_entry_disabled is True

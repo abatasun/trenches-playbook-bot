@@ -30,10 +30,12 @@ def _buy(regime="D_MIGRATED"):
 
 
 # ---- 1. flag & kontrak config ----
-def test_k133_flag_default_off():
+def test_k136_flag_on_with_d_unpaused():
+    # [04/11 operator] entry D nyala + gate AKTIF (pasangan wajib)
     c = RegimeConfig()
-    assert c.d_vol_gate is False, "K136 default OFF (D masih paused K129)"
+    assert c.d_vol_gate is True, "K136 AKTIF (entry D dibuka, gate wajib nyala)"
     assert c.d_vol_gate_min == 0.8
+    assert c.d_entry_disabled is False, "entry D harus dinyalakan bersama gate"
 
 
 def test_k133_threshold_tunable():

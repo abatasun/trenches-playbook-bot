@@ -53,7 +53,9 @@ class RegimeConfig:
     # trailing tak punya peak utk dilindungi) + 0x80baa4 nganggur 141j exit -10,7%.
     # Posisi lama tetap dikelola (exit-only); saat patch: 0 posisi D open.
     # Rollback: d_entry_disabled=False + restart (1 flag, pola K128).
-    d_entry_disabled: bool = True
+    # [04/11, keputusan operator] entry D DINYALAKAN LAGI + K136 vol-gate aktif
+    # (T=0,8 fail-closed) — pasangan wajib: gate menyala saat entry nyala.
+    d_entry_disabled: bool = False
     # [K136 04/11] Gate vol-ratio entry D_MIGRATED (T=0,8) + fail-closed None.
     # Studi OOS split-waktu entry_ctx K99 (tools/_probe_dgate_0411.py, n=137):
     # bucket vr<0,5 = racun (n=24 WR 25% PF 0,70 -$927); T=0,8 lolos OOS di
@@ -62,9 +64,9 @@ class RegimeConfig:
     # pra-K99 = vol saat EXIT, bukan entry). vr KOSONG post-K99: n=23 WR 22%
     # net -$516 → fail-closed (mirror K132 kasus RYFT).
     # (Label awal K133 bertabrakan dgn K133 TP intra-bar K85 — renumber K136.)
-    # Default OFF: D masih paused K129 — gate menyala bila entry D diaktifkan
-    # lagi. Rollback: d_vol_gate=False.
-    d_vol_gate: bool = False
+    # [04/11, keputusan operator] AKTIF bersama pembukaan entry D (K129 dicabut).
+    # Rollback: d_vol_gate=False.
+    d_vol_gate: bool = True
     d_vol_gate_min: float = 0.8
     # [K130 01/11, keputusan operator] Guard re-entry D pasca-exit PROFIT:
     # blokir BUY D bila token sama exit >=0 dalam 12j terakhir (mirror K123-C,
