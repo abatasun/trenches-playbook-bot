@@ -80,6 +80,13 @@ class RegimeConfig:
     # menang 16/22, konsisten dua half; versi bersyarat lebih buruk (-$536)
     # → tanpa syarat. Rollback: b_exit_on_flip=False + restart.
     b_exit_on_flip: bool = True
+    # [K139 04/11] SHADOW-IND-ENTRY — log-only: RSI-14 + price-change + vol_ratio
+    # saat BUY (semua regime) ke logs/regime_shadow_ind_entry.jsonl. Murni dari
+    # bars_4h (nol API baru), nol efek ke keputusan. Dataset utk validasi OOS
+    # LOKAL threshold kombi (RSI 55-68 / PC +1..+5 / vr>=2 dari teori ChatGPT
+    # TIDAK menunjukkan edge di uji retro n=38; di B winner RSI med 79 vs 53).
+    # Rollback: shadow_ind_entry_enabled=False + restart.
+    shadow_ind_entry_enabled: bool = True
     # [K130 01/11, keputusan operator] Guard re-entry D pasca-exit PROFIT:
     # blokir BUY D bila token sama exit >=0 dalam 12j terakhir (mirror K123-C,
     # ambang 12j = COOLDOWN_D_S). OOS split-waktu (01/11, metode median-ts K123):

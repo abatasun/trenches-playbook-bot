@@ -3763,6 +3763,20 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                                      holders_delta=ctx.get("holders_delta"))
                             except Exception:
                                 pass
+                        # [K139 04/11] SHADOW-IND-ENTRY — snapshot RSI-14 + price-change
+                        # + vol_ratio saat BUY (semua regime), MURNI dari bars_4h
+                        # (nol API baru). LOG-ONLY: logs/regime_shadow_ind_entry.jsonl.
+                        # Tujuan: dataset forward utk validasi threshold kombi
+                        # (RSI/PC/vr) secara OOS LOKAL sebelum ada gate/scoring baru.
+                        # Rollback: shadow_ind_entry_enabled=False + restart.
+                        if ev.kind == "BUY":
+                            try:
+                                from .shadow_ind_entry import observe_buy as _si
+                                _si(cfg, st, token16, meta.get("symbol", token16[:8]),
+                                    regime=ev.regime,
+                                    ev_price=getattr(ev, "price", None))
+                            except Exception:
+                                pass
                         # [ENTRY-BARS 15/10] simpan snapshot bars_4h saat BUY → file per
                         # posisi, agar replay exit A/B (partial-TP vs trail) tidak bergantung
                         # regime_state/<addr>.json yang hanya ~100 bar terakhir (window).
