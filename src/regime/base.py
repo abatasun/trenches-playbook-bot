@@ -29,6 +29,7 @@ class OpenPosition:
     mfe_bars: int = 0                # bar ke berapa MFE tercapai (bars_to_MFE utk kajian time-stop)
     entry_cost_pct: float | None = None  # estimasi all-in entry cost (%) — di-set engine saat BUY
     entry_usd: float = 0.0           # [K104] size posisi ($) — basis usd/outcome semua jalur exit
+    exit_on_flip: bool = False       # [K138] posisi warisan B: exit penuh di bar pertama pasca-handover ke C
     entry_ctx: dict = field(default_factory=dict)  # K99 (14/10): snapshot ctx SAAT ENTRY
     #   (mcap/vol_ratio/retrace/absorb/lower_high/holders_delta) — dibawa ke baris SELL
     #   supaya studi exit punya kondisi entry tanpa look-ahead. Kosong = lane tidak
@@ -225,6 +226,15 @@ class ExitOnlyStrategy(RegimeStrategy):
             return None
         self._tick_bar(bar)
         self._update_mfe(bar)
+        # [K138 04/11] exit-on-flip B→C: posisi warisan B di-exit penuh di bar
+        # PERTAMA pasca-handover (fill = harga observasi bar close). Bukti OOS
+        # _probe_bflip_0411.py: delta +$1.199, menang 16/22, dua half positif.
+        # Dievaluasi SEBELUM cut-loss/trailing/SL/TP (bar pertama = momen flip).
+        if (getattr(e, "exit_on_flip", False)
+                and getattr(self.cfg, "b_exit_on_flip", False)):
+            ev = self._exit(bar, bar.close, "exit-on-flip B→C (param asal) — K138")
+            self.pos = None
+            return ev
         # K50: cut-loss dini (param K45, sama dgn PostPumpStrategy) — cek
         # SEBELUM trailing/SL. Hanya sekali (flag) agar tidak re-cut di bar
         # berikutnya jika bar.low menyentuh -12% tapi close recover.

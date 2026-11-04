@@ -3027,6 +3027,13 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         old = strategies[token]
                         ex = ExitOnlyStrategy(cfg, token, meta["symbol"], cfg.capital_usd)
                         ex.pos = old.pos
+                        # [K138 04/11] exit-on-flip: hanya utk posisi asal B_MOMENTUM
+                        # (handover ke C = momentum mati; counterfactual +$1.199).
+                        # Fill bar pertama pasca-handover; rollback: b_exit_on_flip=False.
+                        if (old_regime == "B_MOMENTUM"
+                                and getattr(cfg, "b_exit_on_flip", False)
+                                and ex.pos is not None):
+                            ex.pos.exit_on_flip = True  # [K138] exit bar pertama pasca-handover
                         ex.regime = new_regime
                         strategies[token] = ex
                         # [FIX-C 13/10] registry K85 masih menunjuk objek strategi

@@ -74,6 +74,12 @@ class RegimeConfig:
     # Nol efek ke keputusan; analisis: tools/shadow_vr_report.py (n>=20 close).
     # Rollback: shadow_vr_entry_enabled=False + restart.
     shadow_vr_entry_enabled: bool = True
+    # [K138 04/11] exit-on-flip B→C — posisi warisan B_MOMENTUM di-exit penuh
+    # di bar pertama setelah handover ke C (fill = harga observasi). Bukti OOS
+    # _probe_bflip_0411.py (n=22): aktual -$1.007 vs +$192 (delta +$1.199),
+    # menang 16/22, konsisten dua half; versi bersyarat lebih buruk (-$536)
+    # → tanpa syarat. Rollback: b_exit_on_flip=False + restart.
+    b_exit_on_flip: bool = True
     # [K130 01/11, keputusan operator] Guard re-entry D pasca-exit PROFIT:
     # blokir BUY D bila token sama exit >=0 dalam 12j terakhir (mirror K123-C,
     # ambang 12j = COOLDOWN_D_S). OOS split-waktu (01/11, metode median-ts K123):
