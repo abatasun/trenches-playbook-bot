@@ -3742,6 +3742,20 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                     # entry tanpa look-ahead & tanpa salah bucket waktu (ts SELL).
                     if ev.kind == "BUY":
                         set_entry_ctx(getattr(strat, "pos", None), ctx)
+                        # [K137 04/11] SHADOW-VR-ENTRY C — bayangan gate volume-ratio
+                        # utk entry C_POSTPUMP. LOG-ONLY: append
+                        # logs/regime_shadow_vr_entry.jsonl, NOL efek ke keputusan
+                        # (C terbuka penuh sesuai K110). Tujuan: pengukuran FORWARD
+                        # vr saat entry C (coverage 24% post-K99 = fail-closed tak
+                        # boleh). Rollback: shadow_vr_entry_enabled=False + restart.
+                        if ev.kind == "BUY" and ev.regime == "C_POSTPUMP":
+                            try:
+                                from .shadow_vr_entry import observe_buy as _svr
+                                _svr(cfg, st, token16, meta.get("symbol", token16[:8]),
+                                     ev_price=getattr(ev, "price", None),
+                                     holders_delta=ctx.get("holders_delta"))
+                            except Exception:
+                                pass
                         # [ENTRY-BARS 15/10] simpan snapshot bars_4h saat BUY → file per
                         # posisi, agar replay exit A/B (partial-TP vs trail) tidak bergantung
                         # regime_state/<addr>.json yang hanya ~100 bar terakhir (window).

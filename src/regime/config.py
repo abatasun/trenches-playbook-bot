@@ -68,6 +68,12 @@ class RegimeConfig:
     # Rollback: d_vol_gate=False.
     d_vol_gate: bool = True
     d_vol_gate_min: float = 0.8
+    # [K137 04/11] SHADOW-VR-ENTRY C_POSTPUMP — log-only (NOL gate): catat vr
+    # saat BUY C ke logs/regime_shadow_vr_entry.jsonl utk pengukuran forward
+    # (K90/K110 uji vr C pakai data era campur; coverage entry_ctx C 24%).
+    # Nol efek ke keputusan; analisis: tools/shadow_vr_report.py (n>=20 close).
+    # Rollback: shadow_vr_entry_enabled=False + restart.
+    shadow_vr_entry_enabled: bool = True
     # [K130 01/11, keputusan operator] Guard re-entry D pasca-exit PROFIT:
     # blokir BUY D bila token sama exit >=0 dalam 12j terakhir (mirror K123-C,
     # ambang 12j = COOLDOWN_D_S). OOS split-waktu (01/11, metode median-ts K123):
