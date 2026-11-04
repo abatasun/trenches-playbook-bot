@@ -87,6 +87,13 @@ class RegimeConfig:
     # TIDAK menunjukkan edge di uji retro n=38; di B winner RSI med 79 vs 53).
     # Rollback: shadow_ind_entry_enabled=False + restart.
     shadow_ind_entry_enabled: bool = True
+    # [K140 04/11] SHADOW-BS-ENTRY — async fetch buy/sell txns DexScreener utk
+    # BUY muda (≤90 menit, 1 per cycle, TIDAK blocking entry) → logs/
+    # regime_shadow_bs_entry.jsonl (bs_m5/m15/h1 + liq). Log-only, fail-open.
+    # Latar retro 04/11: backfill tak mungkin (window rolling ≤24j, median age
+    # close 524j) → snapshot hanya valid di momen entry; threshold ChatGPT
+    # "≥1,5" UNTESTED menunggu data forward. Rollback: flag=False + restart.
+    shadow_bs_entry_enabled: bool = True
     # [K130 01/11, keputusan operator] Guard re-entry D pasca-exit PROFIT:
     # blokir BUY D bila token sama exit >=0 dalam 12j terakhir (mirror K123-C,
     # ambang 12j = COOLDOWN_D_S). OOS split-waktu (01/11, metode median-ts K123):

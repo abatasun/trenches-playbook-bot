@@ -4045,4 +4045,18 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                 print(f"[{time.strftime('%H:%M')}] dashboard generate gagal: {_r.stderr.strip()[:100]}")
         except Exception as _e:
             print(f"[{time.strftime('%H:%M')}] dashboard error: {str(_e)[:80]} — lanjut")
+        # [K140 04/11] SHADOW-BS-ENTRY — fetch buy/sell txns DexScreener utk 1 BUY
+        # muda (≤90 menit) per cycle. ASYNC (opsi 2): tidak blocking cycle entry;
+        # fill/window m15-h1 masih mewakili kondisi sekitar entry. LOG-ONLY ke
+        # logs/regime_shadow_bs_entry.jsonl; fail-open; 1 call/BUY.
+        # Rollback: shadow_bs_entry_enabled=False + restart.
+        try:
+            from .shadow_bs_fetch import sweep as _bs_sweep
+            _bs_row = _bs_sweep(cfg)
+            if _bs_row:
+                print(f"[{time.strftime('%H:%M')}] [K140] shadow-bs {(_bs_row.get('symbol') or '')[:10]} "
+                      f"m15={_bs_row.get('bs_m15')} h1={_bs_row.get('bs_h1')} "
+                      f"(delay {_bs_row.get('fetch_delay_min')}m)")
+        except Exception:
+            pass
         time.sleep(3600)  # classifier 60m (strategy bar tetap 4h; pacing 12s × 45 token = 9 menit/cycle)
