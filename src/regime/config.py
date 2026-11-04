@@ -54,13 +54,14 @@ class RegimeConfig:
     # Posisi lama tetap dikelola (exit-only); saat patch: 0 posisi D open.
     # Rollback: d_entry_disabled=False + restart (1 flag, pola K128).
     d_entry_disabled: bool = True
-    # [K133 04/11] Gate vol-ratio entry D_MIGRATED (T=0,8) + fail-closed None.
+    # [K136 04/11] Gate vol-ratio entry D_MIGRATED (T=0,8) + fail-closed None.
     # Studi OOS split-waktu entry_ctx K99 (tools/_probe_dgate_0411.py, n=137):
     # bucket vr<0,5 = racun (n=24 WR 25% PF 0,70 -$927); T=0,8 lolos OOS di
     # KEDUA half (TRAIN -$551→+$260, TEST +$7.300→+$8.044); T=1,0 GAGAL OOS
     # (TEST −$1.896) — konsisten ablasi 08/10 yang mematikan K91 (data itu
     # pra-K99 = vol saat EXIT, bukan entry). vr KOSONG post-K99: n=23 WR 22%
     # net -$516 → fail-closed (mirror K132 kasus RYFT).
+    # (Label awal K133 bertabrakan dgn K133 TP intra-bar K85 — renumber K136.)
     # Default OFF: D masih paused K129 — gate menyala bila entry D diaktifkan
     # lagi. Rollback: d_vol_gate=False.
     d_vol_gate: bool = False

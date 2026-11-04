@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""K133 (04/11) — D vol-gate T=0,8 + fail-closed None untuk entry D_MIGRATED.
+"""K136 (04/11) — D vol-gate T=0,8 + fail-closed None untuk entry D_MIGRATED.
 
 Bukti: OOS split-waktu entry_ctx K99 (tools/_probe_dgate_0411.py, n=137):
 - bucket vr<0,5 = racun: n=24 WR 25% PF 0,70 net -$927
@@ -32,7 +32,7 @@ def _buy(regime="D_MIGRATED"):
 # ---- 1. flag & kontrak config ----
 def test_k133_flag_default_off():
     c = RegimeConfig()
-    assert c.d_vol_gate is False, "K133 default OFF (D masih paused K129)"
+    assert c.d_vol_gate is False, "K136 default OFF (D masih paused K129)"
     assert c.d_vol_gate_min == 0.8
 
 
@@ -61,7 +61,7 @@ def test_k133_sell_untouched():
 
 def test_k133_none_fail_closed():
     r = eng._apply_d_vol_gate(_buy(), None, enabled=True, min_vr=0.8)
-    assert r.kind == "NOTE" and "K133" in r.msg and "KOSONG" in r.msg, r.msg
+    assert r.kind == "NOTE" and "K136" in r.msg and "KOSONG" in r.msg, r.msg
 
 
 def test_k133_below_threshold_blocked():
@@ -80,7 +80,7 @@ def test_k133_at_and_above_threshold_pass():
 # ---- 3. call-site terpasang di run_forever ----
 def test_k133_call_site_wired():
     src = (ROOT / "src" / "regime" / "engine.py").read_text(encoding="utf-8")
-    assert "_apply_d_vol_gate(" in src, "call-site K133 hilang"
+    assert "_apply_d_vol_gate(" in src, "call-site K136 hilang"
     m = re.search(r"gated_dv = _apply_d_vol_gate\(\s*ev,\s*ctx\.get\(\"vol_ratio\"\),"
                   r"\s*enabled=bool\(getattr\(cfg, \"d_vol_gate\", False\)\),"
                   r"\s*min_vr=float\(getattr\(cfg, \"d_vol_gate_min\", 0\.8\)\)", src)

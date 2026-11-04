@@ -1205,7 +1205,7 @@ def _apply_d_quality_gate(ev: Event, vol_ratio: float | None) -> Event:
 
 def _apply_d_vol_gate(ev: Event, vol_ratio: float | None,
                       enabled: bool, min_vr: float) -> Event:
-    """[K133 04/11] Gate vol-ratio entry D_MIGRATED — T=0,8 + fail-closed None.
+    """[K136 04/11] Gate vol-ratio entry D_MIGRATED — T=0,8 + fail-closed None.
 
     Bukti OOS split-waktu entry_ctx K99 (tools/_probe_dgate_0411.py, n=137):
     bucket vr<0,5 = racun (n=24 WR 25% PF 0,70 -$927); T=0,8 lolos OOS di
@@ -1214,18 +1214,19 @@ def _apply_d_vol_gate(ev: Event, vol_ratio: float | None,
     EXIT, bukan entry). vr KOSONG post-K99 n=23 WR 22% -$516 → fail-closed
     (mirror K132 RYFT). Diaktifkan via cfg.d_vol_gate (default OFF — D paused
     K129). Pure, testable; hanya entry — exit posisi existing tak tersentuh.
-    Aritmetika threshold: vr >= min_vr lolos (min_vr itu sendiri inclusif)."""
+    Aritmetika threshold: vr >= min_vr lolos (min_vr itu sendiri inclusif).
+    (Label awal K133 bertabrakan dgn K133 TP intra-bar K85 — renumber K136.)"""
     if not enabled:
         return ev
     if ev.kind != "BUY" or ev.regime != "D_MIGRATED":
         return ev
     if vol_ratio is None:
         return Event(kind="NOTE", price=ev.price, regime=ev.regime,
-                     msg=f"SKIP entry: D vol-gate (K133) — vol_ratio KOSONG "
+                     msg=f"SKIP entry: D vol-gate (K136) — vol_ratio KOSONG "
                          f"(fail-closed; post-K99 n=23 WR 22% -$516)")
     if vol_ratio < min_vr:
         return Event(kind="NOTE", price=ev.price, regime=ev.regime,
-                     msg=f"SKIP entry: D vol-gate (K133) — vol_ratio {vol_ratio:.2f} "
+                     msg=f"SKIP entry: D vol-gate (K136) — vol_ratio {vol_ratio:.2f} "
                          f"< {min_vr} (bucket <0,5 racun; T=0,8 OOS-positif)")
     return ev
 
@@ -3549,7 +3550,7 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             _last_note[token] = ev.msg
                             if strat.pos is not None:
                                 strat.pos = None
-                    # [K133 04/11] D vol-gate T=0,8 + fail-closed None (cfg.d_vol_gate,
+                    # [K136 04/11] D vol-gate T=0,8 + fail-closed None (cfg.d_vol_gate,
                     # default OFF — D paused K129). Blokir sisa BUY D yg lolos K91-off.
                     if ev.kind == "BUY":
                         gated_dv = _apply_d_vol_gate(
