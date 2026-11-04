@@ -150,7 +150,7 @@ def test_journal_write_tanpa_sampler_tetap_sejajar(tmp_path, monkeypatch):
     rows = rows_of(jp)
     assert len(rows[-1]) == len(rows[0]) == NCOL
     assert rows[-1][23:23 + N_ONCHAIN] == [""] * N_ONCHAIN
-    assert rows[-1][23 + N_ONCHAIN:] == ["", ""]
+    assert rows[-1][23 + N_ONCHAIN:] == ["", "", ""]   # K104: + entry_usd
 
 
 def test_journal_write_isi_kolom_onchain_dari_sampler(tmp_path, monkeypatch):
@@ -257,7 +257,7 @@ def test_journal_init_header_lengkap_dan_berisi_pool(tmp_path, monkeypatch):
     monkeypatch.setattr(engine, "JOURNAL", j)
     engine._journal_init()
     r = rows_of(j)
-    assert len(r[0]) == NCOL and r[0][-3] == "onchain_pool" and r[0][-1] == "exit_reason"
+    assert len(r[0]) == NCOL and r[0][-4] == "onchain_pool" and r[0][-2] == "exit_reason"
     assert len(r[1]) == NCOL
 
 
@@ -267,6 +267,6 @@ def test_migrasi_7_ke_8_kolom_onchain(tmp_path, monkeypatch):
     monkeypatch.setattr(engine, "JOURNAL", j)
     engine._journal_init()
     r = rows_of(j)
-    assert len(r[0]) == NCOL and r[0][-3] == "onchain_pool"
+    assert len(r[0]) == NCOL and r[0][-4] == "onchain_pool"
     assert r[1][29] == "OK" and r[1][30] == ""
-    assert r[1][NCOL - 2:] == ["", ""]                # K99: blok exit meta kosong
+    assert r[1][NCOL - 3:] == ["", "", ""]             # K99+K104: blok exit meta kosong

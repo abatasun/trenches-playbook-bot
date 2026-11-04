@@ -40,9 +40,20 @@ def test_b_gate_allows_quality_entry():
 
 
 def test_b_gate_allows_missing_vol_ratio():
-    """vol_ratio None (data kurang) -> jangan blok (konsisten K9: hanya blok
-    kalau bukti ada)."""
-    out = engine._apply_b_quality_gate(_ev(), mcap_usd=100e6, vol_ratio=None)
+    """[K132 04/11 DIGANTI] vol_ratio None -> SKIP (fail-closed).
+    Dulu: None lolos (K9 "hanya blok kalau bukti ada"). Pelajaran RYFT
+    04/11: entry $10.000 tanpa konfirmasi volume -> -$913. Bukti OOS:
+    bucket vr-kosong -$742 WR 11%, OOS -$913 kolateral $0."""
+    out = engine._apply_b_quality_gate(_ev(), mcap_usd=100e6, vol_ratio=None,
+                                       vol_none_gate=True)
+    assert out.kind == "NOTE", out
+    assert "KOSONG" in out.msg
+
+
+def test_b_gate_missing_vol_ratio_flag_off_legacy():
+    """Flag off -> perilaku lama (None lolos) — jalur rollback K132."""
+    out = engine._apply_b_quality_gate(_ev(), mcap_usd=100e6, vol_ratio=None,
+                                       vol_none_gate=False)
     assert out.kind == "BUY", out
 
 

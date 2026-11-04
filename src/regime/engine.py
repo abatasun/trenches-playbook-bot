@@ -16,6 +16,37 @@ from .labels import classify_exit_reason as _classify_exit
 from .state import TokenState, load_token_state, save_token_state, trim_bars, STATE_DIR
 from .strategies_v2 import EarlyStrategy, PostPumpStrategy
 from .strategies_bd import MomentumStrategy, MigratedStrategy
+from .money import sizing_tier as _sizing_tier   # [K104 23/10] tier per mcap entry
+
+
+def _entry_usd_of(p) -> float:
+    """[K104] size posisi ($) dari objek OpenPosition ATAU dict-nya (strategy_pos).
+
+    0.0 = tak tersedia (posisi lama pra-K104) → pemanggil fallback ke capital.
+    """
+    try:
+        if isinstance(p, dict):
+            return float(p.get("entry_usd") or 0.0)
+        return float(getattr(p, "entry_usd", 0.0) or 0.0)
+    except Exception:
+        return 0.0
+
+
+def _k104_exit_usd(ev, cfg, pos) -> float | None:
+    """[K104] usd SELL final = basis entry_usd (tier per mcap) × outcome.
+
+    Murni + testable. Return None bila bukan SELL ber-outcome (tidak ada yg
+    dihitung) — pemanggil membiarkan ev.usd apa adanya.
+    """
+    try:
+        if ev is None or getattr(ev, "kind", "") != "SELL":
+            return None
+        if ev.outcome_pct is None or cfg is None:
+            return None
+        basis = _entry_usd_of(pos) or float(cfg.capital_usd)
+        return basis * ev.outcome_pct / 100
+    except Exception:
+        return None
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 JOURNAL = ROOT / "logs" / "regime_journal.csv"
@@ -36,7 +67,7 @@ _JOURNAL_NCOL: dict = {}      # cache {path: panjang header} — jaga baris seja
 #   exit_reason    : label MESIN (TP/SL/SL_LIVE/TRAIL/TRAIL_LIVE/CUT_EARLY/TIME/OTHER)
 # Konsumen tak boleh lagi mengelompokkan trade dari string manusia di `msg`
 # (bukti 14/10: 343/395 baris ber-label TP pra-K-P4 realisasinya <20%).
-EXIT_META_COLS = ("entry_ctx_json", "exit_reason")
+EXIT_META_COLS = ("entry_ctx_json", "exit_reason", "entry_usd")
 _ENTRY_CTX_KEYS = ("mcap_usd", "vol_ratio", "holders_delta", "retrace_pct",
                    "lower_high_count", "absorb_bars", "entry_cost_pct",
                    "est_price_impact_pct", "gate", "gate_dev")
@@ -181,7 +212,9 @@ def _journal_init():
                      "onchain_verdict"),                      # [C3 10/10]
                     (["onchain_pool"], "onchain_pool"),        # [C4 10/10] alamat pool UTUH
                     (["entry_ctx_json", "exit_reason"],        # [K99 14/10] higiene label/ctx
-                     "exit_reason")]
+                     "exit_reason"),
+                    (["entry_usd"],                             # [K104 23/10] size posisi
+                     "entry_usd")]
             for _cols, _marker in _mig:
                 try:
                     with open(JOURNAL, encoding="utf-8", errors="ignore") as _f:
@@ -545,7 +578,11 @@ def _apply_entry_basis_gate(ev: Event, st, cfg, token_full: str | None = None,
 # token multi-trade (107) = -$3.119. Re-entry = sumber rugi terbesar.
 # Top losers: DOGE-1 5x -$1.376, VLR 4x -$1.156, 0x1cdb28 3x -$1.093.
 # Cooldown 24 jam pasca-exit APAPUN (profit/minus) pada token yang sama.
-REENTRY_COOLDOWN_S = 24 * 3600.0  # 24 jam
+# [K108 24/10, keputusan operator] K81 cooldown DIMATIKAN (0.0 = gate selalu
+# lolos via guard cooldown_s<=0). Alasan: multi-trade tokens net -$3.119 di-
+# kontradiksi exit terakhir +1% yang tetap diblok 24j penuh; K11 cooldown-D
+# (12j, minus-exit) TETAP AKTIF utk proteksi re-entry rugi. Rollback: 24*3600.0.
+REENTRY_COOLDOWN_S = 0.0  # 0 = off (K108) | dulu: 24 * 3600.0
 
 
 def _open_positions_count() -> int:
@@ -729,6 +766,8 @@ def _apply_global_reentry_gate(ev: Event, token16: str,
     cooldown_s terakhir, SEMUA regime. Pure, testable."""
     if ev.kind != "BUY":
         return ev
+    if cooldown_s <= 0:  # K108: 0 = gate off (no-op)
+        return ev
     rec = _RECENT_EXITS.get(token16)
     if not rec:
         return ev
@@ -756,6 +795,104 @@ _market_state = {"mcap_24h_pct": None, "fetched_ts": 0.0}
 def _record_exit_for_cooldown(token16: str, outcome_pct: float, ts: float | None = None):
     """Catat exit minus utk cooldown re-entry (dipanggil saat SELL dijurnal)."""
     _RECENT_EXITS[token16] = (ts if ts is not None else time.time(), outcome_pct)
+    # [K123 26/10] run-minus tracker — dipakai guard re-entry C_POSTPUMP.
+    try:
+        _rec = _C_RECENT_RUNS.get(token16)
+        if _rec is not None and (ts is None or ts - _rec["last_ts"] <= _C_RUN_RESET_S):
+            _rec["run"] = _rec["run"] + 1 if outcome_pct < 0 else 0
+        else:
+            _rec = {"run": 1 if outcome_pct < 0 else 0}
+        _rec["last_ts"] = ts if ts is not None else time.time()
+        _rec["last_pct"] = outcome_pct
+        _C_RECENT_RUNS[token16] = _rec
+    except Exception:
+        pass
+
+
+# [K123 26/10] state run-minus per token16 (in-memory; di-restore dari journal
+# saat boot — lihat _c_runs_restore). {tok16: {run, last_ts, last_pct}}
+_C_RECENT_RUNS: dict = {}
+_C_RUN_RESET_S = 24 * 3600.0     # exit >24j sebelumnya = run mulai dari 1 lagi
+
+
+def _c_runs_restore(journal_path: str | None = None):
+    """Restore run-minus tracker dari journal (idempotent, urut ts)."""
+    try:
+        import csv as _csv
+        jpath = Path(journal_path) if journal_path else ROOT / "logs" / "regime_journal.csv"
+        if not jpath.exists():
+            return
+        _rows = []
+        with open(jpath, newline="", encoding="utf-8-sig") as fh:
+            for row in _csv.DictReader(fh):
+                if (row.get("event_kind") or "") != "SELL":
+                    continue
+                try:
+                    _pct = float(row.get("outcome_pct") or 0)
+                except (TypeError, ValueError):
+                    continue
+                if abs(_pct) > 10000.0:
+                    continue          # baris korup K71e
+                _rows.append((float(row.get("ts") or 0),
+                              (row.get("token") or "")[:16], _pct))
+        for _ts, _tok, _pct in sorted(_rows):
+            if _ts and _tok:
+                _record_exit_for_cooldown(_tok, _pct, ts=_ts)
+    except Exception as _e:
+        print(f"K123 restore gagal (non-fatal): {_e}")
+
+
+def _apply_cooldown_c_gate(ev: Event, token16: str,
+                           run_min: int = 2, cooldown_s: float = 12 * 3600.0) -> Event:
+    """[K123 26/10] Guard re-entry C_POSTPUMP: blokir BUY bila token sama
+    mengalami run exit-minus beruntun >= run_min DAN exit terakhir < cooldown_s.
+
+    Bukti OOS split-waktu (26/10, _oos_reentry_c_guard.py, split = median ts
+    entry C 12/09): R=2/C=12j blokir 20 close, PnL set-terblokir S1 -1.309$
+    & S2 -392$ (KEDUA sisi negatif = gate menguntungkan), blocked-winner 4
+    (3 di antaranya run DOGE-1 Sep). R=1 GAGAL OOS (S2 +1.791$ — memotong
+    winner) → run_min=2, BUKAN 1. Kasus pemicu: 0x985ff6 6x entry 34j
+    (1W/5L) 24-25/10 — lane C tak punya guard (K11 hanya D).
+    Rollback: flag config `reentry_c_guard` = False.
+    """
+    if ev.kind != "BUY" or ev.regime != "C_POSTPUMP":
+        return ev
+    rec = _C_RECENT_RUNS.get(token16)
+    if not rec or rec["run"] < run_min:
+        return ev
+    age = time.time() - rec["last_ts"]
+    if age >= cooldown_s:
+        return ev
+    return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                 msg=f"SKIP entry: K123 re-entry C cooldown — run {rec['run']}x minus "
+                     f"(terakhir {rec['last_pct']:+.0f}%) {age/3600:.1f}j lalu "
+                     f"< {cooldown_s/3600:.0f}j (kasus 0x985ff6 1W/5L)")
+
+
+# [K130 01/11] Guard re-entry D pasca-exit PROFIT (mirror K123-C, ambang
+# COOLDOWN_D_S=12j). OOS split-waktu: set-terblokir n=4 semua rugi (S1 -26,2%
+# / S2 -12,2%). Kasus pemicu: 0x30de7a TP +9,8% → re-entry gap 12,0j -6,9%.
+# after_MINUS TETAP di K11 (n=39 PF 1,63 = profitable, tidak boleh diblok).
+def _apply_cooldown_d_profit_gate(ev: Event, token16: str,
+                                  cooldown_s: float = COOLDOWN_D_S) -> Event:
+    """K130 — BUY D_MIGRATED diblok bila token sama exit >=0 (profit/breakeven)
+    dalam cooldown_s terakhir. Pure, testable. Rollback: config
+    `reentry_d_profit_guard=False` + restart."""
+    if ev.kind != "BUY" or ev.regime != "D_MIGRATED":
+        return ev
+    rec = _RECENT_EXITS.get(token16)
+    if not rec:
+        return ev
+    ts_exit, out = rec
+    if out < 0:
+        return ev  # exit minus → domain K11 (cooldown minus), bukan K130
+    age = time.time() - ts_exit
+    if age < cooldown_s:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: K130 re-entry D profit cooldown {age/3600:.1f}j "
+                         f"< {cooldown_s/3600:.0f}j (exit terakhir {out:+.0f}%, "
+                         f"kasus 0x30de7a TP→re-entry -6,9%)")
+    return ev
 
 
 _RECENT_EXITS: dict = {}  # token16 -> (ts_exit, outcome_pct)
@@ -804,9 +941,71 @@ def _count_d_entries(token16: str) -> int:
         return 0
 
 
+# [K110 24/10, keputusan operator] K90 C-quality gate (mcap>=$1M) DIMATIKAN.
+# Alasan: replay bar-historis 586 token (S2 K90-off) PF 0,84 == S1 0,83 — membuka
+# band <$1M tidak menguntungkan TAPI tidak merugikan (size tier K104 sudah kecil),
+# dan operator memilih C benar-benar terbuka (K89 juga off). Kandidat gate C yang
+# tersisa: night (K92/K109) + fomo band (K37/K44/K109) + K84 + liq + distribusi.
+# Rollback: K90_ENABLED = True.
+K90_ENABLED = False
+print("[GATE] K90 C-quality %s" % ("AKTIF" if K90_ENABLED else "DIMATIKAN (K110 24/10)"))
+
+
+def _apply_mcap_floor_gate(ev: Event, mcap_usd: float | None,
+                           floor_usd: float = 500_000.0) -> Event:
+    """K122 — floor mcap GLOBAL semua regime: BUY mcap < floor_usd ditolak.
+
+    Bukti jurnal (25/10, 538 SELL bersih, OOS split-waktu): mcap <200k = satu-
+    satunya kohort rugi konsisten dua sisi split (PF 0,60/0,50) + cost 9,16%.
+    Fail-open: mcap None → lolos (konsisten gaya gate K37/K44/K90).
+    Pure, testable — dipanggil SEBELUM blok sizing tier K104.
+    Rollback: cfg.mcap_floor_all_regimes=False + restart (gate jadi no-op).
+    """
+    if ev.kind != "BUY":
+        return ev
+    if mcap_usd is None:
+        return ev  # data tidak ada → fail-open
+    if mcap_usd < floor_usd:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: mcap ${mcap_usd:,.0f} < floor "
+                         f"${floor_usd:,.0f} (K122: kohort <$200k PF 0,50-0,60 "
+                         f"OOS, cost 9,2% — floor all-regime)")
+    return ev
+
+
+def _depth_resize_usd(usd: float, liquidity_usd: float | None,
+                      max_impact_pct: float = 0.6) -> float:
+    """K122 — sizing berbasis kedalaman pool: usd maksimum yg impact-nya <= cap.
+
+    Impact est K33 = usd/(2*liq)*100 → usd_max = liq*2*cap/100.
+    Return min(usd, usd_max); liq <=0/None → usd tak diubah (fail-open, K33
+    yang memutuskan). Pure, testable — dipanggil SETELAH sizing tier K104.
+    """
+    liq = float(liquidity_usd or 0)
+    if liq <= 0 or usd <= 0:
+        return usd
+    usd_max = liq * 2.0 * max_impact_pct / 100.0
+    return min(float(usd), usd_max)
+
+
+# [K124 26/10] SOFT GATE RETRACE lane C — resize ½ tier bila retrace dangkal.
+# Bukti OOS (split median-C 12/09, usd riil): S1 delta +2.054$, S2 +2.571$;
+# walk-forward bulanan dgn ambang FIX 65: Sept +5.242$; Okt -617$ (n=12 —
+# winner Okt retrace dangkal, n kecil; trade-off disadari & disetujui
+# operator). Entry tetap jalan (data tetap mengalir), hanya size yang menyesuaikan.
+def retrace_soft_factor(retrace_pct, thr: float = 65.0) -> float:
+    """Faktor size utk retrace: <thr → 0.5, else (incl. None) → 1.0. Pure."""
+    try:
+        r = float(retrace_pct)
+    except (TypeError, ValueError):
+        return 1.0                      # fail-open: tak terukur = full size
+    return 0.5 if r < thr else 1.0
+
+
 def _apply_c_fomo_gate(ev: Event, holders_delta: float | None,
                         max_fomo_delta: float = 100.0,
-                        min_dump_delta: float = -100.0) -> Event:
+                        min_dump_delta: float = -100.0,
+                        all_regimes: bool = False) -> Event:
     """K37+K44 — C_POSTPUMP holders-band gate: Δholders harus ∈ [-100, +100].
 
     Sisi atas (K37): Δ>+100 = fomo crowd masuk di puncak → beli top.
@@ -814,8 +1013,11 @@ def _apply_c_fomo_gate(ev: Event, holders_delta: float | None,
     jatuh, post-pump belum bottom → jangan tangkap pisau.
     Bukti journal pasca-K6a (n=68): kept Δ∈[-100,100) WR 45% net +$1.949;
     blocked net -$3.360; tanpa gate net -$1.411 (gate membalik C jadi profit).
-    Fail-open: data tidak ada → lolos. Pure, testable."""
-    if ev.kind != "BUY" or ev.regime != "C_POSTPUMP":
+    Fail-open: data tidak ada → lolos. Pure, testable.
+    [K109 24/10] all_regimes=True → band berlaku utk SEMUA regime (port guard C)."""
+    if ev.kind != "BUY":
+        return ev
+    if ev.regime != "C_POSTPUMP" and not all_regimes:
         return ev
     if holders_delta is None:
         return ev  # data tidak ada → fail-open
@@ -840,7 +1042,12 @@ def _apply_c_quality_gate(ev: Event, mcap_usd: float | None,
     gate mcap≥$1M+Δholders>0 → net +$26 PF 1.00 WR 45% (n=42, blocked 258).
     Sumber fitur sama dgn journal (st.mcap_usd, holders_history delta 3-titik).
     Fail-open: data tidak ada → lolos (konsisten dgn gaya gate K37/K44).
-    Pure, testable."""
+    Pure, testable.
+    [K110 24/10] seluruh gate DIMATIKAN (K90_ENABLED=False) — replay bar-historis
+    586 token: S2 (off) PF 0,84 == S1 (on) 0,83, buka band <$1M netral; keputusan
+    operator: C terbuka penuh, gate C tersisa = night/fomo/K84/liq/distribusi."""
+    if not K90_ENABLED:  # K110: gate off (no-op)
+        return ev
     if ev.kind != "BUY" or ev.regime != "C_POSTPUMP":
         return ev
     if mcap_usd is not None and mcap_usd < min_mcap_usd:
@@ -913,12 +1120,30 @@ B_MIN_VOL_RATIO = 1.0
 
 
 def _apply_b_quality_gate(ev: Event, mcap_usd: float | None,
-                          vol_ratio: float | None) -> Event:
+                          vol_ratio: float | None,
+                          mcap_gate: bool = True,
+                          vol_none_gate: bool | None = None) -> Event:
     """K23 — BUY B_MOMENTUM diblok bila mcap mikro ATAU volume menurun.
-    Pure, testable — dipanggil di loop utama sebelum _apply_liq_gate."""
+    Pure, testable — dipanggil di loop utama sebelum _apply_liq_gate.
+    [K113 24/10] arm mcap kini dikendalikan flag cfg.b_quality_mcap_gate
+    (default False — sizing tier K104 + TP/SL sudah jadi jaring risiko);
+    arm vol_ratio selalu aktif.
+    [K132 04/11] `vol_ratio` KOSONG (None — data volume belum cukup, umumnya
+    pool umur <1-2 hari) kini = SKIP juga (fail-closed) bila flag cfg
+    `b_vol_none_gate` aktif. Pelajaran RYFT 04/11: entry $10.000 lolos TANPA
+    konfirmasi volume (gate lama fail-open: None -> lolos) lalu exit -9,1%
+    (-$913, loss terbesar 7 hari). Bukti OOS replay _probe_bgate_oos: bucket
+    vr-kosong all-time -$742 WR 11%, OOS -$913 kolateral $0 (n=1, di bawah
+    ambang 10 — status 'menjanjikan', dipasang sbg perbaikan INTEGRITAS:
+    gate yang mensyaratkan bukti volume tidak boleh lolos tanpa bukti).
+    None bila param tak diisi = ikut cfg (kompatibel caller lama/test)."""
     if ev.kind != "BUY" or ev.regime != "B_MOMENTUM":
         return ev
-    if mcap_usd is not None and mcap_usd < B_MIN_MCAP_USD:
+    if vol_none_gate and vol_ratio is None:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: B quality — vol_ratio KOSONG (data volume "
+                         f"belum cukup) — K132 fail-closed (kasus RYFT -9,1%)")
+    if mcap_gate and mcap_usd is not None and mcap_usd < B_MIN_MCAP_USD:
         return Event(kind="NOTE", price=ev.price, regime=ev.regime,
                      msg=f"SKIP entry: B quality — mcap ${mcap_usd/1e6:.1f}M "
                          f"< ${B_MIN_MCAP_USD/1e6:.0f}M (kasus $1 -100% x2)")
@@ -978,15 +1203,57 @@ def _apply_d_quality_gate(ev: Event, vol_ratio: float | None) -> Event:
     return ev
 
 
+def _apply_d_vol_gate(ev: Event, vol_ratio: float | None,
+                      enabled: bool, min_vr: float) -> Event:
+    """[K133 04/11] Gate vol-ratio entry D_MIGRATED — T=0,8 + fail-closed None.
+
+    Bukti OOS split-waktu entry_ctx K99 (tools/_probe_dgate_0411.py, n=137):
+    bucket vr<0,5 = racun (n=24 WR 25% PF 0,70 -$927); T=0,8 lolos OOS di
+    KEDUA half (TRAIN -$551→+$260, TEST +$7.300→+$8.044). T=1,0 GAGAL OOS
+    (ablasi 08/10 yang mematikan K91 konsisten: data ablasi pra-K99 = vol saat
+    EXIT, bukan entry). vr KOSONG post-K99 n=23 WR 22% -$516 → fail-closed
+    (mirror K132 RYFT). Diaktifkan via cfg.d_vol_gate (default OFF — D paused
+    K129). Pure, testable; hanya entry — exit posisi existing tak tersentuh.
+    Aritmetika threshold: vr >= min_vr lolos (min_vr itu sendiri inclusif)."""
+    if not enabled:
+        return ev
+    if ev.kind != "BUY" or ev.regime != "D_MIGRATED":
+        return ev
+    if vol_ratio is None:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: D vol-gate (K133) — vol_ratio KOSONG "
+                         f"(fail-closed; post-K99 n=23 WR 22% -$516)")
+    if vol_ratio < min_vr:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: D vol-gate (K133) — vol_ratio {vol_ratio:.2f} "
+                         f"< {min_vr} (bucket <0,5 racun; T=0,8 OOS-positif)")
+    return ev
+
+
 # ── K92 fix (28/09) — C_POSTPUMP night gate ────────────────────────────────
 # Analisis faktor 294 close C_POSTPUMP (exec C): jam malam (22-07 WIB)
 # n=135 WR 24% avg -9,47% vs siang n=159 avg -0,12% — pola sama dgn D (K91),
 # magnitudo lebih besar. Entry malam = biaya terbesar C setelah mcap mikro
 # (sudah ditangani K90 gate mcap>=1M). Hanya entry; exit existing tetap jalan.
-def _apply_c_night_gate(ev: Event) -> Event:
+# [K111 24/10, keputusan operator] night gate DIMATIKAN dulu (C & semua regime).
+# Bukti malam campuran: C-malam flip OOS (-4,4k H1 / +2,3k H2), D-malam justru
+# +$1,2k stabil — sinyal malam tidak konsisten lintas regime/fase. Fase terbuka
+# dulu; kohort live pasca-K108..K111 yang menilai. Rollback: C_NIGHT_ENABLED=True
+# (semua-regime mengikuti flag config night_gate_all_regimes).
+C_NIGHT_ENABLED = False
+print("[GATE] K92 C-night %s" % ("AKTIF" if C_NIGHT_ENABLED else "DIMATIKAN (K111 24/10)"))
+
+
+def _apply_c_night_gate(ev: Event, all_regimes: bool = False) -> Event:
     """K92 — BUY C_POSTPUMP diblok jam malam (22:00-07:00 WIB).
-    Pure, testable. Exit posisi existing TIDAK terpengaruh (hanya entry)."""
-    if ev.kind != "BUY" or ev.regime != "C_POSTPUMP":
+    Pure, testable. Exit posisi existing TIDAK terpengaruh (hanya entry).
+    [K109 24/10] all_regimes=True → blok jam malam utk SEMUA regime (port guard C).
+    [K111 24/10] master switch C_NIGHT_ENABLED=False → gate no-op."""
+    if not C_NIGHT_ENABLED:  # K111: gate off (no-op)
+        return ev
+    if ev.kind != "BUY":
+        return ev
+    if ev.regime != "C_POSTPUMP" and not all_regimes:
         return ev
     h = time.localtime().tm_hour
     if h >= D_NIGHT_START_H or h < D_NIGHT_END_H:
@@ -1071,10 +1338,12 @@ def _live_sl_exit(st, strat, live_px: float) -> Event | None:
 
 
 def _journal_write(token: str, symbol: str, regime: str, ev: Event,
-                   ctx: dict | None = None, cfg=None):
+                   ctx: dict | None = None, cfg=None,
+                   pos=None):
     """ctx = snapshot kondisi keputusan (utk evaluasi parameter):
     holders_delta, lower_high_count, absorb_bars, retrace_pct, vol_ratio, mcap.
     K6 guard: SELL tanpa BUY terbuka utk token yg sama = DITOLAK (phantom).
+    [K104] pos = OpenPosition/dict sumber SELL — basis sizing entry_usd.
     """
     import csv
     _journal_init()
@@ -1087,10 +1356,10 @@ def _journal_write(token: str, symbol: str, regime: str, ev: Event,
         return
     # K54c: jaminan usd konsisten — SELL dgn outcome tapi usd==0 / tidak cocok
     # capital×outcome (live-SL exit memberi usd=0.0) → hitung ulang dari outcome.
-    if ev.kind == "SELL" and ev.outcome_pct is not None and cfg is not None:
-        expected = cfg.capital_usd * ev.outcome_pct / 100
-        if abs(ev.usd - expected) > 0.5:
-            ev.usd = expected
+    # [K104] basis = entry_usd posisi (tier per mcap); fallback capital global.
+    _exp = _k104_exit_usd(ev, cfg, pos)
+    if _exp is not None and abs(ev.usd - _exp) > 0.5:
+        ev.usd = _exp
     if ev.kind == "SELL":
         _OPEN_BY_TOKEN[t] = _OPEN_BY_TOKEN.get(t, 0) - 1
     elif ev.kind == "BUY":
@@ -1110,7 +1379,8 @@ def _journal_write(token: str, symbol: str, regime: str, ev: Event,
                 ctx.get("holders_at_exit", ""), ctx.get("liq_ratio_exit", ""),
                 ctx.get("vol_ratio_exit", ""),
                 *_onchain_cols(t),
-                ctx.get("entry_ctx_json", ""), _exit_reason_of(ev)]))
+                ctx.get("entry_ctx_json", ""), _exit_reason_of(ev),
+                ctx.get("entry_usd", "")]))
 
 
 # ---------- [A 07/10] LANE SHADOW C ----------
@@ -1119,7 +1389,7 @@ _SHADOW_TOKENS: set = set()   # token16 yang punya posisi shadow (lane FAST + ro
 
 
 def _shadow_journal_write(token: str, symbol: str, regime: str, ev: Event,
-                          ctx: dict | None = None, cfg=None):
+                          ctx: dict | None = None, cfg=None, pos=None):
     """[A 07/10] Jurnal TERPISAH utk lane shadow C (skema kolom sama dgn jurnal utama).
 
     Tujuan: ledger yang DIEKSEKUSI tetap bersih (D/A saja), sementara trade C tetap
@@ -1148,8 +1418,8 @@ def _shadow_journal_write(token: str, symbol: str, regime: str, ev: Event,
         except Exception:                                    # noqa: BLE001
             pass
         if ev.kind == "SELL" and ev.outcome_pct is not None and cfg is not None:
-            _exp = cfg.capital_usd * ev.outcome_pct / 100
-            if abs(ev.usd - _exp) > 0.5:
+            _exp = _k104_exit_usd(ev, cfg, pos)
+            if _exp is not None and abs(ev.usd - _exp) > 0.5:
                 ev.usd = _exp
         with open(SHADOW_JOURNAL, "a", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow(_journal_align([
@@ -1166,7 +1436,8 @@ def _shadow_journal_write(token: str, symbol: str, regime: str, ev: Event,
                 ctx.get("holders_at_exit", ""), ctx.get("liq_ratio_exit", ""),
                 ctx.get("vol_ratio_exit", ""),
                 *_onchain_cols(token[:16]),
-                ctx.get("entry_ctx_json", ""), _exit_reason_of(ev)]))
+                ctx.get("entry_ctx_json", ""), _exit_reason_of(ev),
+                ctx.get("entry_usd", "")]))
     except Exception as _e:
         print("[shadow] GAGAL tulis jurnal:", type(_e).__name__, str(_e)[:60], flush=True)
 
@@ -1776,7 +2047,17 @@ def _parse_ts(s: str | None) -> float | None:
 # ---------- strategy factory ----------
 def _make_strategy(regime: str, cfg: RegimeConfig, st: TokenState,
                    capital: float):
+    # [K104 23/10] capital = tier size per mcap entry (fallback: capital global).
+    # A_EARLY ikut: tranching 40/30/30 menjadi fraksi dari size tier.
+    if getattr(cfg, "sizing_tier_enabled", False) and cfg.sizing_tiers:
+        _t = _sizing_tier(cfg, st.mcap_usd)
+        if _t is not None:
+            capital = _t[0]
     if regime == "A_EARLY":
+        # [K128 01/11] entry A dimatikan (bukti PF 0,03 all-time; operator OK).
+        # Posisi lama tetap dikelola: strategy lama tidak di-replace saat pos open.
+        if getattr(cfg, "a_early_entry_disabled", False):
+            return None
         return EarlyStrategy(cfg, st.token, st.symbol, capital)
     if regime == "C_POSTPUMP":
         return PostPumpStrategy(cfg, st.token, st.symbol, capital, mcap_usd=st.mcap_usd)
@@ -1786,6 +2067,11 @@ def _make_strategy(regime: str, cfg: RegimeConfig, st: TokenState,
             return None
         return MomentumStrategy(cfg, st.token, st.symbol, capital)
     if regime == "D_MIGRATED":
+        # [K129 01/11] entry D dimatikan sementara (bukti window 29/10-01/11:
+        # n=5 PF 0,30 WR 20%; MFE <=+1,3% pada 3/4 loser = entry DOA). Posisi
+        # lama tetap dikelola: strategy lama tidak di-replace saat pos open.
+        if getattr(cfg, "d_entry_disabled", False):
+            return None
         return MigratedStrategy(cfg, st.token, st.symbol, capital)
     return None
 
@@ -2209,8 +2495,10 @@ def _cost_ctx_extra(pos, st, cfg, outcome_pct) -> dict:
     try:
         liq = float(getattr(st, "liquidity_usd", 0) or 0)
         if liq > 0:
+            # [K104] basis sizing = entry_usd posisi (tier), fallback capital
             out["exit_cost_pct"] = round(
-                estimate_cost_pct(cfg.capital_usd * (1 + (outcome_pct or 0) / 100.0), liq), 2)
+                estimate_cost_pct((float(_entry_usd_of(pos) or 0) or float(cfg.capital_usd))
+                                  * (1 + (outcome_pct or 0) / 100.0), liq), 2)
     except Exception:
         pass
     return out
@@ -2246,10 +2534,54 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                 sl = getattr(pos, "sl_px", None)
                 trail = getattr(pos, "trail_pct", None)
                 peak = getattr(pos, "trail_peak", None)
+                tp = getattr(pos, "tp_px", None)
                 exit_reason = None
+                fill_px = live_px   # default: fill di harga live (SL/trailing)
                 if sl and live_px <= sl:
                     exit_reason = f"K85 real-time SL: live ${live_px:.6g} ≤ SL ${sl:.6g} (intra-bar crash)"
-                elif trail and peak:
+                # [K133 04/11] TP intra-bar — penutup celah latensi: TP hanya
+                # terpicu jalur bar 4j / K13b (konfirmasi 2-cycle), padahal pump
+                # satu-bar sering fade dalam 90s-4j (kasus SPY/SPCX 28-29/10:
+                # MFE +23-24%, fill TP malah -2.0/-0.3%). TP live = fill DI
+                # LEVEL selaras K-P4, dgn guard likuiditas: proceeds <= cap x liq.
+                elif (getattr(cfg, "k85_tp_live_enabled", False) and tp
+                      and pos.price and live_px >= tp):
+                    _usd = (_entry_usd_of(pos) or float(cfg.capital_usd))
+                    _proceeds = _usd * (tp / pos.price)
+                    _liq = float(getattr(st, "liquidity_usd", 0) or 0)
+                    _cap = float(getattr(cfg, "exit_liq_cap_pct", 25.0))
+                    if _liq > 0 and _usd > 0 and _proceeds > _cap / 100.0 * _liq:
+                        # tidak fillable — lewati, biarkan jalur lain yang exit
+                        print(f"[K133] {meta.get('symbol', token16[:8])} TP live ${tp:.6g} "
+                              f"terlewati: proceeds ${_proceeds:,.0f} > {_cap:.0f}% liq ${_liq:,.0f}")
+                    else:
+                        fill_px = tp
+                        _tp_pct = (tp / pos.price - 1) * 100.0
+                        exit_reason = (f"K85 real-time TP: live ${live_px:.6g} ≥ "
+                                       f"TP ${tp:.6g} (+{_tp_pct:.0f}% intra-bar, "
+                                       f"fill di level)")
+                # [K134 04/11] NOMFE live — posisi "mati" dikeluarkan sebelum
+                # mengering: bars >= 2 & MFE < shadow_exit_nomfe_pct (10%).
+                # Bukti forward shadow lane (3 minggu, lot-weighted): +$2.124,
+                # menang 29/36; OOS split TRAIN +$868 (14/18) / OOS +$1.256
+                # (15/18) — tanda sama. Median would-exit -1..-2% = keluar
+                # duluan sebelum trailing -10% memotong lebih dalam.
+                # Fill = harga live (exit keadaan lemah, tanpa level khusus).
+                # PENTING: bukan elif — bila NOMFE tak terpicu, trailing HARUS
+                # tetap dievaluasi (regresi 04/11: elif menelan trailing utk
+                # posisi tanpa field bars; ketahuan oleh test K85 legacy).
+                if (getattr(cfg, "nomfe_live_enabled", False)
+                        and pos.price
+                        and not exit_reason):
+                    _nb = getattr(pos, "bars", None)
+                    _pk0 = getattr(pos, "trail_peak", None)
+                    _mfe_now = ((_pk0 / pos.price - 1) * 100.0) if (_pk0 and pos.price) else 0.0
+                    _thr = float(getattr(cfg, "shadow_exit_nomfe_pct", 10.0))
+                    if _nb is not None and _nb >= 2 and _mfe_now < _thr:
+                        exit_reason = (f"K85 real-time NOMFE: bars {_nb} MFE "
+                                       f"{_mfe_now:.1f}% < {_thr:.0f}% — posisi mati "
+                                       f"(promosi shadow K134)")
+                if trail and peak and not exit_reason:
                     live_peak = max(peak, live_px)
                     pos.trail_peak = live_peak
                     if live_px < live_peak * (1 - trail):
@@ -2266,12 +2598,15 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                                     entry_px=getattr(pos, "price", None),
                                     peak_px=(getattr(pos, "trail_peak", None) or live_px),
                                     trail_pct=trail, bars=getattr(pos, "bars", None),
-                                    lane=("shadow" if token16 in _SHADOW_TOKENS else "live"))
+                                    lane=("shadow" if token16 in _SHADOW_TOKENS else "live"),
+                                    mcap_entry=(getattr(getattr(pos, "entry_ctx", None) or {}, "mcap_usd", None)))
                 except Exception:
                     pass
                 if exit_reason:
-                    outcome = (live_px / pos.price - 1) * 100 if pos.price else None
-                    ev = Event(kind="SELL", price=live_px, usd=0.0,
+                    # [K133] fill = harga eksekusi (TP live = level TP; selain itu
+                    # harga live). outcome & MFE dihitung dari fill, bukan live_px.
+                    outcome = (fill_px / pos.price - 1) * 100 if pos.price else None
+                    ev = Event(kind="SELL", price=fill_px, usd=0.0,
                                regime=strat.regime, outcome_pct=outcome, msg=exit_reason)
                     # K85-fix: hitung MFE dari trail_peak live (peak tracking)
                     # supaya evaluasi tidak bolong data (17/20 exits tanpa MFE).
@@ -2289,7 +2624,7 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                     _ctx.update(_cost_ctx_extra(pos, st, cfg, outcome))
                     ev.ctx = _ctx
                     _journal_write(token16, meta.get("symbol", token16[:8]),
-                                   strat.regime, ev, ctx=ev.ctx, cfg=cfg)
+                                   strat.regime, ev, ctx=ev.ctx, cfg=cfg, pos=pos)
                     # [DIAG-L2 07/10] jalur K85 (exit live intra-bar) WAJIB ikut
                     # tercatat — tanpa ini sebagian exit besar (K85 SL/trailing)
                     # lolos dari audit basis. bar=None: tak ada bar di thread ini.
@@ -2379,6 +2714,57 @@ def _k85_register(token16: str, token_full: str, st, strat, meta: dict | None = 
         return False
 
 
+def _k131_pin_tier_trail(cfg, strat_new, st, meta) -> None:
+    """[K131 04/11] Terapkan trail tier utk posisi BARU hasil BUY + re-pin
+    posisi restore/handover yang masih punya pin lama.
+
+    Aturan (semua guard, tanpa raise):
+    - flag `trail_tier_enabled` off -> no-op (rollback 1 flag).
+    - mcap entry >= `trail_tier_min_mcap` -> trail_pct = `trail_tier_pct`
+      + pin `tier_trail_pinned=True` (refresh_lane_trail tidak akan menimpa).
+    - mcap di bawah ambang pada posisi BER-PIN -> buka pin + kembalikan trail
+      lane (self-healing bila mcap entry sempat salah/0 saat entry).
+    - Posisi tanpa pin -> tidak disentuh (perilaku K-P3 penuh).
+    Sumber mcap: snapshot state token (satu-satunya tersedia di titik ini;
+    nilai yang sama dipakai gate K104 pada BUY yang sama).
+    """
+    try:
+        if not getattr(cfg, "trail_tier_enabled", False):
+            return
+        pos = getattr(strat_new, "pos", None)
+        if pos is None:
+            return
+        from .base import lane_trail_pct as _ltp
+        regime = str(getattr(strat_new, "regime", "") or "")
+        lane = _ltp(cfg, regime)
+        if lane is None:
+            return
+        try:
+            mcap = float(getattr(st, "mcap_usd", None) or 0.0)
+        except (TypeError, ValueError):
+            mcap = 0.0
+        try:
+            thr = float(getattr(cfg, "trail_tier_min_mcap", 0.0))
+            tier_pct = float(getattr(cfg, "trail_tier_pct", lane))
+        except (TypeError, ValueError):
+            return
+        pinned = bool(getattr(pos, "tier_trail_pinned", False))
+        if mcap >= thr and thr > 0:
+            new = (lane if tier_pct >= lane else tier_pct) / 100.0
+            if abs(float(pos.trail_pct or 0.0) - new) > 1e-12 or not pinned:
+                pos.trail_pct = new
+                pos.tier_trail_pinned = True
+                print(f"[K131] {meta.get('symbol', '?')} trail tier {new*100:.0f}% "
+                      f"(mcap ${mcap:,.0f} >= ${thr:,.0f}, lane {lane:.0f}%)")
+        elif pinned:
+            pos.tier_trail_pinned = False
+            pos.trail_pct = lane / 100.0
+            print(f"[K131] {meta.get('symbol', '?')} pin dilepas (mcap ${mcap:,.0f} "
+                  f"< ${thr:,.0f}) -> trail lane {lane:.0f}%")
+    except Exception:
+        return  # fail-open: K131 tidak boleh mengganggu jalur entry/restore
+
+
 def _k85_fetch_price(token_full: str) -> float | None:
     """K85 — harga live cepat utk satu token (dexscreener, 1 call)."""
     if not token_full or len(token_full) != 42:
@@ -2405,11 +2791,17 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
     cfg = cfg or RegimeConfig()
     _journal_init()
 
+    # K123: restore run-minus tracker C_POSTPUMP dari journal (anti bypass
+    # guard re-entry C setelah restart; in-memory saja, tanpa fallback 3,5%).
+    if getattr(cfg, "reentry_c_guard", False):
+        _c_runs_restore()
+        print(f"K123-persist: {len(_C_RECENT_RUNS)} run-minus tracker di-restore")
+
     # K81-persist: restore _RECENT_EXITS dari journal (anti bypass cooldown setelah restart)
     try:
         import csv as _csv
         jpath = ROOT / "logs" / "regime_journal.csv"
-        if jpath.exists():
+        if jpath.exists() and REENTRY_COOLDOWN_S > 0:  # K108: gate off → skip restore
             cutoff = time.time() - REENTRY_COOLDOWN_S - 3600  # buffer 1 jam
             with open(jpath, newline="", encoding="utf-8-sig") as fh:
                 for row in _csv.DictReader(fh):
@@ -2449,7 +2841,11 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
             print(f"[start] K95: {_bad_csv} CSV di data/robinhood_pools/ DITOLAK "
                   f"(nama bukan alamat token 20-byte — poolId V4/alamat pool, bukan token)")
 
-    print(f"Regime Engine v2 — {len(universe)} token | capital ${cfg.capital_usd:,.0f}/token")
+    if getattr(cfg, "sizing_tier_enabled", False) and cfg.sizing_tiers:
+        _tiers_txt = ", ".join(f"MC>=${t[0]:,.0f}: ${t[1]:,.0f} TP+{t[2]:g}%" for t in cfg.sizing_tiers)
+        print(f"Regime Engine v2 — {len(universe)} token | [K104] tier: {_tiers_txt} (di bawah tier = SKIP)")
+    else:
+        print(f"Regime Engine v2 — {len(universe)} token | capital ${cfg.capital_usd:,.0f}/token")
     print("PAPER ONLY. Ctrl+C untuk stop.\n")
 
     strategies: dict[str, object] = {}
@@ -2700,6 +3096,14 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                                           f"(entry {strat_new.pos.price:.6g})")
                             except Exception:
                                 pass
+                            # [K131 04/11] posisi restore ber-pin (trail tier K131)
+                            # tidak ditimpa K-P3 di atas; posisi lama tanpa pin ikut
+                            # diselaraskan juga (preseden K104b: penyelarasan posisi
+                            # berjalan; K131 hanya menyentuh trail_pct + flag pin).
+                            try:
+                                _k131_pin_tier_trail(cfg, strat_new, st, meta)
+                            except Exception:
+                                pass
                             print(f"[{time.strftime('%H:%M')}] [state] posisi {meta['symbol']} di-restore "
                                   f"(entry ${strat_new.pos.price:.6f}, {st.strategy_regime})")
                         except Exception as e:
@@ -2797,6 +3201,15 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                                          str(getattr(_ev_live, "msg", ""))[:70]))
                     except Exception:
                         pass
+                    # [K102 22/10] bar basi = continue SEBELUM kedua call-site C3
+                    # (2838/3294) → posisi dgn feed bar basi tak pernah di-sample
+                    # on-chain sepanjang siklus (blind spot verifikasi harga, bukti:
+                    # PEPTIDES 0x52f380 bar 17j + 0 rec shadow post-restart).
+                    # Sampel di sini: posisi tetap terverifikasi node, dedup via has_fresh.
+                    try:
+                        _c3_sample(token, meta, st, ev=None, cycle=_cycle_no)
+                    except Exception:
+                        pass
                     continue
                 if any(v is None for v in _last_bar[:5]):
                     continue  # bar korup (field None dari fetch) — skip, jangan crash
@@ -2827,7 +3240,8 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             peak_px=getattr(strat.pos, "trail_peak", None),
                             trail_pct=getattr(strat.pos, "trail_pct", None),
                             bars=getattr(strat.pos, "bars", None),
-                            lane=("shadow" if token[:16] in _SHADOW_TOKENS else "live"))
+                            lane=("shadow" if token[:16] in _SHADOW_TOKENS else "live"),
+                            mcap_entry=(getattr(getattr(strat, "pos", None), "entry_ctx", {}) or {}).get("mcap_usd"))
                 except Exception:
                     pass
                 ev = strat.on_bar(bar)
@@ -2907,7 +3321,9 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             # tetap dihitung dari harga BAR (usd = capital × bar-outcome),
                             # sementara outcome_pct di-overwrite dgn live → kolom usd
                             # jurnal tidak konsisten dgn outcome (66/219 SELL mismatch).
-                            ev.usd = cfg.capital_usd * ev.outcome_pct / 100
+                            # [K104] basis = entry_usd posisi (tier), fallback capital.
+                            ev.usd = (_entry_usd_of(getattr(strat, "pos", None))
+                                      or float(cfg.capital_usd)) * ev.outcome_pct / 100
                     except Exception:
                         pass
 
@@ -2931,7 +3347,9 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         if _tag2 == "bar":
                             ev.price = _px2
                             ev.outcome_pct = _pct2
-                            ev.usd = cfg.capital_usd * _pct2 / 100
+                            # [K104] basis = entry_usd posisi (tier), fallback capital
+                            ev.usd = (_entry_usd_of(getattr(strat, "pos", None))
+                                      or float(cfg.capital_usd)) * _pct2 / 100
                             ev.msg = f"{ev.msg} [B2 net px unit junk {_det2:.1f}x → bar fallback]"
                             ev.ctx["b2_unit_rejected"] = _det2
                         elif _tag2 == "suspect":
@@ -2984,13 +3402,18 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                     ctx.setdefault("mcap_usd", round(st.mcap_usd))
                     # all-in cost estimasi (kajian O2): entry saat BUY, exit saat SELL
                     if ev.kind == "BUY":
-                        ec = estimate_cost_pct(cfg.capital_usd, st.liquidity_usd)
+                        ec = estimate_cost_pct(
+                            float(ev.usd or getattr(getattr(strat, "pos", None), "entry_usd", 0.0)
+                                  or cfg.capital_usd), st.liquidity_usd)
                         ctx["entry_cost_pct"] = round(ec, 2)
                         if strat.pos is not None:
                             strat.pos.entry_cost_pct = ec
                     elif ev.kind == "SELL":
+                        _basis_x = (float(ev.usd or _entry_usd_of(getattr(strat, "pos", None)))
+                                    or float(cfg.capital_usd))
+                        ctx["entry_usd"] = _basis_x   # [K104] size di baris SELL juga
                         xc = estimate_cost_pct(
-                            cfg.capital_usd * (1 + ev.outcome_pct / 100), st.liquidity_usd)
+                            _basis_x * (1 + (ev.outcome_pct or 0) / 100), st.liquidity_usd)
                         ctx["exit_cost_pct"] = round(xc, 2)
                         # K99 (14/10): kondisi ENTRY (snapshot pra-exit) ikut di baris SELL.
                         # Sumber: _pos_pre_d (posisi SEBELUM keluar) → fallback state/pos.
@@ -3065,9 +3488,14 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             if strat.pos is not None:
                                 strat.pos = None
                     # K23 fix: B quality gate (mcap mikro / volume menurun)
+                    # [K113 24/10] arm mcap via flag (default OFF — K104 sizing
+                    # + TP tier + SL regime sudah jadi jaring risiko); vol_ratio tetap ON
                     if ev.kind == "BUY" and new_regime == "B_MOMENTUM":
                         _vr = ctx.get("vol_ratio")
-                        gated_bq = _apply_b_quality_gate(ev, st.mcap_usd, _vr)
+                        gated_bq = _apply_b_quality_gate(
+                            ev, st.mcap_usd, _vr,
+                            mcap_gate=bool(getattr(cfg, "b_quality_mcap_gate", True)),
+                            vol_none_gate=bool(getattr(cfg, "b_vol_none_gate", False)))
                         if gated_bq.kind == "NOTE":
                             ev = gated_bq
                             is_skip_note = True
@@ -3092,6 +3520,26 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             _last_note[token] = ev.msg
                             if strat.pos is not None:
                                 strat.pos = None
+                    # [K130 01/11] re-entry D pasca-exit PROFIT <12j → blok
+                    if (ev.kind == "BUY"
+                            and getattr(cfg, "reentry_d_profit_guard", False)):
+                        gated_dp = _apply_cooldown_d_profit_gate(ev, token[:16])
+                        if gated_dp.kind == "NOTE":
+                            ev = gated_dp
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
+                    # [K123 26/10] re-entry C_POSTPUMP: run-minus >=2 & exit <12j
+                    if (ev.kind == "BUY"
+                            and getattr(cfg, "reentry_c_guard", False)):
+                        gated_c = _apply_cooldown_c_gate(ev, token[:16])
+                        if gated_c.kind == "NOTE":
+                            ev = gated_c
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
                     # K91 fix: D quality gate (vol_ratio lemah / jam malam)
                     if ev.kind == "BUY":
                         gated_dq = _apply_d_quality_gate(ev, ctx.get("vol_ratio"))
@@ -3101,9 +3549,23 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             _last_note[token] = ev.msg
                             if strat.pos is not None:
                                 strat.pos = None
-                    # K92 fix: C night gate (jam malam 22-07)
+                    # [K133 04/11] D vol-gate T=0,8 + fail-closed None (cfg.d_vol_gate,
+                    # default OFF — D paused K129). Blokir sisa BUY D yg lolos K91-off.
                     if ev.kind == "BUY":
-                        gated_cn = _apply_c_night_gate(ev)
+                        gated_dv = _apply_d_vol_gate(
+                            ev, ctx.get("vol_ratio"),
+                            enabled=bool(getattr(cfg, "d_vol_gate", False)),
+                            min_vr=float(getattr(cfg, "d_vol_gate_min", 0.8)))
+                        if gated_dv.kind == "NOTE":
+                            ev = gated_dv
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
+                    # K92 fix: C night gate (jam malam 22-07) — [K109] semua regime
+                    if ev.kind == "BUY":
+                        gated_cn = _apply_c_night_gate(
+                            ev, all_regimes=bool(getattr(cfg, "night_gate_all_regimes", False)))
                         if gated_cn.kind == "NOTE":
                             ev = gated_cn
                             is_skip_note = True
@@ -3128,6 +3590,94 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             _last_note[token] = ev.msg
                             if strat.pos is not None:
                                 strat.pos = None
+                    # [K122 25/10] FLOOR MCAP GLOBAL — SEBELUM sizing tier K104
+                    # (entry < floor tidak perlu di-size). Fail-open mcap None.
+                    if ev.kind == "BUY" and getattr(cfg, "mcap_floor_all_regimes", False):
+                        gated_mf = _apply_mcap_floor_gate(
+                            ev, st.mcap_usd, floor_usd=float(cfg.mcap_floor_usd))
+                        if gated_mf.kind == "NOTE":
+                            ev = gated_mf
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
+                    # [K104 23/10] TIER SIZING + TP per mcap entry — SEBELUM gate lain
+                    # (usd tier dipakai gate impact liq di bawah → impact dihitung
+                    # dgn size nyata). mcap < ambang terkecil = TIDAK entry (NOTE).
+                    # TP tier menimpa tp_px posisi BARU; SL/trail/max_bars tetap regime.
+                    if ev.kind == "BUY":
+                        if getattr(cfg, "sizing_tier_enabled", False):
+                            _t = (_sizing_tier(cfg, st.mcap_usd)
+                                  if cfg.sizing_tiers else
+                                  (float(cfg.capital_usd), None))
+                            if _t is None:
+                                ev = Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                                           msg=f"SKIP entry K104: mcap ${float(st.mcap_usd or 0):,.0f} "
+                                               f"< tier terkecil ${float(cfg.sizing_tiers[0][0]):,.0f}")
+                                is_skip_note = True
+                                _last_note[token] = ev.msg
+                                if strat.pos is not None:
+                                    strat.pos = None
+                            else:
+                                _sz, _tp = _t
+                                if ev.regime == "A_EARLY":
+                                    # A = tranching 40/30/30 dari capital tier — akumulasi
+                                    # entry_usd antar tranche (E1+E2+E3 = size tier penuh)
+                                    _cum = (float(getattr(strat.pos, "entry_usd", 0.0) or 0.0)
+                                            + float(ev.usd or 0)) if strat.pos is not None else float(ev.usd or 0)
+                                    ctx["entry_usd"] = _cum
+                                    if strat.pos is not None:
+                                        strat.pos.entry_usd = _cum
+                                else:
+                                    ev.usd = _sz
+                                    ctx["entry_usd"] = _sz
+                                    if strat.pos is not None:
+                                        strat.pos.entry_usd = _sz
+                                # [K104b 23/10] TP tier berlaku SEMUA regime (termasuk A —
+                                # keputusan operator "Ya"): tangga 40/80/150 A diganti TP
+                                # tier per mcap. tp_px ikut rata-rata entry saat tranching.
+                                if _tp and strat.pos is not None:
+                                    strat.pos.tp_px = strat.pos.price * (1 + _tp / 100)
+                                # [K131 04/11] trail tier utk posisi BARU (B/C/D; A tanpa
+                                # trail = no-op). mcap sumber = state token, sama dgn
+                                # yang dipakai gate K104 di BUY ini.
+                                _k131_pin_tier_trail(cfg, strat, st, ctx)
+                        else:
+                            # fitur off → perilaku lama, tapi entry_usd tetap tercatat
+                            ctx["entry_usd"] = float(cfg.capital_usd)
+                            if strat.pos is not None:
+                                strat.pos.entry_usd = float(cfg.capital_usd)
+                    # [K122 25/10] DEPTH SIZING — resize usd entry ke kedalaman pool:
+                    # impact est = usd/(2*liq) tetap <= max_impact_pct. Dijalankan
+                    # SETELAH tier K104 & SEBELUM gate liq K33 → entry oversized
+                    # tak lagi ditolak mentat, tapi jalan dgn size aman (cost
+                    # terikat ~0,9% all-in). A_EARLY tranching TIDAK diresize
+                    # (logika kumulatif E1+E2+E3 utuh; K33 yang menjaga).
+                    if (ev.kind == "BUY" and getattr(cfg, "depth_sizing_enabled", False)
+                            and ev.regime != "A_EARLY"):
+                        _sz_new = _depth_resize_usd(
+                            float(ev.usd or 0), st.liquidity_usd,
+                            max_impact_pct=float(cfg.max_impact_pct))
+                        if _sz_new > 0 and _sz_new != float(ev.usd or 0):
+                            ev.usd = _sz_new
+                            ctx["entry_usd"] = _sz_new
+                            if strat.pos is not None:
+                                strat.pos.entry_usd = _sz_new
+                    # [K124 26/10] SOFT GATE RETRACE lane C — retrace dangkal
+                    # (<65%) → size × 0,5 (setelah tier & depth, SEBELUM liq gate
+                    # supaya impact est memakai size final). Entry tetap jalan.
+                    if (ev.kind == "BUY" and ev.regime == "C_POSTPUMP"
+                            and getattr(cfg, "retrace_soft_gate", False)):
+                        _rf = retrace_soft_factor(
+                            (ev.ctx or {}).get("retrace_pct"),
+                            thr=float(getattr(cfg, "retrace_soft_thr", 65.0)))
+                        if _rf < 1.0 and float(ev.usd or 0) > 0:
+                            _sz_new = round(float(ev.usd) * _rf, 2)
+                            ev.usd = _sz_new
+                            ctx["entry_usd"] = _sz_new
+                            ctx["retrace_soft"] = _rf
+                            if strat.pos is not None:
+                                strat.pos.entry_usd = _sz_new
                     # K82 fix: max open positions gate (config.max_open_positions)
                     if ev.kind == "BUY":
                         gated_mo = _apply_max_open_gate(
@@ -3147,9 +3697,11 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             _last_note[token] = ev.msg
                             if strat.pos is not None:
                                 strat.pos = None
-                    # K37: C fomo-holders gate (Δholders >150 = beli top fomo)
+                    # K37: C fomo-holders gate — [K109] band semua regime
                     if ev.kind == "BUY":
-                        gated37 = _apply_c_fomo_gate(ev, ctx.get("holders_delta"))
+                        gated37 = _apply_c_fomo_gate(
+                            ev, ctx.get("holders_delta"),
+                            all_regimes=bool(getattr(cfg, "fomo_band_all_regimes", False)))
                         if gated37.kind == "NOTE":
                             ev = gated37
                             is_skip_note = True
@@ -3189,6 +3741,25 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                     # entry tanpa look-ahead & tanpa salah bucket waktu (ts SELL).
                     if ev.kind == "BUY":
                         set_entry_ctx(getattr(strat, "pos", None), ctx)
+                        # [ENTRY-BARS 15/10] simpan snapshot bars_4h saat BUY → file per
+                        # posisi, agar replay exit A/B (partial-TP vs trail) tidak bergantung
+                        # regime_state/<addr>.json yang hanya ~100 bar terakhir (window).
+                        # Read-only terhadap logika entry; gagal = print + lanjut (never block).
+                        try:
+                            _eb_dir = ROOT / "logs" / "regime_entry_bars"
+                            _eb_dir.mkdir(parents=True, exist_ok=True)
+                            _eb_bars = [list(b) for b in (getattr(st, "bars_4h", None) or [])
+                                        if b and b[0] and float(b[0]) >= time.time() - 30*86400]
+                            if _eb_bars:
+                                _eb_path = _eb_dir / f"{token[:16]}_{int(time.time())}.json"
+                                _eb_path.write_text(json.dumps({
+                                    "ts": time.time(), "token": token, "symbol": meta.get("symbol", ""),
+                                    "regime": new_regime, "entry_px": ev.price,
+                                    "entry_usd": float(ev.usd or 0),
+                                    "bars_4h": _eb_bars[-120:],
+                                }, separators=(",", ":")), encoding="utf-8")
+                        except Exception as _eb_e:
+                            print(f"[entry-bars] snapshot gagal (lanjut): {str(_eb_e)[:70]}", flush=True)
                     # [A 07/10] LANE SHADOW C: entry C yang lolos SEMUA gate tidak dieksekusi,
                     # dipindah ke lane shadow (state.shadow_pos + jurnal terpisah).
                     _sh_new = False
@@ -3204,7 +3775,8 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             print("[shadow] GAGAL daftar:", str(_e)[:70], flush=True)
                     _sh_on = bool(getattr(st, "shadow_pos", None))
                     if _sh_on:
-                        _shadow_journal_write(token, meta["symbol"], new_regime, ev, ctx=ctx, cfg=cfg)
+                        _shadow_journal_write(token, meta["symbol"], new_regime, ev, ctx=ctx, cfg=cfg,
+                                              pos=st.shadow_pos)
                     if _sh_new:
                         _tg_send(f"👻 [SHADOW C] BUY {meta['symbol']} @ ${ev.price:.6f} — {ev.msg[:55]}")
                         print(f"[{time.strftime('%H:%M')}] 👻 [SHADOW] {meta['symbol']} entry C ditahan")
@@ -3219,7 +3791,8 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         # jangan kirim pesan "trade nyata" utk exit shadow (sudah di atas)
                         is_skip_note = True
                     if not _sh_on:
-                        _journal_write(token, meta["symbol"], new_regime, ev, ctx=ctx, cfg=cfg)
+                        _journal_write(token, meta["symbol"], new_regime, ev, ctx=ctx, cfg=cfg,
+                                       pos=(getattr(strat, "pos", None) or st.strategy_pos))
                     # K85: register open position utk real-time SL watch (BUKAN lane shadow)
                     if ev.kind == "BUY" and not _sh_on:
                         _K85_OPEN[token[:16]] = {"st": st, "strat": strat,
@@ -3286,8 +3859,15 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
         print(f"[{time.strftime('%H:%M')}] cycle done | tracked={n_ok}/{len(universe)} "
               f"| posisi terbuka={n_pos} | next tick 60m")
         # K94 (05/10): watchdog starvasi lane D — nempel di proses ini (0 proses baru).
+        # [K129 01/11] entry D di-pause by-design → BUY D pasti 0 = false positive.
+        # Watchdog di-suspend selama d_entry_disabled (aturan K94b: alarm wajib
+        # sebab nyata). Rollback ikut flag K129.
         try:
-            _k94_tick(_cycle_no, _t_start, tokens=list(universe.keys()))
+            if not getattr(cfg, "d_entry_disabled", False):
+                _k94_tick(_cycle_no, _t_start, tokens=list(universe.keys()))
+            else:
+                print(f"[{time.strftime('%H:%M')}] [K94] di-suspend (K129: entry D "
+                      f"di-pause by-design — BUY D=0 bukan starvasi)")
         except Exception as _e94:
             print(f"[{time.strftime('%H:%M')}] [K94] check gagal (fail-open): "
                   f"{str(_e94)[:80]}")

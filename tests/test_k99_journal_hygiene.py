@@ -66,7 +66,8 @@ def test_label_gap_dan_misleading():
     assert L.is_misleading(1.0, None) is False        # tanpa label → bukan misleading
     # TRAIL nominal = parameter aturan → tidak pernah dihitung menyesatkan
     assert L.is_misleading(-9.0, 15.0, code=L.TRAIL) is False
-    assert set(L.LEVEL_CODES) == {L.TP, L.SL, L.SL_LIVE, L.CUT_EARLY}
+    # [K133 04/11] TP_LIVE ikut LEVEL_CODES (nominal = level, gap bermakna)
+    assert set(L.LEVEL_CODES) == {L.TP, L.SL, L.SL_LIVE, L.TP_LIVE, L.CUT_EARLY}
 
 
 # ------------------------------------------------------------- snapshot entry
@@ -120,8 +121,8 @@ def test_kolom_baru_di_ujung_dan_baris_sejajar(tmp_path, monkeypatch):
     monkeypatch.setattr(engine, "_SHADOW_ONCHAIN", None)
     engine._journal_init()
     hdr = _rows(j)[0]
-    assert hdr[-2:] == ["entry_ctx_json", "exit_reason"]
-    assert hdr[-10:-2] == list(engine.ONCHAIN_COLS)    # blok C3 tidak bergeser
+    assert hdr[-3:] == ["entry_ctx_json", "exit_reason", "entry_usd"]   # K104: entry_usd ekor baru
+    assert hdr[-11:-3] == list(engine.ONCHAIN_COLS)    # blok C3 tidak bergeser
 
     pos = OpenPosition(price=0.001, ts=1.0)
     engine.set_entry_ctx(pos, {"mcap_usd": 123456.0, "retrace_pct": 4.5,
@@ -136,9 +137,10 @@ def test_kolom_baru_di_ujung_dan_baris_sejajar(tmp_path, monkeypatch):
     rows = _rows(j)
     assert all(len(r) == len(rows[0]) for r in rows)   # anti baris ragged
     buy, sell = rows[1], rows[2]
-    assert buy[-2] == "" and buy[-1] == ""             # BUY: tidak ada label exit
-    assert sell[-1] == L.TP                            # label MESIN, bukan string msg
-    snap = json.loads(sell[-2])
+    assert buy[-3] == "" and buy[-2] == "" and buy[-1] == ""   # BUY: tidak ada label exit
+    assert sell[-1] == ""                              # K104: BUY/SELL tanpa ctx entry_usd
+    assert sell[-2] == L.TP                            # label MESIN, bukan string msg
+    snap = json.loads(sell[-3])
     assert snap["mcap_usd"] == 123456.0 and snap["lower_high_count"] == 2
     # gap label mesin: TP +40% vs realisasi +1,1%
     assert L.label_gap_pp(float(sell[7]), L.nominal_label_pct(sell[8])) == -38.9
@@ -156,6 +158,6 @@ def test_shadow_journal_ikut_punya_kolom_k99(tmp_path, monkeypatch):
     engine._shadow_journal_write("0xabc", "TOK", "C_POSTPUMP", ev,
                                  ctx={"entry_ctx_json": '{"mcap_usd":10.0}'})
     rows = _rows(sp)
-    assert rows[0][-2:] == ["entry_ctx_json", "exit_reason"]
-    assert rows[-1][-1] == L.TP          # prefiks "[SHADOW C] " dibuang sebelum klasifikasi
-    assert json.loads(rows[-1][-2])["mcap_usd"] == 10.0
+    assert rows[0][-3:] == ["entry_ctx_json", "exit_reason", "entry_usd"]
+    assert rows[-1][-2] == L.TP          # prefiks "[SHADOW C] " dibuang sebelum klasifikasi
+    assert json.loads(rows[-1][-3])["mcap_usd"] == 10.0

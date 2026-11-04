@@ -21,11 +21,13 @@ SL = "SL"                  # stop-loss level
 SL_LIVE = "SL_LIVE"        # SL dari watcher real-time K85 (di luar bar)
 TRAIL = "TRAIL"            # trailing di jalur bar
 TRAIL_LIVE = "TRAIL_LIVE"  # trailing dari watcher real-time K85
+TP_LIVE = "TP_LIVE"        # [K133 04/11] TP dari watcher real-time K85 (intra-bar)
+NOMFE_LIVE = "NOMFE_LIVE"  # [K134 04/11] posisi mati (bars>=2, MFE<10%) via K85
 CUT_EARLY = "CUT_EARLY"    # cut-loss dini K45/K50
 TIME = "TIME"              # timeout horizon bar
 OTHER = "OTHER"            # tidak dikenali (jangan ditelan diam-diam)
 
-CODES = (TP, SL, SL_LIVE, TRAIL, TRAIL_LIVE, CUT_EARLY, TIME, OTHER)
+CODES = (TP, SL, SL_LIVE, TRAIL, TRAIL_LIVE, TP_LIVE, NOMFE_LIVE, CUT_EARLY, TIME, OTHER)
 
 _PCT = re.compile(r"([+-]?\d+(?:[.,]\d+)?)\s*%")
 # K99b: angka nominal HARUS diambil dari dekat kata kuncinya. Contoh nyata jurnal:
@@ -38,11 +40,12 @@ _KEYNUM = {
     SL_LIVE: re.compile(r"\bSL\b[^%]{0,16}?" + _NUM),
     TRAIL: re.compile(r"trailing\s*" + _NUM),
     TRAIL_LIVE: re.compile(r"trailing\s*" + _NUM),
+    TP_LIVE: re.compile(r"\bTP\b[^%]{0,16}?" + _NUM),
     CUT_EARLY: re.compile(r"cut-loss[^%]{0,24}?" + _NUM),
 }
 # Kode yang angka nominalnya = LEVEL harga → selisih vs realisasi bermakna.
 # TRAIL/TRAIL_LIVE nominalnya PARAMETER aturan (bukan janji level) → gap tak dipakai.
-LEVEL_CODES = (TP, SL, SL_LIVE, CUT_EARLY)
+LEVEL_CODES = (TP, SL, SL_LIVE, TP_LIVE, CUT_EARLY)
 
 
 def classify_exit_reason(msg: str) -> str:
@@ -60,6 +63,10 @@ def classify_exit_reason(msg: str) -> str:
         return CUT_EARLY
     if low.startswith("k85 real-time sl") or "real-time sl" in low:
         return SL_LIVE
+    if low.startswith("k85 real-time tp") or "real-time tp" in low:
+        return TP_LIVE
+    if low.startswith("k85 real-time nomfe") or "real-time nomfe" in low:
+        return NOMFE_LIVE
     if low.startswith("k85 real-time trailing") or "real-time trailing" in low:
         return TRAIL_LIVE
     if low.startswith("tp") or re.match(r"^\s*tp\b", low):

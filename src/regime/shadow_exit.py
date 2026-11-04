@@ -59,8 +59,12 @@ def reset() -> None:
 
 def observe(cfg, st, token16: str, symbol: str, live_px, entry_px, peak_px=None,
             trail_pct=None, bars=None, ts: float | None = None,
-            lane: str | None = None) -> list:
+            lane: str | None = None, mcap_entry=None) -> list:
     """Catat baris 'would-exit' bila salah satu aturan kandidat terpicu.
+
+    [K104c] mcap_entry (mcap SAAT ENTRY, dari entry_ctx) → uji band TP tier
+    (shadow_tp_tiers): peak menyentuh level TP kelas mcap = kandidat exit dgn
+    band sempit/lebar alternatif. LOG-ONLY.
 
     Return list baris yang ditulis (kosong bila tak ada). Aman: tak pernah raise.
     """
@@ -95,6 +99,22 @@ def observe(cfg, st, token16: str, symbol: str, live_px, entry_px, peak_px=None,
         b = _f(bars)
         if b is not None and b >= 2 and mfe < nomfe:
             hits.append(("NOMFE", None, liq_ratio))
+        # [K104c] shadow TP-tier per kelas mcap entry (LOG-ONLY): peak >= entry×(1+tp)
+        _mt = _f(mcap_entry)
+        if _mt and _mt > 0:
+            _tiers_m = tuple(getattr(cfg, "sizing_tiers", ()) or ())
+            if _tiers_m:
+                _tiers_m = sorted(_tiers_m, key=lambda t: float(t[0]))
+                _sel = None
+                for _t in _tiers_m:
+                    if _mt >= float(_t[0]):
+                        _sel = _t
+                if _sel is None:
+                    _sel = _tiers_m[0]
+                _tp_tiers = tuple(getattr(cfg, "shadow_tp_tiers", ()) or ())
+                _tp = _tp_tiers[min(len(_tp_tiers) - 1, _tiers_m.index(_sel))] if _tp_tiers else None
+                if _tp and peak >= entry * (1 + float(_tp) / 100.0):
+                    hits.append(("TP%g" % float(_tp), None, liq_ratio))
         if not hits:
             return []
 
@@ -121,6 +141,7 @@ def observe(cfg, st, token16: str, symbol: str, live_px, entry_px, peak_px=None,
                 "liq_start": (_f(lh[0]) if lh else None),
                 "trail_pct": (round(tr, 4) if tr is not None else None),
                 "trail_pct_live": (round(tp, 4) if tp is not None else None),
+                "mcap_entry": (round(_mt, 0) if _mt else None),
                 "bars": (int(b) if b is not None else None),
             })
         if not rows:

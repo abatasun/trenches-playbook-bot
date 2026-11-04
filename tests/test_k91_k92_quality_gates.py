@@ -23,6 +23,11 @@ m = re.search(r"^K91_ENABLED\s*=\s*(True|False)", src, re.M)
 assert m, "K91_ENABLED tidak ditemukan di engine"
 ns["K91_ENABLED"] = (m.group(1) == "True")
 
+# [K111 24/10] master switch night gate dari source
+m = re.search(r"^C_NIGHT_ENABLED\s*=\s*(True|False)", src, re.M)
+assert m, "C_NIGHT_ENABLED tidak ditemukan di engine"
+ns["C_NIGHT_ENABLED"] = (m.group(1) == "True")
+
 m = re.search(r"def _apply_d_quality_gate.*?\n(?=def )", src, re.S)
 assert m, "K91 gate not found"
 exec(m.group(0), ns)
@@ -63,13 +68,26 @@ assert g91(Event(kind="SELL", regime="D_MIGRATED"), 0.1).kind == "SELL"
 ns["K91_ENABLED"] = False
 
 # ---- K92 ----
-# 6. non-C pass-through
+# 5b. KEADAAN LIVE K111: C_NIGHT_ENABLED=False → no-op utk C & regime lain
+if not ns["C_NIGHT_ENABLED"]:
+    assert g92(buy("C_POSTPUMP")).kind == "BUY"
+    assert g92(buy("D_MIGRATED")).kind == "BUY"
+    print("  K111: night gate DIMATIKAN -> pass-through diverifikasi (2 kasus)")
+# 6. non-C pass-through (logika, saklar lokal ON)
+ns["C_NIGHT_ENABLED"] = True
 assert g92(buy("D_MIGRATED")).kind == "BUY"
 # 7. C BUY -> blok saat malam, lolos saat siang
 r = g92(buy("C_POSTPUMP"))
 assert (r.kind == "NOTE" and "night gate" in r.msg) if is_night else (r.kind == "BUY")
+# 7b. K109: all_regimes=True → D juga diblok saat malam
+if is_night:
+    r = g92(buy("D_MIGRATED"), all_regimes=True)
+    assert r.kind == "NOTE" and "night gate" in r.msg, r.msg
+else:
+    assert g92(buy("D_MIGRATED"), all_regimes=True).kind == "BUY"
 # 8. SELL pass-through
 assert g92(Event(kind="SELL", regime="C_POSTPUMP")).kind == "SELL"
+# (ns ini module-lokal per test — tidak perlu restore manual)
 
 print(f"PASS: 8 assertions K91/K92 gates (jam mesin {h_now:02d}:xx, night={is_night}, "
       f"K91_ENABLED={ns['K91_ENABLED']})")

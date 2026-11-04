@@ -179,6 +179,9 @@ class OnchainShadow:
         except Exception as e:                               # noqa: BLE001
             pin_err = f"pin: {type(e).__name__}: {str(e)[:70]}"
         recs, skip = [], 0
+        # [K101 21/10] prioritas token ber-posisi: exit monitoring butuh kolom
+        # on-chain paling awal; token event-only boleh ter-skip bila budget tipis.
+        items.sort(key=lambda x: 0 if x.get("ev_kind") in ("BUY", "SELL") else 1)
         for it in items:
             if pin_err is not None:
                 recs.append(self._record(it, cycle, err=pin_err))
@@ -247,6 +250,10 @@ class OnchainShadow:
                     else getattr(view, "block_number", None),
                     "block_hash": r.get("block_hash") or getattr(view, "block_hash", None),
                     "anchor_eth_usd": r.get("anchor"), "err": None})
+        # [K103 22/10] bukti cross-rate ikut record (observability, tanpa efek gate)
+        if r.get("crossrate_usdg_per_quote") is not None:
+            rec["crossrate_usdg_per_quote"] = r["crossrate_usdg_per_quote"]
+            rec["crossrate_pool"] = r.get("crossrate_pool")
         # [C4] kedalaman/impact entry-EXIT dari replay log `Swap` (aditif ke JSONL saja,
         # TIDAK menyentuh skema jurnal & TIDAK menyentuh gate). Gagal = catat, lanjut.
         if self.depth_reader is not None:
@@ -261,6 +268,12 @@ class OnchainShadow:
                     extra = self.depth_reader(it, view, r) or {}
                 except Exception as e:                       # noqa: BLE001
                     extra = {"depth_err": f"{type(e).__name__}: {str(e)[:70]}"}
+                # [K101 21/10] depth_status EMPTY = pool sepi (data valid, bukan
+                # kegagalan) — masuk record TANPA menyalakan depth_err. RPC-gagal
+                # tetap depth_err. Konsumen lama (grep "tak ada titik") tak rusak:
+                # string itu memang dihapus dari produsen.
+                if isinstance(extra, dict) and extra.get("depth_status") == "EMPTY":
+                    extra.pop("depth_err", None)
                 try:
                     self._depth_spent[cycle] = self._depth_spent.get(cycle, 0.0) + (self.clock() - _t0)
                 except Exception:                            # noqa: BLE001
@@ -344,6 +357,13 @@ def build_reader(meta_cache_path=None, timeout=6.0, ds_ttl_s=60.0, clock=time.ti
     st = {"cli": None, "meta": tm.TokenMetaCache(meta_cache_path) if meta_cache_path else None,
           "anchor": None, "anchor_ts": 0.0}
 
+    # [K103 22/10] cross-rate utk quote 'other' — fail-open; None = perilaku lama.
+    try:
+        from .crossrate import CrossRate
+        cross = CrossRate(op.USDG)
+    except Exception:                                        # noqa: BLE001
+        cross = None
+
     def _client():
         if st["cli"] is None:
             urls = rpcmod.load_rpc_urls()
@@ -407,6 +427,33 @@ def build_reader(meta_cache_path=None, timeout=6.0, ds_ttl_s=60.0, clock=time.ti
         r["ds_px_usd"] = (ds or {}).get("px")
         r["ds_px_native"] = (ds or {}).get("native")
         r["anchor"] = st["anchor"]
+        # [K103 22/10] quote 'other' (bukan ETH/WETH/USDG, mis. PEPTIDES↔LLY):
+        # _quote_factor None → px_usd None → FAIL 'harga kosong' (193/688 event 7d).
+        # Slot0 pool TERBACA; hanya konversi USD hilang. Isi px_usd via cross-rate
+        # pool (quote↔USDG) pada block pin yang sama. Shadow-only; gagal → None.
+        if (r.get("px_usd") is None and r.get("px_base_in_quote") is not None
+                and op.classify_quote(q) == "other" and cross is not None):
+            try:
+                # desimal pool cross dari rantai: v3 via pool_tokens (otoritatif)
+                _m = cross.meta(q)
+                if _m is not None and _m.get("token0") is None and _m["kind"] == "v3":
+                    try:
+                        _t = op.pool_tokens(view, _m["pool"], "v3")
+                        if _t:
+                            _m["token0"], _m["token1"] = _t[0], _t[1]
+                    except Exception:                        # noqa: BLE001
+                        pass
+                _usdg_per_q = cross.usdg_per_quote(
+                    q, view, read_slot0=op.read_slot0,
+                    raw01_of=op.money.raw_price_from_sqrt,
+                    fetch_decimals=tm.fetch_decimals,
+                    pool_tokens=op.pool_tokens)
+                if _usdg_per_q is not None:
+                    r["px_usd"] = r["px_base_in_quote"] * _usdg_per_q
+                    r["crossrate_usdg_per_quote"] = str(_usdg_per_q)
+                    r["crossrate_pool"] = cross.meta(q)["pool"]
+            except Exception:                                # noqa: BLE001
+                pass                                         # fail-open: px_usd tetap None
         # [C4] desimal ikut record: jalur depth sisi-BASE (quote non-USDG/ETH)
         # butuh skala raw->USD tanpa panggilan RPC tambahan (sudah dibaca di atas).
         r["dec_base"] = int(dec_base)
@@ -450,6 +497,15 @@ def build_default_sampler(cfg=None, path=None, enabled=None, clock=time.time):
     dbud = getattr(cfg, "shadow_depth_budget_s", DEFAULT_DEPTH_BUDGET_S)
     timeout = float(getattr(cfg, "shadow_onchain_timeout_s", 6.0))
     holder = {"cli": None}
+    # [K103 22/10] cross-rate utk quote 'other' — fail-open, metadata TTL di memori.
+    cr_enabled = bool(getattr(cfg, "shadow_crossrate_enabled", True))
+    cross = None
+    if cr_enabled:
+        try:
+            from .crossrate import CrossRate
+            cross = CrossRate(op.USDG)
+        except Exception:                                    # noqa: BLE001
+            cross = None                                     # fail-open: perilaku lama
 
     def _cli():
         if holder["cli"] is None:
@@ -491,8 +547,10 @@ def build_default_sampler(cfg=None, path=None, enabled=None, clock=time.time):
         rep = pool_depth.depth_report(None, dl, target_usd=str(usd))
         emp = rep["depth_emp_usd"]
         if emp is None:
-            return {"depth_err": "tak ada titik swap terukur", "n_logs": len(logs), "span": span}
-        return {"depth_m2_usd": emp, "depth_src": "log-swap", "depth_span": span,
+            # [K101 21/10] pool sepi (0 Swap terukur) = DATA, bukan error —
+            # dulu ditulis depth_err sehingga sinyal RPC-gagal tercampur.
+            return {"depth_status": "EMPTY", "n_logs": len(logs), "span": span}
+        return {"depth_status": "OK", "depth_m2_usd": emp, "depth_src": "log-swap", "depth_span": span,
                 "depth_n_logs": len(logs), "depth_n_points": rep["n_points"],
                 "depth_n_obs": rep["n_obs"], "obs_impact_med_pct": rep["obs_impact_med_pct"],
                 "impact_entry_pct": impact.impact_pct(usd, emp),

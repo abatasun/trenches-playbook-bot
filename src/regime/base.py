@@ -28,11 +28,16 @@ class OpenPosition:
     mfe_pct: float = 0.0             # max favorable excursion sejak entry (%)
     mfe_bars: int = 0                # bar ke berapa MFE tercapai (bars_to_MFE utk kajian time-stop)
     entry_cost_pct: float | None = None  # estimasi all-in entry cost (%) — di-set engine saat BUY
+    entry_usd: float = 0.0           # [K104] size posisi ($) — basis usd/outcome semua jalur exit
     entry_ctx: dict = field(default_factory=dict)  # K99 (14/10): snapshot ctx SAAT ENTRY
     #   (mcap/vol_ratio/retrace/absorb/lower_high/holders_delta) — dibawa ke baris SELL
     #   supaya studi exit punya kondisi entry tanpa look-ahead. Kosong = lane tidak
     #   menghitungnya saat entry (jujur kosong, BUKAN diisi nilai exit).
     last_bar_ts: float = 0.0         # FIX 07/10: ts bar 4h terakhir yg SUDAH dihitung (anti hitung-per-sweep)
+    tier_trail_pinned: bool = False  # [K131 04/11] trail diset per-tier saat entry (mcap>=ambang)
+    #   True = refresh_lane_trail TIDAK menimpa trail_pct ini dgn cfg lane (posisi
+    #   K131 tetap rapat walau restore/ganti regime). Posisi lama (field False/absen
+    #   di state json) = perilaku K-P3 penuh: trail disamakan ke cfg lane.
 
 
 class RegimeStrategy:
@@ -117,7 +122,9 @@ class RegimeStrategy:
     def _exit(self, bar, px: float, msg: str) -> Event:
         e = self.pos
         outcome = px / e.price - 1
-        pnl = self.capital * outcome
+        # [K104] basis sizing = entry_usd (tier per mcap) saat ada; fallback capital
+        _basis = float(getattr(e, "entry_usd", 0.0) or 0.0) or float(self.capital)
+        pnl = _basis * outcome
         ev = Event(kind="SELL", price=px, usd=pnl, msg=msg, regime=self.regime,
                    outcome_pct=outcome * 100)
         ev.ctx["bars_to_mfe"] = e.mfe_bars
@@ -168,8 +175,15 @@ def refresh_lane_trail(cfg, pos, regime: str) -> bool:
 
     Dipakai engine saat restore/handover posisi berjalan. Hanya menyentuh
     `trail_pct` (sl_px/tp_px/trail_peak/peak-tracking TIDAK diubah). Idempoten.
+
+    [K131 04/11] Posisi ber-flag `tier_trail_pinned=True` (trail per-tier K131
+    saat entry, mcap >= ambang) TIDAK ditimpa — trail rapat 8% itu bagian dari
+    keputusan entry, bukan sisa era lama. Posisi lama (pin False) tetap
+    mengikuti K-P3: disamakan ke cfg lane.
     """
     if pos is None:
+        return False
+    if bool(getattr(pos, "tier_trail_pinned", False)):
         return False
     pct = lane_trail_pct(cfg, regime)
     if pct is None:

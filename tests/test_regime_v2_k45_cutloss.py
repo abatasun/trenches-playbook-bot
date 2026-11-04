@@ -5,10 +5,15 @@ Logika: posisi C berumur >= c_cutloss_bars (2 bar) yang MFE-nya belum pernah
 mencapai c_cutloss_mfe_pct (10%) → exit di -12% (bukan menunggu SL -35%).
 Bukti journal: 14 SL C "tidak pernah bangun" net -$3.700 (cut dini hemat
 ~$3.220); false-positive nyaris nol (1 dari 41 win sempat MFE<10).
+
+[K112 24/10] cutloss_enabled=False (default, keputusan operator: SL regime +
+sizing tier K104 sudah jadi jaring risiko). Logika jalur tetap diuji via
+dataclasses.replace(cutloss_enabled=True) supaya tidak membusuk saat rollback.
 """
 import os
 import sys
 import types
+import dataclasses
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
@@ -33,8 +38,14 @@ class Bar:
         self.ts = Bar._ts
 
 
-def _mk():
+def _mk(enabled=False):
     cfg = RegimeConfig()
+    if not enabled:
+        # K112 keadaan live: pastikan memang off (kalau default berubah, tes ini
+        # harus di-update — itu memang fungsi tes lock).
+        assert cfg.cutloss_enabled is False, "K112: default cutloss_enabled berubah"
+    else:
+        cfg = dataclasses.replace(cfg, cutloss_enabled=True)
     s = PostPumpStrategy(cfg, "0xTEST", "TST", 1000.0)
     entry = 0.0100
     from regime.base import OpenPosition
@@ -48,8 +59,21 @@ def _mk():
 
 
 def test_weak_position_cut_early():
-    """2 bar flat (MFE<10%), bar ke-2 low <= -12% → exit cut dini."""
-    s, cfg = _mk()
+    """K112 live: cut dini OFF → posisi lemah TIDAK di-cut (SL regime yang jaga).
+    Logika jalur K45 diuji terpisah dgn enabled=True."""
+    s, cfg = _mk(enabled=False)
+    b1 = Bar(0.0100, 0.0105, 0.0098, 0.0099)   # MFE 5% <10
+    out1 = s.on_bar(b1)
+    assert s.pos is not None
+    b2 = Bar(0.0099, 0.0099, 0.0086, 0.0087)   # low 0.0086 <= -12% (0.0088)
+    out2 = s.on_bar(b2)
+    assert out2 is None or "cut-loss" not in out2.msg, out2
+    # (posisi mungkin tetap terbuka — SL -35% yang akan menutup nanti)
+
+
+def test_weak_position_cut_early_logic_when_enabled():
+    """Logika K45 (rollback K112): enabled=True → cut -12% jalan lagi."""
+    s, cfg = _mk(enabled=True)
     b1 = Bar(0.0100, 0.0105, 0.0098, 0.0099)   # MFE 5% <10
     out1 = s.on_bar(b1)
     assert s.pos is not None  # bar1 belum cut (bars=1 < 2)

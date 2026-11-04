@@ -142,12 +142,64 @@ class PostPumpStrategy(RegimeStrategy):
         self.lower_high_count = 0
         self.distribution_blocked = False
         self._prev_bar_high = 0.0
+        # [K114 24/10] anti-grind-down (kasus NMD): state ringan, diuji murni.
+        self._k114_rejects: list[bool] = []   # sliding window rejection per bar
+        self._k114_dumps: list[float] = []    # ts bar dump-bar terakhir (bar.ts)
+        self._k114_prev_high: float = 0.0     # high bar sebelumnya (reclaim check)
 
     @property
     def major(self) -> bool:
         return self.mcap >= self.cfg.c_major_mcap
 
+    def _k114_blocked(self, bar, force: bool = False) -> str | None:
+        """K114 — 3 guard anti-grind-down saat entry bar datang. Pure-ish:
+        hanya baca cfg + state ringan. Return alasan blok / None = lolos.
+        Aktif HANYA bila cfg.k114_grind_gate (rollback: False + restart);
+        force=True utk lane shadow (vonis tanpa mengubah keputusan)."""
+        c = self.cfg
+        if not force and not getattr(c, "k114_grind_gate", False):
+            return None
+        # (a) sliding-window rejection: ≥N rejection dalam M bar terakhir
+        win = list(self._k114_rejects[-max(1, int(c.k114_window_bars)):])
+        if len(win) >= max(1, int(c.k114_window_bars)) and sum(win) >= c.k114_reject_streak_bars:
+            return (f"K114 reject-window {sum(win)}/{len(win)} "
+                    f"(≥{c.k114_reject_streak_bars:.0f} dalam {c.k114_window_bars:.0f} bar)")
+        # (b) dump-bar segar: close < 78% high dalam N bar terakhir
+        fresh = c.k114_dump_fresh_bars * 14400
+        for ts in self._k114_dumps:
+            if bar.ts - ts <= fresh:
+                return f"K114 dump-bar segar (close<{c.k114_dump_close_high_ratio:.0%} high, {int((bar.ts - ts) / 3600)}j lalu)"
+        # (c) reclaim-confirm à la flip Unicrit: bar entry wajib up-close —
+        # close >= high bar sebelumnya × rasio. Unicrit tak pernah pasang ask
+        # sebelum flip; versi longinya = jangan entry sebelum close menembus
+        # high bar sebelumnya (toleransi 0.5%).
+        if (self._k114_prev_high > 0
+                and bar.close < self._k114_prev_high * c.k114_reclaim_ratio):
+            return (f"K114 no-reclaim: close ${bar.close:.6g} < "
+                    f"prev-high ${self._k114_prev_high:.6g} ×{c.k114_reclaim_ratio}")
+        return None
+
     def on_bar(self, bar) -> Event | None:
+        # [K114 24/10] perbarui window rejection/dump SEBELUM inner — state bar
+        # baru harus terlihat oleh guard entry di bar yang sama. Sekali per bar
+        # 4h baru (sweep ulang bar sama tidak menduplikasi state).
+        if self._new_bar(bar, "k114"):
+            c = self.cfg
+            # rejection ala bab 13: close lemah DAN masih under rally-high
+            # (bar pump volatil dgn close rendah TAPI bikin ATH = bar kuat,
+            # bukan rejection — tanpa syarat ini window salah hitung).
+            _under_rally = (bool(self.rally_high)
+                            and bar.high < self.rally_high * c.k114_under_rally_ratio)
+            _rej = (bar.close < bar.high * c.k114_reject_close_high_ratio
+                    and _under_rally)
+            self._k114_rejects.append(bool(_rej))
+            _w = max(1, int(c.k114_window_bars))
+            del self._k114_rejects[:-_w]
+            if bar.close < bar.high * c.k114_dump_close_high_ratio:
+                self._k114_dumps.append(float(bar.ts))
+                del self._k114_dumps[:-10]
+            self._k114_prev_high = float(getattr(self, "_k114_last_high", 0.0) or 0.0)
+            self._k114_last_high = float(bar.high)
         ev = self._on_bar_inner(bar)
         # FIX B2 07/10: transisi rejection dievaluasi HANYA saat bar 4h baru —
         # bar yang sama disuap berulang bikin transisi palsu/terlewat.
@@ -175,7 +227,9 @@ class PostPumpStrategy(RegimeStrategy):
             # K30: trailing 20% dari peak (menggantikan TP-only) — data MFE:
             # 45% trade C sempat >=+40%, 20% di zona +15-40 yang dulu tersia-siakan
             # K45: cut-loss dini — cek SEBELUM trail (cut -12% lebih dangkal dari trail -15%)
-            if (e.bars >= c.c_cutloss_bars and e.mfe_pct < c.c_cutloss_mfe_pct):
+            # [K112] induk switch: cutloss_enabled=False → jalur ini no-op semua regime.
+            if (getattr(c, "cutloss_enabled", True)
+                    and e.bars >= c.c_cutloss_bars and e.mfe_pct < c.c_cutloss_mfe_pct):
                 cl_px = e.price * (1 - c.c_cutloss_exit_pct / 100)
                 if bar.low <= cl_px:
                     return self._exit(bar, cl_px,
@@ -243,6 +297,36 @@ class PostPumpStrategy(RegimeStrategy):
             if self.distribution_blocked:
                 return Event(kind="NOTE", price=bar.close, regime=self.regime,
                              msg=f"SKIP entry: distribusi terdeteksi ({self.lower_high_count} lower-highs, bab 13 Type-2)")
+            # [K114 24/10] anti-grind-down: sliding-window rejection + dump-bar
+            # segar + reclaim-confirm (pelajaran flip ladder Unicrit). Return
+            # NOTE SKIP → engine membatalkan pos yang sudah dibuat (pola gate lain).
+            _k114 = self._k114_blocked(bar)
+            if _k114:
+                return Event(kind="NOTE", price=bar.close, regime=self.regime,
+                             msg=f"SKIP entry: {_k114}")
+            # [K114-SHADOW] vonis log-only saat gate MATI (k114_grind_gate=False):
+            # catat apa yang AKAN diblok — tanpa efek ke keputusan. File:
+            # logs/regime_k114_shadow.jsonl. Aktif saat gate live = tidak menulis.
+            if (not getattr(c, "k114_grind_gate", False)
+                    and getattr(c, "k114_shadow_enabled", True)):
+                _sh = self._k114_blocked(bar, force=True)
+                if _sh and getattr(self, "_k114_shadow_bar_ts", 0.0) != float(bar.ts):
+                    self._k114_shadow_bar_ts = float(bar.ts)
+                    try:
+                        import json as _json
+                        import time as _time
+                        from pathlib import Path as _P
+                        _f = _P(__file__).resolve().parents[2] / "logs" / "regime_k114_shadow.jsonl"
+                        _f.parent.mkdir(parents=True, exist_ok=True)
+                        with open(_f, "a", encoding="utf-8") as _fh:
+                            _fh.write(_json.dumps({
+                                "ts": _time.time(), "bar_ts": float(bar.ts),
+                                "token": self.token, "symbol": self.symbol,
+                                "reason": _sh, "close": float(bar.close),
+                                "mcap_usd": float(getattr(self, "_live_mcap_usd", 0.0) or self.mcap),
+                            }, separators=(",", ":")) + "\n")
+                    except Exception:
+                        pass  # fail-open: shadow tidak boleh mengganggu trade
             if self.absorb >= c.c_absorb_bars and bar.low > self.low_since:
                 # K89: mcap gate — mcap live dari state (bukan snapshot saat strategi dibuat)
                 live_mcap = getattr(self, "_live_mcap_usd", 0.0) or self.mcap
@@ -251,12 +335,17 @@ class PostPumpStrategy(RegimeStrategy):
                                  msg=f"SKIP entry K89: mcap ${live_mcap:,.0f} < ${c.c_entry_min_mcap:,.0f} "
                                      f"(mcap<$164K WR14% -$16.7K sejak Sept)")
                 entry_px = bar.close
+                # [K131 04/11] trail per-tier: tier besar = trail rapat (8%), sisanya lane C.
+                from regime.money import trail_tier_pct_for as _ttf
+                _tt = _ttf(c, getattr(self, "_live_mcap_usd", 0.0) or self.mcap, c.c_trail_pct)
+                _pinned = _tt is not None
                 self.pos = OpenPosition(price=entry_px, ts=bar.ts,
                                         tp_px=entry_px * (1 + c.c_tp_keep / 100),
                                         sl_px=entry_px * (1 + sl / 100),
-                                        trail_pct=c.c_trail_pct / 100,
+                                        trail_pct=(_tt if _pinned else c.c_trail_pct) / 100,
                                         trail_peak=entry_px,
-                                        bars=0, max_bars=c.c_max_hold_bars)
+                                        bars=0, max_bars=c.c_max_hold_bars,
+                                        tier_trail_pinned=_pinned)
                 return Event(kind="BUY", price=entry_px, usd=self.capital,
                              regime=self.regime,
                              ctx={"retrace_pct": round(retr * 100, 1), "absorb_bars": self.absorb,

@@ -112,7 +112,12 @@ def test_new_strategy_warmed_no_phantom_pos():
 
 
 def test_new_strategy_warmed_early_tranches_reset():
-    """EarlyStrategy juga: replay jangan menyisakan tranche."""
+    """EarlyStrategy juga: replay jangan menyisakan tranche.
+
+    [K128 01/11] default cfg = entry A mati (flag True) → None; logika replay
+    EarlyStrategy diuji dengan flag OFF (jalur rollback), plus assert jalur ON.
+    """
+    import dataclasses
     from regime.engine import _new_strategy_warmed
     from regime.state import TokenState
     bars = []
@@ -124,7 +129,11 @@ def test_new_strategy_warmed_early_tranches_reset():
         bars.append([ts + (23 + i) * 14400, c, c * 1.02, c * 0.98, c, 1000.0])
     st = TokenState(token="0xK6b", symbol="K6B", pool_address="p",
                     mcap_usd=1_000_000.0, bars_4h=bars)
-    s = _new_strategy_warmed("A_EARLY", _cfg(), st)
+    # K128 default: entry A disabled → tidak ada strategy baru
+    assert _new_strategy_warmed("A_EARLY", _cfg(), st) is None
+    # rollback jalur (flag OFF): replay jangan menyisakan tranche
+    cfg_off = dataclasses.replace(_cfg(), a_early_entry_disabled=False)
+    s = _new_strategy_warmed("A_EARLY", cfg_off, st)
     assert s.pos is None
     assert s.tranches == []
 

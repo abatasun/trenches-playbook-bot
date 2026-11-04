@@ -151,3 +151,66 @@ def amount_usd(amount_raw, decimals, px_usd):
     with localcontext() as ctx:
         ctx.prec = _PREC
         return from_units(amount_raw, decimals) * D(px_usd)
+
+
+# ---------- [K104 23/10] TIER SIZING + TP per mcap entry ----------
+def sizing_tier(cfg, mcap_usd):
+    """[K104] (size_usd, tp_pct) utk mcap entry; None = DI BAWAH tier terkecil.
+
+    Murni + testable. cfg.sizing_tiers = tuple ambang BAWAH naik, terurut;
+    ambil tier TERAKHIR yg ambangnya <= mcap (ambil tier terbesar yang sah).
+    mcap <= 0 / None → tier terkecil (konservatif; gate mcap spesifik regime
+    tetap jalan terpisah).
+    """
+    tiers = tuple(getattr(cfg, "sizing_tiers", ()) or ())
+    if not tiers:
+        return None
+    tiers = sorted(tiers, key=lambda t: float(t[0]))
+    m = None
+    try:
+        m = float(mcap_usd)
+    except (TypeError, ValueError):
+        m = None
+    lo = float(tiers[0][0])
+    if m is None or m <= 0:
+        return (float(tiers[0][1]), float(tiers[0][2]))
+    if m < lo:
+        return None                      # di bawah ambang terkecil → tidak entry
+    sel = tiers[0]
+    for t in tiers:
+        if m >= float(t[0]):
+            sel = t
+    return (float(sel[1]), float(sel[2]))
+
+
+# ---------- [K131 04/11] trail tier per mcap entry (opsi a) ----------
+def trail_tier_pct_for(cfg, mcap_usd, trail_lane_pct):
+    """Trail (%) utk posisi BARU: tier besar (mcap >= ambang) memakai trail
+    lebih rapat; sisanya = trail lane. Murni + testable, tanpa I/O.
+
+    Return None bila fitur off / mcap di bawah ambang / mcap tak valid /
+    trail lane tidak aktif (None) — caller lalu memakai perilaku lama.
+    Bila trail tier >= trail lane, kembalikan trail lane (tier TIDAK pernah
+    melonggarkan; jadi rollback hanya mengubah posisi tier besar).
+    """
+    if not getattr(cfg, "trail_tier_enabled", False):
+        return None
+    if trail_lane_pct is None:
+        return None
+    try:
+        thr = float(getattr(cfg, "trail_tier_min_mcap", 0.0))
+    except (TypeError, ValueError):
+        return None
+    m = None
+    try:
+        m = float(mcap_usd)
+    except (TypeError, ValueError):
+        m = None
+    if m is None or m < thr:
+        return None
+    try:
+        lane = float(trail_lane_pct)
+        tier = float(getattr(cfg, "trail_tier_pct", lane))
+    except (TypeError, ValueError):
+        return None
+    return lane if tier >= lane else tier

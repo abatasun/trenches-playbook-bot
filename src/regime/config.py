@@ -37,8 +37,45 @@ class RegimeConfig:
     early_absorb_bars: int = 8
     early_tp_pct: tuple = (40.0, 80.0, 150.0)
     early_sl_pct: float = -25.0              # K68: -35 terlalu dalam utk age<7d (MM -88.6%)
-    b_mom_entry_disabled: bool = True
-    k68_enabled: bool = False        # K71c: flip-on SETELAH evaluasi #2 OK
+    b_mom_entry_disabled: bool = False  # [K105 24/10 AKTIF lagi, keputusan operator] —
+                                        # entry B nyala kembali; catatan risiko warisan:
+                                        # RKST -100% x3 (K71b), K23 gate vol<1.0 tetap
+                                        # jalan; sizing/TP ikut tier K104
+    # [K128 01/11, keputusan operator] entry A_EARLY DIMATIKAN. Bukti: all-time PF
+    # 0,03 (n=4 SELL Σ -$541, worst -$301); POST-gate 6 BUY / 4 SELL -$541 — hanya
+    # n kecil tapi arah konsisten & lane A biaya riset besar (tranching 3 tranche).
+    # Posisi lama tetap dikelola (exit-only). Rollback: a_early_entry_disabled=False
+    # + restart (1 flag, pola K105/K71b).
+    a_early_entry_disabled: bool = True
+    # [K129 01/11, keputusan operator] entry D_MIGRATED DIMATIKAN sementara.
+    # Bukti: window 29/10-01/11 lane D n=5 WR 20% PF 0,30 (Σ -22%) vs C_POSTPUMP
+    # PF 1,20; mode kegagalan: entry dead-on-arrival (MFE <=+1,3% pada 3/4 loser,
+    # trailing tak punya peak utk dilindungi) + 0x80baa4 nganggur 141j exit -10,7%.
+    # Posisi lama tetap dikelola (exit-only); saat patch: 0 posisi D open.
+    # Rollback: d_entry_disabled=False + restart (1 flag, pola K128).
+    d_entry_disabled: bool = True
+    # [K133 04/11] Gate vol-ratio entry D_MIGRATED (T=0,8) + fail-closed None.
+    # Studi OOS split-waktu entry_ctx K99 (tools/_probe_dgate_0411.py, n=137):
+    # bucket vr<0,5 = racun (n=24 WR 25% PF 0,70 -$927); T=0,8 lolos OOS di
+    # KEDUA half (TRAIN -$551→+$260, TEST +$7.300→+$8.044); T=1,0 GAGAL OOS
+    # (TEST −$1.896) — konsisten ablasi 08/10 yang mematikan K91 (data itu
+    # pra-K99 = vol saat EXIT, bukan entry). vr KOSONG post-K99: n=23 WR 22%
+    # net -$516 → fail-closed (mirror K132 kasus RYFT).
+    # Default OFF: D masih paused K129 — gate menyala bila entry D diaktifkan
+    # lagi. Rollback: d_vol_gate=False.
+    d_vol_gate: bool = False
+    d_vol_gate_min: float = 0.8
+    # [K130 01/11, keputusan operator] Guard re-entry D pasca-exit PROFIT:
+    # blokir BUY D bila token sama exit >=0 dalam 12j terakhir (mirror K123-C,
+    # ambang 12j = COOLDOWN_D_S). OOS split-waktu (01/11, metode median-ts K123):
+    # set-terblokir n=4 SEMUA rugi (S1 -26,2% / S2 -12,2%, kedua sisi negatif =
+    # gate menguntungkan). Kasus pemicu: 0x30de7a TP +9,8% 31/10 12:51 → re-entry
+    # 01/11 00:48 (gap 12,0j) -6,9%. Bukti K11 tak terganggu: PONS re-entry
+    # profit gap >=17,4j. after_MINUS tetap di K11 (profit entry justru
+    # profitable: n=39 PF 1,63 — TIDAK diblok). Rollback: reentry_d_profit_guard
+    # =False + restart (1 flag).
+    reentry_d_profit_guard: bool = True
+    k68_enabled: bool = True        # K71c: flip-on SETELAH evaluasi #2 OK
     k68_fast_peak_bars: int = 2      # peak <=2 bar = fast pump
     k68_fast_trail_pct: float = 8.0  # trailing agresif utk fast peak (dari 15)   # K71b: B_MOM exit-only (RKST -100% x3)
 
@@ -77,7 +114,76 @@ class RegimeConfig:
     # K89 (26/09): mcap gate entry C — journal Sept n=312: mcap <$164K WR 14% (-$16.7K),
     # $170K-1M WR 31% (breakeven), >$1M WR 47% (+$5.4K). Gate $500K = buffer di atas
     # band bocor; hanya blok entry BARU, posisi terbuka tetap dikelola.
-    c_entry_min_mcap: float = 500_000.0
+    # [K108 24/10, keputusan operator] gate DIMATIKAN (0.0 = selalu lolos):
+    # lane C dinyalakan lagi via K105 dgn mitigasi tier K104 (band <$500K kini
+    # sizing $100, bukan $1.000 era data Sept) + K90 + K37. Rollback: balikkan
+    # ke 500_000.0 + restart.
+    c_entry_min_mcap: float = 0.0
+
+    # --- [K122 25/10] FLOOR MCAP GLOBAL + SIZING BERBASIS KEDALAMAN POOL ---
+    # Bukti jurnal live (25/10, 538 SELL bersih, artefak K13 dibuang, pairing FIFO):
+    # 1) mcap <200k = satu-satunya kohort rugi KONSISTEN di kedua sisi split-waktu
+    #    OOS (TRAIN PF 0,60 neto -11.503 n=124 || TEST PF 0,50 neto -5.869 n=124)
+    #    + cost 9,16% (vs 1,25% di mcap >3M). Floor 500k membuang -12.631 bruto
+    #    historis; kohort 200-500k yang ikut terbuang = breakeven stabil
+    #    (TRAIN PF 1,06 / TEST PF 1,06) → aman dibuang demi menghapus kohort <200k.
+    # 2) Sizing ∝ depth: K33 sekarang MENOLAK entry bila impact est > cap
+    #    (data loss). K122 mengganti tolak-mentat dgn RESIZE: size turun ke
+    #    usd_max = liq * 2 * max_impact_pct / 100 (impact est = usd/(2*liq) tetap
+    #    <= cap) — entry tetap jalan dgn size aman, bukan hilang.
+    # Flag: mcap_floor_all_regimes=False → gate no-op; depth_sizing_enabled=False
+    # → K33 kembali tolak-mentat. Rollback: 2 flag + restart (juga bak_k122).
+    mcap_floor_all_regimes: bool = True
+    mcap_floor_usd: float = 500_000.0
+    depth_sizing_enabled: bool = True
+    # K109 (24/10, keputusan operator): guard C di-port ke SEMUA regime.
+    # night_gate_all_regimes  → blok entry jam malam 22-07 B/D/A juga (dulu C saja)
+    # fomo_band_all_regimes   → band Δholders [-100,+100] B/D/A juga (dulu C saja)
+    # Rollback per-guard: balikkan flag ke False + restart.
+    night_gate_all_regimes: bool = True
+    fomo_band_all_regimes: bool = True
+    # K45 cut-loss dini (exit -12% bila 2 bar belum +10%) — [K109] True = berlaku
+    # juga di B & D (A_EARLY dikecualikan: guard umur<72j + tranching E1-E3 milik A).
+    cutloss_all_regimes: bool = True
+    # [K112 24/10, keputusan operator] cut-loss dini DIMATIKAN DULU di SEMUA regime
+    # (C asli + port B/D). Risiko yang dipedulikan: D punya winner lambat (R3+
+    # +$4.9k, median -10% = MFE lama di bawah +10% sebelum jalan) → cut -12% bisa
+    # memotongnya. `cutloss_all_regimes` tetap utk cakupan saat diaktifkan lagi.
+    # Rollback: cutloss_enabled=True + restart.
+    # K112: cut-loss dini K45 dimatikan semua regime (keputusan operator 24/10) —
+    # jalur tetap diuji via dataclasses.replace(cutloss_enabled=True).
+    cutloss_enabled: bool = False
+    # [K123 26/10] Guard re-entry C_POSTPUMP: blokir BUY token yg run exit-minus
+    # >=2 beruntun & exit terakhir <12j (mirror K11-D). OOS split-waktu (median
+    # entry C 12/09): set-terblokir S1 -1.309$ & S2 -392$ (kedua sisi menguntung-
+    # kan); R=1 GAGAL OOS (S2 +1.791$) → run_min=2. Kasus pemicu 0x985ff6 6x
+    # entry 34j (1W/5L). Rollback: reentry_c_guard=False + restart.
+    reentry_c_guard: bool = True
+    # [K124 26/10] SOFT GATE RETRACE lane C: retrace <65% → size ×0,5 tier
+    # (RESIZE, bukan blok). OOS split 12/09 (usd riil): S1 +2.054$/S2 +2.571$;
+    # Sept +5.242$; Okt -617$ (n=12, winner dangkal — diterima). Studi: 23%
+    # entry lane C MFE<=0 (-$16.6k), kohort retrace<65% penyumbang terbesar.
+    # Rollback: retrace_soft_gate=False + restart (1 flag).
+    retrace_soft_gate: bool = True
+    retrace_soft_thr: float = 65.0
+    # [K114 24/10] Anti-grind-down entry (kasus NMD 0xedb515): detektor distribusi
+    # bab 13 (lower-high rising-edge) gugur utk pola rejection BERUNTUN — 4 bar
+    # rejection streak dihitung 1 episode → entry tetap jalan di tengah grind-down.
+    # Dua guard di PostPumpStrategy (bekerja saat gate C lain lolos):
+    #   (a) reject_streak_latch  : reject (close < 97% high) N bar beruntun → blok
+    #       entry saat kondisi masih aktif (di-latch; release saat bar sehat close
+    #       >= 97% high muncul).
+    #   (b) dump_guard           : bar terakhir = dump-bar (close < 78% high) DAN
+    #       masih under rally-high → blok entry 1 bar.
+    # Flag induk k114_grind_gate: False = no-op penuh (rollback 1 flag + restart).
+    k114_grind_gate: bool = False
+    k114_reject_streak_bars: int = 4      # min rejection dalam window
+    k114_window_bars: int = 6             # window sliding rejection (bar 4h)
+    k114_dump_close_high_ratio: float = 0.78  # close/high < rasio → dump-bar
+    k114_reject_close_high_ratio: float = 0.97  # batas rejection (sinkron bab 13)
+    k114_under_rally_ratio: float = 0.995  # rejection (a) wajib under rally-high (bab 13)
+    k114_reclaim_ratio: float = 0.995     # close >= prev-high × rasio = mini-flip
+    k114_dump_fresh_bars: int = 2         # dump-bar dalam N bar (4j) terakhir → blok
     # K30 (04/09): swap exit style — hasil A/B counterfactual MFE:
     # C: TP+40 fixed -\$1.781 vs trailing 20% +\$3.960 (n=60, MFE-based, discounted)
     # B: 0 TP hit, trailing saja -\$646 → tambah TP +30% (sim +\$724)
@@ -99,7 +205,12 @@ class RegimeConfig:
     # (state field `shadow_pos` + logs/regime_shadow_journal.csv) supaya ledger
     # yang dieksekusi bersih (D-only) sementara data C tetap terkumpul.
     # Rollback: set False + restart (satu flag).
-    c_entry_disabled: bool = True   # [A 07/10 AKTIF] entry C ditahan → lane shadow
+    c_entry_disabled: bool = False  # [K105 24/10 AKTIF lagi, keputusan operator] —
+                                    # entry C nyala kembali dari lane shadow. Bukti
+                                    # terkini PF shadow 0,44 (n=14) → RISIKO TETAP;
+                                    # mitigasi aktif: K89 mcap>=500k + K90 quality +
+                                    # K37 fomo + tier K104 (size kecil utk mcap kecil)
+                                    # + TP tier sempit. Rollback: True + restart.
     d_max_hold_bars: int = 84                # 14 hari
 
     # --- eksekusi ---
@@ -122,6 +233,20 @@ class RegimeConfig:
     #   Tidak adaptif (satu variabel saja) + fail-closed: fetch gagal → lewati
     #   cycle, posisi TIDAK diexit paksa.
     k85_watch_interval_s: float = 90.0
+    # --- [K133 04/11] TP intra-bar di watcher K85 (penutup celah latensi TP) ---
+    # TP lama hanya terpicu jalur bar 4j / K13b (konfirmasi 2-cycle); pump
+    # satu-bar sering fade sebelum bar tutup (SPY/SPCX 28-29/10: MFE +23-24%
+    # tapi fill TP -2.0/-0.3%). K133: poll 90s cek TP juga, fill DI LEVEL TP
+    # (selaras K-P4) + guard likuiditas proceeds <= exit_liq_cap_pct x liq.
+    # Rollback: False + restart (1 flag). Label jurnal baru: TP_LIVE.
+    k85_tp_live_enabled: bool = True
+    # --- [K134 04/11] NOMFE live — posisi mati (bars>=2, MFE<10%) dikeluarkan ---
+    # Promosi aturan shadow (3 minggu) dgn bukti forward terbaik: lot-weighted
+    # +$2.124 (29/36), OOS TRAIN +$868 (14/18) / OOS +$1.256 (15/18) — tanda
+    # sama. Exit di loop K85, fill harga live; SL/TP tetap di atasnya.
+    # Ambang MFE & bars memakai shadow_exit_nomfe_pct (10%) & bars>=2 (1:1
+    # dgn definisi yang diukur). Rollback: False + restart (1 flag).
+    nomfe_live_enabled: bool = True
     interval_s: float = 4 * 3600.0           # bar 4h
     geckoterminal_base: str = "https://api.geckoterminal.com/api/v2"
 
@@ -148,5 +273,68 @@ class RegimeConfig:
     # Analisis: tools/shadow_exit_report.py (join dgn jurnal, OOS split-waktu).
     shadow_exit_enabled: bool = True
     shadow_exit_lq_thr: float = 0.60           # liq_now/liq_awal ≤ ini → kandidat keluar
-    shadow_exit_trails: tuple = (8.0, 10.0, 12.0)
+    shadow_exit_trails: tuple = (6.0, 8.0, 10.0, 12.0)  # [K131 04/11] +6: calon tier besar
     shadow_exit_nomfe_pct: float = 10.0        # bars≥2 & MFE < ini → kandidat keluar
+    # [K104c 23/10] shadow band TP per kelas mcap entry (evaluasi operator "MC besar
+    # = TP sempit"): tier TP % dari sizing_tiers diuji sbg TRIGGER shadow — saat
+    # peak posisi menyentuh level TP tier, catat "would-exit" ke jsonl (LOG-ONLY).
+    # Nol gate. Analisis: bandingkan would-exit TP-tier vs exit nyata (recovery-set
+    # + fill drift) sebelum keputusan pasang. Rollback: tuple kosong () + restart.
+    shadow_tp_tiers: tuple = (5.0, 15.0, 30.0)  # % TP uji utk kelas mcap sesuai sizing_tiers
+
+    # --- [K104 23/10] TIER SIZING + TP per kelas mcap entry (keputusan operator) ---
+    # Prinsip: mcap kecil = size kecil; mcap besar = size besar, TP makin sempit.
+    # Bukti jurnal (23/10, _konsol_regime_sizing2_out.txt, 526 pasang, realized-basis,
+    # sign-stable IS+OOS): tier sizing memangkas rugi -6.9k -> -3.8k tanpa ubah exit.
+    # Buckets didefinisikan AMBANG BAWAH: mcap < ambang pertama = TIDAK entry (NOTE).
+    # tier  = size posisi;  tp = TP fixed % (menimpa TP default regime SEMUA regime,
+    # termasuk A_EARLY — K104b 23/10 keputusan operator; tangga 40/80/150 A tinggal
+    # untuk sizing tranching). sl/trail/max_bars TETAP dari regime.
+    # Rollback: sizing_tier_enabled=False + restart (1 flag, perilaku kembali flat
+    # $1.000 & TP regime lama; jurnal entry_usd tetap ada, diisi capital_usd).
+    sizing_tier_enabled: bool = True
+    sizing_tiers: tuple = (
+        (10_000.0,     10.0,  40.0),   # mcap >= $10k   : $10,    TP +40%  [K106 map b]
+        (100_000.0,   100.0,  20.0),   # mcap >= $100k  : $100,   TP +20%
+        (1_000_000.0, 1000.0,  10.0),   # mcap >= $1M    : $1.000, TP +10%
+        (10_000_000.0, 2000.0,  5.0),  # mcap >= $10M   : $2.000, TP +5% [K131b 04/11]
+    )
+
+    # --- [K131 04/11] TRAIL TIER per mcap entry (opsi a; bukti = shadow FORWARD) ---
+    # Pelajaran RYFT/STONK 01-04/11: lot $10.000 (tier mcap >= $10M) kena trailing
+    # lane 10% dari peak saat TP tier +5% tak tersentuh (RYFT MFE +1,14%; STONK
+    # MFE +4,98%) = dua loss terbesar 7 hari (net -$936/-$571 = 97% rugi 7d).
+    # RR asimetris: TP +5% vs trail -10%. BUKTI FORWARD (bukan backtest MFE):
+    # shadow exit lane (logs/regime_shadow_exit.jsonl, log-only sejak 13/10) —
+    # TR8 n=64 matched, lot-weighted +$1.861, menang 53/64 vs exit nyata; OOS
+    # split 20/10: TRAIN +$1.274 (27/32) & OOS +$587 (26/32) — tanda SAMA.
+    # Downside terukur: 11/64 lebih buruk, worst -$111 (lot $1.000), tak satu
+    # Mekanik: posisi BARU dgn mcap entry >= ambang memakai trail_tier_pct (pin
+    # tier_trail_pinned=True); restore/posisi lama tanpa pin ikut DISSELARASKAN
+    # (preseden K104b) — posisi ber-pin tidak ditimpa. Rollback:
+    # trail_tier_enabled=False + restart (1 flag) — trail kembali ke lane cfg.
+    trail_tier_enabled: bool = True
+    trail_tier_min_mcap: float = 10_000_000.0
+    trail_tier_pct: float = 8.0
+
+    # --- [K113 24/10] arm mcap gate K23 DIMATIKAN (keputusan operator) ---
+    # Alasan: jaring risiko kini berlapis — sizing tier K104 (mcap kecil = size
+    # $10) + TP tier + SL regime (-15/-20/-35%). Gate mcap B lama membuang
+    # signal mcap < $5M sebelum sizing sempat bekerja (keputusan K23 dulu
+    # flat $1.000 → rugpull $1 -100% x2; kini size mikro otomatis).
+    # Arm vol_ratio K23 (8/8 loss, kasus 0x714442) TETAP ON — tak berhubungan
+    # dgn sizing. Rollback: b_quality_mcap_gate=True + restart (1 flag).
+    b_quality_mcap_gate: bool = False
+    # --- [K132 04/11] fail-closed vol_ratio KOSONG di gate B quality ---
+    # Pelajaran RYFT 04/11: entry $10.000 lolos TANPA konfirmasi volume
+    # (gate lama: None = lolos) → exit -9,1% (-$913). Bucket vr-kosong
+    # all-time -$742 WR 11%; OOS -$913 kolateral $0 (n=1, 'menjanjikan' —
+    # dipasang sbg perbaikan INTEGRITAS, bukan alpha). Rollback: False +
+    # restart (1 flag).
+    b_vol_none_gate: bool = True
+    # --- [K132 04/11] SHADOW ladder lower-high lane B (log-only, nol gate) ---
+    # Vonis kandidat G2 dari replay OOS 04/11: buang -$193 tapi 2/3 satu token
+    # (VOLT) & STONK -$562 lolos → TIDAK dipasang; diukur forward dulu.
+    # Saat BUY B: catat ratio entry vs high-14d ke logs/regime_b_ladder_shadow.jsonl.
+    b_ladder_shadow_enabled: bool = True
+    b_ladder_ratio_thr: float = 0.92
