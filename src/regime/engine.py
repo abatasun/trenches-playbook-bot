@@ -70,7 +70,8 @@ _JOURNAL_NCOL: dict = {}      # cache {path: panjang header} — jaga baris seja
 EXIT_META_COLS = ("entry_ctx_json", "exit_reason", "entry_usd")
 _ENTRY_CTX_KEYS = ("mcap_usd", "vol_ratio", "holders_delta", "retrace_pct",
                    "lower_high_count", "absorb_bars", "entry_cost_pct",
-                   "est_price_impact_pct", "gate", "gate_dev")
+                   "est_price_impact_pct", "gate", "gate_dev",
+                   "mcap_24h_pct")  # [K157 09/11] usulan #5: kondisi pasar global saat entry
 _SHADOW_ONCHAIN = None        # di-set di run_forever; None = fitur mati (fail-safe)
 
 
@@ -349,13 +350,27 @@ def _apply_liq_gate(ev: Event, liquidity_usd: float, min_liq: float,
 # konteks basi → SL -38,7% dalam 30 menit). Bar 4h + margin 2 jam = 6 jam.
 STALE_BAR_S = 6 * 3600.0
 
+# K158 (09/11) — bedakan DUA penyebab bar basi di pesan NOTE (log-only, nol
+# perubahan keputusan): (1) pool sepi — Gecko OHLCV hanya menulis candle saat
+# ada trade (bukti PAWS/ANTHROPIG 09/11: bar_src=gecko, age naik-turun &
+# reset tiap trade; bar hilang 19:00 karena 4j tanpa trade, bukan fetch gagal)
+# → pesan "gecko-sparse"; (2) fetch gagal → fallback 'prev' bars lama (bar_src
+# 'prev' saat snapshot ini) → pesan "prev-fallback" (benar-benar tidak sehat,
+# kelas 0x714442). Tujuan: dataset K158 utk uji OOS ambang terpisah nanti.
+def _stale_reason_label(st) -> str:
+    src = (getattr(st, "bar_src", "") or "").lower()
+    if src == "prev":
+        return "prev-fallback (fetch gagal, data tidak sehat)"
+    return "gecko-sparse (pool sepi, candle hilang karena tanpa trade)"
+
 
 def _apply_stale_bar_gate(ev: Event, st, stale_s: float = STALE_BAR_S) -> Event:
     """K9 fix — BUY diblok bila bar 4h terakhir lebih tua dari stale_s
     (data kline tidak sehat → tidak boleh entry baru). SELL/NOTE selalu lolos
     (exit tidak boleh pernah diblok). Tanpa bar sama sekali = blok BUY juga.
-    Pure, testable — dipanggil di loop utama sebelum _apply_liq_gate."""
-    if ev.kind != "BUY":
+    Pure, testable — dipanggil di loop utama sebelum _apply_liq_gate.
+    K158: label penyebab ikut di msg (gecko-sparse vs prev-fallback)."""
+    if ev.kind not in ("BUY",):
         return ev
     bars = getattr(st, "bars_4h", None)
     if not bars:
@@ -366,7 +381,7 @@ def _apply_stale_bar_gate(ev: Event, st, stale_s: float = STALE_BAR_S) -> Event:
     if age > stale_s:
         return Event(kind="NOTE", price=ev.price, regime=ev.regime,
                      msg=f"SKIP entry: bar 4h stale {age/3600:.1f}j > {stale_s/3600:.0f}j "
-                         f"(data kline tidak sehat, kasus 0x714442)")
+                         f"[K158 {_stale_reason_label(st)}]")
     return ev
 
 
@@ -1005,7 +1020,8 @@ def retrace_soft_factor(retrace_pct, thr: float = 65.0) -> float:
 def _apply_c_fomo_gate(ev: Event, holders_delta: float | None,
                         max_fomo_delta: float = 100.0,
                         min_dump_delta: float = -100.0,
-                        all_regimes: bool = False) -> Event:
+                        all_regimes: bool = False,
+                        fail_closed: bool = False) -> Event:
     """K37+K44 — C_POSTPUMP holders-band gate: Δholders harus ∈ [-100, +100].
 
     Sisi atas (K37): Δ>+100 = fomo crowd masuk di puncak → beli top.
@@ -1014,13 +1030,23 @@ def _apply_c_fomo_gate(ev: Event, holders_delta: float | None,
     Bukti journal pasca-K6a (n=68): kept Δ∈[-100,100) WR 45% net +$1.949;
     blocked net -$3.360; tanpa gate net -$1.411 (gate membalik C jadi profit).
     Fail-open: data tidak ada → lolos. Pure, testable.
-    [K109 24/10] all_regimes=True → band berlaku utk SEMUA regime (port guard C)."""
+    [K109 24/10] all_regimes=True → band berlaku utk SEMUA regime (port guard C).
+    [K146 05/11] fail_closed=True (lane D saja, cfg.fomo_band_fail_closed_d) →
+    Δholders KOSONG → SKIP. Bukti kohort dh-kosong eksekusi riil post-K99
+    (usd riil KOREKSI, split median-ts): D S1 n=57 -$1.090 & S2 n=55 -$2.035
+    = OOS-positif kedua sisi; total D -$3.124. B/C TIDAK OOS-positif (S2
+    positif) + coverage Δh rendah → tetap fail-open di sana. Rollback flag."""
     if ev.kind != "BUY":
         return ev
     if ev.regime != "C_POSTPUMP" and not all_regimes:
         return ev
     if holders_delta is None:
-        return ev  # data tidak ada → fail-open
+        if fail_closed:
+            return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                         msg=f"SKIP entry: fomo Δholders KOSONG (fail-closed; "
+                             f"kohort kosong D post-K99 S1 -$1.090/S2 -$2.035 "
+                             f"OOS-positif) — K146")
+        return ev  # data tidak ada → fail-open (B/C/A)
     if holders_delta > max_fomo_delta:
         return Event(kind="NOTE", price=ev.price, regime=ev.regime,
                      msg=f"SKIP entry: fomo holders Δ{holders_delta:+.0f} "
@@ -3252,6 +3278,21 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             mcap_entry=(getattr(getattr(strat, "pos", None), "entry_ctx", {}) or {}).get("mcap_usd"))
                 except Exception:
                     pass
+                # [K143 04/11] SHADOW-IND-EXIT — snapshot indikator momentum per bar
+                # utk posisi open (semua regime). LOG-ONLY, NOL efek keputusan:
+                # append logs/regime_shadow_ind_exit.jsonl (RSI/PC/vr dari bars_4h +
+                # bs-ratio DexScreener pacing >=6s, reuse fetcher K140). Dataset
+                # FORWARD kandidat exit/TP signal-flip; counterfactual OFFLINE.
+                # Rollback: shadow_ind_exit_enabled=False + restart.
+                try:
+                    if getattr(strat, "pos", None) is not None:
+                        from .shadow_ind_exit import observe_bar as _sie
+                        _sie(cfg, st, token[:16], meta.get("symbol", token[:8]),
+                             regime=strat.regime, pos=strat.pos,
+                             live_px=(getattr(st, "_live_px", None) or bar.close),
+                             token_full=token, bar_ts=bar.ts)
+                except Exception:
+                    pass
                 ev = strat.on_bar(bar)
                 # [C3 10/10] SHADOW on-chain: sampel harga pool dari NODE sebelum
                 # baris jurnal siklus ini ditulis (posisi terbuka / event BUY-SELL)
@@ -3402,6 +3443,15 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                     ctx = dict(getattr(ev, "ctx", {}) or {})
                     if h_delta is not None:
                         ctx["holders_delta"] = h_delta
+                    # [K157 09/11] kondisi pasar global saat event (cache 30m, nol call
+                    # ekstra) — kolom aditif jurnal utk analisis B/C vs dump tanpa bias
+                    # (usulan #5 operator). None bila fetch gagal (jangan fabricate).
+                    try:
+                        _mkt_ctx = _fetch_market_state()
+                        if _mkt_ctx is not None:
+                            ctx["mcap_24h_pct"] = round(float(_mkt_ctx), 2)
+                    except Exception:
+                        pass
                     if len(st.bars_4h) >= 9:
                         rec = [b[5] for b in st.bars_4h[-3:]]
                         pri = [b[5] for b in st.bars_4h[-9:-3]]
@@ -3510,15 +3560,63 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             _last_note[token] = ev.msg
                             if strat.pos is not None:
                                 strat.pos = None
+                            # [K144 04/11] SHADOW BVR-BLOCKED — log-only, nol gate:
+                            # catat kandidat BUY B yang di-blok B-quality (vr<1,0 /
+                            # KOSONG / mcap) utk pengukuran forward. Rollback:
+                            # shadow_bvr_blocked_enabled=False + restart.
+                            # [K148-fix 06/11] token16 tidak ada di scope loop scan
+                            # (NameError ditelan except → file bvr 0 baris sejak
+                            # 04/11); pakai token[:16] eksplisit.
+                            try:
+                                from .shadow_bvr_blocked import observe_blocked as _svb
+                                # [K149 07/11] full_addr dipass → snapshot buy/sell
+                                # DS inline di row BVR (pacing 3s, fail-open).
+                                _svb(cfg, st, token[:16], meta.get("symbol", token[:8]),
+                                     _vr, msg=ev.msg,
+                                     ev_price=getattr(ev, "price", None),
+                                     full_addr=token)
+                            except Exception:
+                                pass
                     # K11(ii) fix: market dump → pause entry baru semua regime
                     if ev.kind == "BUY":
-                        gated_mkt = _apply_market_gate(ev, _fetch_market_state())
+                        _mkt_pct = _fetch_market_state()
+                        gated_mkt = _apply_market_gate(ev, _mkt_pct)
                         if gated_mkt.kind == "NOTE":
                             ev = gated_mkt
                             is_skip_note = True
                             _last_note[token] = ev.msg
                             if strat.pos is not None:
                                 strat.pos = None
+                            # [K148 06/11] SHADOW MARKET-BLOCKED — log-only,
+                            # nol gate: catat kandidat BUY yang di-blok
+                            # market-dump utk counterfactual forward.
+                            # Rollback: shadow_mkt_blocked_enabled=False.
+                            # [K148-fix] token[:16] (token16 tak ada di scope).
+                            try:
+                                from .shadow_mkt_blocked import observe_blocked as _svm
+                                # [K151 07/11] full_addr dipass → snapshot buy/sell
+                                # DS inline di row market-blocked (pacing 3s).
+                                _svm(cfg, st, token[:16], meta.get("symbol", token[:8]),
+                                     _mkt_pct, MARKET_DUMP_PCT, msg=ev.msg,
+                                     ev_price=getattr(ev, "price", None),
+                                     regime=str(getattr(ev, "regime", "")),
+                                     full_addr=token)
+                            except Exception:
+                                pass
+                        else:
+                            # [K157 09/11] SHADOW B/C-FLIP — sisi B-dump (log-only,
+                            # nol gate): kandidat B READY saat dump dicatat sbg
+                            # "would-enter-B-saat-dump" utk uji hipotesis operator
+                            # "dump->buka C & tutup B". Rollback: shadow_bcflip_enabled=False.
+                            if new_regime == "B_MOMENTUM":
+                                try:
+                                    from .shadow_bcflip import observe_flip as _sbf
+                                    _sbf(cfg, st, token[:16], meta.get("symbol", token[:8]),
+                                         "B_MOMENTUM", "B-dump", _mkt_pct, MARKET_DUMP_PCT,
+                                         ev_price=getattr(ev, "price", None),
+                                         vr=ctx.get("vol_ratio"), msg="B sinyal READY saat dump (hipotesis-flip)")
+                                except Exception:
+                                    pass
                     # K11(i) fix: re-entry D cooldown pasca-exit minus
                     if ev.kind == "BUY":
                         gated_cd = _apply_cooldown_d_gate(ev, token[:16])
@@ -3609,6 +3707,19 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             _last_note[token] = ev.msg
                             if strat.pos is not None:
                                 strat.pos = None
+                            # [K147 06/11] SHADOW FLOOR-ALT — log-only, nol gate:
+                            # kandidat yg K122 blokir tapi lolos setup alt
+                            # (mcap>=100k & liq>=50k) dicatat + dilacak 48j utk
+                            # uji OOS alternatif floor. Rollback:
+                            # shadow_floor_alt_enabled=False + restart.
+                            try:
+                                from .shadow_floor_alt import observe_blocked_alt as _sfa
+                                _sfa(cfg, st, token[:16], meta.get("symbol", token[:8]),
+                                     ev.regime, ctx.get("vol_ratio"),
+                                     ctx.get("holders_delta"), msg=ev.msg,
+                                     ev_price=getattr(ev, "price", None))
+                            except Exception:
+                                pass
                     # [K104 23/10] TIER SIZING + TP per mcap entry — SEBELUM gate lain
                     # (usd tier dipakai gate impact liq di bawah → impact dihitung
                     # dgn size nyata). mcap < ambang terkecil = TIDAK entry (NOTE).
@@ -3706,10 +3817,14 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             if strat.pos is not None:
                                 strat.pos = None
                     # K37: C fomo-holders gate — [K109] band semua regime
+                    # [K146 05/11] fail-closed Δh KOSONG utk D saja (cfg flag;
+                    # pola K136: gate menyala saat entry D nyala).
                     if ev.kind == "BUY":
                         gated37 = _apply_c_fomo_gate(
                             ev, ctx.get("holders_delta"),
-                            all_regimes=bool(getattr(cfg, "fomo_band_all_regimes", False)))
+                            all_regimes=bool(getattr(cfg, "fomo_band_all_regimes", False)),
+                            fail_closed=(ev.regime == "D_MIGRATED" and
+                                         bool(getattr(cfg, "fomo_band_fail_closed_d", False))))
                         if gated37.kind == "NOTE":
                             ev = gated37
                             is_skip_note = True
@@ -3749,6 +3864,22 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                     # entry tanpa look-ahead & tanpa salah bucket waktu (ts SELL).
                     if ev.kind == "BUY":
                         set_entry_ctx(getattr(strat, "pos", None), ctx)
+                        # [K157 09/11] SHADOW B/C-FLIP — sisi C-ok (log-only, nol gate):
+                        # kandidat C READY saat pasar OK dicatat sbg "would-enter-C-saat-pump"
+                        # utk uji hipotesis operator "pump->tutup C & buka B" (pasangan
+                        # sisi B-dump di market gate di atas). Rollback:
+                        # shadow_bcflip_enabled=False + restart.
+                        if ev.kind == "BUY" and ev.regime == "C_POSTPUMP":
+                            try:
+                                from .shadow_bcflip import observe_flip as _sbf
+                                _mkt_ok = _fetch_market_state()
+                                _sbf(cfg, st, token[:16], meta.get("symbol", token[:8]),
+                                     "C_POSTPUMP", "C-ok", _mkt_ok, MARKET_DUMP_PCT,
+                                     ev_price=getattr(ev, "price", None),
+                                     vr=ctx.get("vol_ratio"),
+                                     msg="C sinyal READY saat pasar OK (hipotesis-flip)")
+                            except Exception:
+                                pass
                         # [K137 04/11] SHADOW-VR-ENTRY C — bayangan gate volume-ratio
                         # utk entry C_POSTPUMP. LOG-ONLY: append
                         # logs/regime_shadow_vr_entry.jsonl, NOL efek ke keputusan

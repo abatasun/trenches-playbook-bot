@@ -45,6 +45,33 @@ def test_buy_stale_bar_blocked():
     assert "stale" in ev.msg.lower()
 
 
+def test_stale_msg_label_gecko_sparse():
+    """K158: bar_src selain 'prev' = gecko-sparse (pool sepi, bukan fetch gagal)."""
+    st = _stale_state(age_s=8 * 3600)
+    st.bar_src = "gecko"
+    ev = _apply_stale_bar_gate(_ev("BUY"), st, STALE_BAR_S)
+    assert ev.kind == "NOTE"
+    assert "K158" in ev.msg and "gecko-sparse" in ev.msg
+    assert "prev-fallback" not in ev.msg
+
+
+def test_stale_msg_label_prev_fallback():
+    """K158: bar_src='prev' = fallback bar lama (kelas 0x714442, tidak sehat)."""
+    st = _stale_state(age_s=8 * 3600)
+    st.bar_src = "prev"
+    ev = _apply_stale_bar_gate(_ev("BUY"), st, STALE_BAR_S)
+    assert ev.kind == "NOTE"
+    assert "K158" in ev.msg and "prev-fallback" in ev.msg
+
+
+def test_stale_msg_label_default_no_bar_src():
+    """K158: state tanpa atribut bar_src (mock lama) → default gecko-sparse."""
+    st = _stale_state(age_s=8 * 3600)
+    ev = _apply_stale_bar_gate(_ev("BUY"), st, STALE_BAR_S)
+    assert ev.kind == "NOTE"
+    assert "gecko-sparse" in ev.msg
+
+
 def test_sell_never_blocked():
     st = _stale_state(age_s=200 * 3600)
     ev = _apply_stale_bar_gate(_ev("SELL"), st, STALE_BAR_S)
