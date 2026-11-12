@@ -345,7 +345,7 @@ def main(argv=None):
             print("[shadow-probe] skip: sweep lain masih jalan (lock) -> tidak append (anti-tumpuk)")
             return 0
         t0 = time.time()
-        rows, closes, opens = snapshot()
+        rows, closes, opens = snapshot()   # snapshot() sendiri yg append jsonl (baris 'open(PROBE, "a")')
         dur = time.time() - t0
     if not a.quiet:
         n_cut = sum(r["would_cut"] for r in rows); n_tr = sum(r["would_trail"] for r in rows)

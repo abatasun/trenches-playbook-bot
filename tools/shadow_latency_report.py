@@ -17,6 +17,7 @@ import argparse, csv, json, os, re, statistics as st, time, datetime as dt, coll
 ROOT = os.environ.get("REGIME_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROBE = os.environ.get("SHADOW_PROBE_PATH") or os.path.join(ROOT, "logs", "shadow_latency_probe.jsonl")
 JOURNAL = os.environ.get("SHADOW_JOURNAL") or os.path.join(ROOT, "logs", "regime_journal.csv")
+STATEF = os.environ.get("SHADOW_PROBE_STATE") or os.path.join(ROOT, "logs", "shadow_latency_state.json")
 
 
 def load_probe():
@@ -45,7 +46,12 @@ def liveness(probes, now=None):
     """Coverage probe: apakah recorder masih hidup? (murni, tanpa I/O -> bisa dites)
 
     Return dict: last_ts, age_min, n_sweeps, span_h, per_day {tgl: sweep unik},
-    per_day_rows {tgl: baris}, stalled(bool).
+    per_day_rows {tgl: baris}, stalled(bool), idle(bool).
+
+    FIX 09/11: jsonl hanya berisi baris saat ADA posisi terbuka. Bot flat >STALL_MIN
+    = jsonl diam = dulu false-alarm 'STALLED' padahal cron */5 tetap jalan.
+    Kini: caller boleh injeksi beat (last_probe_ts dari state.json, ditulis tiap sweep
+    apapun isi rows) via probe ts sintetis -> stalled dihitung dari beat, idle ditandai.
     """
     ts = sorted(r["ts"] for r in probes if r.get("ts"))
     if not ts:
@@ -57,7 +63,22 @@ def liveness(probes, now=None):
     return {"last_ts": ts[-1], "age_min": age, "n_sweeps": len(uniq), "n_rows": len(ts),
             "span_h": (ts[-1] - ts[0]) / 3600.0 if len(ts) > 1 else 0.0,
             "per_day": dict(sorted(per_day.items())),
-            "per_day_rows": dict(sorted(per_day_rows.items())), "stalled": age > STALL_MIN}
+            "per_day_rows": dict(sorted(per_day_rows.items())), "stalled": age > STALL_MIN,
+            "idle": age > STALL_MIN}
+
+
+def recorder_beat(now=None):
+    """Beat recorder terakhir dari shadow_latency_state.json (last_probe_ts).
+
+    Ditulis probe tiap sweep (meski nol posisi) -> sumber kehidupan recorder yg benar.
+    Return float ts atau None (file rusak/hilang = recorder memang bermasalah).
+    """
+    try:
+        d = json.load(open(STATEF, encoding="utf-8"))
+        b = d.get("last_probe_ts") or d.get("ts")
+        return float(b) if b else None
+    except Exception:
+        return None
 
 
 def _excluded():
@@ -145,13 +166,28 @@ def main(argv=None):
         return 0
     lv = liveness(probes)
     if lv:
+        # FIX 09/11: jsonl diam saat bot flat (nol posisi) -> pakai beat state.json utk
+        # membedakan recorder mati (stalled) dari bot idle (recorder hidup, tak ada posisi).
+        beat = recorder_beat()
+        if beat and beat > lv["last_ts"]:
+            beat_age = (time.time() - beat) / 60.0
+            lv["stalled"] = beat_age > STALL_MIN
+            lv["idle"] = (not lv["stalled"]) and lv["idle"]
+            last_label = f"{dt.datetime.fromtimestamp(beat):%Y-%m-%d %H:%M} ({beat_age:.0f} mnt lalu, beat state)"
+        else:
+            last_label = f"{dt.datetime.fromtimestamp(lv['last_ts']):%Y-%m-%d %H:%M} ({lv['age_min']:.0f} mnt lalu)"
         print(f"LIVENESS: {lv['n_sweeps']} sweep unik ({lv['n_rows']} baris) · span {lv['span_h']:.1f} jam · "
-              f"terakhir {dt.datetime.fromtimestamp(lv['last_ts']):%Y-%m-%d %H:%M} ({lv['age_min']:.0f} mnt lalu)")
+              f"terakhir {last_label}")
         print("  sweep unik/hari: " + ", ".join(f"{d}={n}" for d, n in lv["per_day"].items()))
         print("  baris/hari (posisi x sweep): "
               + ", ".join(f"{d}={n}" for d, n in lv.get("per_day_rows", lv["per_day"]).items()))
-        print("  STATUS: " + ("⚠️ PROBE STALLED — recorder mati/terhenti" if lv["stalled"]
-                              else "OK — recorder hidup") + "  (target 288 sweep/hari, cron */5)")
+        if lv["stalled"]:
+            print("  STATUS: ⚠️ PROBE STALLED — recorder mati/terhenti  (target 288 sweep/hari, cron */5)")
+        elif lv["idle"]:
+            print("  STATUS: OK — recorder hidup (beat segar); jsonl diam krn bot FLAT (0 posisi terbuka) "
+                  "— baris probe kembali saat ada entry  (target 288 sweep/hari, cron */5)")
+        else:
+            print("  STATUS: OK — recorder hidup  (target 288 sweep/hari, cron */5)")
     dev = [abs(r["dev_pp"]) for r in probes if r.get("dev_pp") is not None]
     if dev:
         med = st.median(dev)

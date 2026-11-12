@@ -1,0 +1,24 @@
+kandidat lolos filter: 5
+K126 gate exec: 5 kandidat di-skip (estClose > $50)
+K126 gate exec: 5/5 kandidat di-skip (estClose > $50) — menunggu pool TVL lebih dalam / first-LP baru
+posisi baru dibuka: 0
+posisi tertutup auto: 0
+
+LP PAPER PLAYBOOK — 2026-11-01 02:07 UTC
+==========================================================
+OPEN (0 posisi, committed $0):
+PAIR                umur   modal     nilai     fee      PnL  inR  eClos
+  nilai open: $0.00 + fee $0.00 (uPnL +0.00)
+
+CLOSED: 61/100 (progress evaluasi 61%)
+  10-28 00:07 GIGATENEV/USDG   aging>6h     pnl  +163.18 (+10.88%)
+  10-28 19:07 REBATE/USDG      aging>6h     pnl   -24.31 ( -1.62%)
+  10-29 02:07 GIGATENEV/USDG   aging>6h     pnl    +2.55 ( +0.17%)
+  10-29 05:07 MCD/USDG         aging>6h     pnl   -52.38 ( -3.49%)
+  10-29 19:08 HBTC/USDG        aging>6h     pnl   -83.82 ( -5.59%)
+  ---
+  kumulatif PnL: -11,623.98 USD | winrate 20% | EV/LP -190.56 USD
+  (sudah neto biaya eksekusi $11,538.97 — slip+fee swap masuk/keluar, model K120)
+  ROI atas modal rata2 terpakai: -1162398.0% (vs open sekarang)
+
+total dibuka sepanjang sesi: 61 posisi

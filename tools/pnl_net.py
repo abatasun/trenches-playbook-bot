@@ -53,9 +53,15 @@ def cost_pct_of(row) -> tuple[float, bool]:
     return (ec or 0.0) + (xc or 0.0), False
 
 
-def net_of(usd_real: float, cost_pct: float, capital: float = CAPITAL) -> float:
-    """PnL neto = bruto − biaya all-in (dolar)."""
-    return usd_real - capital * cost_pct / 100.0
+def net_of(usd_real: float, cost_pct: float, capital: float | None = None) -> float:
+    """PnL neto = bruto − biaya all-in (dolar).
+
+    [FIX 26/10] basis biaya = |usd| posisi (tier K104: lot $10/$100/$1.000),
+    BUKAN CAPITAL $1.000 tetap — baris lot $10 dulu didakwa biaya $35/$1000
+    (kasus 0xdce5c6: usd −$0,36 didakwa biaya −$0,35 → Σ net riwayat −$201
+    vs bruto −$52). capital eksplisit tetap didukung utk caller lama."""
+    base = abs(usd_real) if capital is None else capital
+    return usd_real - base * cost_pct / 100.0
 
 
 def scan(path: str = JOURNAL, corr=None) -> dict:
