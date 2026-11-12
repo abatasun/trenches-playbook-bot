@@ -295,6 +295,23 @@ class PostPumpStrategy(RegimeStrategy):
                 self.low_since = bar.low
                 self.absorb = 0
             if self.distribution_blocked:
+                # [K145 04/11] SHADOW CDIST-BLOCKED — log-only, nol gate: catat
+                # kandidat BUY C yang di-blok detektor distribusi bab 13 utk
+                # pengukuran forward (counterfactual historis mustahil:
+                # survivorship). Rollback: shadow_cdist_blocked_enabled=False.
+                try:
+                    from regime.shadow_cdist_blocked import observe_blocked as _scb
+                    # K150: bar_ts wajib — guard px-stale (bar replay lama tidak dicatat)
+                    # K151: full_addr=self.token → snapshot buy/sell DS inline (pacing 3s)
+                    _scb(self.cfg, self.token, self.symbol,
+                         lower_high_count=self.lower_high_count,
+                         retrace_pct=round(retr * 100, 1),
+                         absorb_bars=self.absorb, px=bar.close,
+                         mcap_usd=(getattr(self, "_live_mcap_usd", None) or self.mcap or None),
+                         bar_ts=float(bar.ts),
+                         full_addr=self.token)
+                except Exception as _e:  # K145: diagnosable — jangan silent saat debug awal
+                    print(f"[K145] cdist shadow err: {_e}")
                 return Event(kind="NOTE", price=bar.close, regime=self.regime,
                              msg=f"SKIP entry: distribusi terdeteksi ({self.lower_high_count} lower-highs, bab 13 Type-2)")
             # [K114 24/10] anti-grind-down: sliding-window rejection + dump-bar

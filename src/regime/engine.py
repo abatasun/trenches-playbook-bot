@@ -68,10 +68,19 @@ _JOURNAL_NCOL: dict = {}      # cache {path: panjang header} — jaga baris seja
 # Konsumen tak boleh lagi mengelompokkan trade dari string manusia di `msg`
 # (bukti 14/10: 343/395 baris ber-label TP pra-K-P4 realisasinya <20%).
 EXIT_META_COLS = ("entry_ctx_json", "exit_reason", "entry_usd")
+# [K163 11/11] Kolom ADITIF exit-latency (di UJUNG, setelah entry_usd):
+#   exit_trigger_ts  : epoch saat kondisi exit PERTAMA terpenuhi (konfirmasi ke-1
+#                      utk TP/trail live; = confirm utk SL/NOMFE/bar-exit)
+#   exit_confirm_ts  : epoch saat konfirmasi ke-2 / keputusan exit final
+#   exit_latency_s   : confirm - trigger (detik). Uji K162: K30b 2-cycle dirancang
+#                      cycle ±15m, kini cycle 60m → latency bisa ~1-2 jam; kolom ini
+#                      mengukurnya langsung. Kosong = jalur lama/tak terukur (jujur).
+EXIT_LATENCY_COLS = ("exit_trigger_ts", "exit_confirm_ts", "exit_latency_s")
 _ENTRY_CTX_KEYS = ("mcap_usd", "vol_ratio", "holders_delta", "retrace_pct",
                    "lower_high_count", "absorb_bars", "entry_cost_pct",
                    "est_price_impact_pct", "gate", "gate_dev",
-                   "mcap_24h_pct")  # [K157 09/11] usulan #5: kondisi pasar global saat entry
+                   "mcap_24h_pct",  # [K157 09/11] usulan #5: kondisi pasar global saat entry
+                   "liq_mcap_ratio")  # [K165 11/11] artikel preset Liq/MCap ≥5% (log-only)
 _SHADOW_ONCHAIN = None        # di-set di run_forever; None = fitur mati (fail-safe)
 
 
@@ -215,7 +224,9 @@ def _journal_init():
                     (["entry_ctx_json", "exit_reason"],        # [K99 14/10] higiene label/ctx
                      "exit_reason"),
                     (["entry_usd"],                             # [K104 23/10] size posisi
-                     "entry_usd")]
+                     "entry_usd"),
+                    (["exit_trigger_ts", "exit_confirm_ts", "exit_latency_s"],
+                     "exit_latency_s")]                         # [K163 11/11] exit-latency
             for _cols, _marker in _mig:
                 try:
                     with open(JOURNAL, encoding="utf-8", errors="ignore") as _f:
@@ -244,14 +255,26 @@ def _journal_init():
                                     "entry_cost_pct", "exit_cost_pct", "bars_to_mfe", "mfe_pct",
                                     "executor_regime",
                                     "holders_at_exit", "liq_ratio_exit", "vol_ratio_exit",
-                                    *ONCHAIN_COLS, *EXIT_META_COLS])
+                                    *ONCHAIN_COLS, *EXIT_META_COLS, *EXIT_LATENCY_COLS])
 
 
 def estimate_cost_pct(usd: float, liquidity_usd: float | None) -> float:
     """Estimasi all-in cost % (kajian @magersih O2 — cost TIDAK universal):
-    fee pool ~0.3% + price impact ~ usd/liquidity. ESTIMASI, bukan quote aktual."""
+    fee pool ~0.3% + price impact ~ usd/liquidity. ESTIMASI, bukan quote aktual.
+
+    [K168 11/11] Guard liquidity ghost: snapshot liq sesaat bisa rusak/stale
+    (kasus 0x52f380 27/10: liq ~$54 sesaat padahal state stabil $106k →
+    impact=946/54*100 → xc=1752,89% di jurnal, bias pnl_net +$935).
+    Guard: bila impact > 100% (biaya exit melebihi nilai proses) → snapshot
+    dianggap tidak valid → kembalikan FALLBACK 0.3% + 1.5% slip = 1.8%
+    (definisi lantai, konsisten FALLBACK_RT_PCT 3.5% pnl_net utk pasangan
+    entry+exit; sisi exit saja = 0.3 + slip 1.5). Nol efek ke keputusan —
+    kolom ini hanya instrumen jurnal/analisis.
+    """
     liq = liquidity_usd or 0
     impact = (usd / liq * 100) if liq > 0 else 0.0
+    if impact > 100.0:
+        return 1.8  # liq ghost — snapshot tidak valid, pakai lantai exit
     return 0.3 + impact
 
 
@@ -1315,6 +1338,18 @@ def _live_sl_exit(st, strat, live_px: float) -> Event | None:
         ev = Event(kind="SELL", price=price, usd=0.0, regime=strat.regime,
                    outcome_pct=outcome, msg=msg)
         ev.ctx = {"exit_mode": "live"}
+        # [K163 11/11] exit-latency: trigger ts tersimpan di TokenState saat
+        # kondisi pertama terlihat (konfirmasi ke-1); confirm = sekarang.
+        _now = time.time()
+        _trig = (getattr(st, "_live_tp_trigger_ts", None)
+                 or getattr(st, "_live_trail_trigger_ts", None))
+        if _trig:
+            try:
+                ev.ctx["exit_trigger_ts"] = f"{float(_trig):.0f}"
+                ev.ctx["exit_confirm_ts"] = f"{_now:.0f}"
+                ev.ctx["exit_latency_s"] = f"{_now - float(_trig):.0f}"
+            except Exception:                                # noqa: BLE001
+                pass
         return ev
 
     # 1. SL live (K13) — tanpa konfirmasi
@@ -1331,6 +1366,12 @@ def _live_sl_exit(st, strat, live_px: float) -> Event | None:
             st._live_tp_confirm = 1 if seen < 1 else 0
         except AttributeError:
             st = dict(st)  # stub dict (test lama) → setattr tak bisa; abaikan
+        if seen < 1 and not getattr(st, "_live_tp_trigger_ts", None):
+            try:
+                # [K163] kondisi pertama terpenuhi → catat ts trigger
+                st._live_tp_trigger_ts = time.time()
+            except Exception:                                # noqa: BLE001
+                pass
         if seen >= 1:  # cycle sebelumnya juga sudah >= TP → konfirmasi
             return _sell(live_px, f"TP live-check (K30b): harga live ${live_px:.6g} "
                                   f"≥ TP ${tp:.6g} (konfirmasi 2 cycle)")
@@ -1349,6 +1390,12 @@ def _live_sl_exit(st, strat, live_px: float) -> Event | None:
                 st._live_trail_confirm = 1 if seen < 1 else 0
             except AttributeError:
                 pass
+            if seen < 1 and not getattr(st, "_live_trail_trigger_ts", None):
+                try:
+                    # [K163] kondisi pertama terpenuhi → catat ts trigger
+                    st._live_trail_trigger_ts = time.time()
+                except Exception:                            # noqa: BLE001
+                    pass
             if seen >= 1:
                 return _sell(live_px, f"trailing live-check (K30b): ${live_px:.6g} < "
                                       f"peak-live ${live_peak:.6g} −{trail*100:.0f}% "
@@ -1359,6 +1406,9 @@ def _live_sl_exit(st, strat, live_px: float) -> Event | None:
     try:
         st._live_tp_confirm = 0
         st._live_trail_confirm = 0
+        # [K163] reset trigger ts juga (kondisi hilang → mulai hitung ulang)
+        st._live_tp_trigger_ts = None
+        st._live_trail_trigger_ts = None
     except AttributeError:
         pass
     return None
@@ -1407,7 +1457,12 @@ def _journal_write(token: str, symbol: str, regime: str, ev: Event,
                 ctx.get("vol_ratio_exit", ""),
                 *_onchain_cols(t),
                 ctx.get("entry_ctx_json", ""), _exit_reason_of(ev),
-                ctx.get("entry_usd", "")]))
+                ctx.get("entry_usd", ""),
+                # [K163 11/11] exit-latency: sumber = ev.ctx (di-set jalur live) /
+                # ev.ts_trigger (Event). Kosong = jalur tak terukur (jujur kosong).
+                ev.ctx.get("exit_trigger_ts", "") if ev.ctx else "",
+                ev.ctx.get("exit_confirm_ts", "") if ev.ctx else "",
+                ev.ctx.get("exit_latency_s", "") if ev.ctx else ""]))
 
 
 # ---------- [A 07/10] LANE SHADOW C ----------
@@ -1442,6 +1497,8 @@ def _shadow_journal_write(token: str, symbol: str, regime: str, ev: Event,
                 _journal_append_columns(list(ONCHAIN_COLS), path=SHADOW_JOURNAL)
             if "exit_reason" not in _sh_first:               # [K99 14/10]
                 _journal_append_columns(list(EXIT_META_COLS), path=SHADOW_JOURNAL)
+            if "exit_latency_s" not in _sh_first:            # [K163 11/11] exit-latency
+                _journal_append_columns(list(EXIT_LATENCY_COLS), path=SHADOW_JOURNAL)
         except Exception:                                    # noqa: BLE001
             pass
         if ev.kind == "SELL" and ev.outcome_pct is not None and cfg is not None:
@@ -1464,7 +1521,11 @@ def _shadow_journal_write(token: str, symbol: str, regime: str, ev: Event,
                 ctx.get("vol_ratio_exit", ""),
                 *_onchain_cols(token[:16]),
                 ctx.get("entry_ctx_json", ""), _exit_reason_of(ev),
-                ctx.get("entry_usd", "")]))
+                ctx.get("entry_usd", ""),
+                # [K163] exit-latency utk shadow journal (sinkron dgn jurnal utama)
+                (ev.ctx.get("exit_trigger_ts", "") if ev.ctx else ""),
+                (ev.ctx.get("exit_confirm_ts", "") if ev.ctx else ""),
+                (ev.ctx.get("exit_latency_s", "") if ev.ctx else "")]))
     except Exception as _e:
         print("[shadow] GAGAL tulis jurnal:", type(_e).__name__, str(_e)[:60], flush=True)
 
@@ -1510,6 +1571,9 @@ K94_MIN_CYCLE = 4
 K94_REPEAT_S = 24 * 3600   # episode sama: ingatkan maks 1x/hari (anti-spam)
 K94_COV_MIN = 0.50         # coverage `pool_created_ts` dianggap sehat
 K94_DAYS = 7               # jendela hitung BUY D_MIGRATED
+
+# K171 (11/11): tombstone prune persisten — TTL re-add discovery setelah prune.
+_K171_TOMB_TTL_S = 48 * 3600
 
 
 # K94 — diagnosis (05/10): alarm "D nol" saja tidak cukup; alert harus menyebut
@@ -1851,6 +1915,29 @@ def _dexscreener_snapshot(token_addr: str, pool_hint: str | None = None,
     return {"price": px, "mcap": fdv, "liq": liq, "vol24": h24,
             "pair": best.get("pairAddress"), "dex": best.get("dexId"),
             "created_ms": best.get("pairCreatedAt")}
+
+
+def _resolve_pool_for_token(token_addr: str, network: str = "robinhood"):
+    """[K166 11/11] Resolve alamat pool ASLI utk token (K28 dulu memakai alamat
+    TOKEN sebagai pool → Gecko 404 → fetch gagal 30-44x → siklus add-prune-add
+    tanpa akhir, celah K162 SM coverage). DexScreener /tokens/{addr}, pilih pair
+    liquidity terbesar. Return pairAddress atau None (token belum terindeks →
+    penejemur dipanggil lagi cycle berikutnya, bukan di-prune bodoh)."""
+    try:
+        url = f"https://api.dexscreener.com/latest/dex/tokens/{token_addr}"
+        req = urllib.request.Request(url, headers={"Accept": "application/json",
+                                                   "User-Agent": "Mozilla/5.0"})
+        d = json.loads(urllib.request.urlopen(req, timeout=15).read())
+        pairs = list(d.get("pairs") or [])
+        if not pairs:
+            return None
+        best = max(pairs, key=lambda p_: float((p_.get("liquidity") or {}).get("usd") or 0))
+        # minimal liquidity — jangan ambil pool $0
+        if float((best.get("liquidity") or {}).get("usd") or 0) <= 0:
+            return None
+        return best.get("pairAddress")
+    except Exception:
+        return None
 
 
 # ---------- data fetch ----------
@@ -2558,6 +2645,32 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                 live_px = _k85_fetch_price(token_full)
                 if not live_px:
                     continue
+                # [K167 11/11] shadow micro-TP: catat momen kecil (log-only,
+                # nol gate). Cek live_px vs entry_px*(1+thr) → 1 baris jsonl
+                # per posisi. Fail-open, rollback: shadow_microtp_enabled=False.
+                try:
+                    from .shadow_microtp import observe_tick as _smtp_tick
+                    _smtp_tick(cfg, token16, meta.get("symbol", token16[:8]),
+                               getattr(st, "strategy_regime", "") or getattr(strat, "regime", "") or "",
+                               live_px, getattr(pos, "price", None))
+                except Exception:
+                    pass
+                # [K169/K170 11/11] shadow exit overlay lane D: cap lahir-merah
+                # (-5% bila bars>=2 & MFE<2%) & floor trail (entry*0,97 utk
+                # posisi pernah hijau >=+2%) — COUNTERFACTUAL log-only (NOMFE
+                # live K134 tetap jalur exit nyata). Fail-open, rollback:
+                # shadow_overlay_d_enabled=False + restart.
+                try:
+                    from .shadow_exit_overlay import observe_tick as _sov_tick
+                    _sov_tick(cfg, token16, meta.get("symbol", token16[:8]),
+                              getattr(st, "strategy_regime", "") or getattr(strat, "regime", "") or "",
+                              live_px, getattr(pos, "price", None),
+                              trail_pct=getattr(pos, "trail_pct", None),
+                              peak_px=getattr(pos, "trail_peak", None),
+                              bars=getattr(pos, "bars", None),
+                              mfe_pct=getattr(pos, "mfe_pct", None))
+                except Exception:
+                    pass
                 sl = getattr(pos, "sl_px", None)
                 trail = getattr(pos, "trail_pct", None)
                 peak = getattr(pos, "trail_peak", None)
@@ -2635,6 +2748,12 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                     outcome = (fill_px / pos.price - 1) * 100 if pos.price else None
                     ev = Event(kind="SELL", price=fill_px, usd=0.0,
                                regime=strat.regime, outcome_pct=outcome, msg=exit_reason)
+                    # [K163] jalur K85 intra-bar: trigger→fill dalam evaluasi sama
+                    # → latency 0 (eksekusi langsung saat kondisi terpenuhi).
+                    _now = time.time()
+                    ev.ctx = {"exit_trigger_ts": f"{_now:.0f}",
+                              "exit_confirm_ts": f"{_now:.0f}",
+                              "exit_latency_s": "0"}
                     # K85-fix: hitung MFE dari trail_peak live (peak tracking)
                     # supaya evaluasi tidak bolong data (17/20 exits tanpa MFE).
                     _ctx = {"exit_mode": "k85_live", "k85_tracked": True}
@@ -2670,6 +2789,32 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                         pass
                     strat.pos = None
                     _K85_OPEN.pop(token16, None)
+                    # [K167 11/11] shadow micro-TP: baris "close" utk exit live
+                    # K85 (SL/trailing live) — outcome final sudah di `ev`.
+                    # Log-only, fail-open.
+                    try:
+                        from .shadow_microtp import observe_close as _smtp_close
+                        _smtp_close(cfg, token16, meta.get("symbol", token16[:8]),
+                                    strat.regime or "",
+                                    exit_reason=(getattr(ev, "msg", "") or "")[:60],
+                                    outcome_pct=getattr(ev, "outcome_pct", None),
+                                    usd=getattr(ev, "usd", None),
+                                    mfe_pct=getattr(ev, "mfe_pct", None))
+                    except Exception:
+                        pass
+                    # [K169/K170 11/11] overlay D: pasangkan outcome exit nyata
+                    # (jalur K85) dgn status cap/floor yang pernah aktif.
+                    try:
+                        from .shadow_exit_overlay import observe_close as _sov_close
+                        _sov_close(cfg, token16, meta.get("symbol", token16[:8]),
+                                   strat.regime or "",
+                                   exit_reason=(getattr(ev, "msg", "") or "")[:60],
+                                   outcome_pct=getattr(ev, "outcome_pct", None),
+                                   usd=getattr(ev, "usd", None),
+                                   mfe_pct=(getattr(ev, "mfe_pct", None)
+                                            or (getattr(ev, "ctx", None) or {}).get("mfe_pct")))
+                    except Exception:
+                        pass
                     # fix 04/10: bersihkan state file DI TITIK EXIT, jangan nunggu cycle
                     # berikutnya. Dulu `strategy_pos` ditulis ulang hanya kalau token itu
                     # masih discan di cycle berikutnya → token yang keluar watchlist
@@ -2909,6 +3054,23 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
     # K46c: fail counter per token (discovery mati → prune setelah 3 cycle gagal)
     _fail_count: dict = {}
     _disc_file = ROOT / "logs" / "regime_discovery.json"  # K48: hoist — line 1113
+    # K171 (11/11): TOMBSTONE prune persisten. Bukti 0xf2b76c: 3x DISCOVERY →
+    # 3x prune (11:23→17:04, 19:53→07:32, 13:40→17:48) — _discovered cuma
+    # in-memory, tiap restart token yang sudah di-prune masuk universe lagi via
+    # trending (masih <72j) padahal fetch-nya gagal persisten. Pola add→prune→
+    # re-add menimpa 29 token (re-discovery ≥2x). Tombstone TTL 48j: discovery
+    # lane TIDAK menambah kembali token yang di-prune <48j lalu; posisi terbuka
+    # tetap dilindungi K100 (inject tiap cycle, tidak lewat jalur discovery).
+    _tomb_file = ROOT / "logs" / "regime_prune_tombstones.json"
+    _TOMB_TTL_S = _K171_TOMB_TTL_S
+    _tombstones: dict = {}
+    try:
+        if _tomb_file.exists():
+            _tombstones = json.loads(_tomb_file.read_text(encoding="utf-8")) or {}
+            if not isinstance(_tombstones, dict):
+                _tombstones = {}
+    except Exception:
+        _tombstones = {}
     # memakai _disc_file sebelum didefinisikan di 1119 → UnboundLocalError jika
     # file regen dulu (bar 1113-1115 nyelap via except, tapi garis 1119 tak jalan)
     try:
@@ -2951,6 +3113,12 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
         # ── DISCOVERY Regime A (PDF bab 3-A): token baru <72j, 1 call/cycle ──
         for np in discover_new_pools(cfg):
             if np["token"] in universe or np["token"] in _discovered:
+                continue
+            # K171: token yang baru saja di-prune (fetch gagal persisten) tidak
+            # boleh re-add via trending selama TTL 48j — cegah siklus
+            # add→prune→re-add (bukti 0xf2b76c: 3x).
+            _tb = _tombstones.get(np["token"])
+            if _tb and (time.time() - float(_tb.get("ts") or 0)) < _TOMB_TTL_S:
                 continue
             universe[np["token"]] = {"symbol": np["symbol"], "pool": np["pool"]}
             _discovered.add(np["token"])
@@ -3023,6 +3191,16 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         if _fail_count[token] >= 3:
                             universe.pop(token, None)
                             _fail_count.pop(token, None)
+                            # K171: catat tombstone prune → discovery lane tidak
+                            # menambah kembali token ini selama TTL 48j.
+                            _tombstones[token] = {"ts": time.time(),
+                                                  "symbol": meta["symbol"]}
+                            try:
+                                _tomb_file.parent.mkdir(parents=True, exist_ok=True)
+                                _tomb_file.write_text(json.dumps(
+                                    _tombstones, indent=0), encoding="utf-8")
+                            except Exception:
+                                pass
                             try:
                                 _pd = json.loads(_disc_file.read_text(encoding="utf-8")) if _disc_file.exists() else {}
                                 _pd.pop(token, None)
@@ -3041,6 +3219,16 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
 
                 new_regime = classify(st, cfg)
                 old_regime = regimes.get(token, new_regime)
+
+                # [K172-regime 12/11] SHADOW-DOWNTREND: skor downtrend 0-3
+                # LOG-ONLY (logs/regime_shadow_downtrend.jsonl) — nol gate.
+                # Fail-open, pola shadow_exit. Rollback 1 flag config.
+                try:
+                    from .shadow_downtrend import observe as _sdt_observe
+                    _sdt_observe(cfg, st, token[:16], meta.get("symbol", token[:8]),
+                                 new_regime)
+                except Exception:
+                    pass
 
                 # regime change → handover eksplisit (K4 fix)
                 if token in strategies and strategies[token] is not None and old_regime != new_regime:
@@ -3458,6 +3646,15 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         if pri and sum(pri):
                             ctx["vol_ratio"] = round(sum(rec) / len(rec) / (sum(pri) / len(pri)), 2)
                     ctx.setdefault("mcap_usd", round(st.mcap_usd))
+                    # [K165 11/11] liq/mcap ratio (rekomendasi artikel scanner —
+                    # preset "Liquidity/Market Cap ≥ 5%"): log-only di entry_ctx,
+                    # uji OOS nanti sebelum jadi gate. Fail-open, tanpa API baru.
+                    try:
+                        if st.mcap_usd and st.mcap_usd > 0:
+                            ctx["liq_mcap_ratio"] = round(
+                                (st.liquidity_usd or 0) / st.mcap_usd * 100, 2)
+                    except Exception:
+                        pass
                     # all-in cost estimasi (kajian O2): entry saat BUY, exit saat SELL
                     if ev.kind == "BUY":
                         ec = estimate_cost_pct(
@@ -3889,9 +4086,25 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         if ev.kind == "BUY" and ev.regime == "C_POSTPUMP":
                             try:
                                 from .shadow_vr_entry import observe_buy as _svr
-                                _svr(cfg, st, token16, meta.get("symbol", token16[:8]),
+                                _svr(cfg, st, token[:16], meta.get("symbol", token[:8]),
                                      ev_price=getattr(ev, "price", None),
                                      holders_delta=ctx.get("holders_delta"))
+                            except Exception:
+                                pass
+                        # [K158c 10/11] SHADOW DUP — bayangan kandidat BUY yang
+                        # kontraknya klon/kembar symbol dari token lain (state
+                        # hidup + created lebih awal / liq>=5x). LOG-ONLY nol gate:
+                        # append logs/regime_shadow_dup.jsonl. Tujuan: dataset
+                        # outcome klon utk uji anti-dup gate (census 10/11: 16%
+                        # state dup, 35% blok BVR dr grup dup). Rollback:
+                        # shadow_dup_enabled=False + restart.
+                        if ev.kind == "BUY":
+                            try:
+                                from .shadow_dup import observe_buy as _sdup
+                                _sdup(cfg, st, token[:16],
+                                      meta.get("symbol", token[:8]),
+                                      ev.regime, vr=ctx.get("vol_ratio"),
+                                      ev_price=getattr(ev, "price", None))
                             except Exception:
                                 pass
                         # [K139 04/11] SHADOW-IND-ENTRY — snapshot RSI-14 + price-change
@@ -3903,7 +4116,7 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         if ev.kind == "BUY":
                             try:
                                 from .shadow_ind_entry import observe_buy as _si
-                                _si(cfg, st, token16, meta.get("symbol", token16[:8]),
+                                _si(cfg, st, token[:16], meta.get("symbol", token[:8]),
                                     regime=ev.regime,
                                     ev_price=getattr(ev, "price", None))
                             except Exception:
@@ -3966,6 +4179,33 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                                                  "meta": meta, "token_full": token}
                     elif ev.kind == "SELL":
                         _K85_OPEN.pop(token[:16], None)
+                        # [K167 11/11] shadow micro-TP: tulis baris "close"
+                        # (pasangan outcome final) bila posisi pernah menyentuh
+                        # level mikro. Log-only, fail-open.
+                        try:
+                            from .shadow_microtp import observe_close as _smtp_close
+                            _smtp_close(cfg, token[:16], meta.get("symbol", token[:8]),
+                                        new_regime or getattr(st, "strategy_regime", "") or "",
+                                        exit_reason=(getattr(ev, "msg", "") or "")[:60],
+                                        outcome_pct=getattr(ev, "outcome_pct", None),
+                                        usd=getattr(ev, "usd", None),
+                                        mfe_pct=(getattr(getattr(strat, "pos", None), "mfe_pct", None)
+                                                 if getattr(strat, "pos", None) is not None else None))
+                        except Exception:
+                            pass
+                        # [K169/K170 11/11] overlay D: pasangkan outcome exit
+                        # nyata (jalur bar 4h/timeout) dgn status overlay aktif.
+                        try:
+                            from .shadow_exit_overlay import observe_close as _sov_close
+                            _sov_close(cfg, token[:16], meta.get("symbol", token[:8]),
+                                       new_regime or getattr(st, "strategy_regime", "") or "",
+                                       exit_reason=(getattr(ev, "msg", "") or "")[:60],
+                                       outcome_pct=getattr(ev, "outcome_pct", None),
+                                       usd=getattr(ev, "usd", None),
+                                       mfe_pct=(getattr(ev, "mfe_pct", None)
+                                                or (getattr(ev, "ctx", None) or {}).get("mfe_pct")))
+                        except Exception:
+                            pass
                     # K11(i): catat exit utk cooldown re-entry D (BUKAN lane shadow —
                     # exit shadow tidak boleh memblokir entry nyata)
                     if ev.kind == "SELL" and ev.outcome_pct is not None and not _sh_on:
@@ -4047,11 +4287,25 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
             _sm = _fetch_smartmoney_flow(
                 "sol" if cfg.network == "solana" else cfg.network)
             _sm_added = 0
+            _sm_skip_unresolved = 0
             for _s in _sm[:5]:  # top 5 per cycle
                 if _s["token"] in universe or _s["token"] in _discovered:
                     continue
+                # K171: hormati tombstone prune (TTL 48j) di semua jalur add.
+                _tb = _tombstones.get(_s["token"])
+                if _tb and (time.time() - float(_tb.get("ts") or 0)) < _TOMB_TTL_S:
+                    continue
+                # [K166 11/11] resolve pool ASLI via DexScreener dulu. Dulu pool
+                # = alamat token sendiri → Gecko 404 → fetch gagal → K46c prune
+                # → K28 add lagi (siklus 30-44x, celah K162 SM coverage).
+                _pool = _resolve_pool_for_token(_s["token"], cfg.network)
+                if not _pool:
+                    # belum terindeks ds → skip cycle ini SAJA (tidak masuk
+                    # _discovered) → K28 menemukannya lagi → resolve dicoba ulang
+                    _sm_skip_unresolved += 1
+                    continue
                 universe[_s["token"]] = {"symbol": (_s["symbol"][:9] + "[SM]"),
-                                         "pool": _s["token"]}
+                                         "pool": _pool}
                 _discovered.add(_s["token"])
                 _sm_added += 1
                 try:
@@ -4077,7 +4331,7 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                       f"({_s['wallets']} SM wallet/6j) masuk radar")
             if _sm:
                 print(f"[{time.strftime('%H:%M')}] [K28] SM flow: {len(_sm)} token "
-                      f"lulus filter (added {_sm_added})")
+                      f"lulus filter (added {_sm_added}, unresolved {_sm_skip_unresolved})")
         except Exception as _e:
             print(f"[{time.strftime('%H:%M')}] [K28] SM flow gagal (fail-open): "
                   f"{str(_e)[:80]}")
@@ -4099,6 +4353,10 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
             _wt_added = 0
             for _s in _wt[:5]:
                 if _s["token"] in universe or _s["token"] in _discovered:
+                    continue
+                # K171: hormati tombstone prune (TTL 48j) di semua jalur add.
+                _tb = _tombstones.get(_s["token"])
+                if _tb and (time.time() - float(_tb.get("ts") or 0)) < _TOMB_TTL_S:
                     continue
                 universe[_s["token"]] = {"symbol": (_s["symbol"][:8] + "[W]"),
                                          "pool": _s["token"]}

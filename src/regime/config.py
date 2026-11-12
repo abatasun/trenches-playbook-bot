@@ -94,6 +94,12 @@ class RegimeConfig:
     # close 524j) → snapshot hanya valid di momen entry; threshold ChatGPT
     # "≥1,5" UNTESTED menunggu data forward. Rollback: flag=False + restart.
     shadow_bs_entry_enabled: bool = True
+    # [K143 04/11] SHADOW-IND-EXIT — log-only per BAR utk posisi open (semua
+    # regime): RSI-14 + PC1/PC3 + vol_ratio (dari bars_4h) + bs-ratio DexScreener
+    # (pacing >=6s, reuse fetcher K140) → logs/regime_shadow_ind_exit.jsonl.
+    # Dataset FORWARD kandidat exit/TP signal-flip (counterfactual offline).
+    # NOL efek keputusan. Rollback: shadow_ind_exit_enabled=False + restart.
+    shadow_ind_exit_enabled: bool = True
     # [K130 01/11, keputusan operator] Guard re-entry D pasca-exit PROFIT:
     # blokir BUY D bila token sama exit >=0 dalam 12j terakhir (mirror K123-C,
     # ambang 12j = COOLDOWN_D_S). OOS split-waktu (01/11, metode median-ts K123):
@@ -171,6 +177,14 @@ class RegimeConfig:
     # Rollback per-guard: balikkan flag ke False + restart.
     night_gate_all_regimes: bool = True
     fomo_band_all_regimes: bool = True
+    # [K146 05/11] Fail-closed band fomo utk lane D SAJA: Δholders KOSONG → entry
+    # D ditolak (B/C/A tetap fail-open). Bukti kohort dh-kosong eksekusi riil
+    # post-K99 (usd riil KOREKSI, split median-ts per lane): D S1 n=57 -$1.090 &
+    # S2 n=55 -$2.035 → OOS-positif kedua sisi (total D -$3.124). B (n=6, S2
+    # +$9) & C (n=14, S2 +$358) TIDAK OOS-positif + coverage Δh rendah (B 50%
+    # kosong, C 28% post-K109) → tetap fail-open; upgrade menyusul bila coverage
+    # holders naik / n cukup. Rollback: fomo_band_fail_closed_d=False + restart.
+    fomo_band_fail_closed_d: bool = True
     # K45 cut-loss dini (exit -12% bila 2 bar belum +10%) — [K109] True = berlaku
     # juga di B & D (A_EARLY dikecualikan: guard umur<72j + tranching E1-E3 milik A).
     cutloss_all_regimes: bool = True
@@ -304,6 +318,26 @@ class RegimeConfig:
     shadow_exit_lq_thr: float = 0.60           # liq_now/liq_awal ≤ ini → kandidat keluar
     shadow_exit_trails: tuple = (6.0, 8.0, 10.0, 12.0)  # [K131 04/11] +6: calon tier besar
     shadow_exit_nomfe_pct: float = 10.0        # bars≥2 & MFE < ini → kandidat keluar
+    # [K156 07/11] guard umur TR dgn scope per-trail (bukti replay, bukan teori):
+    # pairing shadow→SELL nyata 07/11 (tools/_probe_tr10_deep.py +
+    # _replay_k156_guard.py, 228 trigger dedup, 195 paired):
+    #   * guard TR*-luas DITOLAK replay — membuang +$333 flat positif
+    #     (TR8 bars=0 n=18 Σ+$321 & TR12 bars=0 +$36 ikut tersapu);
+    #   * scope final: trail dgn umur < shadow_exit_tr_min_bars di
+    #     shadow_exit_tr_min_bars_trails (default TR10 SAJA: bars=0 n=18
+    #     Σflat −$25 = satu-satunya bucket bars negatif; memuat kasus
+    #     EARLY-RUNNER terburuk 30/10 0xd086f8 would +2,7% vs live +16,4%
+    #     = −$138 flat / −$69 lot $500).
+    # Nilai utama: bersihkan dataset forward TR10 dari trigger bar-entry
+    # (dataset ini jalur promosi NOMFE live K134 → polusi = risiko promosi
+    # salah) + hapus kelas EARLY-RUNNER. bars None tetap dicatat (fail-open,
+    # log-only). Shadow → trigger bars=0 tersupres bisa picu lagi di bar
+    # berikutnya (dedupe key belum terisi) — nilai tersupres BUKAN hilang
+    # permanen, kecuali posisi sudah exit.
+    # Rollback: shadow_exit_tr_min_bars=0 ATAU shadow_exit_tr_min_bars_trails=()
+    # + restart (1 flag).
+    shadow_exit_tr_min_bars: int = 1
+    shadow_exit_tr_min_bars_trails: tuple = (10.0,)
     # [K104c 23/10] shadow band TP per kelas mcap entry (evaluasi operator "MC besar
     # = TP sempit"): tier TP % dari sizing_tiers diuji sbg TRIGGER shadow — saat
     # peak posisi menyentuh level TP tier, catat "would-exit" ke jsonl (LOG-ONLY).
@@ -323,10 +357,10 @@ class RegimeConfig:
     # $1.000 & TP regime lama; jurnal entry_usd tetap ada, diisi capital_usd).
     sizing_tier_enabled: bool = True
     sizing_tiers: tuple = (
-        (10_000.0,     10.0,  40.0),   # mcap >= $10k   : $10,    TP +40%  [K106 map b]
+        (10_000.0,     50.0,  40.0),   # mcap >= $10k   : $50,    TP +40%  [K142 04/11]
         (100_000.0,   100.0,  20.0),   # mcap >= $100k  : $100,   TP +20%
-        (1_000_000.0, 1000.0,  10.0),   # mcap >= $1M    : $1.000, TP +10%
-        (10_000_000.0, 2000.0,  5.0),  # mcap >= $10M   : $2.000, TP +5% [K131b 04/11]
+        (1_000_000.0,  500.0,  10.0),   # mcap >= $1M    : $500,   TP +10%
+        (10_000_000.0, 1000.0,  5.0),  # mcap >= $10M   : $1.000, TP +5%
     )
 
     # --- [K131 04/11] TRAIL TIER per mcap entry (opsi a; bukti = shadow FORWARD) ---
@@ -361,9 +395,124 @@ class RegimeConfig:
     # dipasang sbg perbaikan INTEGRITAS, bukan alpha). Rollback: False +
     # restart (1 flag).
     b_vol_none_gate: bool = True
-    # --- [K132 04/11] SHADOW ladder lower-high lane B (log-only, nol gate) ---
+    # --- [K144 04/11] SHADOW BVR-BLOCKED lane B (log-only, NOL gate) ---
+    # Kajian OOS 04/11: counterfactual gate B vr<1,0 mustahil dari historis
+    # (0/92 token terblok masih punya kline/state — survivorship; realized
+    # n=4 < ambang 20). Catat tiap kandidat BUY B yang di-blok ke
+    # logs/regime_shadow_bvr_blocked.jsonl utk pengukuran FORWARD.
+    # Nol efek ke keputusan. Rollback: shadow_bvr_blocked_enabled=False.
+    shadow_bvr_blocked_enabled: bool = True
+    # --- [K149 07/11] BVR rows + snapshot buy/sell DexScreener (log-only) ---
+    # Tiap kandidat BUY B di-blok B-quality kini fetch txns DS INLINE (bs_m5/
+    # m15/h1 + liq) supaya counterfactual BVR bisa dibedakan: terblok vr<1,0
+    # tapi masih buy-dominated = gate buang peluang; sell-dominated = gate
+    # benar. Reuse fetcher K140, pacing >=3s, fail-open. NOL efek keputusan.
+    # Rollback: shadow_bvr_bs_enabled=False (1 flag; bvr tetap jalan tanpa bs).
+    shadow_bvr_bs_enabled: bool = True
+    # --- [K153 07/11] SNAPSHOT VOLUME USD + priceChange di row shadow (log-only) ---
+    # Kasus VOLT 07/11: tx-count buy-dominated (h1 23:3) tapi harga -4% = whale
+    # distribusi (sell USD besar, buy tx kecil banyak) — tx-count buta ke ini.
+    # Bila True: row shadow_bs_entry & shadow_bvr_blocked bawa vol_m5/m15/h1
+    # (volume USD DS) + chg_m5/m15/h1 dari respons yang SAMA (nol call ekstra).
+    # NOL efek keputusan. Rollback: shadow_vol_snapshot_enabled=False + restart
+    # (1 flag; row kembali bentuk K149 tanpa key vol_*/chg_*).
+    shadow_vol_snapshot_enabled: bool = True
+    # --- [K157 09/11] SHADOW B/C-FLIP terhadap dump global (log-only, NOL gate) ---
+    # Hipotesis operator: dump -> buka C & tutup B; pump -> tutup C & buka B.
+    # Uji counterfactual: B sinyal READY saat dump dicatat "would-enter-B-saat-dump";
+    # C sinyal READY saat pasar OK dicatat "would-enter-C-saat-pump".
+    # File: logs/regime_shadow_bcflip.jsonl. Laporan: shadow_blocked_report.py (extend).
+    # Rollback: shadow_bcflip_enabled=False + restart (1 flag).
+    shadow_bcflip_enabled: bool = True
+    # --- [K148 06/11] SHADOW MARKET-BLOCKED (log-only, NOL gate) ---
+    # Permintaan operator: ukur biaya/opportunity-cost gate market-dump K11(ii)
+    # tanpa mematikan gate (mematikannya saat dump -7% = data tercemar regime
+    # rugi, kesimpulan gate baru tak valid). K148 mencatat tiap kandidat BUY
+    # yang lolos gate token-level tapi di-blok market-dump ke
+    # logs/regime_shadow_mkt_blocked.jsonl utk pengukuran FORWARD
+    # (counterfactual "seandainya lolos"). Nol efek ke keputusan.
+    # Rollback: shadow_mkt_blocked_enabled=False + restart.
+    shadow_mkt_blocked_enabled: bool = True
+    # --- [K151 07/11] MKT/CDIST rows + snapshot buy/sell DexScreener (log-only) ---
+    # Ekstensi pola K149: row market-blocked & cdist-blocked kini fetch txns DS
+    # INLINE (bs_m5/m15/h1 + liq) supaya counterfactual kedua gate bisa
+    # dibedakan buy-dominated vs sell-dominated. Reuse fetcher K140, pacing
+    # >=3s per modul, fail-open. NOL efek keputusan.
+    # Rollback masing-masing: flag=False (1 flag; row tetap ditulis tanpa bs).
+    shadow_mkt_bs_enabled: bool = True
+    # --- [K154 07/11] FALLBACK GECKOTERMINAL utk snapshot shadow (log-only) ---
+    # DS bolong (429/down) pada sweep K140 = snapshot entry hilang permanen
+    # (dedupe tanpa retry). Bila True: DS gagal → sweep fallback GT
+    # (pacing >=10s, chain robinhood/4663). NOL efek keputusan.
+    # Rollback: shadow_gt_fallback_enabled=False + restart (1 flag).
+    shadow_gt_fallback_enabled: bool = True
+    # --- [K155 07/11] VOL-RATIO USD buy/sell via GT /trades (opsi A: sweep saja) ---
+    # DS tak punya split buy/sell USD — kasus VOLT: tx-count 250:26 (buy-dominated)
+    # tapi USD $8K:$10K (sell-dominated) = distribusi whale tak terbaca.
+    # Bila True: sweep K140 fetch GT /trades (2 call: pools→trades, gap 12s)
+    # → vr_usd_/vbuy_/vsell_ m5/m15/h1 + gt_trades_n + vr_gt_ok di row.
+    # Log-only, fail-open. NOL efek keputusan.
+    # Rollback: shadow_volratio_gt_enabled=False + restart (1 flag).
+    shadow_volratio_gt_enabled: bool = True
+    # --- [K147 06/11] SHADOW FLOOR-ALT (log-only, NOL gate) ---
+    # Hipotesis operator: floor mcap 500k terlalu kasar; patokan yang benar =
+    # liquidity. Setup alt: mcap>=100k & liq>=50k (+vr-gate & fomo tetap jalan).
+    # Historis pra-floor (liq aproksimasi K33-terbalik): mc 100-500k & liq>=50k
+    # +vr+fomo PF 1,59 +$2.449; semua mc<500k & liq>=50k PF 1,90 +$6.489 —
+    # TAPI floor mensensor band ini sejak 25/10 (0 trade) → OOS tak bisa
+    # dibuktikan dari data riil. K147 mencatat kandidat yang K122 blokir tapi
+    # lolos setup alt + lacak harga 48j (verdict WIN/DEAD/FLAT ala radar).
+    # Log-only ke logs/regime_shadow_floor_alt.jsonl. Rollback: False + restart.
+    shadow_floor_alt_enabled: bool = True
+
+    # --- [K172-regime 12/11] SHADOW-DOWNTREND: skor downtrend 0-3 per token ---
+    # Struktur(3 close turun) + retrace>=30% + demand mati(holders turun & vol
+    # tak expanding). LOG-ONLY ke logs/regime_shadow_downtrend.jsonl — nol gate.
+    # Hipotesis: skor>=2 saat entry berkorelasi outcome buruk → calon filter
+    # entry, promosi WAJIB n>=30 + OOS split-waktu (aturan fleet).
+    # Rollback: shadow_downtrend_enabled=False + restart (1 flag).
+    shadow_downtrend_enabled: bool = True
+
+    # [K158c 10/11] SHADOW DUP — bayangan kandidat BUY yang kontraknya klon/
+    # kembar symbol dari token lain (state hidup + created lebih awal / liq>=5x).
+    # Latar: census klon 10/11 — 16% state dup, 35% blok BVR dr grup dup, kasus
+    # ANTHROPIG (klon liq $571 pump +506% membuat vonis blocked palsu).
+    # LOG-ONLY nol gate. Rollback: shadow_dup_enabled=False + restart (1 flag).
+    shadow_dup_enabled: bool = True
+    # --- [K145 04/11] SHADOW CDIST-BLOCKED lane C (log-only, NOL gate) ---
+    # Gate distribusi C (bab 13 Type-2, lh>=2 latch) = penghambat terbesar lane
+    # C (Sep 97%, Okt 99%, Nov 100% kandidat diblok). Counterfactual historis
+    # mustahil (0/105 token terblok masih punya kline/state — survivorship).
+    # Catat tiap kandidat C yang di-blok ke logs/regime_shadow_cdist_blocked.jsonl
+    # utk pengukuran forward & vonis threshold lh (OOS split-waktu, n>=20).
+    # Nol efek ke keputusan. Rollback: shadow_cdist_blocked_enabled=False.
+    shadow_cdist_blocked_enabled: bool = True
+    shadow_cdist_bs_enabled: bool = True  # [K151 07/11] bs-snapshot dgn pacing 3s
+    # [K132 04/11] SHADOW ladder lower-high lane B (log-only, nol gate) ---
     # Vonis kandidat G2 dari replay OOS 04/11: buang -$193 tapi 2/3 satu token
     # (VOLT) & STONK -$562 lolos → TIDAK dipasang; diukur forward dulu.
     # Saat BUY B: catat ratio entry vs high-14d ke logs/regime_b_ladder_shadow.jsonl.
     b_ladder_shadow_enabled: bool = True
     b_ladder_ratio_thr: float = 0.92
+    # --- [K167 11/11] SHADOW MICRO-TP (log-only, NOL gate) ---
+    # Latar (studi jurnal 30h): 246/427 trade (58%) sempat MFE>=+2% lalu close
+    # NEGATIF; exit dominan jalur bar 4h (median -11%) — momen kecil hilang.
+    # Instrumen: di jalur live K85 (~90s), saat live_px menyentuh
+    # entry_px*(1+threshold) → tulis 1 baris ke logs/regime_shadow_microtp.jsonl
+    # (+ baris "close" pasangan saat SELL). Dataset forward utk A/B
+    # counterfactual ladder micro-TP (jual sebagian kecil lot di +2%) dgn
+    # disiplin n>=30 per lane. NOL efek keputusan.
+    # Rollback: shadow_microtp_enabled=False + restart (1 flag).
+    shadow_microtp_enabled: bool = True
+    shadow_microtp_threshold_pct: float = 2.0
+    # --- [K169/K170 11/11] SHADOW EXIT OVERLAY lane D (log-only, NOL gate) ---
+    # Latar (jurnal 30h lane D, n=53 SELL): TRAIL n=44 med -2,3% (med MFE 8,8%)
+    # — trail 10% ikut turun dari peak rendah; lahir-merah (MFE<2%) n=16 med
+    # -10,7% (sum -171pp). DESAIN: NOMFE live K134 sudah exit bars>=2 & MFE<10%
+    # di harga pasar → overlay ini COUNTERFACTUAL: ukur fill hipotetis cap -5%
+    # (K169 lahir-merah) & floor entry*0,97 utk posisi pernah hijau (K170
+    # trail-floor) vs outcome exit nyata. Baris status per posisi + pasangan
+    # close dgn outcome nyata → A/B counterfactual n>=30 sebelum dipasang.
+    # Output: logs/regime_shadow_exit_overlay.jsonl. NOL efek keputusan.
+    # Rollback: shadow_overlay_d_enabled=False + restart (1 flag).
+    shadow_overlay_d_enabled: bool = True

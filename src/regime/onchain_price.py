@@ -151,11 +151,22 @@ def _quote_factor(quote_kind, anchor_eth_usd):
     return None
 
 
+def _dec_currency_order(dec_base, dec_quote, base_is_c0):
+    """(dec0, dec1) urutan CURRENCY0/CURRENCY1 dari pasangan (dec_base, dec_quote).
+
+    px_base_in_quote & money.price_from_tick mengambil decimals urutan currency
+    (currency0, currency1) — BUKAN urutan base/quote. Salah urut -> tanda
+    eksponen kebalik -> galat 10^(2*(dec0-dec1)) (kasus 18/6: 1e24).
+    """
+    return (dec_base, dec_quote) if base_is_c0 else (dec_quote, dec_base)
+
+
 def price_from_pool(sqrt_price_x96, tick, dec_base, dec_quote, base_is_c0,
                     anchor_eth_usd, quote_kind, max_tick_dev_pct=MAX_TICK_DEV_PCT):
     """Harga pool -> dict (harga quote + harga USD + silang-cek jalur tick)."""
     p_raw = money.raw_price_from_sqrt(sqrt_price_x96)
-    px_q = px_base_in_quote(p_raw, dec_base, dec_quote, base_is_c0)
+    dec0, dec1 = _dec_currency_order(dec_base, dec_quote, base_is_c0)
+    px_q = px_base_in_quote(p_raw, dec0, dec1, base_is_c0)
     factor = _quote_factor(quote_kind, anchor_eth_usd)
     px_usd = None if factor is None else px_q * factor
     tc = tick_crosscheck(sqrt_price_x96, tick, dec_base, dec_quote, base_is_c0,
@@ -170,8 +181,9 @@ def tick_crosscheck(sqrt_price_x96, tick, dec_base, dec_quote, base_is_c0,
                     max_dev_pct=MAX_TICK_DEV_PCT):
     """Jalur sqrt vs jalur tick. `tick` Uniswap = FLOOR → sepakat maks 1 tick (0,01 %)."""
     p_raw = money.raw_price_from_sqrt(sqrt_price_x96)
-    px_sqrt = px_base_in_quote(p_raw, dec_base, dec_quote, base_is_c0)
-    h01_tick = money.price_from_tick(tick, dec_base, dec_quote)
+    dec0, dec1 = _dec_currency_order(dec_base, dec_quote, base_is_c0)
+    px_sqrt = px_base_in_quote(p_raw, dec0, dec1, base_is_c0)
+    h01_tick = money.price_from_tick(tick, dec0, dec1)
     px_tick = px_base_in_quote_from_h01(h01_tick, base_is_c0)
     dev = money.dev_pct(px_sqrt, px_tick)
     return {"px_sqrt": px_sqrt, "px_tick": px_tick, "dev_pct": dev,

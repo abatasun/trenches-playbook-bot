@@ -89,14 +89,24 @@ def observe(cfg, st, token16: str, symbol: str, live_px, entry_px, peak_px=None,
             hits.append(("LQ", None, liq_ratio))
         trails = getattr(cfg, "shadow_exit_trails", DEFAULT_TRAILS) or DEFAULT_TRAILS
         tp = _f(trail_pct)
+        b = _f(bars)  # [K156] dihitung di awal: guard umur TR di bawah + NOMFE
+        _tr_min = _f(getattr(cfg, "shadow_exit_tr_min_bars", 0)) or 0
+        _tr_min_on = tuple(_f(x) for x in (getattr(cfg, "shadow_exit_tr_min_bars_trails", ()) or ()))
         for t in trails:
             t = _f(t)
             if not t or t <= 0 or peak <= 0:
                 continue
             if live <= peak * (1 - t / 100.0):
+                # [K156 07/11] guard umur TR dgn scope per-trail. Replay historis
+                # (tools/_replay_k156_guard.py): guard TR*-luas MEMBUANG +$333
+                # nilai positif (TR8 bars=0 +$321 & TR12 bars=0 +$36 ikut
+                # tersapu) → ditolak; scope final = TR10 saja (bars=0 Σflat
+                # −$25, memuat kasus EARLY-RUNNER terburuk −$138 flat / −$69
+                # lot $500). bars None tetap dicatat (fail-open, log-only).
+                if _tr_min > 0 and t in _tr_min_on and b is not None and b < _tr_min:
+                    continue
                 hits.append(("TR%g" % t, t / 100.0, liq_ratio))
         nomfe = float(getattr(cfg, "shadow_exit_nomfe_pct", 10.0))
-        b = _f(bars)
         if b is not None and b >= 2 and mfe < nomfe:
             hits.append(("NOMFE", None, liq_ratio))
         # [K104c] shadow TP-tier per kelas mcap entry (LOG-ONLY): peak >= entry×(1+tp)
