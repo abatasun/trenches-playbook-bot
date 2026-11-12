@@ -101,7 +101,9 @@ class TestWiring:
         src = open(os.path.join(os.path.dirname(__file__), "..", "src",
                                 "regime", "engine.py"), encoding="utf-8").read()
         i = src.index("def _k85_watch_loop")
-        segmen = src[i:i + 6000]
+        # [K169/K170 11/11] hook shadow overlay (+micro-TP K167) menambah ~700
+        # char sebelum blok exit → jendela wiring dilonggarkan 6000 → 7000.
+        segmen = src[i:i + 7000]
         assert "k85_tp_live_enabled" in segmen
         assert "K85 real-time TP" in segmen
         assert "exit_liq_cap_pct" in segmen

@@ -121,8 +121,9 @@ def test_kolom_baru_di_ujung_dan_baris_sejajar(tmp_path, monkeypatch):
     monkeypatch.setattr(engine, "_SHADOW_ONCHAIN", None)
     engine._journal_init()
     hdr = _rows(j)[0]
-    assert hdr[-3:] == ["entry_ctx_json", "exit_reason", "entry_usd"]   # K104: entry_usd ekor baru
-    assert hdr[-11:-3] == list(engine.ONCHAIN_COLS)    # blok C3 tidak bergeser
+    assert hdr[-6:-3] == ["entry_ctx_json", "exit_reason", "entry_usd"]  # K104
+    assert hdr[-3:] == ["exit_trigger_ts", "exit_confirm_ts", "exit_latency_s"]  # K163
+    assert hdr[-14:-6] == list(engine.ONCHAIN_COLS)    # blok C3 tidak bergeser (K163 +3 ekor)
 
     pos = OpenPosition(price=0.001, ts=1.0)
     engine.set_entry_ctx(pos, {"mcap_usd": 123456.0, "retrace_pct": 4.5,
@@ -139,8 +140,8 @@ def test_kolom_baru_di_ujung_dan_baris_sejajar(tmp_path, monkeypatch):
     buy, sell = rows[1], rows[2]
     assert buy[-3] == "" and buy[-2] == "" and buy[-1] == ""   # BUY: tidak ada label exit
     assert sell[-1] == ""                              # K104: BUY/SELL tanpa ctx entry_usd
-    assert sell[-2] == L.TP                            # label MESIN, bukan string msg
-    snap = json.loads(sell[-3])
+    assert sell[-5] == L.TP                            # label MESIN (K163: reason di -5)
+    snap = json.loads(sell[-6])
     assert snap["mcap_usd"] == 123456.0 and snap["lower_high_count"] == 2
     # gap label mesin: TP +40% vs realisasi +1,1%
     assert L.label_gap_pp(float(sell[7]), L.nominal_label_pct(sell[8])) == -38.9
@@ -158,6 +159,7 @@ def test_shadow_journal_ikut_punya_kolom_k99(tmp_path, monkeypatch):
     engine._shadow_journal_write("0xabc", "TOK", "C_POSTPUMP", ev,
                                  ctx={"entry_ctx_json": '{"mcap_usd":10.0}'})
     rows = _rows(sp)
-    assert rows[0][-3:] == ["entry_ctx_json", "exit_reason", "entry_usd"]
-    assert rows[-1][-2] == L.TP          # prefiks "[SHADOW C] " dibuang sebelum klasifikasi
-    assert json.loads(rows[-1][-3])["mcap_usd"] == 10.0
+    assert rows[0][-6:-3] == ["entry_ctx_json", "exit_reason", "entry_usd"]
+    assert rows[0][-3:] == ["exit_trigger_ts", "exit_confirm_ts", "exit_latency_s"]
+    assert rows[-1][-5] == L.TP          # prefiks "[SHADOW C] " dibuang sebelum klasifikasi (K163 +3 ekor)
+    assert json.loads(rows[-1][-6])["mcap_usd"] == 10.0

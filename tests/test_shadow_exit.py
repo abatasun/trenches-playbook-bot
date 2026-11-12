@@ -125,3 +125,77 @@ def test_path_bukan_jurnal_dan_engine_wired():
                             "engine.py"), encoding="utf-8").read()
     assert src.count("_shadow_observe") >= 2             # K85 + main loop
     assert "shadow_exit" in src
+
+
+# --- [K156 07/11] guard umur TR scoped per-trail: TR10 saja (default cfg) ---
+# Bukti replay (tools/_replay_k156_guard.py): guard TR*-luas membuang +$333
+# nilai positif (TR8 bars=0 +$321 & TR12 bars=0 +$36 ikut tersapu) → DITOLAK;
+# final: bars < shadow_exit_tr_min_bars diterapkan HANYA utk trail dlm
+# shadow_exit_tr_min_bars_trails (default (10.0,)).
+
+def test_k156_tr10_guard_blok_bars0_tr8_lewat(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, "PATH", tmp_path / "x.jsonl")
+    S.reset()
+    cfg = _cfg(shadow_exit_tr_min_bars=1, shadow_exit_tr_min_bars_trails=(10.0,))
+    # live 90 @ peak 100: TR8 (≤92) & TR10 (≤90) terpicu; bars=0 → TR10 doang diblok
+    out0 = S.observe(cfg, _st([]), "0xabc", "TKN", live_px=90.0, entry_px=100.0,
+                     peak_px=100.0, trail_pct=0.2, bars=0)
+    assert [r["rule"] for r in out0] == ["TR8"]
+    S.reset()
+    # TR8 bars=0 TIDAK tersentuh guard (replay: +$321 positif)
+    out8 = S.observe(cfg, _st([]), "0xabc", "TKN", live_px=91.5, entry_px=100.0,
+                     peak_px=100.0, trail_pct=0.2, bars=0)
+    assert [r["rule"] for r in out8] == ["TR8"]
+    S.reset()
+    out1 = S.observe(cfg, _st([]), "0xabc", "TKN", live_px=90.0, entry_px=100.0,
+                     peak_px=100.0, trail_pct=0.2, bars=1)
+    assert [r["rule"] for r in out1] == ["TR8", "TR10"]  # bars=1 → TR10 lolos lagi
+
+
+def test_k156_guard_mati_dan_bars_none(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, "PATH", tmp_path / "x.jsonl")
+    S.reset()
+    out = S.observe(_cfg(shadow_exit_tr_min_bars=0), _st([]), "0xabc", "TKN",
+                    live_px=90.0, entry_px=100.0, peak_px=100.0, trail_pct=0.2,
+                    bars=0)
+    assert [r["rule"] for r in out] == ["TR8", "TR10"]   # 0 = perilaku lama
+    S.reset()
+    outn = S.observe(_cfg(shadow_exit_tr_min_bars=1, shadow_exit_tr_min_bars_trails=(10.0,)),
+                     _st([]), "0xabc", "TKN", live_px=90.0, entry_px=100.0,
+                     peak_px=100.0, trail_pct=0.2, bars=None)
+    assert [r["rule"] for r in outn] == ["TR8", "TR10"]  # bars None → fail-open
+    # cfg lama tanpa atribut → guard mati (kompatibilitas namespace parsial)
+    S.reset()
+    outo = S.observe(_cfg(), _st([]), "0xabc", "TKN", live_px=90.0, entry_px=100.0,
+                     peak_px=100.0, trail_pct=0.2, bars=0)
+    assert [r["rule"] for r in outo] == ["TR8", "TR10"]
+
+
+def test_k156_scope_hanya_tr10_tr8_tr12_lewat(tmp_path, monkeypatch):
+    """live 88: TR8+TR10+TR12 semua terpicu; bars=0 → hanya TR10 diblok."""
+    monkeypatch.setattr(S, "PATH", tmp_path / "x.jsonl")
+    S.reset()
+    cfg = _cfg(shadow_exit_tr_min_bars=1, shadow_exit_tr_min_bars_trails=(10.0,))
+    out = S.observe(cfg, _st([]), "0xabc", "TKN", live_px=88.0, entry_px=100.0,
+                    peak_px=100.0, trail_pct=0.2, bars=0)
+    assert [r["rule"] for r in out] == ["TR8", "TR12"]
+
+
+def test_k156_guard_tak_sentuh_lq_nomfe_tp(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, "PATH", tmp_path / "x.jsonl")
+    S.reset()
+    cfg = _cfg(shadow_exit_tr_min_bars=1)
+    outlq = S.observe(cfg, _st([40000, 30000, 25000, 20000]), "0xabc", "TKN",
+                      live_px=0.95, entry_px=1.0, peak_px=1.0, trail_pct=0.2,
+                      bars=0)
+    assert [r["rule"] for r in outlq] == ["LQ"]          # LQ tetap tercatat
+    S.reset()
+    outnf = S.observe(cfg, _st([]), "0xabc", "TKN", live_px=101.0, entry_px=100.0,
+                      peak_px=102.0, trail_pct=0.2, bars=3)
+    assert [r["rule"] for r in outnf] == ["NOMFE"]       # NOMFE tetap tercatat
+    S.reset()
+    outtp = S.observe(_cfg(shadow_exit_tr_min_bars=1, sizing_tiers=((10_000.0, 50.0, 40.0),),
+                           shadow_tp_tiers=(5.0,)), _st([]), "0xabc", "TKN",
+                      live_px=105.0, entry_px=100.0, peak_px=105.0, trail_pct=0.2,
+                      bars=0, mcap_entry=50_000.0)
+    assert [r["rule"] for r in outtp] == ["TP5"]         # TP tier tetap tercatat

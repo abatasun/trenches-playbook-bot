@@ -24,9 +24,9 @@ def test_engine_single_source_of_truth():
     assert "k68_enabled: bool = True" in cfg             # K107
     assert "early_sl_pct: float = -25.0" in cfg
     assert "c_max_hold_bars: int = 24" in cfg
-    # K106 map b: TP tier 40/20/10/5; [K131b 04/11] lot tier $10M -> $2.000
-    assert "(10_000.0,     10.0,  40.0)" in cfg
-    assert "(10_000_000.0, 2000.0,  5.0)" in cfg
+    # K106 map b: TP tier 40/20/10/5; [K142 04/11] ladder sizing 50/100/500/1k
+    assert "(10_000.0,     50.0,  40.0)" in cfg
+    assert "(10_000_000.0, 1000.0,  5.0)" in cfg
     # K108 (24/10, keputusan operator): K89 mcap gate OFF + K81 re-entry cooldown OFF.
     # C entry sekarang diproteksi tier K104 (band <$500K sizing $100) bukan mcap gate.
     # K109/K110/K111 (24/10): guard C di-port all-regime (night/fomo/cutloss flag

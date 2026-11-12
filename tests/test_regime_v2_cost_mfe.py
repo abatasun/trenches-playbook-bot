@@ -109,9 +109,10 @@ def test_journal_init_migrates_old_header(tmp_path, monkeypatch):
     engine._journal_init()
     rows = list(csv.reader(open(j, encoding="utf-8")))
     # C3+K99+K104: kolom aditif di UJUNG; blok cost/MFE tidak bergeser
-    assert rows[0][-11:-3] == list(engine.ONCHAIN_COLS)
-    assert rows[0][-3:] == list(engine.EXIT_META_COLS)
-    assert rows[0][-19:-15] == ["entry_cost_pct", "exit_cost_pct", "bars_to_mfe", "mfe_pct"]
+    assert rows[0][-14:-6] == list(engine.ONCHAIN_COLS)
+    assert rows[0][-6:-3] == list(engine.EXIT_META_COLS)
+    assert rows[0][-3:] == list(engine.EXIT_LATENCY_COLS)
+    assert rows[0][-22:-18] == ["entry_cost_pct", "exit_cost_pct", "bars_to_mfe", "mfe_pct"]
     assert len(rows[1]) == len(rows[0])   # baris lama di-pad
     assert rows[1][2] == "TOK"            # data lama utuh
 
@@ -127,10 +128,12 @@ def test_journal_write_new_columns(tmp_path, monkeypatch):
     engine._journal_write("0xabc123", "TOK", "C_POSTPUMP", ev_buy, ctx={})
     engine._journal_write("0xabc123", "TOK", "C_POSTPUMP", ev, ctx=ev.ctx)
     rows = list(csv.reader(open(j, encoding="utf-8")))
-    assert rows[0][-11:-3] == list(engine.ONCHAIN_COLS)
+    assert rows[0][-14:-6] == list(engine.ONCHAIN_COLS)
     # blok lama tidak bergeser: cost(4) + executor(1) + exit(3) = indeks -17..-9
-    assert rows[2][-19:-11] == ["", "1.2", "2", "15.0", "C_POSTPUMP", "", "", ""]
-    assert rows[2][-11:-3] == [""] * 8
+    assert rows[2][-22:-14] == ["", "1.2", "2", "15.0", "C_POSTPUMP", "", "", ""]
+    assert rows[2][-14:-6] == [""] * 8
     # K99: baris SELL punya label mesin (dulu hanya string manusia di msg)
-    assert rows[2][-2] == "TP"
-    assert rows[1][-1] == ""              # BUY: exit_reason kosong
+    assert rows[2][-5] == "TP"
+    assert rows[1][-4] == ""              # BUY: exit_reason kosong
+    # K163: kolom latency kosong utk bar-exit (jujur kosong)
+    assert rows[2][-3:] == ["", "", ""]

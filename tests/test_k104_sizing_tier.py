@@ -26,26 +26,27 @@ class TestSizingTier:
         assert sizing_tier(CFG, 5_000) is None
 
     def test_at_smallest_boundary(self):
-        # tepat $10k -> tier 1 (off-by-one: >= ambang, bukan >) [K106 map b]
-        assert sizing_tier(CFG, 10_000) == (10.0, 40.0)
+        # tepat $10k -> tier 1 (off-by-one: >= ambang, bukan >) [K142 04/11]
+        assert sizing_tier(CFG, 10_000) == (50.0, 40.0)
 
     def test_buckets_user_scale(self):
-        # patokan operator: >10k / >100k / >1M / >10M [K106 24/10: TP 40/20/10/5]
-        # [K131b 04/11] lot tier $10M dipangkas $10.000 -> $2.000 (keputusan operator,
-        # pemicu RYFT/STONK -$1.547); TP tier tidak berubah.
-        assert sizing_tier(CFG, 99_999) == (10.0, 40.0)
+        # patokan operator: >10k / >100k / >1M / >10M; TP 40/20/10/5
+        # [K142 04/11] ladder sizing 10/100/1k/2k -> 50/100/500/1k (sim _k142_sizing_out.txt:
+        # L2 ALL +$2.960 vs L1 +$685 — bucket kuat 1M-10M PF 1,88 / >=10M PF 1,83 tetap digaji;
+        # bucket lemah PF<0,7 tetap kecil $50-100; worst-case exposure 60k -> 30k).
+        assert sizing_tier(CFG, 99_999) == (50.0, 40.0)
         assert sizing_tier(CFG, 100_000) == (100.0, 20.0)
         assert sizing_tier(CFG, 999_999) == (100.0, 20.0)
-        assert sizing_tier(CFG, 1_000_000) == (1000.0, 10.0)
-        assert sizing_tier(CFG, 9_999_999) == (1000.0, 10.0)
-        assert sizing_tier(CFG, 10_000_000) == (2000.0, 5.0)
-        assert sizing_tier(CFG, 500_000_000) == (2000.0, 5.0)
+        assert sizing_tier(CFG, 1_000_000) == (500.0, 10.0)
+        assert sizing_tier(CFG, 9_999_999) == (500.0, 10.0)
+        assert sizing_tier(CFG, 10_000_000) == (1000.0, 5.0)
+        assert sizing_tier(CFG, 500_000_000) == (1000.0, 5.0)
 
     def test_unknown_mcap_conservative_smallest(self):
         # mcap 0/None/garbage -> tier terkecil, BUKAN crash / BUKAN tier besar
-        assert sizing_tier(CFG, 0) == (10.0, 40.0)
-        assert sizing_tier(CFG, None) == (10.0, 40.0)
-        assert sizing_tier(CFG, "abc") == (10.0, 40.0)
+        assert sizing_tier(CFG, 0) == (50.0, 40.0)
+        assert sizing_tier(CFG, None) == (50.0, 40.0)
+        assert sizing_tier(CFG, "abc") == (50.0, 40.0)
 
     def test_unsorted_tiers_tolerated(self):
         cfg = RegimeConfig(sizing_tiers=(
@@ -61,7 +62,7 @@ class TestSizingTier:
     def test_disabled_flag_ignored_by_helper(self):
         # helper murni: flag off tidak mengubah hasil (gate di engine yang cek flag)
         cfg = RegimeConfig(sizing_tier_enabled=False)
-        assert sizing_tier(cfg, 1_000_000) == (1000.0, 10.0)
+        assert sizing_tier(cfg, 1_000_000) == (500.0, 10.0)
 
 
 class TestExitUsdBasis:
