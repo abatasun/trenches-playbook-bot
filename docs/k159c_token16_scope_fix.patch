@@ -1,0 +1,46 @@
+From 0e721be09249c25a3cadfd664557c96d4233aa08 Mon Sep 17 00:00:00 2001
+From: abatasun <firdausmukasyafah@gmail.com>
+Date: Thu, 12 Nov 2026 23:35:33 +0700
+Subject: [PATCH] =?UTF-8?q?fix(regime):=20K159c=20=E2=80=94=20NameError=20?=
+ =?UTF-8?q?token16=20di=20scope=20run=5Fforever=20menelan=20lane=20entry-s?=
+ =?UTF-8?q?hadow?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+token16 cuma terdefinisi di scope fungsi gate (~L529), bukan loop scan.
+Call-site K137 (shadow_vr_entry) & K139 (shadow_ind_entry) meledak NameError
+yang ditelan except-pass → 2 jsonl 0 baris sejak 04/11 tanpa jejak log.
+Kekambuhan pola K148-fix (06/11). Pakai token[:16] eksplisit.
+
+Bukti: regime_entry_bars tetap tertulis (call-site hidup); module-level test
+hijau; diag 12/11. Fix dup (K158c) ikut working-tree backlog (belum di HEAD).
+---
+ src/regime/engine.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/regime/engine.py b/src/regime/engine.py
+index 7661bdc..5f6253f 100644
+--- a/src/regime/engine.py
++++ b/src/regime/engine.py
+@@ -3889,7 +3889,7 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
+                         if ev.kind == "BUY" and ev.regime == "C_POSTPUMP":
+                             try:
+                                 from .shadow_vr_entry import observe_buy as _svr
+-                                _svr(cfg, st, token16, meta.get("symbol", token16[:8]),
++                                _svr(cfg, st, token[:16], meta.get("symbol", token[:8]),
+                                      ev_price=getattr(ev, "price", None),
+                                      holders_delta=ctx.get("holders_delta"))
+                             except Exception:
+@@ -3903,7 +3903,7 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
+                         if ev.kind == "BUY":
+                             try:
+                                 from .shadow_ind_entry import observe_buy as _si
+-                                _si(cfg, st, token16, meta.get("symbol", token16[:8]),
++                                _si(cfg, st, token[:16], meta.get("symbol", token[:8]),
+                                     regime=ev.regime,
+                                     ev_price=getattr(ev, "price", None))
+                             except Exception:
+-- 
+2.54.0.windows.1
+
