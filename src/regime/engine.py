@@ -3260,12 +3260,27 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         #  pacing 12s + log spam tiap cycle untuk token yang tak akan hidup)
                         _fail_count[token] = _fail_count.get(token, 0) + 1
                         if _fail_count[token] >= 3:
+                            # K174 (14/11): klasifikasi alasan prune. Launchpad
+                            # belum migrasi (bonding curve) TAK punya pool DEX →
+                            # semua jalur bar memang tak tersedia → prune SAH,
+                            # bukan kelas false-prune yang K173 selamatkan
+                            # (kasus akar 0x04fabf OSSYRA pons_v2). Perilaku tak
+                            # berubah: tetap 3 strike + tombstone TTL 48j.
+                            try:
+                                from trenches.gmgn_enrich import is_pre_migration
+                                _pre_mig = is_pre_migration(token, cfg.network)
+                            except Exception:
+                                _pre_mig = None
+                            _prune_reason = ("launchpad belum migrasi (bonding "
+                                             "curve, tanpa pool DEX)" if _pre_mig
+                                             else "3x fetch gagal, tanpa posisi")
                             universe.pop(token, None)
                             _fail_count.pop(token, None)
                             # K171: catat tombstone prune → discovery lane tidak
                             # menambah kembali token ini selama TTL 48j.
                             _tombstones[token] = {"ts": time.time(),
-                                                  "symbol": meta["symbol"]}
+                                                  "symbol": meta["symbol"],
+                                                  "reason": _prune_reason}
                             try:
                                 _tomb_file.parent.mkdir(parents=True, exist_ok=True)
                                 _tomb_file.write_text(json.dumps(
@@ -3279,7 +3294,7 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             except Exception:
                                 pass
                             print(f"[{time.strftime('%H:%M')}] 🧹 [K46c] {meta['symbol']}: "
-                                  f"pruned dari universe (3x fetch gagal, tanpa posisi)")
+                                  f"pruned dari universe ({_prune_reason}) [K174]")
                         else:
                             print(f"[{time.strftime('%H:%M')}] {meta['symbol']}: fetch gagal — skip "
                                   f"({_fail_count[token]}/3)")

@@ -166,6 +166,32 @@ def enrich_token(token_address: str, chain: str = "robinhood",
     return out
 
 
+def is_pre_migration(token_address: str, chain: str = "robinhood") -> bool | None:
+    """K174 (14/11): True = token launchpad MASIH bonding curve (belum migrasi
+    ke pool DEX). Token kelas ini tak punya pool DEX → semua jalur bar (gecko/
+    gmgn/on-chain K173) memang tak tersedia → prune K46c-nya SAH, bukan kelas
+    false-prune yang K173 selamatkan (kasus akar 0x04fabf OSSYRA pons_v2).
+
+    Sumber: token info GMGN (cache 6j — 0 call baru bila token sudah pernah
+    dipanggil cycle lain). None = info tak tersedia → fail-open: pemanggil
+    memakai alasan prune lama. Non-launchpad / sudah migrasi → False.
+    """
+    _ck = f"{chain}:{token_address.lower()}"
+    info = _cache_get("info", _ck, _INFO_TTL_S)
+    if info is None:
+        info = _run(["token", "info", "--chain", chain,
+                     "--address", token_address, "--raw"])
+        if info:
+            _cache_put("info", _ck, info)
+    if not info:
+        return None
+    if not str(info.get("launchpad_platform") or info.get("launchpad") or "").strip():
+        return False                      # bukan launchpad → pool DEX normal
+    if str(info.get("migrated_pool") or "").strip():
+        return False                      # sudah migrasi → pool DEX ada
+    return True                           # launchpad belum migrasi (bonding curve)
+
+
 def karne_fields(enrich: dict) -> dict:
     """Konversi enrichment → field KARNE siap pakai (0/1/None)."""
     if not enrich:
