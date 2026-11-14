@@ -1,0 +1,1377 @@
+{
+ "metrics": {
+  "ca": "0x77ed45aba441bd651dba3356637a778362128425",
+  "n_holders": 21,
+  "top1_pct": 43.6,
+  "top5_pct": 86.5,
+  "top10_pct": 94.9,
+  "contracts": 6,
+  "cex": 0,
+  "supernodes": 12,
+  "edges": 61,
+  "cluster_wallets": 12,
+  "cluster_supply_pct": 79.6,
+  "supernode_clustered": 3,
+  "rel_types": [
+   "GROUPED_TRANSFER"
+  ]
+ },
+ "holders": [
+  {
+   "address": "0x86c11865d2ee6b7520365795665d1d117bfbe6a3",
+   "address_details": {
+    "label": null,
+    "degree": 343,
+    "is_supernode": false,
+    "is_contract": false,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 210,
+    "outward_relations": 133,
+    "first_activity_date": "2026-09-12T16:44:53"
+   },
+   "holder_data": {
+    "amount": 2830543.6719741,
+    "rank": 1,
+    "share": 0.4363440412678105
+   }
+  },
+  {
+   "address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "address_details": {
+    "label": "Uniswap: PoolManager",
+    "degree": 590120254,
+    "is_supernode": true,
+    "is_contract": true,
+    "is_cex": false,
+    "is_dex": true,
+    "is_paid_label": false,
+    "entity_id": "uniswap",
+    "inward_relations": 262160971,
+    "outward_relations": 327959283,
+    "first_activity_date": "2026-05-22T21:15:34"
+   },
+   "holder_data": {
+    "amount": 1420705.3495050552,
+    "rank": 2,
+    "share": 0.2190096269461499
+   }
+  },
+  {
+   "address": "0xc091cc903828866e4d0087621d92f619107afce2",
+   "address_details": {
+    "label": null,
+    "degree": 194947,
+    "is_supernode": true,
+    "is_contract": false,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 95006,
+    "outward_relations": 99941,
+    "first_activity_date": "2025-02-13T14:55:25"
+   },
+   "holder_data": {
+    "amount": 775424.0000000008,
+    "rank": 3,
+    "share": 0.11953591997401516
+   }
+  },
+  {
+   "address": "0x3eae7bcff7b5f918c3b698561a94bb77efd1d816",
+   "address_details": {
+    "label": null,
+    "degree": 118,
+    "is_supernode": false,
+    "is_contract": true,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 41,
+    "outward_relations": 77,
+    "first_activity_date": "2026-11-03T05:02:52"
+   },
+   "holder_data": {
+    "amount": 296426.91020396666,
+    "rank": 4,
+    "share": 0.04569585596562126
+   }
+  },
+  {
+   "address": "0x39128e8c81f30fb7c8add0661c7cc9ab36b226cc",
+   "address_details": {
+    "label": "ali437.base.eth",
+    "degree": 29230,
+    "is_supernode": true,
+    "is_contract": false,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 18751,
+    "outward_relations": 10479,
+    "first_activity_date": "2025-12-23T11:42:35"
+   },
+   "holder_data": {
+    "amount": 288448.0,
+    "rank": 5,
+    "share": 0.04446586260505825
+   }
+  },
+  {
+   "address": "0xd0b86773de046546d5c1977385cf9a67b8cfeeb8",
+   "address_details": {
+    "label": null,
+    "degree": 890,
+    "is_supernode": false,
+    "is_contract": false,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 747,
+    "outward_relations": 143,
+    "first_activity_date": "2026-11-02T17:36:51"
+   },
+   "holder_data": {
+    "amount": 119618.38335999999,
+    "rank": 6,
+    "share": 0.01843983872145047
+   }
+  },
+  {
+   "address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "address_details": {
+    "label": null,
+    "degree": 3685,
+    "is_supernode": false,
+    "is_contract": false,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 2276,
+    "outward_relations": 1409,
+    "first_activity_date": "2025-11-24T15:18:44"
+   },
+   "holder_data": {
+    "amount": 116019.53159109427,
+    "rank": 7,
+    "share": 0.017885055716222033
+   }
+  },
+  {
+   "address": "0xfa322cfea4ede2a06e527f54f8273d36831a40de",
+   "address_details": {
+    "label": null,
+    "degree": 1742,
+    "is_supernode": false,
+    "is_contract": false,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 1084,
+    "outward_relations": 658,
+    "first_activity_date": "2026-11-05T17:25:51"
+   },
+   "holder_data": {
+    "amount": 115232.00000000052,
+    "rank": 8,
+    "share": 0.017763653343778066
+   }
+  },
+  {
+   "address": "0xd4e3f654c2a4b4bb778e712feb214e87d35b0f2d",
+   "address_details": {
+    "label": null,
+    "degree": 39342,
+    "is_supernode": true,
+    "is_contract": false,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 35916,
+    "outward_relations": 3426,
+    "first_activity_date": "2022-04-19T18:39:30"
+   },
+   "holder_data": {
+    "amount": 107167.99999999999,
+    "rank": 9,
+    "share": 0.016520542918165085
+   }
+  },
+  {
+   "address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "address_details": {
+    "label": null,
+    "degree": 3358,
+    "is_supernode": false,
+    "is_contract": false,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 2294,
+    "outward_relations": 1064,
+    "first_activity_date": "2026-11-06T16:42:11"
+   },
+   "holder_data": {
+    "amount": 85241.93528543589,
+    "rank": 10,
+    "share": 0.013140518161302761
+   }
+  },
+  {
+   "address": "0xd8d4d344c5a9411b45d2bfeaab8201c585c8ad42",
+   "address_details": {
+    "label": null,
+    "degree": 13,
+    "is_supernode": false,
+    "is_contract": true,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 11,
+    "outward_relations": 2,
+    "first_activity_date": "2026-11-03T15:42:19"
+   },
+   "holder_data": {
+    "amount": 73497.1675868415,
+    "rank": 11,
+    "share": 0.011329996934551237
+   }
+  },
+  {
+   "address": "0xef54fd4d9b0c1c412d040ef50948488176f68134",
+   "address_details": {
+    "label": null,
+    "degree": 3,
+    "is_supernode": false,
+    "is_contract": true,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 3,
+    "outward_relations": 0,
+    "first_activity_date": "2026-11-03T00:11:10"
+   },
+   "holder_data": {
+    "amount": 53329.659976,
+    "rank": 12,
+    "share": 0.008221063530574974
+   }
+  },
+  {
+   "address": "0x93b3e950ed44647599f9ad83540a08d76e1568fb",
+   "address_details": {
+    "label": null,
+    "degree": 12034,
+    "is_supernode": true,
+    "is_contract": false,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 7117,
+    "outward_relations": 4917,
+    "first_activity_date": "2024-12-23T12:24:00"
+   },
+   "holder_data": {
+    "amount": 50514.55347685417,
+    "rank": 13,
+    "share": 0.007787099215309744
+   }
+  },
+  {
+   "address": "0xad63fb2c74734c6131e058c05ba6eb45d8f549fd",
+   "address_details": {
+    "label": null,
+    "degree": 13180,
+    "is_supernode": true,
+    "is_contract": false,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 8218,
+    "outward_relations": 4962,
+    "first_activity_date": "2026-05-11T10:24:47"
+   },
+   "holder_data": {
+    "amount": 43519.419644158996,
+    "rank": 14,
+    "share": 0.0067087604509271925
+   }
+  },
+  {
+   "address": "0x50c0f1a0e10fa39d50fc0b5c70eb3a99f7acd277",
+   "address_details": {
+    "label": null,
+    "degree": 7200,
+    "is_supernode": true,
+    "is_contract": false,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 4468,
+    "outward_relations": 2732,
+    "first_activity_date": "2026-07-17T06:04:04"
+   },
+   "holder_data": {
+    "amount": 28238.215480823783,
+    "rank": 15,
+    "share": 0.00435307788503418
+   }
+  },
+  {
+   "address": "0xb8fe57324b70a53f5fef622daa3b0a045d30aac9",
+   "address_details": {
+    "label": null,
+    "degree": 7,
+    "is_supernode": false,
+    "is_contract": true,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 2,
+    "outward_relations": 5,
+    "first_activity_date": "2026-11-03T15:42:19"
+   },
+   "holder_data": {
+    "amount": 22486.685720623424,
+    "rank": 16,
+    "share": 0.0034664476012881574
+   }
+  },
+  {
+   "address": "0xfdf1bff1850f05641075588e380622d25774a7ec",
+   "address_details": {
+    "label": "dougie4.base.eth",
+    "degree": 25829,
+    "is_supernode": true,
+    "is_contract": false,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 15386,
+    "outward_relations": 10443,
+    "first_activity_date": "2022-01-03T15:57:17"
+   },
+   "holder_data": {
+    "amount": 18475.25318377977,
+    "rank": 17,
+    "share": 0.0028480629772562687
+   }
+  },
+  {
+   "address": "0x7a034d928d0d2c016c496cfc70599b9dfbab8a1c",
+   "address_details": {
+    "label": null,
+    "degree": 34285,
+    "is_supernode": true,
+    "is_contract": false,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 20189,
+    "outward_relations": 14096,
+    "first_activity_date": "2026-03-18T15:52:53"
+   },
+   "holder_data": {
+    "amount": 17965.276882923026,
+    "rank": 18,
+    "share": 0.002769447295657742
+   }
+  },
+  {
+   "address": "0x14c0ed2f7492ba685d3f7a256a98c59b026a170d",
+   "address_details": {
+    "label": null,
+    "degree": 43766,
+    "is_supernode": true,
+    "is_contract": false,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 20904,
+    "outward_relations": 22862,
+    "first_activity_date": "2025-11-11T01:14:03"
+   },
+   "holder_data": {
+    "amount": 13962.321511869246,
+    "rank": 19,
+    "share": 0.0021523694738546533
+   }
+  },
+  {
+   "address": "0x0926f95b2e774804894e8d531823301578632342",
+   "address_details": {
+    "label": null,
+    "degree": 12291,
+    "is_supernode": true,
+    "is_contract": false,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 6822,
+    "outward_relations": 5469,
+    "first_activity_date": "2026-06-07T04:25:41"
+   },
+   "holder_data": {
+    "amount": 9769.597744070692,
+    "rank": 20,
+    "share": 0.0015060377988217442
+   }
+  },
+  {
+   "address": "0xf69cd0fe7280773bb9b7c93ab68420d07290afa9",
+   "address_details": {
+    "label": null,
+    "degree": 150574,
+    "is_supernode": true,
+    "is_contract": true,
+    "is_cex": false,
+    "is_dex": false,
+    "is_paid_label": false,
+    "entity_id": null,
+    "inward_relations": 81027,
+    "outward_relations": 69547,
+    "first_activity_date": "2026-07-19T15:24:58"
+   },
+   "holder_data": {
+    "amount": 367.9479197333859,
+    "rank": 21,
+    "share": 5.67212171506883e-05
+   }
+  }
+ ],
+ "edges": [
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0x86c11865d2ee6b7520365795665d1d117bfbe6a3",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 0.000502208453785397,
+    "total_transfers": 4,
+    "first_date": 1793681873000,
+    "last_date": 1794104459000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c"
+    }
+   }
+  },
+  {
+   "from_address": "0xb8fe57324b70a53f5fef622daa3b0a045d30aac9",
+   "to_address": "0x86c11865d2ee6b7520365795665d1d117bfbe6a3",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 22927.28417280564,
+    "total_transfers": 5,
+    "first_date": 1793720604000,
+    "last_date": 1794104459000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x77ed45aba441bd651dba3356637a778362128425"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0x86c11865d2ee6b7520365795665d1d117bfbe6a3",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 3829168.8429625644,
+    "total_transfers": 7,
+    "first_date": 1793664852000,
+    "last_date": 1793855615000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x77ed45aba441bd651dba3356637a778362128425"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0x86c11865d2ee6b7520365795665d1d117bfbe6a3",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 8.594412,
+    "total_transfers": 5,
+    "first_date": 1793823856000,
+    "last_date": 1793855541000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x5fc5360d0400a0fd4f2af552add042d716f1d168"
+    }
+   }
+  },
+  {
+   "from_address": "0x86c11865d2ee6b7520365795665d1d117bfbe6a3",
+   "to_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 0.02824378814853781,
+    "total_transfers": 6,
+    "first_date": 1793660346000,
+    "last_date": 1793839977000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c"
+    }
+   }
+  },
+  {
+   "from_address": "0x86c11865d2ee6b7520365795665d1d117bfbe6a3",
+   "to_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 25.353308,
+    "total_transfers": 11,
+    "first_date": 1793664852000,
+    "last_date": 1793855615000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x5fc5360d0400a0fd4f2af552add042d716f1d168"
+    }
+   }
+  },
+  {
+   "from_address": "0x86c11865d2ee6b7520365795665d1d117bfbe6a3",
+   "to_address": "0xef54fd4d9b0c1c412d040ef50948488176f68134",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 48329.659976,
+    "total_transfers": 2,
+    "first_date": 1793664891000,
+    "last_date": 1793684332000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x77ed45aba441bd651dba3356637a778362128425"
+    }
+   }
+  },
+  {
+   "from_address": "0x86c11865d2ee6b7520365795665d1d117bfbe6a3",
+   "to_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 1387361.5670175895,
+    "total_transfers": 4,
+    "first_date": 1793824167000,
+    "last_date": 1793855541000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x77ed45aba441bd651dba3356637a778362128425"
+    }
+   }
+  },
+  {
+   "from_address": "0x3eae7bcff7b5f918c3b698561a94bb77efd1d816",
+   "to_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 377163.2279351389,
+    "total_transfers": 10,
+    "first_date": 1793991558000,
+    "last_date": 1794461521000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x77ed45aba441bd651dba3356637a778362128425"
+    }
+   }
+  },
+  {
+   "from_address": "0x3eae7bcff7b5f918c3b698561a94bb77efd1d816",
+   "to_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 0.011205300680601807,
+    "total_transfers": 10,
+    "first_date": 1793991558000,
+    "last_date": 1794461521000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c"
+    }
+   }
+  },
+  {
+   "from_address": "0x3eae7bcff7b5f918c3b698561a94bb77efd1d816",
+   "to_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 7.2153349333478e-05,
+    "total_transfers": 2,
+    "first_date": 1794435343000,
+    "last_date": 1794461521000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd0b86773de046546d5c1977385cf9a67b8cfeeb8",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 50.183968,
+    "total_transfers": 4,
+    "first_date": 1793642699000,
+    "last_date": 1793645033000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x5fc5360d0400a0fd4f2af552add042d716f1d168"
+    }
+   }
+  },
+  {
+   "from_address": "0xd0b86773de046546d5c1977385cf9a67b8cfeeb8",
+   "to_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 1002.30313,
+    "total_transfers": 24,
+    "first_date": 1793644147000,
+    "last_date": 1794257708000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x5fc5360d0400a0fd4f2af552add042d716f1d168"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 217.5233909152195,
+    "total_transfers": 1,
+    "first_date": 1786970314000,
+    "last_date": 1786970314000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0xd71b7b4e1dc16bd6938d3f235a68aa8ab1cf4f0e"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 3395.4144659266613,
+    "total_transfers": 8,
+    "first_date": 1787151563000,
+    "last_date": 1787929585000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x556f6d981eeb12454691e6ba6e1e2e1d5b9f6ba7"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 47.390077964426034,
+    "total_transfers": 3,
+    "first_date": 1787204715000,
+    "last_date": 1787415445000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x0af77e27f535256965944e617a386570f5c0432a"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 0.00026640092232461,
+    "total_transfers": 1,
+    "first_date": 1787205708000,
+    "last_date": 1787205708000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x5f10a1c971b69e47e059e1dc91901b59b3fb49c3"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 49.08367006435719,
+    "total_transfers": 1,
+    "first_date": 1787405451000,
+    "last_date": 1787405451000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0xdb99d819e93b06ed83a17c01fed2b7dca5774bbb"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 7.567596197508947,
+    "total_transfers": 1,
+    "first_date": 1787496932000,
+    "last_date": 1787496932000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x6245e67affa44a23077f0ea7f981a8dc743a0c47"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 48.63053420449829,
+    "total_transfers": 1,
+    "first_date": 1787551400000,
+    "last_date": 1787551400000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x3ae3facc99f43d5a39254a0b9f5cc0291ecd39cc"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 0.000201620943725705,
+    "total_transfers": 1,
+    "first_date": 1787578551000,
+    "last_date": 1787578551000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x43b07d15ce533bec5476d70c22a78a1b2b662155"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 25.848175250055494,
+    "total_transfers": 1,
+    "first_date": 1787580676000,
+    "last_date": 1787580676000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0xac77646bcff9d52e99800534192e0290933f4094"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 114.88998728800068,
+    "total_transfers": 1,
+    "first_date": 1787599532000,
+    "last_date": 1787599532000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0xb245a0e4bcf6f7961b68785d54ccdf51eac906c1"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 11.086384722953326,
+    "total_transfers": 2,
+    "first_date": 1787599686000,
+    "last_date": 1787667245000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x18e674231a58c239dc7daedcffe15ec3a24cff5c"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 90.35179805945705,
+    "total_transfers": 1,
+    "first_date": 1787624150000,
+    "last_date": 1787624150000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0xee5576fa1bcaa380e591d01245f406f3f384eb01"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 9.469028736165187,
+    "total_transfers": 1,
+    "first_date": 1787759032000,
+    "last_date": 1787759032000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0xe0eba1b76b73be7bfa7716b6ca96f724930e2263"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 130.99084212108156,
+    "total_transfers": 1,
+    "first_date": 1787759086000,
+    "last_date": 1787759086000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0xb6ce51925c2e397ebf1a443b343d19267b3d4225"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 33.46650274144539,
+    "total_transfers": 1,
+    "first_date": 1787813556000,
+    "last_date": 1787813556000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x77061b45c5e4d440bd681b5f72bd0f4231a6fc04"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 10.31960181011714,
+    "total_transfers": 1,
+    "first_date": 1787820300000,
+    "last_date": 1787820300000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x451b42a15100c340ca12f7c66de06fac5ea2d751"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 162.64410639212548,
+    "total_transfers": 1,
+    "first_date": 1787909707000,
+    "last_date": 1787909707000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0xb48d34dd8b53324cb8525461c8e548522db885ec"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 304.33074037455094,
+    "total_transfers": 1,
+    "first_date": 1787929465000,
+    "last_date": 1787929465000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x28bff607409535285a5392f0b79516673b6072ac"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xd6ccd007cc579a6b057261ef0eb3fc453ab4a70f",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 116019.53159109427,
+    "total_transfers": 1,
+    "first_date": 1794573353000,
+    "last_date": 1794573353000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x77ed45aba441bd651dba3356637a778362128425"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xfa322cfea4ede2a06e527f54f8273d36831a40de",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 1334.769513,
+    "total_transfers": 271,
+    "first_date": 1793931425000,
+    "last_date": 1794574175000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x5fc5360d0400a0fd4f2af552add042d716f1d168"
+    }
+   }
+  },
+  {
+   "from_address": "0xfa322cfea4ede2a06e527f54f8273d36831a40de",
+   "to_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 3787039.9999999995,
+    "total_transfers": 8,
+    "first_date": 1794435458000,
+    "last_date": 1794506857000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x77ed45aba441bd651dba3356637a778362128425"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 331.903412,
+    "total_transfers": 263,
+    "first_date": 1793991607000,
+    "last_date": 1794566646000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x5fc5360d0400a0fd4f2af552add042d716f1d168"
+    }
+   }
+  },
+  {
+   "from_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "to_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 22.687261,
+    "total_transfers": 29,
+    "first_date": 1793991509000,
+    "last_date": 1794547861000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x5fc5360d0400a0fd4f2af552add042d716f1d168"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 9951974.70932879,
+    "total_transfers": 10,
+    "first_date": 1793991509000,
+    "last_date": 1794461526000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x77ed45aba441bd651dba3356637a778362128425"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 0.005553527052973668,
+    "total_transfers": 11,
+    "first_date": 1793991660000,
+    "last_date": 1794435568000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 0.03051461065775587,
+    "total_transfers": 1,
+    "first_date": 1794011791000,
+    "last_date": 1794011791000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 0.01099698076860494,
+    "total_transfers": 3,
+    "first_date": 1794012005000,
+    "last_date": 1794161827000,
+    "token_ref": {
+     "id": "ETH_ROBINHOOD"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 0.600698506299785,
+    "total_transfers": 42,
+    "first_date": 1794012033000,
+    "last_date": 1794235488000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0xc9a981fee1f9dec688bb123ccdecc63d0debfc4e"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 116.21232450449641,
+    "total_transfers": 4,
+    "first_date": 1794120294000,
+    "last_date": 1794251142000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x39dbed3a2bd333467115de45665cc57f813c4571"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 1723.0883758049365,
+    "total_transfers": 1,
+    "first_date": 1794160758000,
+    "last_date": 1794160758000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x5173b8ea6923c2d40267890d45c46a3480954773"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 0.000177286807245631,
+    "total_transfers": 1,
+    "first_date": 1794349941000,
+    "last_date": 1794349941000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
+    }
+   }
+  },
+  {
+   "from_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "to_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 0.01675882773357548,
+    "total_transfers": 19,
+    "first_date": 1793991685000,
+    "last_date": 1794461524000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c"
+    }
+   }
+  },
+  {
+   "from_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "to_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 0.12182055619845557,
+    "total_transfers": 25,
+    "first_date": 1793991810000,
+    "last_date": 1794461529000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344"
+    }
+   }
+  },
+  {
+   "from_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "to_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 0.07953442241250605,
+    "total_transfers": 1,
+    "first_date": 1794012005000,
+    "last_date": 1794012005000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec"
+    }
+   }
+  },
+  {
+   "from_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "to_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 0.621381971128071,
+    "total_transfers": 41,
+    "first_date": 1794012184000,
+    "last_date": 1794235492000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0xc9a981fee1f9dec688bb123ccdecc63d0debfc4e"
+    }
+   }
+  },
+  {
+   "from_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "to_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 116.21232450449641,
+    "total_transfers": 4,
+    "first_date": 1794120298000,
+    "last_date": 1794251151000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x39dbed3a2bd333467115de45665cc57f813c4571"
+    }
+   }
+  },
+  {
+   "from_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "to_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 1723.0883758049365,
+    "total_transfers": 1,
+    "first_date": 1794161827000,
+    "last_date": 1794161827000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x5173b8ea6923c2d40267890d45c46a3480954773"
+    }
+   }
+  },
+  {
+   "from_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "to_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 204341.30700266123,
+    "total_transfers": 2,
+    "first_date": 1794232205000,
+    "last_date": 1794435351000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x77ed45aba441bd651dba3356637a778362128425"
+    }
+   }
+  },
+  {
+   "from_address": "0xf0f1e1c2bf6070a1c978ec7935b78d6baec2dabb",
+   "to_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 0.004498340613849256,
+    "total_transfers": 2,
+    "first_date": 1794450284000,
+    "last_date": 1794450286000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x4a0e65a3eccec6dbe60ae065f2e7bb85fae35eea"
+    }
+   }
+  },
+  {
+   "from_address": "0xd8d4d344c5a9411b45d2bfeaab8201c585c8ad42",
+   "to_address": "0xb8fe57324b70a53f5fef622daa3b0a045d30aac9",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 45413.96989342906,
+    "total_transfers": 2,
+    "first_date": 1793720539000,
+    "last_date": 1793824659000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x77ed45aba441bd651dba3356637a778362128425"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0x50c0f1a0e10fa39d50fc0b5c70eb3a99f7acd277",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 5765.100057466,
+    "total_transfers": 1,
+    "first_date": 1784268264000,
+    "last_date": 1784268264000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0xc72c01aab5f5678dc1d6f5c6d2b417d91d402ba3"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0x50c0f1a0e10fa39d50fc0b5c70eb3a99f7acd277",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 16.108933760421618,
+    "total_transfers": 1,
+    "first_date": 1784268333000,
+    "last_date": 1784268333000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x8e62f281f282686fca6dcb39288069a93fc23f1c"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0x50c0f1a0e10fa39d50fc0b5c70eb3a99f7acd277",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 2.12902008856e-07,
+    "total_transfers": 1,
+    "first_date": 1784318371000,
+    "last_date": 1784318371000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x4ea005168d7f09a7a0ba9d1def21a479950e44c2"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0x50c0f1a0e10fa39d50fc0b5c70eb3a99f7acd277",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 4.748717308553e-06,
+    "total_transfers": 1,
+    "first_date": 1784318422000,
+    "last_date": 1784318422000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0xe0444ef8bf4ed74f74fd73686e2ddf4c1c5591e8"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0x50c0f1a0e10fa39d50fc0b5c70eb3a99f7acd277",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 298.74629639538017,
+    "total_transfers": 1,
+    "first_date": 1784319718000,
+    "last_date": 1784319718000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x7168563b0e70124f0c7c0cf2f13a8d1861baf4a5"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xf69cd0fe7280773bb9b7c93ab68420d07290afa9",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 0.373529,
+    "total_transfers": 2,
+    "first_date": 1784474919000,
+    "last_date": 1784475067000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x5fc5360d0400a0fd4f2af552add042d716f1d168"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xf69cd0fe7280773bb9b7c93ab68420d07290afa9",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 9.9445507278391e-05,
+    "total_transfers": 1,
+    "first_date": 1784476154000,
+    "last_date": 1784476154000,
+    "token_ref": {
+     "chain": "robinhood",
+     "address": "0x0bd7d308f8e1639fab988df18a8011f41eacad73"
+    }
+   }
+  },
+  {
+   "from_address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+   "to_address": "0xf69cd0fe7280773bb9b7c93ab68420d07290afa9",
+   "rel_type": "GROUPED_TRANSFER",
+   "data": {
+    "total_value": 9.944411829725e-05,
+    "total_transfers": 1,
+    "first_date": 1784476199000,
+    "last_date": 1784476199000,
+    "token_ref": {
+     "id": "ETH_ROBINHOOD"
+    }
+   }
+  }
+ ]
+}

@@ -45,13 +45,16 @@ def _yes(v: Any) -> int | None:
 def compute_karne(snap: Any, gmgn: dict | None = None,
                   wallet: dict | None = None,
                   holders_now: int | None = None,
-                  holders_prev: int | None = None) -> dict:
+                  holders_prev: int | None = None,
+                  bubblemaps: dict | None = None) -> dict:
     """Hitung karne dari data yang tersedia. Pure function.
 
     snap  : MarketSnapshot (liquidity_usd, volume_usd)
     gmgn  : dict dari _gmgn_data() atau None
     wallet: dict dari _wallet_data() atau {}
     holders_now/prev: utk item 10 (dari history snapshot machine)
+    bubblemaps: dict dari tools.bubblemaps_enrich.fetch_bubblemaps() atau None
+                (log-only K-terbaru: mengisi item 'distribusi' bila ada data)
     """
     gmgn = gmgn or {}
     wallet = wallet or {}
@@ -60,6 +63,22 @@ def compute_karne(snap: Any, gmgn: dict | None = None,
     top10 = wallet.get("top10_concentration")
     if top10 is None:
         top10 = gmgn.get("top10_holder_rate")
+
+    # item 6 'distribusi': Bubblemaps log-only (K-terbaru). Prioritas:
+    # data BM (top10% + kluster) -> 0/1; tanpa BM, fallback pola lama
+    # (holder suspicious/bundle dari enrichment GMGN) bila tersedia.
+    distribusi: int | None = None
+    if bubblemaps:
+        try:
+            from tools.bubblemaps_enrich import karne_distribution_field
+            distribusi = karne_distribution_field(bubblemaps)
+        except Exception:
+            distribusi = None
+    if distribusi is None:
+        badd = wallet.get("distribusi_bad")
+        bsamp = wallet.get("distribusi_sampled")
+        if badd is not None and bsamp and bsamp > 0:
+            distribusi = 1 if (badd / bsamp) < 0.10 else 0
 
     # item 10: holder naik vs snapshot sebelumnya (keduanya harus ada)
     h_now = holders_now if holders_now is not None else wallet.get("holders")
@@ -77,7 +96,7 @@ def compute_karne(snap: Any, gmgn: dict | None = None,
         ("freeze_revoked", _yes(gmgn.get("renounced_freeze"))),
         ("top10<20%", (1 if top10 is not None and top10 < TOP10_MAX else 0)
          if top10 is not None else None),
-        ("distribusi", None),                                  # future: Bubblemaps
+        ("distribusi", distribusi),                             # Bubblemaps (log-only K-terbaru) / fallback GMGN
         ("dev_bersih", (1 if gmgn.get("rug_ratio") is not None
                         and gmgn["rug_ratio"] <= DEV_RUG_MAX else 0)
          if gmgn.get("rug_ratio") is not None else None),
