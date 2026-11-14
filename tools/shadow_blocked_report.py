@@ -58,6 +58,9 @@ SOURCES = [
     ("cdist", LOGS / "regime_shadow_cdist_blocked.jsonl", "px"),
     ("mkt", LOGS / "regime_shadow_mkt_blocked.jsonl", "entry_px"),
     ("bvr", LOGS / "regime_shadow_bvr_blocked.jsonl", "entry_px"),
+    # [K176 15/11] K175 shadow GMGN-blocked — counterfactual gate K84 (fields
+    # security dibawa row: top10/bundler/rug_ratio/sell_tax/is_honeypot/wash).
+    ("gmgn", LOGS / "regime_shadow_gmgn_blocked.jsonl", "entry_px"),
 ]
 
 DEFAULT_HORIZONS_H = (24.0, 72.0)
@@ -119,6 +122,14 @@ def load_blocked_rows():
                 # BVR-STRATA (10/11): snapshot K149 dibawa row blok itu sendiri
                 "bs_h1": _f(r.get("bs_h1")),
                 "vr": _f(r.get("vr")),
+                # [K176 15/11] fields security K175 (gmgn) — strata vonis threshold
+                "top10": _f(r.get("top10")),
+                "bundler": _f(r.get("bundler")),
+                "rug_ratio": _f(r.get("rug_ratio")),
+                "sell_tax": _f(r.get("sell_tax")),
+                "wash_trading": r.get("wash_trading"),
+                "regime": str(r.get("regime") or ""),
+                "msg": str(r.get("msg") or "")[:160],
             })
     rows.sort(key=lambda x: x["ts"])
     return rows
@@ -351,6 +362,75 @@ def bvr_strata_lines(g, bars_cache, hs, lot_usd):
     return lines
 
 
+def gmgn_strata_lines(g, bars_cache, hs):
+    """GMGN-STRATA (K176, 15/11): vonis ambang gate K84 per alasan blok, log-only.
+
+    Pertanyaan audit saran ChatGPT: apakah ambang K84 (top10>60%, bundler>30%,
+    rug_ratio>0,3, sell_tax>10%, honeypot) terlalu longgar/ketat — dan bagaimana
+    kandidat akan perform bila ambang digeser (mis. top10 25% ala ChatGPT)?
+    Strata dari fields security yang dibawa row K175 itu sendiri (sec dari cache
+    K84 saat blok). Basis token-unik (anti pseudoreplication), sama dgn BVR-STRATA.
+    NOL efek keputusan: hanya mencetak baris laporan.
+    """
+    lines = []
+    strata = defaultdict(list)
+    for r in g:
+        msg = (r.get("msg") or "").lower()
+        reasons = []
+        if "top10" in msg:
+            reasons.append(f"top10>{(r.get('top10') or 0)*100:.0f}%")
+        if "bundler" in msg:
+            reasons.append("bundler")
+        if "rug_ratio" in msg:
+            reasons.append("rug_ratio")
+        if "sell_tax" in msg:
+            reasons.append("sell_tax")
+        if "honeypot" in msg:
+            reasons.append("honeypot")
+        key = "+".join(reasons) if reasons else "sec-kosong/fail-open"
+        strata[key].append(r)
+    if not strata:
+        return lines
+    lines.append("        GMGN-STRATA (alasan blok K84, log-only):")
+    for key in sorted(strata):
+        sub = strata[key]
+        a = agg_group(sub, bars_cache, hs)
+        if not a["measured"]:
+            lines.append(f"          {key:24s} n={a['n']:3d} terukur 0 (NO-DATA {a['nodata']}, px-stale {a['stale']})")
+            continue
+        tlv = token_level(a["rows"])
+        up = {k: v for k, v in tlv.items() if v["avg"] > 0}
+        dn = {k: v for k, v in tlv.items() if v["avg"] <= 0}
+        net = sum(v["avg"] for v in tlv.values())
+        vonis = "melewatkan profit" if net > 0 else ("benar (blok memang rugi)" if net < 0 else "netral")
+        lines.append(
+            f"          {key:24s} n={a['n']:3d} terukur {a['measured']:3d} | avg {fmt_pct(a['avg'])} med {fmt_pct(a['med'])} "
+            f"| token {len(tlv)} ({len(up)} naik/{len(dn)} turun) net {net:+.0f}pp → blok {vonis}"
+        )
+    # --- lapis top10-band: distribusi nilai top10 utk uji ambang 25% vs 60% ---
+    t10 = [(r.get("top10"), r) for r in g if r.get("top10") is not None]
+    if t10:
+        bands = {
+            "top10 25-60% (zona saran ChatGPT)": [r for v, r in t10 if 0.25 <= v <= 0.60],
+            "top10 >60% (ambang bot sekarang)": [r for v, r in t10 if v > 0.60],
+            "top10 <25% (lolos kedua ambang)": [r for v, r in t10 if v < 0.25],
+        }
+        for bkey, sub in bands.items():
+            if not sub:
+                continue
+            a = agg_group(sub, bars_cache, hs)
+            if not a["measured"]:
+                lines.append(f"          {bkey:36s} n={a['n']:3d} terukur 0")
+                continue
+            tlv = token_level(a["rows"])
+            net = sum(v["avg"] for v in tlv.values())
+            lines.append(
+                f"          {bkey:36s} n={a['n']:3d} terukur {a['measured']:3d} | avg {fmt_pct(a['avg'])} "
+                f"| token {len(tlv)} net {net:+.0f}pp"
+            )
+    return lines
+
+
 def report(horizons_h=DEFAULT_HORIZONS_H, lot_usd=DEFAULT_LOT_USD, strict=False) -> str:
     rows = load_blocked_rows()
     bars_cache = {"addr": {}}
@@ -365,7 +445,7 @@ def report(horizons_h=DEFAULT_HORIZONS_H, lot_usd=DEFAULT_LOT_USD, strict=False)
     for h in horizons_h:
         hs = h * 3600.0
         lines.append(f"-- horizon T+{h:.0f} jam (close bar 4h pertama >= blok+{h:.0f}j) --")
-        for gate in ("cdist", "mkt", "bvr"):
+        for gate in ("cdist", "mkt", "bvr", "gmgn"):
             g = [r for r in rows if r["gate"] == gate]
             if not g:
                 continue
@@ -430,6 +510,9 @@ def report(horizons_h=DEFAULT_HORIZONS_H, lot_usd=DEFAULT_LOT_USD, strict=False)
             # --- BVR-STRATA (10/11): lapis buy/sell-dominated × vr-band (log-only) ---
             if gate == "bvr":
                 lines.extend(bvr_strata_lines(g, bars_cache, hs, lot_usd))
+            # --- [K176 15/11] GMGN-STRATA: vonis ambang K84 per alasan blok (log-only) ---
+            if gate == "gmgn":
+                lines.extend(gmgn_strata_lines(g, bars_cache, hs))
     lines.append("Caveat: hanya token masih terlacak yang terukur (survivorship); NO-DATA dilaporkan apa adanya.")
     return "\n".join(lines)
 
