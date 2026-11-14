@@ -431,15 +431,28 @@ def gmgn_strata_lines(g, bars_cache, hs):
     return lines
 
 
-def report(horizons_h=DEFAULT_HORIZONS_H, lot_usd=DEFAULT_LOT_USD, strict=False) -> str:
+def report(horizons_h=DEFAULT_HORIZONS_H, lot_usd=DEFAULT_LOT_USD, strict=False,
+           min_liq=None) -> str:
     rows = load_blocked_rows()
+    # [K177 15/11] filter likuiditas headline (CLI --min-liq, default ON 50k):
+    # buang baris dgn liq_usd DI BAWAH floor ATAU tanpa snapshot liq sama sekali
+    # — vonis headline bebas zombie-likuiditas (kasus 0xba1a2d: liq $0,47,
+    # spike 90x fiktif yang membuat headline "GATE SALAH +8907%"). None = off
+    # (tampilan mentah utk perbandingan). Baris terbuang selalu dilaporkan.
+    dropped = 0
+    if min_liq:
+        kept = [r for r in rows if (r.get("liq_usd") or 0) >= min_liq]
+        dropped = len(rows) - len(kept)
+        rows = kept
     bars_cache = {"addr": {}}
     lines = ["=== SHADOW-BLOCKED REPORT (gate entry, read-only) ==="]
     if not rows:
-        lines.append("tidak ada baris blok di 3 sumber — kosong.")
+        lines.append("tidak ada baris blok (setelah filter likuiditas) — kosong.")
         return "\n".join(lines)
     mid_ts = rows[len(rows) // 2 - 1]["ts"] if rows else 0.0
-    lines.append(f"baris blok: {len(rows)} (cdist/mkt/bvr) | split-waktu tengah: "
+    _filt = (f" | filter liq>={min_liq/1000:.0f}k (dibuang {dropped} baris, "
+             f"termasuk tanpa snapshot liq)" if min_liq else " | TANPA filter liq (mentah)")
+    lines.append(f"baris blok: {len(rows)} (cdist/mkt/bvr/gmgn){_filt} | split-waktu tengah: "
                  f"{__import__('time').strftime('%d/%m %H:%M', __import__('time').localtime(mid_ts))}")
     lines.append(f"lot hipotetis ${lot_usd:.0f}/entry — BUKAN P&L nyata (entry tak pernah terjadi)")
     for h in horizons_h:
@@ -518,15 +531,19 @@ def report(horizons_h=DEFAULT_HORIZONS_H, lot_usd=DEFAULT_LOT_USD, strict=False)
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Outcome report shadow gate-entry (cdist/mkt/bvr).")
+    ap = argparse.ArgumentParser(description="Outcome report shadow gate-entry (cdist/mkt/bvr/gmgn).")
     ap.add_argument("--horizons", default="24,72", help="horizon jam, koma (default 24,72)")
     ap.add_argument("--lot", type=float, default=DEFAULT_LOT_USD, help="lot hipotetis USD/entry (default 100)")
+    ap.add_argument("--min-liq", type=float, default=50_000.0,
+                    help="filter likuiditas headline USD (default 50000; 0 = mentah tanpa filter)")
     args = ap.parse_args(argv)
     try:
         hs = [float(x) for x in str(args.horizons).split(",") if x.strip()]
     except Exception:
         hs = list(DEFAULT_HORIZONS_H)
-    print(report(horizons_h=hs, lot_usd=args.lot))
+    # [K177] 0 = matikan filter (tampilan mentah); >0 = floor liq USD
+    min_liq = float(args.min_liq) if args.min_liq and float(args.min_liq) > 0 else None
+    print(report(horizons_h=hs, lot_usd=args.lot, min_liq=min_liq))
     return 0
 
 
