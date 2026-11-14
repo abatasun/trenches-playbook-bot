@@ -1947,6 +1947,47 @@ def _gecko_json(url: str, timeout: int = 20):
     return json.loads(urllib.request.urlopen(req, timeout=timeout).read())
 
 
+# [K173 14/11] helper fallback on-chain candles (dipakai fetch_token_state)
+_OC_CLIENT = None  # shared: satu RpcClient utk semua token per proses (hemat hop health)
+
+
+def _oc_client():
+    """RpcClient shared proses (lazy) — rotasi hop + health dari regime.rpc."""
+    global _OC_CLIENT
+    if _OC_CLIENT is None:
+        from .rpc import RpcClient
+        _OC_CLIENT = RpcClient.from_env()
+    return _OC_CLIENT
+
+
+def _ds_pair_quote(token_addr: str):
+    """Alamat quote token dari DexScreener pair terliquids (v4 hint)."""
+    try:
+        import json as _json, urllib.request as _ur
+        _u = f"https://api.dexscreener.com/latest/dex/tokens/{token_addr}"
+        _r = _ur.request.Request(_u, headers={"User-Agent": "regime-bot"})
+        with _ur.request.urlopen(_r, timeout=8) as _resp:
+            _d = _json.loads(_resp.read().decode("utf-8"))
+        _ps = _d.get("pairs") or []
+        if not _ps:
+            return None
+        _p0 = max(_ps, key=lambda p: float((p.get("liquidity") or {}).get("usd") or 0))
+        _q = ((_p0.get("quoteToken") or {}).get("address")) or None
+        if _q and len(_q) == 42 and _q.lower().startswith("0x"):
+            return _q
+    except Exception:
+        pass
+    return None
+
+def _ds_quote_px(quote_addr: str):
+    """Harga USD token quote via DexScreener (pemanggil onchain_candles TTL-cache)."""
+    try:
+        from .onchain_candles import _ds_quote_usd
+        return _ds_quote_usd(quote_addr)
+    except Exception:
+        return None
+
+
 def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
                       pool: str, prev: TokenState | None) -> TokenState | None:
     """Fetch snapshot → TokenState. Gecko primary; DexScreener (metadata) +
@@ -2063,6 +2104,36 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
             except Exception:
                 pass
         # [c 07/10] 64-hex: tak perlu cabang khusus — gecko/retry/gecko_ds sudah dicoba di atas.
+    if not bars:
+        # [K173 14/11] fallback bar ke-3: candle on-chain dari Swap logs pool
+        # (K171: mayoritas false-prune = fetch API mati padahal pool hidup).
+        # Fail-open total: error apa pun → lanjut 'prev' seperti sebelumnya.
+        try:
+            from .onchain_candles import onchain_bars
+            from . import onchain_price as _op, token_meta as _tm
+            _kind = "v4" if len(str(pool)) == 66 else "v3"
+            _cli = _oc_client()
+            _view = _cli.pin()
+            if _kind == "v3":
+                _toks = _op.pool_tokens(_view, pool, _kind)
+                _t0, _t1 = _toks
+                _q_addr, _base_is_c0 = _op.resolve_base_quote(
+                    _kind, token, None, onchain_tokens=_toks)
+            else:
+                # v4: quote hint dari DexScreener pair (alamat quote), None → native
+                _quote_hint = _ds_pair_quote(token)
+                _q_addr, _base_is_c0 = _op.resolve_base_quote(
+                    _kind, token, _quote_hint)
+            _dec_b = _tm.fetch_token_meta(_view, token).decimals
+            _dec_q = 18 if _q_addr == _op.ZERO else _tm.fetch_token_meta(
+                _view, _q_addr).decimals
+            bars = onchain_bars(_cli, pool, _kind, token, _q_addr,
+                                _dec_b, _dec_q, int(_view.block_number),
+                                base_is_c0=_base_is_c0)
+            if bars:
+                _barsrc = "onchain"
+        except Exception:
+            bars = []
     if not bars and prev and prev.bars_4h:
         bars = prev.bars_4h  # pakai bars lama, metadata tetap di-update
         _barsrc = "prev"
