@@ -107,17 +107,36 @@ def test_verdict_win_dead_flat():
 
 
 def test_tick_updates_price_and_verdict(tmp_path):
-    """Price-path: kandidat lama ter-update dari bar terakhir & divonis."""
+    """Price-path: kandidat lama ter-update dari bar terakhir & divonis.
+
+    [K178-fix 15/11] close = kolom 4 (bar [ts,o,h,l,c,vol]); bug lama baca
+    kolom 5 (VOLUME) → verdict WIN palsu (kasus 0xedb515 +18,1 miliar %).
+    """
     p = _fresh(tmp_path)
     st = _St(mcap=300_000.0, liq=80_000.0, last_px=1.0e-4)
     sfa.observe_blocked_alt(_Cfg(), st, "0xabc7", "TEST", "B_MOMENTUM",
                             1.4, 8.0, ev_price=1.0e-4, ts=1000.0)
-    # bar naik kuat → peak +60% → WIN saat tick berikut
+    # close bar naik kuat (+60% di kolom 4) → peak WIN saat tick berikut
     st2 = _St(mcap=300_000.0, liq=80_000.0,
-              bars=[(0, 0, 0, 0, 0, 1.7e-4)])
+              bars=[(0, 1.0e-4, 1.7e-4, 0.9e-4, 1.7e-4, 123.0)])
     sfa._tick_prices(st2, "0xabc7", 2000.0)
     rows = [json.loads(l) for l in p.read_text(encoding="utf-8").strip().splitlines()]
     assert any(r["event"] == "VERDICT" and r["verdict"] == "WIN" for r in rows), rows
+
+
+def test_tick_ignores_volume_column(tmp_path):
+    """[K178 15/11] Regresi kolom: volume BESAR di kolom 5 + close FLAT di
+    kolom 4 TIDAK boleh memicu WIN (bug lama: vol dibaca sbg px)."""
+    _fresh(tmp_path)
+    st = _St(mcap=300_000.0, liq=80_000.0, last_px=1.0e-4)
+    sfa.observe_blocked_alt(_Cfg(), st, "0xabc8", "TEST", "B_MOMENTUM",
+                            1.4, 8.0, ev_price=1.0e-4, ts=1000.0)
+    # close = entry (kolom 4 flat), volume = 90x px (kolom 5) — pola kasus 0xedb515
+    st2 = _St(mcap=300_000.0, liq=80_000.0,
+              bars=[(0, 1.0e-4, 1.0e-4, 1.0e-4, 1.0e-4, 9.0e-3)])
+    sfa._tick_prices(st2, "0xabc8", 2000.0)
+    assert sfa.TRACK["0xabc8"]["verdict"] is None          # belum 48j → pending
+    assert sfa.TRACK["0xabc8"]["peak_px"] <= 1.0e-4 * 1.01  # peak TIDAK 90x
 
 
 def test_config_flag_default_on():

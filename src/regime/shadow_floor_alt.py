@@ -142,7 +142,10 @@ def _tick_prices(st, token16: str, now: float) -> None:
         else:
             bars = getattr(st, "bars_4h", None) or []
             if bars:
-                px = _f(bars[-1][5])  # close bar terakhir (indeks kolom 5)
+                # [K178-fix 15/11] kolom close = indeks 4 (format bar [ts,o,h,l,c,vol]).
+                # Sebelumnya [5] = VOLUME → peak verdict jadi vol/px (kasus 0xedb515
+                # WIN +18,1 miliar % = vol $178 ÷ entry 0,00098 — mustahil).
+                px = _f(bars[-1][4])  # close bar terakhir
         if not px:
             return
         if px > tk["peak_px"]:
