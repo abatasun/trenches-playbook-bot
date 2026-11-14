@@ -516,3 +516,18 @@ class RegimeConfig:
     # Output: logs/regime_shadow_exit_overlay.jsonl. NOL efek keputusan.
     # Rollback: shadow_overlay_d_enabled=False + restart (1 flag).
     shadow_overlay_d_enabled: bool = True
+
+    # --- [K175 15/11] SHADOW GMGN-BLOCKED (log-only, NOL gate) ---
+    # Audit filter ChatGPT 15/11: gate K84 (honeypot/rug/top10>60%/bundler>30%/
+    # sell_tax>10%) = satu-satunya gate besar TANPA lane shadow counterfactual
+    # (semua gate lain punya: BVR K144, CDIST K145, MKT K148, FLOOR-ALT K147,
+    # DUP K158c) — padahal memblok 144 entry di log live. Ambang alternatif
+    # ChatGPT (top10<=25%, deployer<=3%) tak bisa divonis historis (survivorship,
+    # kasus K144) → catat tiap kandidat BUY terblok K84 + snapshot DS + field
+    # security yang sejak K84 tak pernah dipakai (wash_trading, rat_trader_rate,
+    # smart_degen_count, renowned_count) ke logs/regime_shadow_gmgn_blocked.jsonl.
+    # Vonis threshold di alat laporan setelah n>=30 + OOS split-waktu.
+    # NOL efek ke keputusan. Rollback: shadow_gmgn_blocked_enabled=False + restart
+    # (1 flag; bs-snapshot terpisah: shadow_gmgn_bs_enabled=False).
+    shadow_gmgn_blocked_enabled: bool = True
+    shadow_gmgn_bs_enabled: bool = True  # [K151 pola] bs-snapshot dgn pacing 3s

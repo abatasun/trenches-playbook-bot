@@ -3970,6 +3970,22 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             _last_note[token] = ev.msg
                             if strat.pos is not None:
                                 strat.pos = None
+                            # [K175 15/11] SHADOW GMGN-BLOCKED — log-only, nol gate:
+                            # catat kandidat BUY yang di-blok K84 utk pengukuran
+                            # forward (counterfactual ambang top10 25% vs 60% dll).
+                            # sec dari CACHE K84 = nol subprocess ekstra. Scope:
+                            # token[:16] eksplisit (lesson K148-fix/K159c).
+                            # Rollback: shadow_gmgn_blocked_enabled=False + restart.
+                            try:
+                                from .shadow_gmgn_blocked import observe_blocked as _sgb
+                                _sgb(cfg, st, token[:16], meta.get("symbol", token[:8]),
+                                     _gmgn_security_cached(token),
+                                     msg=ev.msg,
+                                     ev_price=getattr(ev, "price", None),
+                                     regime=str(getattr(ev, "regime", "")),
+                                     full_addr=token)
+                            except Exception:
+                                pass
                     # K81 fix: global re-entry cooldown semua regime (24j)
                     if ev.kind == "BUY":
                         gated_k81 = _apply_global_reentry_gate(ev, token[:16])
