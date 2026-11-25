@@ -255,7 +255,9 @@ class RegimeConfig:
     # True = lane D pakai trail 8% (dari 10%). HANYA lane D; C/B/DEAD tidak
     # berubah. Rollback: flag False + restart (1 flag).
     # Evaluasi pasca-promosi: n>=30 close lane D, med TRAIL > -2,3% & Σ net >= 0.
-    d_trail8_promoted: bool = False
+    # [FLIP 25/11, keputusan operator "ya terserah"] P1-P3 prasyarat selesai,
+    # OOS konsisten (TRAIN +2,4pp / OOS +0,9pp) → ON. Rollback: False + restart.
+    d_trail8_promoted: bool = True
     d_sl_pct: float = -20.0
     # --- [C 07/10] K97: gate basis ENTRY vs harga PASAR (DexScreener) ---
     gate_entry_enforce: bool = False   # False = SHADOW (catat saja, entry tetap jalan)
