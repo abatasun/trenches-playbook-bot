@@ -100,6 +100,17 @@ class RegimeConfig:
     # Dataset FORWARD kandidat exit/TP signal-flip (counterfactual offline).
     # NOL efek keputusan. Rollback: shadow_ind_exit_enabled=False + restart.
     shadow_ind_exit_enabled: bool = True
+    # --- [K184 16/11] FLOW-SNAPSHOT di row ind-exit (log-only, NOL gate) ---
+    # Latar: tweet @magersih poin 2&4 — exit pakai flow/volume bukan price:
+    # netbuy→net-sell flip + vol menyusut = distribusi. K143 bs_* (tx-count)
+    # buta USD → kolom baru dari respons DS YANG SAMA (nol call ekstra, pola
+    # K153): buys_*/sells_*/vol_*/chg_*/ds_flow (vol_m15/vol_m15+vol_h1),
+    # aktif bila shadow_vol_snapshot_enabled=True. sm_sells/sm_usd dibaca
+    # dari cache logs/gmgn_signals.jsonl (kind=sm_exit, >=3 SM jual token
+    # sama) — NOL call GMGN baru; cache dikisi sweep gmgn run_all terpisah.
+    # NOL efek keputusan. Rollback: shadow_ind_exit_flow_enabled=False +
+    # restart (1 flag; row kembali bentuk K143 murni).
+    shadow_ind_exit_flow_enabled: bool = True
     # [K130 01/11, keputusan operator] Guard re-entry D pasca-exit PROFIT:
     # blokir BUY D bila token sama exit >=0 dalam 12j terakhir (mirror K123-C,
     # ambang 12j = COOLDOWN_D_S). OOS split-waktu (01/11, metode median-ts K123):
@@ -454,6 +465,12 @@ class RegimeConfig:
     # Log-only, fail-open. NOL efek keputusan.
     # Rollback: shadow_volratio_gt_enabled=False + restart (1 flag).
     shadow_volratio_gt_enabled: bool = True
+    # --- [K185b 16/11] GT FLOW CACHE utk ind-exit row (log-only, NOL gate) ---
+    # DS tak punya m15 → FF1/FF3 (flip netbuy→net-sell, tweet @magersih) pakai
+    # vr_usd_* dari cache gt_flow_cache.jsonl (producer tools/gt_flow_recent.py
+    # via cron; NOL call GT di engine). Fail-open: cache kosong/basi → kolom None.
+    # Rollback: shadow_gt_flow_enabled=False + restart (1 flag).
+    shadow_gt_flow_enabled: bool = True
     # --- [K147 06/11] SHADOW FLOOR-ALT (log-only, NOL gate) ---
     # Hipotesis operator: floor mcap 500k terlalu kasar; patokan yang benar =
     # liquidity. Setup alt: mcap>=100k & liq>=50k (+vr-gate & fomo tetap jalan).

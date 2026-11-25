@@ -4215,12 +4215,21 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         # Tujuan: dataset forward utk validasi threshold kombi
                         # (RSI/PC/vr) secara OOS LOKAL sebelum ada gate/scoring baru.
                         # Rollback: shadow_ind_entry_enabled=False + restart.
+                        # [K186 16/11] absorb_bars + retrace_pct (strategi objek)
+                        # ikut ke snapshot — uji forward tesis ugly-reaccumulation
+                        # @magersih (absorb>=7 bar = informatif, PF 1,34 retro).
+                        # NOL efek keputusan; kolom tambahan di belakang row lama.
                         if ev.kind == "BUY":
                             try:
                                 from .shadow_ind_entry import observe_buy as _si
+                                _strat_obj = strategies.get(token)
                                 _si(cfg, st, token[:16], meta.get("symbol", token[:8]),
                                     regime=ev.regime,
-                                    ev_price=getattr(ev, "price", None))
+                                    ev_price=getattr(ev, "price", None),
+                                    absorb_bars=getattr(_strat_obj, "absorb", None),
+                                    retrace_pct=(round((1 - getattr(_strat_obj, "bar_close", getattr(ev, "price", 0) or 0) / _strat_obj.peak) * 100, 1)
+                                                 if (_strat_obj is not None and getattr(_strat_obj, "peak", 0)) else None),
+                                    lower_high_count=getattr(_strat_obj, "lower_high_count", None))
                             except Exception:
                                 pass
                         # [ENTRY-BARS 15/10] simpan snapshot bars_4h saat BUY → file per

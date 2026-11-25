@@ -60,8 +60,11 @@ def rsi14_wilder(closes: list) -> float | None:
 
 
 def observe_buy(cfg, st, token16: str, symbol: str, regime: str,
-                ev_price=None, ts: float | None = None) -> dict | None:
-    """Catat snapshot indikator momentum saat BUY (semua regime). Aman: tak pernah raise."""
+                ev_price=None, ts: float | None = None,
+                absorb_bars=None, retrace_pct=None, lower_high_count=None) -> dict | None:
+    """Catat snapshot indikator momentum saat BUY (semua regime). Aman: tak pernah raise.
+    [K186 16/11] absorb_bars/retrace_pct/lower_high_count dari objek strategi
+    (ugly-reaccumulation @magersih) — log-only, None bila strategi tak punya."""
     try:
         if not getattr(cfg, "shadow_ind_entry_enabled", False):
             return None
@@ -99,6 +102,10 @@ def observe_buy(cfg, st, token16: str, symbol: str, regime: str,
             "vol_ratio": vr,
             "n_bars": n_bars,
             "entry_px": _f(ev_price),
+            # [K186] konteks reaccumulation dari strategi (None = lane tanpa fitur)
+            "absorb_bars": _f(absorb_bars),
+            "retrace_pct": _f(retrace_pct),
+            "lower_high_count": _f(lower_high_count),
         }
         with open(PATH, "a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=True) + "\n")

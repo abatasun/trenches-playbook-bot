@@ -17,6 +17,20 @@ Kontrak keselamatan (pola shadow_exit/shadow_ind_entry):
   * Fail-open: semua error ditelan (return None); DS gagal/lewat pacing → bs=None.
   * Dedupe per (token16, bar_ts) — aman utk sweep berulang bar yang sama (B2).
   * Rollback: config.shadow_ind_exit_enabled=False + restart (1 flag).
+
+K185a (16/11, hasil investigasi bs kosong): DS KINI TIDAK PUNYA window m15 —
+respons hanya m5/h1/h6/h24 (dicek live 16/11, 5 token; volume & priceChange
+idem). bs_m15 = None PASTI (bukan 429/pacing). Perbaikan mapping: bs_m15 →
+turunan m5/h1 tidak mungkin → pakai m5 (net-sell terbaru, paling cepat) +
+h1 tetap; aturan FF yang membaca bs_m15 kini membaca **bs_m5** (semantik
+"flip 2 periode" = m5 vs h1: m5<1 DAN h1<1 = jual mendominasi cepat+jam).
+ds_flow = vol_m5/(vol_m5+vol_h1) (window m15 tak ada — rasio m5/h1 tetap
+mengukur akselerasi menyusut, <0,5 semantik sama). Data lama tidak diubah;
+kolom tambahan mulai baris berikutnya. Rollback: flag=False (sama K184).
+sm_exit agregat (gmgn_signals.sm_exit_signal: >=3 SM jual token sama) masuk
+kolom sm_sells/sm_usd — dibaca dari cache JSON gmgn_signals.jsonl yang SUDAH
+ada (dipakai trenches scanner), NOL call GMGN baru; kosong = cache basi/kosong.
+Kolom baru murni tambahan di belakang row lama (konsumen lama tak rusak).
 """
 from __future__ import annotations
 
@@ -83,6 +97,87 @@ def _ds_ratio_paced(token_full: str) -> dict:
         return {}
 
 
+def _sm_exit_from_cache(token16: str) -> tuple[int | None, float | None]:
+    """[K184] Baca agregat sm_exit terbaru token dari cache gmgn_signals.jsonl
+    (diproduksi gmgn_signals.run_all via cron/manual — NOL call GMGN di sini).
+    Return (n_sm_sells, total_usd) atau (None, None) bila cache kosong/basi."""
+    try:
+        best = None
+        p = ROOT / "logs" / "gmgn_signals.jsonl"
+        if not p.exists():
+            return (None, None)
+        now = time.time()
+        with open(p, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                line = line.strip()
+                if not line or '"sm_exit"' not in line:
+                    continue
+                try:
+                    d = json.loads(line)
+                except Exception:
+                    continue
+                if d.get("kind") != "sm_exit":
+                    continue
+                tok = str(d.get("token") or "")
+                if tok[:16] != str(token16):
+                    continue
+                ts = _f(d.get("ts")) or 0.0
+                if now - ts > 24 * 3600.0:      # cache >24j = basi
+                    continue
+                if best is None or ts > best[0]:
+                    n = d.get("n_sm_sells")
+                    usd = d.get("total_usd")
+                    best = (ts, int(n) if n is not None else None,
+                            float(usd) if usd is not None else None)
+        if best is None:
+            return (None, None)
+        return (best[1], best[2])
+    except Exception:
+        return (None, None)
+
+
+def _gt_flow_from_cache(token16: str) -> dict:
+    """[K185b] Agregat flow GT terakhir utk token dari cache gt_flow_cache.jsonl
+    (diproduksi tools/gt_flow_recent.py via cron — NOL call GT di sini).
+    Return vr_usd_/vbuy_/vsell_ {m5,m15,h1} + gt_trades_n, atau {} bila cache
+    kosong/basi (>2 jam). Kunci terbaru per token16 (dedupe multi-run)."""
+    try:
+        p = ROOT / "logs" / "gt_flow_cache.jsonl"
+        if not p.exists():
+            return {}
+        now = time.time()
+        best = None
+        best_ts = 0.0
+        with open(p, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                line = line.strip()
+                if not line or '"vr_usd_' not in line:
+                    continue
+                try:
+                    d = json.loads(line)
+                except Exception:
+                    continue
+                if str(d.get("token16") or "") != str(token16):
+                    continue
+                ts = _f(d.get("ts")) or 0.0
+                if now - ts > 2 * 3600.0:      # cache >2 jam = basi
+                    continue
+                if ts > best_ts:
+                    best_ts = ts
+                    best = d
+        if not best:
+            return {}
+        out = {"_ts": best_ts}
+        for k in ("vr_usd_m5", "vr_usd_m15", "vr_usd_h1",
+                  "vbuy_m5", "vbuy_m15", "vbuy_h1",
+                  "vsell_m5", "vsell_m15", "vsell_h1", "gt_trades_n"):
+            if k in best:
+                out[k] = best[k]
+        return out
+    except Exception:
+        return {}
+
+
 def observe_bar(cfg, st, token16: str, symbol: str, regime: str, pos,
                 live_px, token_full: str, bar_ts=None,
                 ts: float | None = None) -> dict | None:
@@ -106,6 +201,9 @@ def observe_bar(cfg, st, token16: str, symbol: str, regime: str, pos,
         live = _f(live_px)
         pnl = round((live / entry - 1) * 100.0, 2) if (live and entry and entry > 0) else None
         ds = _ds_ratio_paced(token_full)
+        # [K184 16/11] flow-snapshot dari respons DS sama + sm-exit cache (NOL call baru)
+        flow_on = bool(getattr(cfg, "shadow_ind_exit_flow_enabled", False)) and bool(
+            getattr(cfg, "shadow_vol_snapshot_enabled", False))
         row = {
             "ts": round(now, 1),
             "iso": time.strftime("%d/%m %H:%M:%S", time.localtime(now)),
@@ -128,6 +226,30 @@ def observe_bar(cfg, st, token16: str, symbol: str, regime: str, pos,
             "ds_fetched": bool(ds),
             "n_bars": len(getattr(st, "bars_4h", None) or []),
         }
+        if flow_on:
+            # tx-count mentah + volume USD + priceChange per window (respons sama)
+            # [K185a] DS tak punya m15 (live 16/11) → mapping m5+h1 saja;
+            # ds_flow = vol_m5/(vol_m5+vol_h1) — akselerasi menyusut <0,5 semantik sama.
+            for w in ("m5", "h1"):
+                row[f"buys_{w}"] = ds.get(f"buys_{w}")
+                row[f"sells_{w}"] = ds.get(f"sells_{w}")
+                row[f"vol_{w}"] = ds.get(f"vol_{w}")
+                row[f"chg_{w}"] = ds.get(f"chg_{w}")
+            v5, v1 = _f(ds.get("vol_m5")), _f(ds.get("vol_h1"))
+            row["ds_flow"] = round(v5 / (v5 + v1), 2) if (v5 is not None and v1 is not None and (v5 + v1) > 0) else None
+            sm_n, sm_usd = _sm_exit_from_cache(token16)
+            row["sm_sells"] = sm_n
+            row["sm_usd"] = sm_usd
+            # [K185b] flow GT dari cache (vr_usd USD-weighted — sumber flip FF1/FF3
+            # sejak DS tanpa m15); kosong bila cache basi/kosong (fail-open).
+            gt_on = bool(getattr(cfg, "shadow_gt_flow_enabled", True))
+            if gt_on:
+                gtf = _gt_flow_from_cache(token16)
+                row["gt_flow_age_s"] = (round(time.time() - (gtf.get("_ts") or 0), 0)
+                                        if gtf.get("_ts") else None)
+                for k, v in gtf.items():
+                    if not k.startswith("_"):
+                        row[k] = v
         with open(PATH, "a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=True) + "\n")
         return row
