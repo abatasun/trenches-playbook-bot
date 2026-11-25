@@ -160,12 +160,19 @@ def lane_trail_pct(cfg, regime: str) -> float | None:
     nilai beku itu. Akibatnya hasil A/B trail 10% tak pernah benar-benar berlaku
     pada posisi yang sedang berjalan. Return persen (mis. 10.0) atau None bila lane
     tidak memakai trailing.
+
+    [PRE-REGISTER 25/11] `d_trail8_promoted=True` → lane D memakai trail 8%
+    (promosi TR8 shadow-exit; bukti & kriteria terkunci di
+    docs/preregister_tr8_lane_d_2511.md). Rollback: flag False + restart.
     """
     attr = _LANE_TRAIL_ATTR.get(str(regime or "").upper())
     if not attr:
         return None
     try:
         v = getattr(cfg, attr, None)
+        if (str(regime or "").upper() == "D_MIGRATED"
+                and bool(getattr(cfg, "d_trail8_promoted", False))):
+            return 8.0
         return float(v) if v else None
     except Exception:
         return None

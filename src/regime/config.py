@@ -250,6 +250,12 @@ class RegimeConfig:
     # --- Regime D: MIGRATED (launchpad→AMM, demand bertahan) ---
     d_demand_hold_bars: int = 3              # close > migration*0.95, vol tidak collapse
     d_trail_pct: float = 10.0                # K-P3 13/10: 15→10 (ALL Δ+$8.530 p=0,000; D Okt n=56 $-647→+$1.405)  # K-P2 09/10: 20→15 (D Sep p=0,008 / Okt p=0,029)
+    # --- [PRE-REGISTER 25/11] Promosi TR8 shadow-exit → lane D ---
+    # docs/preregister_tr8_lane_d_2511.md (definisi & kriteria terkunci).
+    # True = lane D pakai trail 8% (dari 10%). HANYA lane D; C/B/DEAD tidak
+    # berubah. Rollback: flag False + restart (1 flag).
+    # Evaluasi pasca-promosi: n>=30 close lane D, med TRAIL > -2,3% & Σ net >= 0.
+    d_trail8_promoted: bool = False
     d_sl_pct: float = -20.0
     # --- [C 07/10] K97: gate basis ENTRY vs harga PASAR (DexScreener) ---
     gate_entry_enforce: bool = False   # False = SHADOW (catat saja, entry tetap jalan)
