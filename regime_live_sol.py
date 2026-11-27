@@ -23,6 +23,11 @@ def _single_instance_guard():
     Dua proses menulis logs/regime_journal.csv + state yang sama = baris ganda,
     state saling timpa, kuota Gecko dobel. Lock file (bukan pid) tahan crash.
     """
+    # [K189b 27/11] Mutex atomik dulu: file lock bisa balapan saat dua proses
+    # lahir di detik yang sama (terbukti di RH: dua instance lolos).
+    from trenches.instancelock import acquire
+    acquire("regime_sol", "Regime-SOL")
+
     lock_path = Path(__file__).resolve().parent / "logs" / "regime_sol.lock"
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     fh = open(lock_path, "a+")

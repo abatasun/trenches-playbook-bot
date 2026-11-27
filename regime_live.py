@@ -84,4 +84,8 @@ sys.stderr = _Tee(_log_path)
 from regime.engine import run_forever
 
 if __name__ == "__main__":
+    # [K189b 27/11] Guard mutex atomik: sebelumnya RH bisa jalan dobel
+    # (dua instance lahir 3 detik selisih, konsumsi Gecko 2x, jurnal dobel).
+    from trenches.instancelock import acquire
+    acquire("regime_rh", "regime RH")
     raise SystemExit(run_forever())
