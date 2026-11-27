@@ -1,0 +1,4 @@
+1970:_GECKO_MIN_GAP_S = float(os.environ.get("GECKO_MIN_GAP_S", "1.5") or 1.5)
+1976:def _gecko_pace() -> None:
+1979:        _wait = _GECKO_MIN_GAP_S - (time.time() - _GECKO_LAST[0])
+1996:        _gecko_pace()

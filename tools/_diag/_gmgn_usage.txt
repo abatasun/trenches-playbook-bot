@@ -1,0 +1,33 @@
+log     : C:\Users\akunp\AppData\Local\hermes\gmgn_calls.log
+baris   : 44542 | rentang 2026-10-04 05:35:22 -> 2026-11-02 11:49:25 (702.23 jam)
+rate    : 63.4 call/jam total
+
+cwd pemanggil                                         call  call/jam     %
+D:\bots\trenches-playbook-bot                        32516      46.3   73%
+D:\snipe-copy-paper                                   8201      11.7   18%
+D:\mirror-paper-bot                                   3734       5.3    8%
+D:\bots\live-executor                                   59       0.1    0%
+C:\Users\akunp                                          15       0.0    0%
+D:\bots                                                  7       0.0    0%
+/d/bots/trenches-playbook-bot                            3       0.0    0%
+/d/unicrit-copy-farming-v5/unicrit-copy-farming-v5       2       0.0    0%
+/tmp                                                     2       0.0    0%
+/d/mirror-paper-bot                                      1       0.0    0%
+/c/Users/akunp/AppData/Local/Temp                        1       0.0    0%
+/d/snipe-copy-paper                                      1       0.0    0%
+
+endpoint                      call  call/jam
+token-info                   22495      32.0
+activity:buy                  8315      11.8
+market-kline                  6795       9.7
+activity:sell                 3607       5.1
+token-security                1442       2.1
+config --check                1418       2.0
+track smartmoney               351       0.5
+token holders                   39       0.1
+activity:?                      16       0.0
+--help                          10       0.0
+token traders                    9       0.0
+order quote                      7       0.0
+
+burst maks 12 call / 60s (mulai 09:17:10) | 7898 jarak antar-call < 5s | min-gap 0.0s

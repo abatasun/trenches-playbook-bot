@@ -1,0 +1,11 @@
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Discovery GMGN (tanpa Gecko): 4 token trending...
+  4 pool ditemukan (lewat DexScreener).
+  FILTER 9876QVjcfg53... pump=0% retrace=False vol=$22,192 — bukan kandidat reclaim
+  FILTER GEmtdmjbbJEx... pump=0% retrace=False vol=$31,920 — bukan kandidat reclaim
+  FILTER GKoXmesnHAit... pump=0% retrace=False vol=$111,009 — bukan kandidat reclaim
+  FILTER 9vrFUVjRa5Wt... pump=68% retrace=False vol=$32,527 — bukan kandidat reclaim
+
+Selesai: 0 pool tersimpan di D:\bots\trenches-playbook-bot\data\pools

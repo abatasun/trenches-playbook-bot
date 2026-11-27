@@ -1,0 +1,23 @@
+83:def gecko_pool_snapshot(cfg: TrenchesConfig, pool_address: str, network: str = "solana") -> MarketSnapshot:
+84-    """Snapshot satu pool tertentu (verification layer)."""
+85-    url = f"{cfg.geckoterminal_base}/networks/{network}/pools/{pool_address}"
+86-    payload = _http_json(url)
+87-    pool = payload["data"]
+88-    a = pool["attributes"]
+89-    created = a.get("pool_created_at") or ""
+90-    created_ts = None
+91-    if created:
+92-        try:
+93-            from datetime import datetime
+94-            created_ts = datetime.fromisoformat(created.replace("Z", "+00:00")).timestamp()
+95-        except Exception:
+96-            created_ts = None
+97-    return MarketSnapshot(
+98-        ts=0.0,  # pemanggil mengisi ts (time of fetch)
+99-        price_usd=float(a.get("base_token_price_usd") or 0),
+100-        volume_usd=float((a.get("volume_usd") or {}).get("h24") or 0),
+101-        liquidity_usd=float(a.get("reserve_in_usd") or 0),
+102-        pool_created_ts=created_ts,
+103-    )
+104-
+105-

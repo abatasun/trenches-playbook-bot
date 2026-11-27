@@ -1,0 +1,12 @@
+regime_live.py:84:from regime.engine import run_forever
+regime_live.py:87:    raise SystemExit(run_forever())
+regime_live_sol.py:10:(rotasi 20MB x3), lalu run_forever(). Network disetel via env
+regime_live_sol.py:126:from regime.engine import run_forever
+regime_live_sol.py:129:    raise SystemExit(run_forever())
+---429 per log---
+logs/regime_live.log 756
+/d/bots/trenches-solana/logs/regime_live.log 0
+data/_sol_cf_legacy.log 23
+logs/live_paper_solana.log 872
+---cycle count RH 24h---
+0

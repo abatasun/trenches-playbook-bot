@@ -1,0 +1,95 @@
+legacy: 72 csv, 1 sudah ada, ambil 72
+  [1/72] OK 22CfmLna8B mcap=$44,785 liq=$25,346 bar=132
+  [2/72] OK 28r8N5LTPE mcap=$34,614 liq=$16,813 bar=244
+    429 — retry dalam 10s (attempt 1/4)
+  [3/72] OK 2uF4Xh61rD mcap=$939,830,613 liq=$18,544,945 bar=1000
+  [4/72] OK 31CUCgSeqq mcap=$22,495 liq=$17,315 bar=564
+  SKIP bar 12 3a1urFCgqE
+  [6/72] OK 3C5YE97HAD mcap=$257,580,886 liq=$3,818,288 bar=1000
+  SKIP bar 31 3sTYqkCmxr
+    429 — retry dalam 10s (attempt 1/4)
+  [8/72] OK 42SrahWLAL mcap=$43,084 liq=$20,742 bar=506
+  [9/72] OK 48M3tRdbVY mcap=$25,381,506 liq=$65,741 bar=513
+  SKIP bar 17 4snXWos2LS
+  [11/72] OK 4tSYkRZovR mcap=$1,134,355 liq=$83,230 bar=801
+    429 — retry dalam 10s (attempt 1/4)
+  [12/72] OK 4w2cysotX6 mcap=$22,090,883 liq=$1,880,716 bar=1000
+  [13/72] OK 57rXsAM2DA mcap=$34,228,691 liq=$33,947,546 bar=404
+  [14/72] OK 5A15QUc6kM mcap=$1,884,369 liq=$3,688 bar=513
+  SKIP bar 12 5CLD9rrS8a
+  SKIP bar 37 5iCJADECZm
+  SKIP bar 33 5Mk7BiBhs1
+    429 — retry dalam 10s (attempt 1/4)
+  [18/72] OK 5PGhKctym6 mcap=$1,140,510 liq=$245,503 bar=1000
+  SKIP bar 15 5q1z6CCEQP
+  SKIP bar 33 5YGWyQLZaw
+  [21/72] OK 6a3A8ZpKMS mcap=$24,267 liq=$18,165 bar=365
+  SKIP bar 22 6rmzTtPEJA
+  [23/72] OK 6SyCrkBegB mcap=$39,587 liq=$22,936 bar=78
+    429 — retry dalam 10s (attempt 1/4)
+  [24/72] OK 6tMVLioTrz mcap=$32,619 liq=$17,738 bar=220
+  SKIP bar 54 6VKQKCnQLJ
+    429 — retry dalam 10s (attempt 1/4)
+  [26/72] OK 71QuUK1c8H mcap=$7,563 liq=$8,007 bar=80
+  SKIP bar 11 74jRwjZCMw
+    429 — retry dalam 10s (attempt 1/4)
+  [28/72] OK 7ManjzDS3T mcap=$13,565 liq=$10,605 bar=357
+  [29/72] OK 7nv2RtGXXV mcap=$9,815 liq=$10,101 bar=429
+    429 — retry dalam 10s (attempt 1/4)
+  SKIP bar 14 88wJf9FYZ1
+  SKIP bar 30 8fwW9cQGAp
+  SKIP bar 34 8gTsPrzyhk
+  SKIP bar 46 8n6qYGKq6w
+  [34/72] OK 8wA7x9EWDf mcap=$13,401 liq=$11,433 bar=125
+  [35/72] OK 95xZPagGKd mcap=$17,581 liq=$14,504 bar=371
+  SKIP bar 19 9Bj6rhquX4
+    429 — retry dalam 10s (attempt 1/4)
+  SKIP bar 31 9bwoXpdt3f
+  [38/72] OK ABJPxBXDV7 mcap=$23,999 liq=$12,600 bar=314
+    429 — retry dalam 10s (attempt 1/4)
+  SKIP bar 46 ASS7KfEW3X
+  SKIP bar 12 AUWujV41Xg
+  SKIP bar 13 b3AGEPkyHf
+  SKIP bar 42 CAKa2RatbN
+    429 — retry dalam 10s (attempt 1/4)
+  [43/72] OK CNZhuow8qB mcap=$3,186 liq=$4,266 bar=160
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 20s (attempt 2/4)
+    429 — retry dalam 40s (attempt 3/4)
+  MISS snap CwqkkPwKcT: GET https://api.geckoterminal.com/api/v2/networks/solana/pools/CwqkkPwKcTXAr4xYw8FKykBYY6x6iaJKrjJdNShiQp8A: HTTP 429 (rate limit)
+  [45/72] OK D4J77RpC5k mcap=$282,048,738 liq=$27,621 bar=756
+    429 — retry dalam 10s (attempt 1/4)
+  [46/72] OK D5ZQf8GFSD mcap=$155,402 liq=$41,471 bar=79
+    429 — retry dalam 10s (attempt 1/4)
+  [47/72] OK DPzKoJVewa mcap=$1,777,753 liq=$186,956 bar=1000
+  [48/72] OK DSUvc5qf5L mcap=$33,089,947 liq=$9,732,613 bar=1000
+  SKIP bar 27 ESQ4FnuFrB
+    429 — retry dalam 10s (attempt 1/4)
+  SKIP bar 13 EVzd8nkEKU
+    429 — retry dalam 10s (attempt 1/4)
+  [51/72] OK ExoRMH6uAp mcap=$13,314 liq=$10,362 bar=228
+    429 — retry dalam 10s (attempt 1/4)
+  [52/72] OK EY75tsmUY7 mcap=$302,943 liq=$67,027 bar=857
+    429 — retry dalam 10s (attempt 1/4)
+  SKIP bar 32 EYtdjhQiSR
+    429 — retry dalam 10s (attempt 1/4)
+  [54/72] OK Fex8CSkNXf mcap=$1,555,370 liq=$130,619 bar=1000
+  [55/72] OK FmGbfThLpr mcap=$470,267 liq=$59,100 bar=194
+  SKIP bar 10 FmHzpdHGir
+  [57/72] OK FnzKY6x7en mcap=$18,864,925 liq=$769,142 bar=1000
+  SKIP bar 30 FR6h7XMt6b
+  [59/72] OK G8kgi7aUpe mcap=$812,859 liq=$297,724 bar=347
+  [60/72] OK GCbqindK6z mcap=$4,113 liq=$5,050 bar=120
+  [61/72] OK GiWywhMvA5 mcap=$267,209,563 liq=$271,177,527 bar=298
+  [62/72] OK GjYdVt5LSs mcap=$16,068 liq=$12,789 bar=420
+  SKIP bar 58 HBfvEqbw2E
+  [64/72] OK HcQESmkzS1 mcap=$4,549 liq=$5,780 bar=91
+  [65/72] OK HMzvsEEmtz mcap=$18,126,857 liq=$1,356,408 bar=855
+  SKIP bar 33 HQGPLNrPx7
+  [67/72] OK HttDe6BsDc mcap=$222,434 liq=$52,530 bar=340
+  SKIP bar 59 Mwqyi3GoSw
+  [69/72] OK Nx9dcwNs3i mcap=$406,324 liq=$98,159 bar=534
+  SKIP bar 30 TTnBaFvGwP
+  [71/72] OK XXMGToiGJu mcap=$7,691 liq=$7,269 bar=164
+  SKIP bar 13 yHvjmjJWFd
+selesai legacy: 40 pool tersimpan

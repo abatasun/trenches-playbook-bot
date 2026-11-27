@@ -1,0 +1,24 @@
+37:    gecko_pool_snapshot, gecko_pool_token_address,
+88:        token = gecko_pool_token_address(cfg, pool, network=cfg.network)
+107:        token = gecko_pool_token_address(cfg, pool, network=cfg.network)
+388:            snap_now = gecko_pool_snapshot(self.cfg, pool, network=self.cfg.network)
+439:                    tok_addr = gecko_pool_token_address(self.cfg, pool, network=self.cfg.network)
+466:                    tok = gecko_pool_token_address(self.cfg, pool, network=self.cfg.network)
+486:                        tok2 = gecko_pool_token_address(self.cfg, pool, network=self.cfg.network)
+677:                snap = gecko_pool_snapshot(self.cfg, pool, network=self.cfg.network)
+700:                snap = gecko_pool_snapshot(self.cfg, pool, network=self.cfg.network)
+--- trending gmgn:
+Usage: gmgn-cli market trending [options]
+
+Get trending token swap data
+
+Options:
+  --chain <chain>                          Chain: sol / bsc / base / eth / arbitrum / hyperevm / robinhood / arc / stable / avalanche
+  --interval <interval>                    Time interval: 1m / 5m / 1h / 6h / 24h
+  --limit <n>                              Number of results (default 100, max 100)
+  --order-by <field>                       Sort field: default / volume / swaps / marketcap / holder_count / price / change1h / ... (see docs for full list)
+  --direction <dir>                        Sort direction: asc / desc
+  --filter <tag...>                        Filter tags, repeatable. sol: renounced / frozen / has_social / not_wash_trading / ... evm: not_honeypot / verified / renounced / locked / ... (see docs for full list)
+  --platform <name...>                     Platform filter, repeatable. sol: Pump.fun / letsbonk / moonshot_app / ... bsc: fourmeme / four_xmode_agent / cubepeg / likwid / goplus_creator / goplus_skills / openfour / flap / flap_stocks / flap_aioracle / clanker / ... base: clanker / flaunch / zora / ... eth: trench / clanker / klik / livo / stroid / pool_uniswap_v2 / pool_uniswap_v3 / printr (see docs for full list)
+  --raw                                    Output raw JSON
+  --min-volume <float>                     Min trading volume (USD)

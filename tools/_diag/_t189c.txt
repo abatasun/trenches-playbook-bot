@@ -1,0 +1,7 @@
+..F..........................................                            [100%]
+================================== FAILURES ===================================
+E   KeyError: 0
+D:\bots\trenches-playbook-bot\tools\collect.py:70: KeyError: 0
+=========================== short test summary info ===========================
+FAILED tests/test_k189_quota_reroute.py::test_fetch_ohlcv_prefer_gmgn_tanpa_gecko
+1 failed, 44 passed in 0.68s

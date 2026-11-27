@@ -1,0 +1,19 @@
+def gmgn_kline(token_address: str, chain: str, resolution: str = "1h",
+               time_from: int | None = None, time_to: int | None = None,
+               max_candles: int = 1000) -> list[list] | None:
+    """Wrapper ber-cache di atas _fetch_kline_raw (kuota IP).
+
+    Cache per (chain, address, resolution, max_candles) TTL GMGN_KLINE_TTL_S
+    (default 1800s). 4h candle tidak berubah cepat → 30 menit aman + dedupe
+    call dalam satu cycle (bukti log: potong 41%).
+    """
+    key = f"{chain}:{token_address.lower()}:{resolution}:{max_candles}"
+    hit = _cache_get("kline", key, _KLINE_TTL_S)
+    if hit is not None:
+        _log_hit("market kline", key)
+        return hit
+    rows = _fetch_kline_raw(token_address, chain, resolution, time_from, time_to, max_candles)
+    if rows:
+        _cache_put("kline", key, rows)
+    return rows
+

@@ -1,0 +1,10 @@
+== gate/floor di live_paper:
+== sizing:
+340:                # Restore posisi executor + capital
+351:                    cap = data.get("capital")
+353:                        self.executor.capital = float(cap)
+397:            data["capital"] = self.executor.capital
+567:                                     f"units {units_buy:,.2f} | cash sisa ${self.executor.capital:,.0f}")
+574:                                     f"capital ${self.executor.capital:,.0f}")
+688:        print(f"Capital: ${self.cfg.capital_usd:,.0f} | wallet={'ON' if os.environ.get('BIRDEYE_API_KEY') else 
+740:        """Equity mark-to-market live: capital + Σ(units × harga live per posisi).

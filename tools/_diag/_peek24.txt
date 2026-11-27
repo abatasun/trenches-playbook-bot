@@ -1,0 +1,19 @@
+Usage: gmgn-cli market [options] [command]
+
+Market data commands
+
+Options:
+  -h, --help              display help for command
+
+Commands:
+  kline [options]         Get token K-line (candlestick) data
+  trending [options]      Get trending token swap data
+  trenches [options]      Get Trenches token data (new creation, near
+                          completion, completed)
+  signal [options]        Query token signals (price spikes, smart money buys,
+                          large buys, etc.) — max 50 results per group
+  hot-searches [options]  Get the hot-search ranking (most-searched tokens) for
+                          one or more chains
+  search [options]        Search for a specific token or wallet by name,
+                          symbol, contract address, wallet address, or ENS
+  help [command]          display help for command

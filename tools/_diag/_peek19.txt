@@ -1,0 +1,26 @@
+        except DataSourceError as e:
+            self._rate_limited.discard(pool)
+            print(f"  [skip] {pool[:12]} {str(e)[:60]}")
+
+    def _cached_pools(self) -> list[str]:
+        """Daftar pool yang punya cache CSV (eligible — sudah di-filter saat collect)."""
+        if not self.pools_dir.exists():
+            return []
+        return [p.stem for p in sorted(self.pools_dir.glob("*.csv"))]
+
+    def _prioritized_pools(self) -> list[str]:
+        """Pilih pool utk cycle ini: near-entry WAJIB masuk, sisanya round-robin.
+
+        Dulu: first-20 urut abjad -> 43/63 pool SOL tidak pernah di-step dan
+        pool ABSORBED/RECLAIMED/RETRACING justru sering di luar cap (dibiarkan
+        membusuk). Sekarang:
+          1. Pool dengan state near-entry (PUMPED/RETRACING/ABSORBED/RECLAIMED/
+             ACTIVE) selalu masuk daftar.
+          2. Pool yang kena 429 cycle lalu dapat prioritas (retry cepat).
+          3. Sisa kapasitas diisi pool WATCHING/INIT round-robin (rotasi adil,
+             semua pool akhirnya kebagian).
+        """
+        all_pools = self._cached_pools()
+        if len(all_pools) <= self.max_pools:
+            return all_pools
+

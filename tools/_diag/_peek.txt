@@ -1,0 +1,93 @@
+                                   mfe_pct=(getattr(ev, "mfe_pct", None)
+                                            or (getattr(ev, "ctx", None) or {}).get("mfe_pct")))
+                    except Exception:
+                        pass
+                    # fix 04/10: bersihkan state file DI TITIK EXIT, jangan nunggu cycle
+                    # berikutnya. Dulu `strategy_pos` ditulis ulang hanya kalau token itu
+                    # masih discan di cycle berikutnya → token yang keluar watchlist
+                    # tetap tampak "open" di logs/regime_state (kasus CRADLE 0x285a9d:
+                    # SELL 15:50, file tetap bilang open @14:53 → viewer TG + alert
+                    # near-SL menampilkan posisi hantu).
+                    try:
+                        # [DIAG 07/10] jejak posisi terakhir sebelum dihapus (post-mortem)
+                        try:
+                            if st.strategy_pos:
+                                st.last_closed_pos = dict(st.strategy_pos)
+                                st.last_closed_ts = time.time()
+                        except Exception:
+                            pass
+                        st.strategy_pos = None
+                        save_token_state(st)
+                    except Exception:
+                        pass
+                    engine_globals = globals()
+                    engine_globals["_OPEN_BY_TOKEN"][token16] = max(0, engine_globals["_OPEN_BY_TOKEN"].get(token16, 1) - 1)
+                    try:
+                        _record_exit_for_cooldown(token16, outcome or 0.0)
+                    except Exception:
+                        pass
+                    print(f"[{time.strftime('%H:%M')}] 🔴 [K85] SELL {meta.get('symbol', token16[:8])} "
+                          f"@ ${live_px:.6g} | K85 real-time SL (intra-bar)")
+                    _tg_send(f"🔴 [K85] SELL {meta.get('symbol', token16[:8])} @ ${live_px:.6g} | "
+                             f"K85 real-time SL (intra-bar crash protection)")
+        except Exception as _e:
+            print(f"[{time.strftime('%H:%M')}] [K85] watch error: {str(_e)[:80]} — lanjut")
+        if stop_event is not None and stop_event.is_set():
+            return
+        time.sleep(interval)
+
+
+_K85_OPEN: dict = {}  # token16 -> {st, strat, meta, token_full} — diisi main loop
+
+---CYCLE---
+        _tok_i = 0  # reset per cycle (bug: counter meluber 50/45, 60/45)
+        # K46-speed: refresh disc data (entry baru punya ts utk fast-lane)
+        try:
+            _disc_data = json.loads(_disc_file.read_text(encoding="utf-8")) if _disc_file.exists() else {}
+        except Exception:
+            pass
+        # K100: token dgn POSISI TERBUKA wajib selalu di universe — feed
+        # discovery/SM bisa berhenti melapor token itu (wallet sold, rotasi),
+        # dan tanpa ini exit-nya tidak pernah diproses (kasus 14/10: 4 posisi
+        # zombie 23-131 jam). Fail-open, jangan timpa meta yang sudah ada.
+        _k100_added = _k100_inject_open_positions(universe)
+        if _k100_added:
+            print(f"[{time.strftime('%H:%M')}] 🧷 [K100] {len(_k100_added)} token ber-posisi "
+                  f"di-inject ke universe: {', '.join(t[:10] for t in _k100_added)}")
+        # ── DISCOVERY Regime A (PDF bab 3-A): token baru <72j, 1 call/cycle ──
+        for np in discover_new_pools(cfg):
+            if np["token"] in universe or np["token"] in _discovered:
+                continue
+            # K171: token yang baru saja di-prune (fetch gagal persisten) tidak
+            # boleh re-add via trending selama TTL 48j — cegah siklus
+            # add→prune→re-add (bukti 0xf2b76c: 3x).
+            _tb = _tombstones.get(np["token"])
+            if _tb and (time.time() - float(_tb.get("ts") or 0)) < _TOMB_TTL_S:
+                continue
+            universe[np["token"]] = {"symbol": np["symbol"], "pool": np["pool"]}
+            _discovered.add(np["token"])
+            # K14: persistenkan
+            try:
+                _persist = {}
+                if _disc_file.exists():
+                    _persist = json.loads(_disc_file.read_text(encoding="utf-8"))
+                _persist[np["token"]] = {"symbol": np["symbol"], "pool": np["pool"], "ts": time.time()}
+                _disc_file.write_text(json.dumps(_persist, indent=0), encoding="utf-8")
+            except Exception as _e:
+                print(f"[{time.strftime('%H:%M')}] discovery persist gagal: {_e}")
+            print(f"[{time.strftime('%H:%M')}] 🔍 [DISCOVERY] token baru {np['symbol']} "
+                  f"(umur {np['age_h']}j) masuk radar → Regime A kandidat")
+        # K46-speed: TIERED SCAN — FAST lane (posisi terbuka + kandidat baru <24j) tiap
+        # cycle; SLOW lane (token lama tanpa posisi) 1x per 4 cycle (~1 jam). Bars 4h
+        # tidak berubah lebih cepat dari itu — scan per 15 mnt = 9 call buang-buangan.
+        _cycle_no += 1
+        _fast, _slow = [], []
+        for token, meta in universe.items():
+            _strat = strategies.get(token)
+            _has_pos = _strat is not None and getattr(_strat, "pos", None) is not None
+            # K46b: cycle-1 fallback — state file punya strategy_pos tapi strategi belum
+            # di-restore (restore per-token saat fetch) → tetap FAST lane (proteksi live-exit)
+            if not _has_pos and _cycle_no == 1:
+                _prev0 = load_token_state(token)
+                if _prev0 is not None and (getattr(_prev0, "strategy_pos", None)
+                                           or getattr(_prev0, "shadow_pos", None)):

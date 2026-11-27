@@ -1,0 +1,36 @@
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Discovery GMGN (tanpa Gecko): 4 token trending...
+Traceback (most recent call last):
+  File "D:\bots\trenches-playbook-bot\tools\collect.py", line 307, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "D:\bots\trenches-playbook-bot\tools\collect.py", line 289, in main
+    pools = discover_gmgn(limit=args.n_trending)
+  File "D:\bots\trenches-playbook-bot\tools\collect.py", line 161, in discover_gmgn
+    out = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\akunp\AppData\Local\Programs\Python\Python314\Lib\subprocess.py", line 1552, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                             # no special security
+                             ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                             cwd,
+                             ^^^^
+                             startupinfo)
+                             ^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified

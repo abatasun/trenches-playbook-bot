@@ -1,0 +1,10 @@
+--- pola asli 429 di collector ---
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 10s (attempt 1/4)
+    429 — retry dalam 10s (attempt 1/4)
+--- RH ---
+0
+--- SOL ---
+0
+--- K1 paper sol ---
+0

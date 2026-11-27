@@ -1,0 +1,46 @@
+def run_forever(cfg: RegimeConfig | None = None) -> int:
+    cfg = cfg or RegimeConfig()
+    _journal_init()
+
+    # K123: restore run-minus tracker C_POSTPUMP dari journal (anti bypass
+    # guard re-entry C setelah restart; in-memory saja, tanpa fallback 3,5%).
+    if getattr(cfg, "reentry_c_guard", False):
+        _c_runs_restore()
+        print(f"K123-persist: {len(_C_RECENT_RUNS)} run-minus tracker di-restore")
+
+    # K81-persist: restore _RECENT_EXITS dari journal (anti bypass cooldown setelah restart)
+    try:
+        import csv as _csv
+        jpath = ROOT / "logs" / "regime_journal.csv"
+        if jpath.exists() and REENTRY_COOLDOWN_S > 0:  # K108: gate off → skip restore
+            cutoff = time.time() - REENTRY_COOLDOWN_S - 3600  # buffer 1 jam
+            with open(jpath, newline="", encoding="utf-8-sig") as fh:
+                for row in _csv.DictReader(fh):
+                    try:
+                        if row.get("event_kind") != "SELL":
+                            continue
+                        ts = float(row.get("ts") or 0)
+                        if ts < cutoff:
+                            continue
+                        tok16 = (row.get("token") or "")[:16]
+                        out = float(row.get("outcome_pct") or 0.0)
+                        if tok16:
+                            _record_exit_for_cooldown(tok16, out, ts)
+                    except (ValueError, TypeError):
+                        continue
+            print(f"K81-persist: {len(_RECENT_EXITS)} recent-exits di-restore dari journal")
+    except Exception as _e:
+        print(f"K81-persist gagal (non-fatal): {_e}")
+
+    # universe dari major_dip universe (MAJOR) + collect watchlist MICRO/MID
+    from major_dip.universe import discover_major_pools
+    majors = discover_major_pools(cfg)
+    universe = {u["token"]: {"symbol": u["symbol"], "pool": u["pair"]} for u in majors}
+    # tambahkan watchlist trenches RH (MICRO/MID) dari CSV
+    rh_dir = ROOT / "data" / "robinhood_pools"
+    if rh_dir.exists():
+        _bad_csv = 0
+        for f in sorted(rh_dir.glob("*.csv")):
+            tok = f.stem
+            if not is_token_ident(tok):
+                # K95: nama file = poolId V4 (0x+64) / bukan alamat 20-byte → bukan token

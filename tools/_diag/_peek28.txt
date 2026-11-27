@@ -1,0 +1,32 @@
+def discover_gmgn(limit: int = 30, interval: str = "6h",
+                  min_mcap: float = 0.0, min_liq: float = 0.0) -> list[str]:
+    """[K189] Discovery tanpa Gecko: gmgn-cli market trending -> pool address.
+
+    Kuota: 1 call gmgn (5 req/5s) + 1 call DexScreener per token.
+    interval 6h/24h dipakai supaya pool sudah punya riwayat (1h = peluncuran baru).
+    """
+    import json as _json
+    import shutil
+    import subprocess
+    exe = shutil.which("gmgn-cli") or shutil.which("gmgn-cli.cmd")
+    if not exe:
+        raise DataSourceError("gmgn-cli tidak ditemukan di PATH")
+    cmd = [exe, "market", "trending", "--chain", "sol",
+           "--interval", interval, "--limit", str(limit), "--raw"]
+    if min_mcap > 0:
+        cmd += ["--min-marketcap", str(int(min_mcap))]
+    if min_liq > 0:
+        cmd += ["--min-liquidity", str(int(min_liq))]
+    out = subprocess.run(cmd, capture_output=True, text=True, timeout=180, shell=False)
+    if out.returncode != 0:
+        raise DataSourceError(f"gmgn trending gagal: {out.stderr[:120]}")
+    rows = (_json.loads(out.stdout).get("data") or {}).get("rank") or []
+    pools = []
+    for r in rows:
+        tok = r.get("address")
+        if not tok:
+            continue
+        try:
+            pool_id = _dex_pool_for_token(tok)
+        except DataSourceError:
+            pool_id = None

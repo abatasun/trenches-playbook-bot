@@ -1,0 +1,14 @@
+tools/live_paper.py:708:            eq = self._equity_live()
+tools/live_paper.py:711:                  f"| equity=${eq:,.2f} | pnl=${self.executor.realized_pnl:,.2f}")
+tools/live_paper.py:719:        Bukan total nilai — equity() butuh harga, lalu mengalikan units.
+tools/live_paper.py:738:    def _equity_live(self) -> float:
+tools/live_paper.py:741:        Lebih akurat daripada equity(harga_rata2) — tiap posisi dinilai di
+src/trenches/paper.py:85:    def equity(self, price: float) -> float:
+src/trenches/paper.py:142:            "equity_usd": round(self.equity(price), 2),
+--- state file:
+13:State per pool disimpan di logs/live_state/<pool>.json — bisa restart aman.
+313:        for path in self.state_dir.glob("*.json"):
+358:        return (self.state_dir / f"{pool}.json").exists()
+362:        path = self.state_dir / f"{pool}.json"
+649:            f = self.state_dir / f"{pool}.json"
+659:            f = self.state_dir / f"{pool}.json"

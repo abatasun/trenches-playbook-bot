@@ -1,0 +1,8 @@
+228:                 max_pools: int = 20, telegram_token: str | None = None,
+232:        self.max_pools = max_pools
+477:                # KONSISTEN/SELEKTIF dari watchlist verified hold token ini?
+598:        if len(all_pools) <= self.max_pools:
+634:        slow_quota = max(1, (self.max_pools - len(near) - len(retry)) // 4) if slow else 0
+636:        return picked[: self.max_pools]
+639:        print(f"Live Paper Runner — poll {self.interval_s}s | track {self.max_pools} pool")
+751:        cfg, interval_s=args.interval, max_pools=args.max_pools,

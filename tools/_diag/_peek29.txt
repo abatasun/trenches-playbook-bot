@@ -1,0 +1,6 @@
+--- state:
+-rw-r--r-- 1 Uus 197121    4642 Nov 27 18:47 data/_gmgn_trend.json
+-rw-r--r-- 1 Uus 197121   16288 Sep 24 00:00 data/arc_lp_profit_state.json
+-rw-r--r-- 1 Uus 197121   21658 Sep 22 08:00 data/arc_observer_state.json
+-rw-r--r-- 1 Uus 197121   13139 Okt  6 01:15 data/arc_whale_state.json
+-rw-r--r-- 1 Uus 197121       2 Sep 17 04:39 data/authenum_diff_0.json
