@@ -1874,24 +1874,15 @@ def _oh_gecko(cfg, pool_id: str):
     [K190f 28/11] Cache disk TTL 20 mnt: fungsi ini dipanggil 3x per pool per
     siklus → 3x kuota Gecko untuk data yg sama. 429 dibuang, keputusan tetap.
     """
-    _dir = os.path.join("cache", "ohlcv4h")
-    _fp = os.path.join(_dir, "%s.json" % pool_id)
-    try:
-        os.makedirs(_dir, exist_ok=True)
-        if os.path.exists(_fp) and (time.time() - os.path.getmtime(_fp)) < 1200:
-            with open(_fp, "r", encoding="utf-8") as _f:
-                _rows = json.load(_f)
-            if _rows:
-                return sorted(_rows)
-    except Exception:
-        pass
+    _hit = _OHLCV_CACHE.get(pool_id)
+    if _hit and (time.time() - _hit[0]) < 1200:
+        return _hit[1]
     _o = _gecko_json(
         f"{cfg.geckoterminal_base}/networks/{cfg.network}/pools/{pool_id}"
         f"/ohlcv/hour?aggregate=4&limit=100&currency=usd")
     _rows = sorted(_o["data"]["attributes"]["ohlcv_list"])
     try:
-        with open(_fp, "w", encoding="utf-8") as _f:
-            json.dump(_rows, _f)
+        _OHLCV_CACHE[pool_id] = (time.time(), _rows)
     except Exception:
         pass
     return _rows
@@ -1955,7 +1946,9 @@ def _dexscreener_snapshot(token_addr: str, pool_hint: str | None = None,
     # A_EARLY mati total (bukti: 643/704 state created=None, D terakhir 17/09).
     return {"price": px, "mcap": fdv, "liq": liq, "vol24": h24,
             "pair": best.get("pairAddress"), "dex": best.get("dexId"),
-            "created_ms": best.get("pairCreatedAt")}
+            "created_ms": best.get("pairCreatedAt"),
+            "base": (best.get("baseToken") or {}).get("address"),
+            "quote": (best.get("quoteToken") or {}).get("address")}
 
 
 def _resolve_pool_for_token(token_addr: str, network: str = "robinhood"):
@@ -2069,31 +2062,63 @@ def _ds_quote_px(quote_addr: str):
 
 
 _META_TTL = 600.0  # [K190g] metadata pool 4h-an berubah; 10 mnt cukup, hemat kuota
+_META_CACHE: dict = {}  # pool -> (ts, payload); memori proses (bukan disk)
+_OHLCV_CACHE: dict = {}  # pool -> (ts, rows); memori proses (bukan disk)
 
 
-def _pool_meta_cached(cfg, pool: str) -> dict:
-    """Metadata pool via Gecko dengan cache disk TTL 10 mnt.
+def _ds_pool_payload(token_addr: str, pool: str, network: str):
+    """[K190h] DexScreener → payload berbentuk Gecko (atribut+relasi).
+
+    Kuota Gecko per-IP habis (25 pool x 60 siklus + lane RH + collector) dan
+    kegagalan TIDAK di-cache → tiap siklus ulang 429. DexScreener 300 req/mnt
+    jadi sumber utama untuk network solana; Gecko hanya fallback.
+    """
+    _ds = _dexscreener_snapshot(token_addr, pool, network)
+    if not _ds or not (_ds.get("price") or 0):
+        return None
+    _base = _ds.get("base") or token_addr
+    _quote = _ds.get("quote") or ""
+    _ms = _ds.get("created_ms")
+    _iso = None
+    if _ms:
+        try:
+            _iso = time.strftime("%Y-%m-%dT%H:%M:%SZ",
+                                 time.gmtime(float(_ms) / 1000.0))
+        except Exception:
+            _iso = None
+    return {"attributes": {
+        "base_token_price_usd": str(_ds["price"]),
+        "fdv_usd": str(_ds.get("mcap") or 0),
+        "reserve_in_usd": str(_ds.get("liq") or 0),
+        "pool_created_at": _iso,
+        "address": _ds.get("pair") or pool,
+    }, "relationships": {
+        "base_token": {"data": {"id": f"{network}_{_base}"}},
+        "quote_token": {"data": {"id": f"{network}_{_quote}"}} if _quote else {},
+    }}
+
+
+def _pool_meta_cached(cfg, pool: str, token: str = "") -> dict:
+    """Metadata pool: DexScreener-first utk solana, Gecko fallback, cache 10 mnt.
 
     Pool yang sama di-refetch tiap siklus (25 pool x 60 siklus/hari) = sumber
     429 utama. Cache membuat 1 panggilan per pool per 10 mnt.
     Gagal jaringan TIDAK di-cache (raise tetap diteruskan ke fallback).
     """
-    _d = os.path.join("cache", "poolmeta")
-    _fp = os.path.join(_d, "%s.json" % pool)
+    _hit = _META_CACHE.get(pool)
+    if _hit and (time.time() - _hit[0]) < _META_TTL:
+        return _hit[1]
+    _pd = None
+    if token and str(getattr(cfg, "network", "")) == "solana":
+        try:
+            _pd = _ds_pool_payload(token, pool, cfg.network)
+        except Exception:
+            _pd = None
+    if _pd is None:
+        _pd = _gecko_json(
+            f"{cfg.geckoterminal_base}/networks/{cfg.network}/pools/{pool}")["data"]
     try:
-        if os.path.exists(_fp) and (time.time() - os.path.getmtime(_fp)) < _META_TTL:
-            with open(_fp, "r", encoding="utf-8") as _f:
-                _c = json.load(_f)
-            if isinstance(_c, dict) and _c.get("attributes"):
-                return _c
-    except Exception:
-        pass
-    _pd = _gecko_json(
-        f"{cfg.geckoterminal_base}/networks/{cfg.network}/pools/{pool}")["data"]
-    try:
-        os.makedirs(_d, exist_ok=True)
-        with open(_fp, "w", encoding="utf-8") as _f:
-            json.dump(_pd, _f)
+        _META_CACHE[pool] = (time.time(), _pd)
     except Exception:
         pass
     return _pd
@@ -2110,7 +2135,7 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
     _unit_mismatch = False  # K29: token-as-quote → bars = satuan BASE pool
     # ── 1. Metadata pool: Gecko dulu, DexScreener fallback ──
     try:
-        pool_data = _pool_meta_cached(cfg, pool)
+        pool_data = _pool_meta_cached(cfg, pool, token)
         a = pool_data["attributes"]
         rel = (pool_data.get("relationships", {}).get("base_token", {})
                .get("data", {}).get("id", "") or "")

@@ -26,3 +26,19 @@ def _isolate_shadow_exit(tmp_path, monkeypatch):
                         raising=False)
     shadow_exit.reset()
     yield
+
+
+@pytest.fixture(autouse=True)
+def _clear_engine_caches():
+    """[K190f/g] Cache metadata/OHLCV hidup di memori proses.
+
+    Tanpa reset, tes kedua dgn pool address sama mewarisi payload tes pertama
+    (bukti: k43b_healthy_not_flagged gagal karena cache dari tes sebelumnya).
+    """
+    try:
+        from regime import engine as _E
+        _E._META_CACHE.clear()
+        _E._OHLCV_CACHE.clear()
+    except Exception:
+        pass
+    yield

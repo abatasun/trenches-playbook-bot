@@ -36,7 +36,8 @@ def test_config_trail_semua_lane_10():
 
 def test_lane_trail_pct_mapping():
     c = RegimeConfig()
-    assert lane_trail_pct(c, "D_MIGRATED") == 10.0
+    # [sync TR8 25/11] d_trail8_promoted=True → lane D efektif 8% (overlay promosi)
+    assert lane_trail_pct(c, "D_MIGRATED") == 8.0
     assert lane_trail_pct(c, "B_MOMENTUM") == 10.0
     assert lane_trail_pct(c, "C_POSTPUMP") == 10.0
     assert lane_trail_pct(c, "A_EARLY") is None
@@ -48,7 +49,7 @@ def test_refresh_idempoten_dan_menyentuh_trail_saja():
     pos = OpenPosition(price=1.0, ts=0.0, sl_px=0.8, trail_pct=0.20, trail_peak=1.5,
                        bars=3, mfe_pct=50.0)
     assert refresh_lane_trail(c, pos, "D_MIGRATED") is True
-    assert pos.trail_pct == pytest.approx(0.10)
+    assert pos.trail_pct == pytest.approx(0.08)   # [sync TR8] lane D = 8%
     assert pos.sl_px == pytest.approx(0.8)          # tak disentuh
     assert pos.trail_peak == pytest.approx(1.5)     # tak disentuh
     assert pos.mfe_pct == pytest.approx(50.0)
@@ -65,13 +66,13 @@ def test_exitonly_pakai_trail_cfg_setelah_refresh():
     s.pos = OpenPosition(price=1.0, ts=0.0, sl_px=0.8, trail_pct=0.20, trail_peak=1.0,
                          bars=0, max_bars=42)
     assert refresh_lane_trail(c, s.pos, "D_MIGRATED") is True
-    # bar 1: peak naik ke 1,30 (trail 10% → 1,17 ; MFE 30% ≥ 10% → cut-loss K50 dilewati)
+    # bar 1: peak naik ke 1,30 (trail 8% → 1,196 ; MFE 30% ≥ 8% → cut-loss K50 dilewati)
     ev = s.on_bar(Bar4H(0, 1.00, 1.30, 0.99, 1.25, 0.0))
     assert ev is None
-    # bar 2: close 1,10 < 1,17 → exit trail 10% (semantik fill = close, pra-K-P4)
+    # bar 2: close 1,10 < 1,196 → exit trail 8% (semantik fill = close, pra-K-P4)
     ev = s.on_bar(Bar4H(14400, 1.25, 1.28, 1.05, 1.10, 0.0))
     assert ev is not None and ev.kind == "SELL"
-    assert "trailing 10% dari peak" in ev.msg
+    assert "trailing 8% dari peak" in ev.msg
     # trail 20% (nilai beku lama) TIDAK kena di bar ini: 1,30*0,8 = 1,04 < close 1,10
     s2 = ExitOnlyStrategy(replace(c, d_trail_pct=20.0), "0xabc", "TST", 1000.0)
     s2.regime = "D_MIGRATED"

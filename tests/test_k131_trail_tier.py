@@ -78,7 +78,7 @@ class TestRefreshHormatiPin:
     def test_tanpa_pin_perilaku_k_p3_utuh(self):
         pos = self._pos(trail_pct=0.20)
         assert refresh_lane_trail(CFG, pos, "D_MIGRATED") is True
-        assert pos.trail_pct == 0.10
+        assert pos.trail_pct == 0.08  # [sync TR8 25/11] lane D efektif 8%
 
     def test_pinned_dict_state_toleran(self):
         # state json lama: field absen -> getattr False -> K-P3 jalan (backward compat)
@@ -112,7 +112,7 @@ class TestK131PinTierTrail:
                            tier_trail_pinned=True)
         _k131_pin_tier_trail(CFG, self._strat(pos), self._st(500_000), {"symbol": "x"})
         assert pos.tier_trail_pinned is False
-        assert pos.trail_pct == 0.10
+        assert pos.trail_pct == 0.08  # [sync TR8 25/11] lane D efektif 8%
 
     def test_flag_off_noop(self):
         cfg = RegimeConfig(trail_tier_enabled=False)
