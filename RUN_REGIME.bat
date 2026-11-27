@@ -17,6 +17,11 @@ echo [Regime] Engine v2 starting (24/7)
 echo [Regime] Mode: PAPER (safety lock - tidak ada order nyata)
 echo.
 "..\eth-usdc-base-bot\.venv\Scripts\python.exe" -X utf8 -u -m regime_live
-echo [Regime] Runner berhenti. (exit code %ERRORLEVEL%)
+set RC=%ERRORLEVEL%
+echo [Regime] Runner berhenti. (exit code %RC%)
+if "%RC%"=="3" (
+  echo [Regime] Instance lain masih hidup - launcher keluar, TIDAK restart.
+  exit /b 0
+)
 timeout /t 15 /nobreak >nul
 goto loop
