@@ -2915,6 +2915,20 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                               mfe_pct=getattr(pos, "mfe_pct", None))
                 except Exception:
                     pass
+                # [K193 28/11] shadow break-even stop lane D (log-only, nol gate):
+                # arm bila MFE >= 15% → SL hipotetis naik ke entry. Bukti forward,
+                # pasangan close di jalur exit. Fail-open, rollback:
+                # shadow_be_stop_enabled=False + restart.
+                try:
+                    from .shadow_be_stop import observe_tick as _sbe_tick
+                    _sbe_tick(cfg, token16, meta.get("symbol", token16[:8]),
+                              getattr(st, "strategy_regime", "") or getattr(strat, "regime", "") or "",
+                              live_px, getattr(pos, "price", None),
+                              peak_px=getattr(pos, "trail_peak", None),
+                              mfe_pct=getattr(pos, "mfe_pct", None),
+                              bars=getattr(pos, "bars", None))
+                except Exception:
+                    pass
                 sl = getattr(pos, "sl_px", None)
                 trail = getattr(pos, "trail_pct", None)
                 peak = getattr(pos, "trail_peak", None)
@@ -3051,6 +3065,19 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                     try:
                         from .shadow_exit_overlay import observe_close as _sov_close
                         _sov_close(cfg, token16, meta.get("symbol", token16[:8]),
+                                   strat.regime or "",
+                                   exit_reason=(getattr(ev, "msg", "") or "")[:60],
+                                   outcome_pct=getattr(ev, "outcome_pct", None),
+                                   usd=getattr(ev, "usd", None),
+                                   mfe_pct=(getattr(ev, "mfe_pct", None)
+                                            or (getattr(ev, "ctx", None) or {}).get("mfe_pct")))
+                    except Exception:
+                        pass
+                    # [K193 28/11] BE-stop shadow: pasangkan outcome exit nyata
+                    # (jalur K85) dgn arm yang pernah aktif. Log-only, fail-open.
+                    try:
+                        from .shadow_be_stop import observe_close as _sbe_close
+                        _sbe_close(cfg, token16, meta.get("symbol", token16[:8]),
                                    strat.regime or "",
                                    exit_reason=(getattr(ev, "msg", "") or "")[:60],
                                    outcome_pct=getattr(ev, "outcome_pct", None),
@@ -4525,6 +4552,19 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         try:
                             from .shadow_exit_overlay import observe_close as _sov_close
                             _sov_close(cfg, token[:16], meta.get("symbol", token[:8]),
+                                       new_regime or getattr(st, "strategy_regime", "") or "",
+                                       exit_reason=(getattr(ev, "msg", "") or "")[:60],
+                                       outcome_pct=getattr(ev, "outcome_pct", None),
+                                       usd=getattr(ev, "usd", None),
+                                       mfe_pct=(getattr(ev, "mfe_pct", None)
+                                                or (getattr(ev, "ctx", None) or {}).get("mfe_pct")))
+                        except Exception:
+                            pass
+                        # [K193 28/11] BE-stop shadow: pasangkan outcome exit nyata
+                        # (jalur bar 4h/timeout) dgn arm yang pernah aktif. Fail-open.
+                        try:
+                            from .shadow_be_stop import observe_close as _sbe_close
+                            _sbe_close(cfg, token[:16], meta.get("symbol", token[:8]),
                                        new_regime or getattr(st, "strategy_regime", "") or "",
                                        exit_reason=(getattr(ev, "msg", "") or "")[:60],
                                        outcome_pct=getattr(ev, "outcome_pct", None),

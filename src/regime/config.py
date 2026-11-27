@@ -547,6 +547,18 @@ class RegimeConfig:
     # Rollback: shadow_overlay_d_enabled=False + restart (1 flag).
     shadow_overlay_d_enabled: bool = True
 
+    # --- [K193 28/11] SHADOW BREAK-EVEN STOP lane D (log-only, nol gate) ---
+    # Latar (kajian 28/11, jurnal 90 hari): 25 posisi D pernah MFE>=+15% lalu
+    # tutup minus (Σ -$2.942, 5 di antaranya SL -20% penuh -$1.236), sementara
+    # 61 posisi sejenis pulih plus → BE-stop AGRESIF (exit) berisiko memotong
+    # winner; yang diuji CUMA menaikkan SL ke entry (tanpa exit) saat MFE>=15%.
+    # Replay historis haram (butuh path antara MFE dan exit = look-ahead) →
+    # bukti sah = catat "arm" FORWARD, pasangkan dgn outcome exit nyata
+    # (saved = |usd| bila exit minus). Output:
+    # logs/regime_shadow_be_stop.jsonl. NOL efek keputusan.
+    # Rollback: shadow_be_stop_enabled=False + restart (1 flag).
+    shadow_be_stop_enabled: bool = True
+
     # --- [K175 15/11] SHADOW GMGN-BLOCKED (log-only, NOL gate) ---
     # Audit filter ChatGPT 15/11: gate K84 (honeypot/rug/top10>60%/bundler>30%/
     # sell_tax>10%) = satu-satunya gate besar TANPA lane shadow counterfactual

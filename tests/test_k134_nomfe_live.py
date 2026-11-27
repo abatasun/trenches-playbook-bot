@@ -69,7 +69,9 @@ class TestWiring:
         src = open(os.path.join(os.path.dirname(__file__), "..", "src",
                                 "regime", "engine.py"), encoding="utf-8").read()
         i = src.index("def _k85_watch_loop")
-        seg = src[i:i + 7000]
+        # [K193 28/11] hook BE-stop shadow menambah ~700 char sebelum blok exit
+        # → jendela wiring dilonggarkan 7000 → 8500.
+        seg = src[i:i + 8500]
         assert "nomfe_live_enabled" in seg
         assert "K85 real-time NOMFE" in seg
         # urutan SL -> TP -> NOMFE -> trailing
