@@ -1870,11 +1870,31 @@ def _oh_gecko(cfg, pool_id: str):
 
     Semua bar wajib dari pool: bar per-token (GMGN kline) tak terikat identitas
     pool → akar kontaminasi kelas MARIO/FAMI (K20/K96). Return list ascending.
+
+    [K190f 28/11] Cache disk TTL 20 mnt: fungsi ini dipanggil 3x per pool per
+    siklus → 3x kuota Gecko untuk data yg sama. 429 dibuang, keputusan tetap.
     """
+    _dir = os.path.join("cache", "ohlcv4h")
+    _fp = os.path.join(_dir, "%s.json" % pool_id)
+    try:
+        os.makedirs(_dir, exist_ok=True)
+        if os.path.exists(_fp) and (time.time() - os.path.getmtime(_fp)) < 1200:
+            with open(_fp, "r", encoding="utf-8") as _f:
+                _rows = json.load(_f)
+            if _rows:
+                return sorted(_rows)
+    except Exception:
+        pass
     _o = _gecko_json(
         f"{cfg.geckoterminal_base}/networks/{cfg.network}/pools/{pool_id}"
         f"/ohlcv/hour?aggregate=4&limit=100&currency=usd")
-    return sorted(_o["data"]["attributes"]["ohlcv_list"])
+    _rows = sorted(_o["data"]["attributes"]["ohlcv_list"])
+    try:
+        with open(_fp, "w", encoding="utf-8") as _f:
+            json.dump(_rows, _f)
+    except Exception:
+        pass
+    return _rows
 
 
 def _fill_label(msg: str, fill_pct: float, label_pct):
