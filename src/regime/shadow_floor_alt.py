@@ -38,10 +38,20 @@ ROOT = Path(__file__).resolve().parents[2]
 PATH = ROOT / "logs" / "regime_shadow_floor_alt.jsonl"
 
 MCAP_MIN = 100_000.0     # setup operator: mcap >= 100k
-LIQ_MIN = 50_000.0       # garis data 06/11: liq >= 50k (bukan 20k — lihat analisa)
+LIQ_MIN = 50_000.0       # garis data 06/11: liq >= 50k (bukan 20k - lihat analisa)
 TRACK_S = 48 * 3600      # lacak 48 jam
 WIN_PCT = 50.0
 DEAD_PCT = -30.0
+
+# [K188d 27/11] Band per-network — di-PRE-REGISTER sebelum data Solana dilihat.
+# Alasan: pool Solana (graduan pump) hidup di mcap 20-300k / liq 5-40k, jadi band
+# RH (mc>=100k & liq>=50k) praktis tak pernah kena → instrumen forward buta.
+# RH TIDAK berubah sedikit pun (band robinhood = nilai lama).
+FLOOR_USD = 500_000.0
+BANDS = {
+    "robinhood": {"mcap_min": MCAP_MIN, "liq_min": LIQ_MIN},
+    "solana": {"mcap_min": 20_000.0, "liq_min": 10_000.0},
+}
 
 # state in-memory: token16 -> dict(px, ts, peak_px, peak_ts, last_px, mcap, liq, verdict)
 TRACK: dict = {}
@@ -97,9 +107,11 @@ def observe_blocked_alt(cfg, st, token16: str, symbol: str, regime: str,
         mcap = _f(getattr(st, "mcap_usd", None))
         liq = _f(getattr(st, "liquidity_usd", None))
         px = _f(ev_price) or 0.0
-        if mcap is None or mcap >= 500_000.0:
+        net = str(getattr(cfg, "network", "robinhood") or "robinhood")
+        band = BANDS.get(net) or BANDS["robinhood"]
+        if mcap is None or mcap >= FLOOR_USD:
             return None
-        if mcap < MCAP_MIN or liq is None or liq < LIQ_MIN:
+        if mcap < band["mcap_min"] or liq is None or liq < band["liq_min"]:
             return None
         if px <= 0:
             return None
@@ -114,6 +126,8 @@ def observe_blocked_alt(cfg, st, token16: str, symbol: str, regime: str,
             "vr": _f(vr), "holders_delta": _f(holders_delta),
             "entry_px": px, "msg": str(msg or "")[:90],
             "n_bars": len(getattr(st, "bars_4h", None) or []),
+            "network": net, "band_mcap_min": band["mcap_min"],
+            "band_liq_min": band["liq_min"],
         }
         _append(row)
         TRACK[token16] = {"px": px, "ts": now, "peak_px": px, "peak_ts": now,
