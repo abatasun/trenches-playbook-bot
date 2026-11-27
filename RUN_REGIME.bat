@@ -7,6 +7,9 @@ cd /d D:\bots\trenches-playbook-bot
 
 REM [09/10] Saklar risk-cap K82 (env dibaca engine). 30 = default = perilaku
 REM tak berubah. Set 12 = keputusan RISIKO murni (bukan alpha) -> butuh restart.
+rem [K189 27/11] kuota Gecko: 6s/call (10 req/menit); lane RH = offset 0 (patokan stagger)
+if not defined GECKO_MIN_GAP_S set GECKO_MIN_GAP_S=6
+if not defined REGIME_CYCLE_OFFSET_MIN set REGIME_CYCLE_OFFSET_MIN=0
 if not defined RISK_MAX_OPEN set RISK_MAX_OPEN=30
 
 :loop

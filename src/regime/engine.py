@@ -1967,7 +1967,7 @@ def _resolve_pool_for_token(token_addr: str, network: str = "robinhood"):
 # = plafon 40 call/menit per proses; 3 proses (2 runner + engine Solana) masih
 # di bawah kuota free-tier ±30/menit kalau tidak menumpuk. Override via env
 # GECKO_MIN_GAP_S / GECKO_RETRY_S kalau kuota berubah.
-_GECKO_MIN_GAP_S = float(os.environ.get("GECKO_MIN_GAP_S", "1.5") or 1.5)
+_GECKO_MIN_GAP_S = float(os.environ.get("GECKO_MIN_GAP_S", "6.0") or 6.0)
 _GECKO_RETRY_S = float(os.environ.get("GECKO_RETRY_S", "6") or 6)
 _GECKO_LOCK = threading.Lock()
 _GECKO_LAST = [0.0]
@@ -3103,9 +3103,42 @@ def _k85_fetch_price(token_full: str) -> float | None:
         return None
 
 
+def _cycle_wait_s(off_min: int, now_min: int, now_sec: int) -> int:
+    """Detik tunggu sampai menit dinding == off_min (mod 60). 0 kalau sudah pas.
+
+    [K189 27/11] Tujuan: stagger antar instance supaya burst Gecko tidak
+    bertumpuk (dua lane @6s = 20 call/menit, tiga lane = 30 = plafon).
+    """
+    if off_min <= 0:
+        return 0
+    wait_min = (off_min - now_min) % 60
+    if wait_min == 0:
+        return 0
+    wait_s = wait_min * 60 - now_sec
+    if wait_s <= 0 or wait_s > 55 * 60:
+        return 0
+    return wait_s
+
+
+def _align_cycle_start() -> None:
+    try:
+        off = int(os.environ.get("REGIME_CYCLE_OFFSET_MIN", "0") or 0)
+    except (TypeError, ValueError):
+        off = 0
+    _n = time.localtime()
+    _w = _cycle_wait_s(off, _n.tm_min, _n.tm_sec)
+    if _w <= 0:
+        return
+    print(f"K189-stagger: mulai ditunda {_w}s (offset {off} menit jam dinding)")
+    time.sleep(_w)
+
+
 def run_forever(cfg: RegimeConfig | None = None) -> int:
     cfg = cfg or RegimeConfig()
     _journal_init()
+    # [K189 27/11] stagger per instance (env REGIME_CYCLE_OFFSET_MIN) sebelum
+    # discovery, supaya burst Gecko/kuota tidak bertumpuk antar lane.
+    _align_cycle_start()
 
     # K123: restore run-minus tracker C_POSTPUMP dari journal (anti bypass
     # guard re-entry C setelah restart; in-memory saja, tanpa fallback 3,5%).

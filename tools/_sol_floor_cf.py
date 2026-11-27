@@ -50,7 +50,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 OUT = ROOT / "data" / "sol_floor_cf"
 POOLS_JSONL = OUT / "pools.jsonl"
-LEGACY_DIR = ROOT / "data" / "pools"
+LEGACY_DIR = ROOT / "data" / "pools_legacy_aug"
 BASE = "https://api.geckoterminal.com/api/v2"
 
 

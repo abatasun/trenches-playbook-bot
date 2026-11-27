@@ -42,6 +42,53 @@ from trenches.gmgn import gmgn_security
 ROOT = Path(__file__).resolve().parent.parent
 SLEEP_S = 6.0  # antar panggilan API (rate limit ~10/min)
 
+# [K189 27/11] Fallback DexScreener: kuota Gecko per-IP praktis habis (probe:
+# 4/6 request 429 walau jeda 25s), jadi snapshot/token address diambil dari
+# DexScreener kalau Gecko 429. Cache 90s supaya satu pool tidak di-fetch 3x.
+_DS_CACHE: dict = {}
+_DS_TTL_S = 90.0
+
+
+def _ds_pair(pool: str) -> dict:
+    cached = _DS_CACHE.get(pool)
+    now = time.time()
+    if cached and now - cached[0] < _DS_TTL_S:
+        return cached[1]
+    payload = _http_json(f"https://api.dexscreener.com/latest/dex/pairs/solana/{pool}")
+    pr = payload.get("pair") or (payload.get("pairs") or [None])[0]
+    if not pr:
+        raise DataSourceError(f"dexscreener: pair {pool[:10]} kosong")
+    d = {
+        "token": (pr.get("baseToken") or {}).get("address"),
+        "price": float(pr.get("priceUsd") or 0),
+        "volume": float((pr.get("volume") or {}).get("h24") or 0),
+        "liquidity": float((pr.get("liquidity") or {}).get("usd") or 0),
+        "created": (pr.get("pairCreatedAt") or 0) / 1000.0 or None,
+    }
+    _DS_CACHE[pool] = (now, d)
+    return d
+
+
+_gecko_snap_raw = gecko_pool_snapshot
+_gecko_tok_raw = gecko_pool_token_address
+
+
+def gecko_pool_snapshot(cfg, pool_address, network="solana"):  # noqa: F811
+    try:
+        return _gecko_snap_raw(cfg, pool_address, network=network)
+    except Exception:
+        d = _ds_pair(pool_address)
+        return MarketSnapshot(ts=0.0, price_usd=d["price"], volume_usd=d["volume"],
+                              liquidity_usd=d["liquidity"],
+                              pool_created_ts=d["created"])
+
+
+def gecko_pool_token_address(cfg, pool_address, network="solana"):  # noqa: F811
+    try:
+        return _gecko_tok_raw(cfg, pool_address, network=network)
+    except Exception:
+        return _ds_pair(pool_address)["token"]
+
 # Direktori per-network (solana -> data/pools, robinhood -> data/rh_pools, dst)
 def _pools_dir(network: str = "solana") -> Path:
     if network == "solana":

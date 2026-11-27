@@ -13,6 +13,9 @@ title Regime Engine SOLANA (paper)
 cd /d D:\bots\trenches-solana
 
 set TRENCHES_NETWORK=solana
+rem [K189 27/11] kuota Gecko: 6s/call per proses (10 req/menit) + stagger 20 menit
+if not defined GECKO_MIN_GAP_S set GECKO_MIN_GAP_S=6
+if not defined REGIME_CYCLE_OFFSET_MIN set REGIME_CYCLE_OFFSET_MIN=20
 if not defined RISK_MAX_OPEN set RISK_MAX_OPEN=30
 
 :loop
