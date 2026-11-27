@@ -1,3 +1,0 @@
---- candlefeed:
-20:def load_ohlcv_csv(path: str | Path) -> list[MarketSnapshot]:
-38:def attach_snapshot_liquidity(snapshots: list[MarketSnapshot], liquidity_now: float) -> list[MarketSnapshot]:

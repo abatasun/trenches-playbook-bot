@@ -1,5 +1,0 @@
-csv aktif: 16
-== sebaran likuiditas pool baru:
-min=$0 med=$0 max=$0 n=0
-== pool di band 10k-50k (yang dulu terpotong):
-0

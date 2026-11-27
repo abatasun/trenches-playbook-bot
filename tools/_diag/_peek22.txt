@@ -1,7 +1,0 @@
-def _pools_dir(network: str = "solana") -> Path:
-    if network == "solana":
-        return ROOT / "data" / "pools"
-    return ROOT / "data" / f"{network}_pools"
-
-def _state_dir(network: str = "solana") -> Path:
-    if network == "solana":

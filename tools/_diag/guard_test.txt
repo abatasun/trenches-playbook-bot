@@ -1,8 +1,0 @@
-[guard] Regime-SOL lain masih jalan (pid=3992, lock=C:\Users\akunp\AppData\Local\trenches\locks\regime_sol.lock) -> exit 3
-EXIT=0
---- locks:
-live_paper_solana.lock
-pytest_k189_a.lock
-pytest_k189_b.lock
-regime_rh.lock
-regime_sol.lock

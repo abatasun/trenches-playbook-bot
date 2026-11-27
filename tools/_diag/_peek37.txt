@@ -1,5 +1,0 @@
-== guard regime:
-regime_live_sol.py:31:            import msvcrt
-regime_live_sol.py:33:            msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
-regime_live_sol.py:47:        raise SystemExit(3)   # bat: exit 3 = konflik lock, JANGAN loop-restar
-== proses regime:

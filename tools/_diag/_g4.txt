@@ -1,7 +1,0 @@
-def _single_instance_guard(lock_name: str = "live_paper_solana") -> None:
-    """[K189 27/11] Named mutex (atomik): tidak bisa balapan seperti file lock."""
-    from trenches.instancelock import acquire
-    acquire(lock_name, label="instance K1")
-
-
-def main() -> int:

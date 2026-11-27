@@ -1,7 +1,0 @@
-===== live_paper start 2026-11-27 22:25:47 network=solana -> live_paper_solana.log =====
-Live Paper Runner — poll 900.0s | track 20 pool
-Capital: $1,000 | wallet=ON | gmgn=ON
-Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
-Ctrl+C untuk stop.
-
-  [smartmoney] 12 token dibeli smart money
