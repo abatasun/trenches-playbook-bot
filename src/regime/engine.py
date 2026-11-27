@@ -2068,6 +2068,37 @@ def _ds_quote_px(quote_addr: str):
         return None
 
 
+_META_TTL = 600.0  # [K190g] metadata pool 4h-an berubah; 10 mnt cukup, hemat kuota
+
+
+def _pool_meta_cached(cfg, pool: str) -> dict:
+    """Metadata pool via Gecko dengan cache disk TTL 10 mnt.
+
+    Pool yang sama di-refetch tiap siklus (25 pool x 60 siklus/hari) = sumber
+    429 utama. Cache membuat 1 panggilan per pool per 10 mnt.
+    Gagal jaringan TIDAK di-cache (raise tetap diteruskan ke fallback).
+    """
+    _d = os.path.join("cache", "poolmeta")
+    _fp = os.path.join(_d, "%s.json" % pool)
+    try:
+        if os.path.exists(_fp) and (time.time() - os.path.getmtime(_fp)) < _META_TTL:
+            with open(_fp, "r", encoding="utf-8") as _f:
+                _c = json.load(_f)
+            if isinstance(_c, dict) and _c.get("attributes"):
+                return _c
+    except Exception:
+        pass
+    _pd = _gecko_json(
+        f"{cfg.geckoterminal_base}/networks/{cfg.network}/pools/{pool}")["data"]
+    try:
+        os.makedirs(_d, exist_ok=True)
+        with open(_fp, "w", encoding="utf-8") as _f:
+            json.dump(_pd, _f)
+    except Exception:
+        pass
+    return _pd
+
+
 def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
                       pool: str, prev: TokenState | None) -> TokenState | None:
     """Fetch snapshot → TokenState. Gecko primary; DexScreener (metadata) +
@@ -2079,8 +2110,7 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
     _unit_mismatch = False  # K29: token-as-quote → bars = satuan BASE pool
     # ── 1. Metadata pool: Gecko dulu, DexScreener fallback ──
     try:
-        pool_data = _gecko_json(
-            f"{cfg.geckoterminal_base}/networks/{cfg.network}/pools/{pool}")["data"]
+        pool_data = _pool_meta_cached(cfg, pool)
         a = pool_data["attributes"]
         rel = (pool_data.get("relationships", {}).get("base_token", {})
                .get("data", {}).get("id", "") or "")
