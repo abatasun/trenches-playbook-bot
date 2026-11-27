@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import csv
+import threading
 import time
 import urllib.request
 from pathlib import Path
@@ -17,6 +18,24 @@ from .state import TokenState, load_token_state, save_token_state, trim_bars, ST
 from .strategies_v2 import EarlyStrategy, PostPumpStrategy
 from .strategies_bd import MomentumStrategy, MigratedStrategy
 from .money import sizing_tier as _sizing_tier   # [K104 23/10] tier per mcap entry
+
+# [K188 27/11] Network instance — SATU sumber utk semua jalur fetch di file ini.
+# Default robinhood (perilaku RH live tak berubah); clone Solana mengeset env
+# TRENCHES_NETWORK=solana (RUN_SOLANA.bat). Chain-arg helper berbasis cfg akan
+# mengikuti otomatis; yang hardcode string diperbaiki mengikuti variabel ini.
+#
+# PENTING — dua kosakata chain yang BERBEDA, jangan disatukan:
+#   • _NET        = id network kanonik: "solana" | "robinhood"
+#                   dipakai GeckoTerminal (/networks/<net>/) & DexScreener
+#                   (chainId == "solana").
+#   • _GMGN_CHAIN = argumen `--chain` gmgn-cli: "sol" | "robinhood".
+#                   gmgn-cli TIDAK mengenal "solana".
+#   27/11 smoke-test menangkap bug sebelum deploy: versi pertama menyetel
+#   _NET="sol" lalu membandingkan _SOL_NET = (_NET == "solana") → selalu False,
+#   sehingga validator alamat & jalur DexScreener tetap memakai logika EVM.
+_NET = "solana" if os.environ.get("TRENCHES_NETWORK", "").strip().lower() == "solana" else "robinhood"
+_SOL_NET = _NET == "solana"
+_GMGN_CHAIN = "sol" if _SOL_NET else _NET
 
 
 def _entry_usd_of(p) -> float:
@@ -1801,7 +1820,7 @@ def _fetch_gmgn_info(token_addr: str) -> dict:
     Dipakai: fallback holders + flag migrated (PDF bab 3-D)."""
     try:
         from trenches.gmgn_enrich import enrich_token
-        info = enrich_token(token_addr, "robinhood", with_holders=False) or {}
+        info = enrich_token(token_addr, _GMGN_CHAIN, with_holders=False) or {}
         # K33: dev-stats utk journal (creator rug-history — pola RugCheck)
         return {"holders": info.get("holder_count"),
                 "launchpad": info.get("launchpad"),
@@ -1827,7 +1846,9 @@ def _fetch_holders(token_addr: str, attempts: int = 2) -> int | None:
     for i in range(attempts):
         try:
             req = urllib.request.Request(url, headers={
-                "X-API-KEY": key, "x-chain": "robinhood", "Accept": "application/json"})
+                "X-API-KEY": key,
+                "x-chain": "solana" if _SOL_NET else "robinhood",
+                "Accept": "application/json"})
             raw = urllib.request.urlopen(req, timeout=15).read()
             d = json.loads(raw)
             if d.get("success") is False:
@@ -1941,10 +1962,49 @@ def _resolve_pool_for_token(token_addr: str, network: str = "robinhood"):
 
 
 # ---------- data fetch ----------
-def _gecko_json(url: str, timeout: int = 20):
-    req = urllib.request.Request(url, headers={
-        "Accept": "application/json", "User-Agent": "Mozilla/5.0 (regime-engine)"})
-    return json.loads(urllib.request.urlopen(req, timeout=timeout).read())
+# [K188b 27/11] Pacing Gecko GLOBAL (per proses, thread-safe): semua call
+# GeckoTerminal/CoinGecko lewat _gecko_json → satu gerbang jeda. Default 1,5s
+# = plafon 40 call/menit per proses; 3 proses (2 runner + engine Solana) masih
+# di bawah kuota free-tier ±30/menit kalau tidak menumpuk. Override via env
+# GECKO_MIN_GAP_S / GECKO_RETRY_S kalau kuota berubah.
+_GECKO_MIN_GAP_S = float(os.environ.get("GECKO_MIN_GAP_S", "1.5") or 1.5)
+_GECKO_RETRY_S = float(os.environ.get("GECKO_RETRY_S", "6") or 6)
+_GECKO_LOCK = threading.Lock()
+_GECKO_LAST = [0.0]
+
+
+def _gecko_pace() -> None:
+    """Jeda minimum antar call Gecko dalam satu proses (thread-safe)."""
+    with _GECKO_LOCK:
+        _wait = _GECKO_MIN_GAP_S - (time.time() - _GECKO_LAST[0])
+        if _wait > 0:
+            time.sleep(_wait)
+        _GECKO_LAST[0] = time.time()
+
+
+def _gecko_json(url: str, timeout: int = 20, retries: int = 2):
+    """GET JSON GeckoTerminal — DENGAN pacing + backoff 429.
+
+    [K188b 27/11] Tiga instance berbagi satu IP (2 runner trenches + engine
+    Solana); free-tier Gecko ±30 call/menit. Tanpa pacing, page 2-3 trending
+    kena 429 lalu ditelan `except: continue` di discovery → hasil 0 pool TANPA
+    error (gagal senyap). Terbukti 27/11: discover_new_pools(network=solana)
+    = 0 pool padahal API mengembalikan 20 pool/page.
+    """
+    _last: Exception | None = None
+    for _i in range(max(0, int(retries)) + 1):
+        _gecko_pace()
+        req = urllib.request.Request(url, headers={
+            "Accept": "application/json", "User-Agent": "Mozilla/5.0 (regime-engine)"})
+        try:
+            return json.loads(urllib.request.urlopen(req, timeout=timeout).read())
+        except Exception as _e:  # noqa: BLE001 — 429/5xx layak diulang, sisanya naik
+            _last = _e
+            if getattr(_e, "code", None) in (429, 500, 502, 503, 504) and _i < retries:
+                time.sleep(_GECKO_RETRY_S * (_i + 1))
+                continue
+            raise
+    raise _last  # pragma: no cover — loop selalu return/raise
 
 
 # [K173 14/11] helper fallback on-chain candles (dipakai fetch_token_state)
@@ -2093,7 +2153,7 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
             pass
     if not bars:
         tok_addr2 = rel.split("_", 1)[1] if "_" in rel else token
-        if len(tok_addr2) == 42:  # 0x + 40 hex → GMGN bisa handle
+        if _SOL_NET or len(tok_addr2) == 42:  # 0x + 40 hex → GMGN bisa handle
             try:
                 chain = "sol" if cfg.network == "solana" else cfg.network
                 from trenches.gmgn_kline import gmgn_kline
@@ -2104,7 +2164,9 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
             except Exception:
                 pass
         # [c 07/10] 64-hex: tak perlu cabang khusus — gecko/retry/gecko_ds sudah dicoba di atas.
-    if not bars:
+    if not bars and not _SOL_NET:
+        # [K188b 27/11] instance Solana: jalur ini EVM-only (RPC Robinhood, kind
+        # v3/v4, alamat 20/32-byte) → dilewati total, bukan gagal timeout per token.
         # [K173 14/11] fallback bar ke-3: candle on-chain dari Swap logs pool
         # (K171: mayoritas false-prune = fetch API mati padahal pool hidup).
         # Fail-open total: error apa pun → lanjut 'prev' seperti sebelumnya.
@@ -2293,16 +2355,24 @@ def _new_strategy_warmed(regime: str, cfg: RegimeConfig, st: TokenState):
 _HEXCHARS = set("0123456789abcdefABCDEF")
 
 
-def is_token_ident(tok: str) -> bool:
-    """True bila `tok` berbentuk alamat EVM 20-byte (0x + 40 hex).
+def is_token_ident(tok: str, solana: bool | None = None) -> bool:
+    """True bila `tok` berbentuk alamat kontrak yang sah utk network instance.
 
     K95 (05/10): cache kline di data/robinhood_pools/ pernah memakai nama file =
     poolId V4 (bytes32: 0x + 64 hex) dan alamat pool. Engine memakai f.stem
     sebagai token → lahir state "ghost" yang tak akan pernah bisa entry
     (48% skip lane D: K24 ghost 67x / 7 hari). Nama file bukan alamat 20-byte
     = bukan token, jangan masuk universe.
+    [K188 27/11] Solana: alamat base58 32-44 char (bukan 0x-hex).
+    Param `solana` (opsional) = override utk tes; default ikut network instance.
     """
-    if not tok or len(tok) != 42:
+    if not tok:
+        return False
+    _sol = _SOL_NET if solana is None else bool(solana)
+    if _sol:
+        _B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+        return 32 <= len(tok) <= 44 and all(c in _B58 for c in tok)
+    if len(tok) != 42:
         return False
     if tok[:2].lower() != "0x":
         return False
@@ -3009,8 +3079,11 @@ def _k131_pin_tier_trail(cfg, strat_new, st, meta) -> None:
 
 
 def _k85_fetch_price(token_full: str) -> float | None:
-    """K85 — harga live cepat utk satu token (dexscreener, 1 call)."""
-    if not token_full or len(token_full) != 42:
+    """K85 — harga live cepat utk satu token (dexscreener, 1 call).
+    [K188] Solana: alamat base58 — hex-check EVM dilewati."""
+    if not token_full:
+        return None
+    if not _SOL_NET and (len(token_full) != 42):
         return None
     try:
         import urllib.request, ssl as _ssl
@@ -3023,7 +3096,7 @@ def _k85_fetch_price(token_full: str) -> float | None:
         data = json.loads(r.read().decode("utf-8", "ignore"))
         pairs = data.get("pairs") or []
         for pr in pairs:
-            if pr.get("chainId") == "robinhood":
+            if pr.get("chainId") == _NET:  # [K188] ikut network instance
                 return float(pr.get("priceUsd") or 0) or None
         return None
     except Exception:
@@ -3104,15 +3177,22 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
     # aditif jurnal (px_onchain/dev_*/onchain_*) + logs/regime_onchain_shadow.jsonl.
     # Fail-open: error apa pun tidak pernah menghentikan loop trading.
     global _SHADOW_ONCHAIN
-    try:
-        from .shadow_onchain import build_default_sampler
-        _SHADOW_ONCHAIN = build_default_sampler(cfg)
-        print(f"[C3] shadow on-chain {'AKTIF' if _SHADOW_ONCHAIN.enabled else 'nonaktif'}"
-              f" — budget {_SHADOW_ONCHAIN.budget_s:.0f}s/siklus, ttl kolom "
-              f"{_SHADOW_ONCHAIN.ttl_s:.0f}s, jsonl {_SHADOW_ONCHAIN.path}")
-    except Exception as _e3:
+    if _SOL_NET:
+        # [K188b 27/11] sampler on-chain = EVM (RPC hop Robinhood + meta ERC20). Di
+        # instance Solana hanya membakar budget 30s/siklus utk alamat base58 yang
+        # pasti ditolak node → mati, kolom jurnal tetap NULL (kolom aditif).
         _SHADOW_ONCHAIN = None
-        print(f"[C3] shadow on-chain MATI (non-fatal): {type(_e3).__name__}: {str(_e3)[:70]}")
+        print("[C3] shadow on-chain nonaktif — instance solana (K188b)")
+    else:
+        try:
+            from .shadow_onchain import build_default_sampler
+            _SHADOW_ONCHAIN = build_default_sampler(cfg)
+            print(f"[C3] shadow on-chain {'AKTIF' if _SHADOW_ONCHAIN.enabled else 'nonaktif'}"
+                  f" — budget {_SHADOW_ONCHAIN.budget_s:.0f}s/siklus, ttl kolom "
+                  f"{_SHADOW_ONCHAIN.ttl_s:.0f}s, jsonl {_SHADOW_ONCHAIN.path}")
+        except Exception as _e3:
+            _SHADOW_ONCHAIN = None
+            print(f"[C3] shadow on-chain MATI (non-fatal): {type(_e3).__name__}: {str(_e3)[:70]}")
     _discovered: set = set()  # token yang pernah dilihat discovery (anti duplikat)
     # K46-speed: tiered scan state
     _cycle_no = 0
@@ -3268,7 +3348,7 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             # berubah: tetap 3 strike + tombstone TTL 48j.
                             try:
                                 from trenches.gmgn_enrich import is_pre_migration
-                                _pre_mig = is_pre_migration(token, cfg.network)
+                                _pre_mig = is_pre_migration(token, _GMGN_CHAIN)
                             except Exception:
                                 _pre_mig = None
                             _prune_reason = ("launchpad belum migrasi (bonding "
@@ -4395,8 +4475,7 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
         # PDF bab B: "smart wallets masih aktif" — dipakai sbg DISCOVERY,
         # bukan gate keras (PDF: jangan langsung percaya label smart money).
         try:
-            _sm = _fetch_smartmoney_flow(
-                "sol" if cfg.network == "solana" else cfg.network)
+            _sm = _fetch_smartmoney_flow(_GMGN_CHAIN)
             _sm_added = 0
             _sm_skip_unresolved = 0
             for _s in _sm[:5]:  # top 5 per cycle

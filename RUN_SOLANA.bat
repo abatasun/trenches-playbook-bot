@@ -1,0 +1,21 @@
+@echo off
+REM [K188 27/11] Regime Engine v2 - INSTANCE SOLANA (paper) - clone terpisah
+REM Isolasi total dari engine RH: direktori D:\bots\trenches-solana (clone penuh).
+REM Semua journal/state/log/dashboard lahir di dalam clone - RH tak tersentuh.
+REM Entry = regime_live_sol (bukan regime_live) supaya watchdog RH tidak menghitung
+REM proses Solana sbg "engine RH hidup" (K54b guard - cek CommandLine match).
+chcp 65001 >nul
+title Regime Engine SOLANA (paper)
+cd /d D:\bots\trenches-solana
+
+set TRENCHES_NETWORK=solana
+if not defined RISK_MAX_OPEN set RISK_MAX_OPEN=30
+
+:loop
+echo [Regime-SOL] Engine v2 starting (24/7) - network=solana
+echo [Regime-SOL] Mode: PAPER (safety lock - tidak ada order nyata)
+echo.
+"..\eth-usdc-base-bot\.venv\Scripts\python.exe" -X utf8 -u -m regime_live_sol
+echo [Regime-SOL] Runner berhenti. (exit code %ERRORLEVEL%)
+timeout /t 15 /nobreak >nul
+goto loop

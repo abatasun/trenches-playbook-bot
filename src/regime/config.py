@@ -6,7 +6,12 @@ from dataclasses import dataclass, field
 
 @dataclass(frozen=True)
 class RegimeConfig:
-    network: str = "robinhood"
+    # [K188 27/11] network instance: default robinhood. Clone Solana mengeset
+    # env TRENCHES_NETWORK=solana (RUN_SOLANA.bat) — satu sumber, mengalir ke
+    # semua jalur fetch engine via cfg.network (gecko/dexscreener/gmgn).
+    network: str = field(default_factory=lambda: (
+        "solana" if str(__import__("os").environ.get("TRENCHES_NETWORK", "")).strip().lower() == "solana"
+        else "robinhood"))
 
     # --- universe gate (semua regime) ---
     min_liquidity_usd: float = 5_000.0
