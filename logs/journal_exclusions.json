@@ -1,0 +1,14 @@
+{
+ "6SyCrkBegBRNRP5rVHn6G1bPsbyoBStZneS2wpiCw1db": {
+  "reason": "EXIT_UNKNOWN: state hilang, tidak ada baris SELL",
+  "usd_in": 900.0,
+  "units": 1.0,
+  "ts": 1795812748
+ },
+ "3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9": {
+  "reason": "EXIT_UNKNOWN: state hilang, tidak ada baris SELL",
+  "usd_in": 900.0,
+  "units": 0.7,
+  "ts": 1795812748
+ }
+}

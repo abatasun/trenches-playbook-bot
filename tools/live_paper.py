@@ -416,6 +416,10 @@ class LivePaperRunner:
 
     def _journal(self, ts: float, token: str, kind: str, price: float,
                  usd: float, units: float, msg: str):
+        # K190j: event tanpa ts (tranche 2/3 dari bar sintetis) dulu menulis
+        # "0" -> rusak analisis waktu. Pakai waktu tulis kalau kosong.
+        if not ts or ts <= 0:
+            ts = time.time()
         with open(self.journal_csv, "a", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow([f"{ts:.0f}", token, kind, f"{price:.8f}", f"{usd:.2f}",
