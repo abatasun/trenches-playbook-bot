@@ -1,0 +1,7 @@
+.F...                                                                    [100%]
+================================== FAILURES ===================================
+E   AttributeError: module 'trenches.instancelock' has no attribute '_lock_path'
+D:\bots\trenches-playbook-bot\tests\test_k189d_lockpath.py:12: AttributeError: module 'trenches.instancelock' has no attribute '_lock_path'
+=========================== short test summary info ===========================
+FAILED tests/test_k189d_lockpath.py::test_lockpath_stable - AttributeError: m...
+1 failed, 4 passed in 0.25s

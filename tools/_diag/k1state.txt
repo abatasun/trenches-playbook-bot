@@ -1,0 +1,52 @@
+
+Folder: \
+HostName:      UUS
+TaskName:      \TrenchesK1Paper
+Next Run Time: 27/11/2026 23.17.00
+Status:        Ready
+Logon Mode:    Interactive/Background
+== state files:
+09:49 logs/_cdist_uniq_tmp.json 
+17:41 logs/_cron_prompts_before_auditkanal.json 
+02:20 logs/_k159_probe_b_entry_ind.json 
+02:20 logs/_k159_probe_b_entry_paired.json 
+08:03 logs/_probe_c_4663_20261010.json 
+18:28 logs/_replay_freeze_20261009_1826.json 
+05:31 logs/_replay_freeze_ec_20261010.json 
+22:06 logs/_replay_freeze_ec_konsol13.json 
+02:22 logs/_replay_freeze_k33_20261014.json 
+22:06 logs/_replay_freeze_konsol13.json 
+02:15 logs/_replay_freeze_trail_2510.json 
+16:15 logs/c4_base_proof_20261010_1615.json 
+16:16 logs/c4_base_proof_20261010_1616.json 
+13:01 logs/c4_depth_proof_20261010_1301.json 
+13:04 logs/c4_depth_proof_20261010_1304.json 
+13:08 logs/c4_depth_proof_20261010_1308.json 
+13:12 logs/c5_recon_20261010_1312.json 
+16:53 logs/ghost_prune_plan.json 
+18:31 logs/k15_follow_wallets.json 
+00:46 logs/k15_whale_watch_state.json 
+19:06 logs/k17_consensus_holdings.json 
+01:04 logs/k17_seen.json 
+01:04 logs/k17_whale_rh_core.json 
+17:06 logs/k8_dmig_evaluation.json 
+17:17 logs/k8_dmig_open_watch.json 
+23:50 logs/kp4_realisasi_full.json 
+08:00 logs/kp4_realisasi_state.json 
+01:03 logs/lp_rebalance_alert_state.json 
+07:47 logs/lp_yield_state.json 
+07:18 logs/orphan_watch_state.json 
+15:22 logs/pattern_notes_state.json 
+23:03 logs/regime_discovery.json 
+18:05 logs/regime_journal_artifacts.json 
+18:15 logs/regime_journal_usd_fixes.json 
+18:29 logs/regime_k94_alert.json 
+02:25 logs/regime_prune_tombstones.json 
+08:30 logs/regime_token_meta.json 
+04:07 logs/regime_tombstones_classified.json 
+19:25 logs/shadow_latency_state.json 
+22:46 logs/smartmoney_watch_state.json 
+21:41 logs/wif_watch_state.json 
+== journal:
+9 logs/live_journal.csv
+1795793607,6h2yPTQ4CaXcUjMYr6B6MkDmLqTzuLkZuh25aT4thrbZ,SELL_SL,0.00014970,-145.98,1.000000,SL @ $0.

@@ -1,0 +1,11 @@
+13:State per pool disimpan di logs/live_state/<pool>.json — bisa restart aman.
+314:        for path in self.state_dir.glob("*.json"):
+359:        return (self.state_dir / f"{pool}.json").exists()
+363:        path = self.state_dir / f"{pool}.json"
+650:            f = self.state_dir / f"{pool}.json"
+660:            f = self.state_dir / f"{pool}.json"
+709:            eq = self._equity_live()
+712:                  f"| equity=${eq:,.2f} | pnl=${self.executor.realized_pnl:,.2f}")
+720:        Bukan total nilai — equity() butuh harga, lalu mengalikan units.
+739:    def _equity_live(self) -> float:
+742:        Lebih akurat daripada equity(harga_rata2) — tiap posisi dinilai di

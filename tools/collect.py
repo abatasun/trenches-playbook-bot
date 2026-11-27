@@ -24,6 +24,7 @@ from trenches.config import TrenchesConfig
 from trenches.data import _http_json, gecko_trending_pools, gecko_pool_snapshot, DataSourceError
 
 SLEEP_S = 8.0  # throttle publik: ~10 call/min — jangan agresif (429)
+MIN_SAVE_ROWS = int(os.environ.get("MIN_SAVE_ROWS", "60") or 60)  # [K189c]
 _LOCK_FH = None  # [K189] pegangan lock single-instance
 MAX_RETRY = 4
 
@@ -234,6 +235,13 @@ def collect_one(cfg: TrenchesConfig, pool: str, tf: str = "hour", agg: int = 1,
     time.sleep(SLEEP_S if prefer != "gmgn" else 1.5)
 
     eligible, meta = _is_reclaim_candidate(ohlcv)
+    if len(ohlcv) < MIN_SAVE_ROWS:
+        # [K189c] Pool baru (2-3 bar) belum bisa diklasifikasi mesin; jangan
+        # kotori universe — collector jalan lagi 20 menit, nanti ikut begitu tua.
+        return {"pool": pool, "rows": len(ohlcv), "path": None,
+                "price": price0,
+                "liquidity": snap_liq, "eligible": False,
+                "meta": dict(meta or {}, reason="too_few_bars")}
     if filter_candidate and not eligible:
         return {"pool": pool, "rows": len(ohlcv), "path": None,
                 "price": price0,

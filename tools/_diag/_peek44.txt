@@ -1,0 +1,24 @@
+class EventKind(Enum):
+    NOTE = auto()          # state transition / log
+    BUY_TRANCHE = auto()   # eksekusi beli tranche
+    SELL_TP = auto()       # take-profit
+    SELL_SL = auto()       # stop-loss
+    SELL_TIME = auto()     # time-stop
+    SELL_FULL = auto()     # exit total (death spiral detected)
+
+
+@dataclass
+class Event:
+    kind: EventKind
+    ts: float
+    price_usd: float
+    label: str = ""
+    tranche: int = 0       # 1-3 untuk BUY_TRANCHE
+    close_frac: float = 0.0  # fraction of position to close (SELL_*)
+    msg: str = ""
+
+
+# ──────────────────────�
+# MachineState (finite state machine)
+# ──────────────────────�
+class MachineState(Enum):

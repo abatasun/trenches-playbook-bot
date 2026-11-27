@@ -1,2 +1,7 @@
-dikembalikan (ada posisi terbuka): [('6h2yPTQ4Ca', 1)]
-pools sisa 14
+== header CSV:
+==> data/pools/3M9sVgL4u6ATKaiExf3XhQqNfMB6ijvzk3meMcQaen1w.csv <==
+ts,open,high,low,close,volume_usd
+== contoh baris:
+1791831600,0.00013632468,0.00013632468,0.00012898504,0.00012898504,649.96797128
+== tranche/size config:
+45:    # --- Entry tranches (3 tahap, bukan all-in) ---
