@@ -64,6 +64,7 @@ SLEEP_S = 12.0         # 5 req/min - IP dipakai bersama engine live + RH + 2 run
 MIN_BARS = 150         # butuh 96 bar baseline + 48 horizon + margin
 MIN_AGE_DAYS = 10      # skip pool < 10 hari (belum ada 144 bar)
 PUMP_MULT = 2.0
+RETRACE_PCT = 25.0
 RECLAIM_MULT = 0.80
 HORIZON = 48
 WIN_PCT = 50.0
