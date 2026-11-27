@@ -24,6 +24,7 @@ from trenches.config import TrenchesConfig
 from trenches.data import _http_json, gecko_trending_pools, gecko_pool_snapshot, DataSourceError
 
 SLEEP_S = 8.0  # throttle publik: ~10 call/min — jangan agresif (429)
+_LOCK_FH = None  # [K189] pegangan lock single-instance
 MAX_RETRY = 4
 
 
@@ -269,7 +270,14 @@ def collect_many(cfg: TrenchesConfig, pools: list[str], tf: str = "hour", agg: i
     return out
 
 
+def _single_instance_guard(lock_name: str = "collect_gmgn") -> None:
+    """[K189 27/11] Named mutex (atomik) supaya collector tidak dobel saat overlap."""
+    from trenches.instancelock import acquire
+    acquire(lock_name, "collector")
+
+
 def main() -> int:
+    _single_instance_guard()
     import argparse
     parser = argparse.ArgumentParser(description="Collect historical OHLCV untuk pool")
     parser.add_argument("--network", default="solana", help="geckoterminal network id (solana/robinhood/base)")

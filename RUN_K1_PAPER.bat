@@ -1,10 +1,8 @@
 @echo off
-rem [K189 27/11] K1 live paper Solana: candle dari GMGN + metadata DexScreener,
-rem supaya tidak menyentuh kuota Gecko (probe: 4/6 request 429 walau jeda 25s).
+rem [K189] K1 live paper Solana - single pass (cadence: Task Scheduler)
+rem Candle: GMGN | metadata: DexScreener (tanpa Gecko)
 cd /d D:\bots\trenches-playbook-bot
-set TRENCHES_NETWORK=solana
-set GECKO_MIN_GAP_S=6
-:loop
-"..\eth-usdc-base-bot\.venv\Scripts\python.exe" -X utf8 -u tools\live_paper.py --interval 900 --max-pools 20 --capital 1000
-timeout /t 30 /nobreak >nul
-goto loop
+set PY=..\eth-usdc-base-bot\.venv\Scripts\python.exe
+set K1_CANDLE_SRC=gmgn
+%PY% -X utf8 -u tools\live_paper.py --network solana --interval 900 --max-pools 20 --capital 1000
+if "%ERRORLEVEL%"=="3" exit /b 0

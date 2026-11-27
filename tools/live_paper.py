@@ -41,6 +41,7 @@ from trenches.gmgn import gmgn_security
 
 ROOT = Path(__file__).resolve().parent.parent
 SLEEP_S = 6.0  # antar panggilan API (rate limit ~10/min)
+_LOCK_FH = None  # [K189] pegangan lock single-instance
 
 # [K189 27/11] Fallback DexScreener: kuota Gecko per-IP praktis habis (probe:
 # 4/6 request 429 walau jeda 25s), jadi snapshot/token address diambil dari
@@ -756,7 +757,14 @@ class LivePaperRunner:
         return value
 
 
+def _single_instance_guard(lock_name: str = "live_paper_solana") -> None:
+    """[K189 27/11] Named mutex (atomik): tidak bisa balapan seperti file lock."""
+    from trenches.instancelock import acquire
+    acquire(lock_name, label="instance K1")
+
+
 def main() -> int:
+    _single_instance_guard()
     parser = argparse.ArgumentParser(description="Live paper trading (PAPER ONLY)")
     parser.add_argument("--network", default="solana", help="geckoterminal network id (solana/robinhood/base)")
     parser.add_argument("--interval", type=float, default=900.0, help="poll interval detik")
