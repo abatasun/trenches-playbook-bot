@@ -2064,6 +2064,26 @@ def _ds_quote_px(quote_addr: str):
 _META_TTL = 600.0  # [K190g] metadata pool 4h-an berubah; 10 mnt cukup, hemat kuota
 _META_CACHE: dict = {}  # pool -> (ts, payload); memori proses (bukan disk)
 _OHLCV_CACHE: dict = {}  # pool -> (ts, rows); memori proses (bukan disk)
+_GMGN_CACHE = os.path.join("data", "gmgn_cache_info.json")  # supply utk fdv
+
+
+def _gmgn_supply(token_addr: str, network: str) -> float:
+    """Supply token dari cache GMGN (gratis). fdv = harga_pool x supply."""
+    _keys = [f"info|{network}:{token_addr}"]
+    if network == "solana":
+        _keys.insert(0, f"info|sol:{token_addr}")
+    try:
+        with open(_GMGN_CACHE, "r", encoding="utf-8") as _f:
+            _c = json.load(_f)
+        for _k in _keys:
+            _d = ((_c.get(_k) or {}).get("data") or {})
+            _s = float(_d.get("total_supply") or 0) or float(
+                _d.get("max_supply") or 0)
+            if _s:
+                return _s
+    except Exception:
+        pass
+    return 0.0
 
 
 def _ds_pool_payload(token_addr: str, pool: str, network: str):
@@ -2086,9 +2106,17 @@ def _ds_pool_payload(token_addr: str, pool: str, network: str):
                                  time.gmtime(float(_ms) / 1000.0))
         except Exception:
             _iso = None
+    _fdv = _ds.get("mcap") or 0
+    if not _fdv:  # DS kadang tak punya fdv/marketCap -> harga x supply GMGN
+        _sup = _gmgn_supply(_base, network)
+        if _sup:
+            try:
+                _fdv = float(_ds["price"]) * _sup
+            except Exception:
+                _fdv = 0
     return {"attributes": {
         "base_token_price_usd": str(_ds["price"]),
-        "fdv_usd": str(_ds.get("mcap") or 0),
+        "fdv_usd": str(_fdv or 0),
         "reserve_in_usd": str(_ds.get("liq") or 0),
         "pool_created_at": _iso,
         "address": _ds.get("pair") or pool,
