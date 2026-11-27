@@ -10,10 +10,49 @@ Perilaku identik regime_live.py: tee stdout/stderr ke logs/regime_live.log
 (rotasi 20MB x3), lalu run_forever(). Network disetel via env
 TRENCHES_NETWORK=solana (oleh RUN_SOLANA.bat) → dibaca RegimeConfig + engine.
 """
+import os
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+
+
+def _single_instance_guard():
+    """[K188c] Satu instance engine Solana saja -- lock OS, lepas otomatis saat mati.
+
+    Dua proses menulis logs/regime_journal.csv + state yang sama = baris ganda,
+    state saling timpa, kuota Gecko dobel. Lock file (bukan pid) tahan crash.
+    """
+    lock_path = Path(__file__).resolve().parent / "logs" / "regime_sol.lock"
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    fh = open(lock_path, "a+")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            fh.seek(0)
+            msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        _msg = ("[Regime-SOL] instance lain sudah jalan (lock logs/regime_sol.lock"
+                ") -- start dibatalkan.")
+        print(_msg)
+        # guard jalan SEBELUM _Tee dipasang -> tulis manual ke log supaya terlihat
+        try:
+            with open(lock_path.parent / "regime_live.log", "a", encoding="utf-8") as _lg:
+                _lg.write(_msg + "\n")
+        except Exception:
+            pass
+        raise SystemExit(3)   # bat: exit 3 = konflik lock, JANGAN loop-restart
+    fh.seek(0)
+    fh.truncate()
+    fh.write(str(os.getpid()))
+    fh.flush()
+    return fh
+
+
+_LOCK_FH = _single_instance_guard()
 
 
 class _Tee:
