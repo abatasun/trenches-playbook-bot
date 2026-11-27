@@ -31,6 +31,7 @@ Vonis: WIN jika peak >= +50% dari px blok; DEAD jika end <= -30%; else FLAT
 from __future__ import annotations
 
 import json
+import os
 import time
 from pathlib import Path
 
@@ -56,6 +57,36 @@ BANDS = {
 # state in-memory: token16 -> dict(px, ts, peak_px, peak_ts, last_px, mcap, liq, verdict)
 TRACK: dict = {}
 TRACK_MAX = 512
+
+# [K192 28/11] TRACK persist ke disk — verdict tidak hilang lagi saat restart engine.
+# Latar: 15 kandidat 08-24/11 → 0 VERDICT (TRACK in-memory terhapus oleh restart
+# K187b 25/11 + K189/K190 27-28/11); rekonstruksi manual dari bar 4h memberi
+# 1 WIN / 3 DEAD / 10 FLAT — instrumen jalan tapi amnesia. Fix: simpan TRACK
+# tiap perubahan ke logs/regime_shadow_floor_track.json (atomic tmp+replace),
+# load saat import. Fail-open: gagal load/save tak pernah raise.
+TRACK_PATH = ROOT / "logs" / "regime_shadow_floor_track.json"
+
+
+def _track_load() -> None:
+    try:
+        if TRACK_PATH.exists():
+            d = json.loads(TRACK_PATH.read_text(encoding="utf-8"))
+            if isinstance(d, dict):
+                TRACK.update(d)
+    except Exception:
+        pass  # fail-open: mulai kosong, kandidat lama dibiarkan (tak fatal)
+
+
+def _track_save() -> None:
+    try:
+        tmp = TRACK_PATH.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(TRACK, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, TRACK_PATH)
+    except Exception:
+        pass  # fail-open: verdict in-memory tetap jalan; file lama dipertahankan
+
+
+_track_load()
 
 
 def _f(x):
@@ -134,6 +165,7 @@ def observe_blocked_alt(cfg, st, token16: str, symbol: str, regime: str,
                           "last_px": px, "mcap": mcap, "liq": liq, "verdict": None}
         if len(TRACK) > TRACK_MAX:
             TRACK.clear()
+        _track_save()  # [K192] persist — kandidat baru
         return row
     except Exception:
         return None
@@ -178,6 +210,7 @@ def _tick_prices(st, token16: str, now: float) -> None:
                 "end_pct": round((tk["last_px"] / px0 - 1.0) * 100.0, 1),
                 "mcap_usd": tk["mcap"], "liquidity_usd": tk["liq"],
             })
+            _track_save()  # [K192] persist — verdict tercatat
     except Exception:
         return
 
@@ -189,3 +222,83 @@ def report() -> dict:
         v = tk.get("verdict") or "PENDING"
         out["verdicts"][v] = out["verdicts"].get(v, 0) + 1
     return out
+
+
+def _load_state_prefix(tok: str):
+    """[K192] Fallback: state file pakai alamat 40-char, TRACK pakai token16 14-char."""
+    try:
+        from .state import load_token_state, STATE_DIR
+        st = load_token_state(tok)
+        if st is not None:
+            return st
+        import glob as _g
+        hits = _g.glob(str(STATE_DIR / (str(tok) + "*.json")))
+        if hits:
+            return load_token_state(Path(hits[0]).stem)
+    except Exception:
+        return None
+    return None
+
+
+def reconcile(st_map) -> int:
+    """[K192 28/11] Rekonstruksi verdict kandidat yang hilang oleh restart.
+
+    st_map: callable(token16) -> TokenState | None. Bila callable mengembalikan
+    None (state file pakai alamat 40-char sedangkan TRACK pakai token16 14-char),
+    fallback prefix-glob di STATE_DIR (pola sama dgn load_token_state).
+    Untuk tiap kandidat belum-verdict: hitung ulang peak/end dari bars_4h dalam
+    window [ts, ts+48j], vonis dgn rule yang SAMA (fixed-forward), tulis VERDICT
+    + tandai verdict (jangan dobel saat engine live). Hasil bar-4h = lower-bound
+    WIN (bar lebih kasar dari tick). Return jumlah verdict baru. Fail-open.
+    """
+    try:
+        n = 0
+        for tok, tk in list(TRACK.items()):
+            if tk.get("verdict"):
+                continue
+            try:
+                st = st_map(tok)
+                if st is None:
+                    st = _load_state_prefix(tok)
+                if st is None:
+                    continue
+                bars = getattr(st, "bars_4h", None) or []
+                win = [b for b in bars if tk["ts"] <= b[0] <= tk["ts"] + TRACK_S]
+                if not win:
+                    continue
+                px0 = tk["px"]
+                if not px0 or px0 <= 0:
+                    tk["verdict"] = "SKIP"
+                    n += 1
+                    _track_save()
+                    continue
+                peak = max(max(b[2], b[4]) for b in win)
+                end = win[-1][4]
+                peak_pct = (peak / px0 - 1.0) * 100.0
+                end_pct = (end / px0 - 1.0) * 100.0
+                if peak_pct >= WIN_PCT:
+                    v = "WIN"
+                elif end_pct <= DEAD_PCT:
+                    v = "DEAD"
+                elif tk["ts"] + TRACK_S <= time.time():
+                    v = "FLAT"
+                else:
+                    continue  # window belum selesai → biarkan live-track lanjut
+                tk["verdict"] = v
+                tk["last_px"] = end
+                tk["peak_px"] = max(tk.get("peak_px") or px0, peak)
+                _append({
+                    "event": "VERDICT", "ts": round(time.time(), 1),
+                    "iso": time.strftime("%d/%m %H:%M:%S", time.localtime()),
+                    "token16": str(tok), "verdict": v,
+                    "peak_pct": round(peak_pct, 1), "end_pct": round(end_pct, 1),
+                    "mcap_usd": tk.get("mcap"), "liquidity_usd": tk.get("liq"),
+                    "reconciled": True,  # penanda rekonstruksi (bukan live-tick)
+                })
+                n += 1
+                _track_save()
+            except Exception:
+                continue
+        return n
+    except Exception:
+        return 0

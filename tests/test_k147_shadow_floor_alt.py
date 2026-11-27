@@ -36,6 +36,11 @@ class _Cfg:
 def _fresh(tmpdir, monkeypatch=None):
     """Arahkan PATH modul ke file sementara + kosongkan TRACK."""
     sfa.PATH = Path(tmpdir) / "shadow_floor_alt.jsonl"
+    # [K192] TRACK persist ke disk — sandbox track path juga (jangan timpa produksi)
+    if monkeypatch is not None:
+        monkeypatch.setattr(sfa, "TRACK_PATH", Path(tmpdir) / "floor_track.json")
+    else:
+        sfa.TRACK_PATH = Path(tmpdir) / "floor_track.json"
     sfa.TRACK.clear()
     return sfa.PATH
 

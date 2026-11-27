@@ -29,6 +29,8 @@ class _St:
 def _isolasi(monkeypatch, tmp_path):
     SFA.TRACK.clear()
     monkeypatch.setattr(SFA, "PATH", tmp_path / "shadow_floor_alt.jsonl")
+    # [K192] TRACK persist ke disk — sandbox juga path track-nya (jangan timpa produksi)
+    monkeypatch.setattr(SFA, "TRACK_PATH", tmp_path / "floor_track.json")
 
 
 def _obs(cfg, mcap, liq, tok="tokA"):

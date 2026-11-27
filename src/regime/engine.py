@@ -4751,6 +4751,17 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
         # regenerate dashboard tiap akhir cycle (user request 01/09: dashboard selalu fresh)
         try:
             import subprocess, sys as _sys
+            # [K192 28/11] reconcile floor-alt verdict yang hilang oleh restart
+            # (TRACK kini persist; reconcile menyambung verdict kandidat lama
+            # dari bars_4h state — rule sama, fixed-forward). Log-only, fail-open.
+            try:
+                from .shadow_floor_alt import reconcile as _sfa_rec
+                from .state import load_token_state as _sfa_load
+                _n = _sfa_rec(_sfa_load)
+                if _n:
+                    print(f"[{time.strftime('%H:%M')}] [K192] floor-alt reconcile: {_n} verdict direkonstruksi")
+            except Exception:
+                pass
             _gen = Path(__file__).resolve().parent.parent.parent / "tools" / "regime_dashboard.py"
             _r = subprocess.run([_sys.executable, str(_gen)], capture_output=True,
                                 text=True, timeout=60)
