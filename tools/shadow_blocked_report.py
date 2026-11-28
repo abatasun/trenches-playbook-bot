@@ -61,6 +61,9 @@ SOURCES = [
     # [K176 15/11] K175 shadow GMGN-blocked — counterfactual gate K84 (fields
     # security dibawa row: top10/bundler/rug_ratio/sell_tax/is_honeypot/wash).
     ("gmgn", LOGS / "regime_shadow_gmgn_blocked.jsonl", "entry_px"),
+    # [K195 28/11] K157 shadow bcflip — simulasi flip B<->C terhadap dump global
+    # (180 B-dump / 1 C-ok s/d 28/11). entry_px tersedia di row.
+    ("bcflip", LOGS / "regime_shadow_bcflip.jsonl", "entry_px"),
 ]
 
 DEFAULT_HORIZONS_H = (24.0, 72.0)
@@ -458,7 +461,7 @@ def report(horizons_h=DEFAULT_HORIZONS_H, lot_usd=DEFAULT_LOT_USD, strict=False,
     for h in horizons_h:
         hs = h * 3600.0
         lines.append(f"-- horizon T+{h:.0f} jam (close bar 4h pertama >= blok+{h:.0f}j) --")
-        for gate in ("cdist", "mkt", "bvr", "gmgn"):
+        for gate in ("cdist", "mkt", "bvr", "gmgn", "bcflip"):
             g = [r for r in rows if r["gate"] == gate]
             if not g:
                 continue
