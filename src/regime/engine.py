@@ -2608,9 +2608,12 @@ def discover_new_pools(cfg, max_new: int = 16) -> list:
 
 # ---------- K28: smart-money flow discovery (PDF bab B: smart wallets aktif) ----------
 def _fetch_smartmoney_flow(chain: str, min_net_usd: float = 300.0,
-                           min_wallets: int = 2, window_h: int = 6) -> list:
+                           min_wallets: int = 2, window_h: int = 6,
+                           raw_out: list | None = None) -> list:
     """K28 lapis-1 — agregasi net-flow smart money (gmgn-cli) window_h jam.
     Return [{token, symbol, net_usd, wallets, buy, sell}] terurut net desc.
+    [K208 29/11] raw_out (opsional): list diisi trades MENTAH stream (utk
+    modul seller_exhaustion — nol call ekstra, reuse payload yang sama).
     Fail-open: error/CLI tidak ada → [] (jangan ganggu cycle)."""
     try:
         import subprocess as _sp
@@ -2625,6 +2628,11 @@ def _fetch_smartmoney_flow(chain: str, min_net_usd: float = 300.0,
         lst = j.get("list") if isinstance(j, dict) else j
         if not lst:
             return []
+        if raw_out is not None:
+            try:
+                raw_out.extend(lst)
+            except Exception:
+                pass
         flow: dict = {}
         now = time.time()
         for t in lst:
@@ -3874,6 +3882,15 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                 # "trigger sah, fill jujur" dari "fill mengarang harga" (audit basis).
                 _ev_raw_px = getattr(ev, "price", None) if ev is not None else None
                 _ev_raw_pct = getattr(ev, "outcome_pct", None) if ev is not None else None
+                # [K208 29/11] pairing forward seller-exhaustion: kandidat 20-72j
+                # dipasangkan dgn harga live sekarang → fwd_ret NET cost (log-only).
+                try:
+                    from .seller_exhaustion import observe_price as _sex_pair
+                    _sex_pair(cfg, token[:16],
+                              (getattr(st, "_live_px", None)
+                               or (st.bars_4h[-1][4] if st.bars_4h else None)))
+                except Exception:
+                    pass
                 # K13b: SELL bar-based → ganti harga jurnal dgn harga LIVE asli.
                 # outcome dihitung ulang vs entry price asli (pos.price sebelum reset).
                 if ev and ev.kind == "SELL" and getattr(st, "_live_px", None):
@@ -4109,6 +4126,27 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                     # K23 fix: B quality gate (mcap mikro / volume menurun)
                     # [K113 24/10] arm mcap via flag (default OFF — K104 sizing
                     # + TP tier + SL regime sudah jadi jaring risiko); vol_ratio tetap ON
+                    # [K208 29/11] SELLER EXHAUSTION snapshot — SEMUA kandidat BUY
+                    # (semua regime) SEBELUM gate K84/B/D. Log-only, nol gate.
+                    # fwd-price pairing via note_entry_price di sini juga.
+                    if ev.kind == "BUY":
+                        try:
+                            from .seller_exhaustion import (
+                                observe_candidate as _sex_cand,
+                                note_entry_price as _sex_px)
+                            _sex_cand(cfg, token[:16],
+                                      meta.get("symbol", token[:8]), ev.regime,
+                                      holders_delta=ctx.get("holders_delta"),
+                                      vol_ratio=ctx.get("vol_ratio"),
+                                      liq_usd=getattr(st, "liquidity_usd", None),
+                                      mcap_usd=getattr(st, "mcap_usd", None),
+                                      absorb_bars=ctx.get("absorb_bars"),
+                                      lower_highs=ctx.get("lower_high_count"),
+                                      b_quality_fail=False)
+                            _sex_px(token[:16], getattr(ev, "price", None),
+                                    meta.get("symbol", token[:8]))
+                        except Exception:
+                            pass
                     if ev.kind == "BUY" and new_regime == "B_MOMENTUM":
                         _vr = ctx.get("vol_ratio")
                         gated_bq = _apply_b_quality_gate(
@@ -4716,7 +4754,8 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
         # PDF bab B: "smart wallets masih aktif" — dipakai sbg DISCOVERY,
         # bukan gate keras (PDF: jangan langsung percaya label smart money).
         try:
-            _sm = _fetch_smartmoney_flow(_GMGN_CHAIN)
+            _sm_raw_trades: list = []  # [K208] payload mentah utk seller_exhaustion
+            _sm = _fetch_smartmoney_flow(_GMGN_CHAIN, raw_out=_sm_raw_trades)
             _sm_added = 0
             _sm_skip_unresolved = 0
             for _s in _sm[:5]:  # top 5 per cycle
@@ -4763,6 +4802,14 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
             if _sm:
                 print(f"[{time.strftime('%H:%M')}] [K28] SM flow: {len(_sm)} token "
                       f"lulus filter (added {_sm_added}, unresolved {_sm_skip_unresolved})")
+            # [K208 29/11] SELLER EXHAUSTION — agregat stream K28 → flow history
+            # antar-cycle (log-only, nol gate, nol API baru). Rollback:
+            # seller_exhaustion_enabled=False + restart.
+            try:
+                from .seller_exhaustion import observe_flow as _sex_flow
+                _sex_flow(_sm_raw_trades)
+            except Exception:
+                pass
         except Exception as _e:
             print(f"[{time.strftime('%H:%M')}] [K28] SM flow gagal (fail-open): "
                   f"{str(_e)[:80]}")

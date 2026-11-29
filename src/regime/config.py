@@ -578,6 +578,16 @@ class RegimeConfig:
     # Rollback: shadow_tpsl_c_enabled=False + restart (1 flag).
     shadow_tpsl_c_enabled: bool = True
 
+    # --- [K208 29/11] SELLER EXHAUSTION & BUYER DOMINANCE (shadow, ENTRY-ONLY) ---
+    # Ide share ChatGPT operator 29/11. BUKAN TP/SL — exit tetap framework
+    # eksisting (K134 NOMFE, K85 trailing, uji K204). Reuse stream K28 (nol API
+    # baru): agregat buy/sell + delta penjual antar-cycle → snapshot kandidat
+    # BUY sebelum K84 + pasangan forward 24-72j (fwd_ret NET cost 0,9%).
+    # Hipotesis prereg terkunci: docs/preregister_k208_exhaustion_2911.md.
+    # Output: logs/regime_seller_exhaustion.jsonl. NOL efek keputusan.
+    # Rollback: seller_exhaustion_enabled=False + restart (1 flag).
+    seller_exhaustion_enabled: bool = True
+
     # --- [K175 15/11] SHADOW GMGN-BLOCKED (log-only, NOL gate) ---
     # Audit filter ChatGPT 15/11: gate K84 (honeypot/rug/top10>60%/bundler>30%/
     # sell_tax>10%) = satu-satunya gate besar TANPA lane shadow counterfactual
