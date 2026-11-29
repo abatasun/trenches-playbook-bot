@@ -59,10 +59,11 @@ def test_k122_floor_failopen_and_nonbuy():
 
 def test_k122_config_flags():
     cfg = RegimeConfig()
-    assert cfg.mcap_floor_all_regimes is True, "flag floor harus ON (keputusan Opsi B)"
+    # [K202 28/11, eksperimen operator 3-7 hari] flag floor+dump OFF sementara.
+    assert cfg.mcap_floor_all_regimes is False, "K202: eksperimen floor OFF"
     assert cfg.mcap_floor_usd == 500_000.0
     assert cfg.depth_sizing_enabled is True
-    assert "mcap_floor_all_regimes: bool = True" in CFG
+    assert "mcap_floor_all_regimes: bool = False" in CFG
     assert "mcap_floor_usd: float = 500_000.0" in CFG
     assert "depth_sizing_enabled: bool = True" in CFG
 

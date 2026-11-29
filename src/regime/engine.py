@@ -2064,7 +2064,11 @@ def _ds_quote_px(quote_addr: str):
 _META_TTL = 600.0  # [K190g] metadata pool 4h-an berubah; 10 mnt cukup, hemat kuota
 _META_CACHE: dict = {}  # pool -> (ts, payload); memori proses (bukan disk)
 _OHLCV_CACHE: dict = {}  # pool -> (ts, rows); memori proses (bukan disk)
-_GMGN_CACHE = os.path.join("data", "gmgn_cache_info.json")  # supply utk fdv
+# [K207-fix 29/11] dulu bernama `_GMGN_CACHE` = TABRAKAN dgn cache dict K84
+# (L736) — assignment string ini menimpa dict K84 saat modul load → SEMUA
+# kandidat BUY yang sampai gate K84 security meledak
+# ('str' object has no attribute 'get') dan dibatalkan. Rename variabel path.
+_GMGN_INFO_JSON = os.path.join("data", "gmgn_cache_info.json")  # supply utk fdv
 
 
 def _gmgn_supply(token_addr: str, network: str) -> float:
@@ -2073,7 +2077,7 @@ def _gmgn_supply(token_addr: str, network: str) -> float:
     if network == "solana":
         _keys.insert(0, f"info|sol:{token_addr}")
     try:
-        with open(_GMGN_CACHE, "r", encoding="utf-8") as _f:
+        with open(_GMGN_INFO_JSON, "r", encoding="utf-8") as _f:
             _c = json.load(_f)
         for _k in _keys:
             _d = ((_c.get(_k) or {}).get("data") or {})
@@ -2929,6 +2933,20 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                               bars=getattr(pos, "bars", None))
                 except Exception:
                     pass
+                # [K204 28/11] shadow TP/SL hard lane C_POSTPUMP (log-only, nol
+                # gate): keputusan counterfactual per tick — would-TP di entry
+                # *1.10 / would-SL di entry *0.85. NOMFE live K134 & trailing
+                # K85 tetap jalur exit nyata. Fail-open, rollback:
+                # shadow_tpsl_c_enabled=False + restart.
+                try:
+                    from .shadow_tp_sl_lane_c import observe_tick as _stpsl_tick
+                    _stpsl_tick(cfg, token16, meta.get("symbol", token16[:8]),
+                                getattr(st, "strategy_regime", "") or getattr(strat, "regime", "") or "",
+                                live_px, getattr(pos, "price", None),
+                                bars=getattr(pos, "bars", None),
+                                mfe_pct=getattr(pos, "mfe_pct", None))
+                except Exception:
+                    pass
                 sl = getattr(pos, "sl_px", None)
                 trail = getattr(pos, "trail_pct", None)
                 peak = getattr(pos, "trail_peak", None)
@@ -3086,6 +3104,20 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                                             or (getattr(ev, "ctx", None) or {}).get("mfe_pct")))
                     except Exception:
                         pass
+                    # [K204 28/11] TP/SL hard lane C shadow: pasangkan outcome
+                    # exit nyata (jalur K85) dgn would-TP/SL yang pernah terpicu.
+                    # Log-only, fail-open.
+                    try:
+                        from .shadow_tp_sl_lane_c import observe_close as _stpsl_close
+                        _stpsl_close(cfg, token16, meta.get("symbol", token16[:8]),
+                                     strat.regime or "",
+                                     exit_reason=(getattr(ev, "msg", "") or "")[:60],
+                                     outcome_pct=getattr(ev, "outcome_pct", None),
+                                     usd=getattr(ev, "usd", None),
+                                     mfe_pct=(getattr(ev, "mfe_pct", None)
+                                              or (getattr(ev, "ctx", None) or {}).get("mfe_pct")))
+                    except Exception:
+                        pass
                     # fix 04/10: bersihkan state file DI TITIK EXIT, jangan nunggu cycle
                     # berikutnya. Dulu `strategy_pos` ditulis ulang hanya kalau token itu
                     # masih discan di cycle berikutnya → token yang keluar watchlist
@@ -3112,8 +3144,11 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                         pass
                     print(f"[{time.strftime('%H:%M')}] 🔴 [K85] SELL {meta.get('symbol', token16[:8])} "
                           f"@ ${live_px:.6g} | K85 real-time SL (intra-bar)")
+                    # [K205 28/11] link dexscreener utk kajian manual cepat
+                    # (chain ikut cfg.network: robinhood/solana). Fail-open.
                     _tg_send(f"🔴 [K85] SELL {meta.get('symbol', token16[:8])} @ ${live_px:.6g} | "
-                             f"K85 real-time SL (intra-bar crash protection)")
+                             f"K85 real-time SL (intra-bar crash protection)\n"
+                             f"🔍 https://dexscreener.com/{cfg.network}/{token_full}")
         except Exception as _e:
             print(f"[{time.strftime('%H:%M')}] [K85] watch error: {str(_e)[:80]} — lanjut")
         if stop_event is not None and stop_event.is_set():
@@ -4104,7 +4139,12 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                             except Exception:
                                 pass
                     # K11(ii) fix: market dump → pause entry baru semua regime
-                    if ev.kind == "BUY":
+                    # [K202 28/11] gate berflag cfg.market_dump_gate_enabled
+                    # (eksperimen operator 3-7 hari). False = BUY lolos apa adanya;
+                    # shadow mkt-blocked/bcflip TETAP mencatat (log-only, nol gate).
+                    # ROLLBACK: market_dump_gate_enabled=True + restart.
+                    if ev.kind == "BUY" and getattr(
+                            cfg, "market_dump_gate_enabled", True):
                         _mkt_pct = _fetch_market_state()
                         gated_mkt = _apply_market_gate(ev, _mkt_pct)
                         if gated_mkt.kind == "NOTE":
@@ -4573,14 +4613,34 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                                                 or (getattr(ev, "ctx", None) or {}).get("mfe_pct")))
                         except Exception:
                             pass
+                        # [K204 28/11] TP/SL hard lane C shadow: pasangkan outcome
+                        # exit nyata (jalur bar 4h/timeout) dgn would-TP/SL yang
+                        # pernah terpicu. Log-only, fail-open.
+                        try:
+                            from .shadow_tp_sl_lane_c import observe_close as _stpsl_close
+                            _stpsl_close(cfg, token[:16], meta.get("symbol", token[:8]),
+                                         new_regime or getattr(st, "strategy_regime", "") or "",
+                                         exit_reason=(getattr(ev, "msg", "") or "")[:60],
+                                         outcome_pct=getattr(ev, "outcome_pct", None),
+                                         usd=getattr(ev, "usd", None),
+                                         mfe_pct=(getattr(ev, "mfe_pct", None)
+                                                  or (getattr(ev, "ctx", None) or {}).get("mfe_pct")))
+                        except Exception:
+                            pass
                     # K11(i): catat exit utk cooldown re-entry D (BUKAN lane shadow —
                     # exit shadow tidak boleh memblokir entry nyata)
                     if ev.kind == "SELL" and ev.outcome_pct is not None and not _sh_on:
                         _record_exit_for_cooldown(token[:16], ev.outcome_pct)
                     emoji = "🟢" if ev.kind == "BUY" else ("🔴" if ev.kind == "SELL" else "ℹ️")
                     if not is_skip_note:  # SKIP entry = journal only, tanpa Telegram
+                        # [K205 28/11] link dexscreener di BUY/SELL utama (bukan
+                        # NOTE/REGIME) — kajian manual cepat, chain ikut
+                        # cfg.network (robinhood/solana). Fail-open.
+                        _ds = ""
+                        if ev.kind in ("BUY", "SELL") and token:
+                            _ds = f"\n🔍 https://dexscreener.com/{cfg.network}/{token}"
                         _tg_send(f"{emoji} [{new_regime}] {ev.kind} {meta['symbol']} @ ${ev.price:.6f} | "
-                                 f"{ev.msg}")
+                                 f"{ev.msg}{_ds}")
                     print(f"[{time.strftime('%H:%M')}] {emoji} [{new_regime}] {ev.kind} "
                           f"{meta['symbol']} @ ${ev.price:.6f} | {ev.msg}")
 
@@ -4625,7 +4685,12 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                 if _tok_i % 10 == 0:
                     print(f"[{time.strftime('%H:%M')}] ... {_tok_i}/{len(universe)} token diproses")
             except Exception as e:
+                # [K207 29/11] traceback penuh utk 'engine error — lanjut': dulu cuma
+                # str(e) 80 char → error .get berulang (0xb0007d/0xba1a2d/0xdafaa1/
+                # 0x6cb26c) tak bisa di-pin-point barisnya. Log-only, nol efek keputusan.
+                import traceback as _tb207
                 print(f"[{time.strftime('%H:%M')}] {meta.get('symbol','?')}: engine error {str(e)[:80]} — lanjut")
+                print(_tb207.format_exc(), flush=True)
             time.sleep(_fetch_gap_s)
         # ringkasan cycle — supaya window console hidup & terpantau (anti "diam")
         n_ok = sum(1 for t, m in regimes.items())

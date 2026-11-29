@@ -184,9 +184,17 @@ class RegimeConfig:
     #    <= cap) — entry tetap jalan dgn size aman, bukan hilang.
     # Flag: mcap_floor_all_regimes=False → gate no-op; depth_sizing_enabled=False
     # → K33 kembali tolak-mentat. Rollback: 2 flag + restart (juga bak_k122).
-    mcap_floor_all_regimes: bool = True
+    # [K202 28/11, eksperimen operator 3-7 hari] floor DIMATIKAN (False) —
+    # ukur hasil tanpa gate floor + tanpa gate dump global (lihat market_dump_
+    # gate_enabled). ROLLBACK: True + restart (backup .bak_k202_20261128).
+    mcap_floor_all_regimes: bool = False
     mcap_floor_usd: float = 500_000.0
     depth_sizing_enabled: bool = True
+    # [K202 28/11, eksperimen operator 3-7 hari] gate dump global (K11(ii),
+    # BUY di-pause saat global mcap 24h < MARKET_DUMP_PCT) DIMATIKAN — dievaluasi
+    # bareng floor K122. Shadow mkt-blocked/ bcflip tetap mencatat (log-only).
+    # ROLLBACK: True + restart.
+    market_dump_gate_enabled: bool = False
     # K109 (24/10, keputusan operator): guard C di-port ke SEMUA regime.
     # night_gate_all_regimes  → blok entry jam malam 22-07 B/D/A juga (dulu C saja)
     # fomo_band_all_regimes   → band Δholders [-100,+100] B/D/A juga (dulu C saja)
@@ -558,6 +566,17 @@ class RegimeConfig:
     # logs/regime_shadow_be_stop.jsonl. NOL efek keputusan.
     # Rollback: shadow_be_stop_enabled=False + restart (1 flag).
     shadow_be_stop_enabled: bool = True
+
+    # --- [K204 28/11] SHADOW TP/SL HARD lane C_POSTPUMP (log-only, nol gate) ---
+    # Latar (bedah anatomi loss 28/11, jurnal C_POSTPUMP n=329, Σ ≈ -$14.050):
+    # never-went (MFE<5%) n=66 avg -32% → SL hard -15% membatasi luka; give-back
+    # (MFE>=+10% lalu tutup <10%) 122 trade → TP hard +10% mengunci gain.
+    # Simulasi split 15/10: TRAIN PF 0,75→1,59; OOS 0,65→0,82 (OOS tetap minus
+    # = uji forward, bukan vonis). Keputusan counterfactual per tick live
+    # (bukan replay), pasangan close dgn outcome nyata → vonis n>=30.
+    # Output: logs/regime_shadow_tpsl_c.jsonl. NOL efek keputusan.
+    # Rollback: shadow_tpsl_c_enabled=False + restart (1 flag).
+    shadow_tpsl_c_enabled: bool = True
 
     # --- [K175 15/11] SHADOW GMGN-BLOCKED (log-only, NOL gate) ---
     # Audit filter ChatGPT 15/11: gate K84 (honeypot/rug/top10>60%/bundler>30%/

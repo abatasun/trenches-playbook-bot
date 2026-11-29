@@ -104,7 +104,8 @@ class TestWiring:
         # [K169/K170 11/11] hook shadow overlay (+micro-TP K167) menambah ~700
         # char sebelum blok exit → jendela wiring dilonggarkan 6000 → 7000.
         # [K193 28/11] hook BE-stop shadow menambah ~700 lagi → 7000 → 8500.
-        segmen = src[i:i + 8500]
+        # [K204 28/11] hook TP/SL lane-C shadow menambah ~1.300 lagi → 8500 → 10500.
+        segmen = src[i:i + 10500]
         assert "k85_tp_live_enabled" in segmen
         assert "K85 real-time TP" in segmen
         assert "exit_liq_cap_pct" in segmen

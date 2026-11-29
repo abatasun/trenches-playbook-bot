@@ -83,3 +83,15 @@ def test_market_gate_none_fails_open():
 def test_market_gate_sell_passthrough():
     out = engine._apply_market_gate(_ev("SELL"), -10.0)
     assert out.kind == "SELL", out
+
+
+# ── [K202 28/11] lock eksperimen operator (3-7 hari) ─────────────────────────
+# Floor K122 + gate dump global K11(ii) DIMATIKAN untuk pengukuran forward.
+# Anti-rollback senyap: kalau flag balik ke True tanpa niat, test ini meledak.
+def test_k202_experiment_flags_off():
+    from regime.config import RegimeConfig as _C
+    cfg = _C()
+    assert getattr(cfg, "mcap_floor_all_regimes", True) is False, \
+        "K202: eksperimen floor OFF — balikkan hanya atas perintah operator"
+    assert getattr(cfg, "market_dump_gate_enabled", True) is False, \
+        "K202: eksperimen dump-gate OFF — balikkan hanya atas perintah operator"

@@ -71,7 +71,9 @@ class TestWiring:
         i = src.index("def _k85_watch_loop")
         # [K193 28/11] hook BE-stop shadow menambah ~700 char sebelum blok exit
         # → jendela wiring dilonggarkan 7000 → 8500.
-        seg = src[i:i + 8500]
+        # [K204 28/11] hook TP/SL lane-C shadow menambah ~1.300 char lagi
+        # → 8500 → 10500.
+        seg = src[i:i + 10500]
         assert "nomfe_live_enabled" in seg
         assert "K85 real-time NOMFE" in seg
         # urutan SL -> TP -> NOMFE -> trailing
