@@ -4581,6 +4581,21 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                                 }, separators=(",", ":")), encoding="utf-8")
                         except Exception as _eb_e:
                             print(f"[entry-bars] snapshot gagal (lanjut): {str(_eb_e)[:70]}", flush=True)
+                    # [K210 30/11] EXIT-CONTEXT snapshot (log-only, nol gate) —
+                    # 5 indikator exit-artikel di posisi open. Call-site DI SINI:
+                    # setelah semua gate → ev BUY tersisa pasti ke jurnal.
+                    # Lesson K159c: token[:16] eksplisit, semua var di scope
+                    # loop scan (st/strat/ctx/meta/new_regime terdefinisi di atas).
+                    if ev.kind == "BUY":
+                        try:
+                            from .exit_context import observe_open as _xc_open
+                            _xc_open(cfg, st, getattr(strat, "pos", None),
+                                     token[:16], meta.get("symbol", token[:8]),
+                                     new_regime,
+                                     vol_ratio=ctx.get("vol_ratio"),
+                                     lower_highs=ctx.get("lower_high_count"))
+                        except Exception:
+                            pass
                     # [A 07/10] LANE SHADOW C: entry C yang lolos SEMUA gate tidak dieksekusi,
                     # dipindah ke lane shadow (state.shadow_pos + jurnal terpisah).
                     _sh_new = False

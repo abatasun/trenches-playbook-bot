@@ -596,6 +596,11 @@ class RegimeConfig:
     # Output: logs/regime_seller_exhaustion.jsonl. NOL efek keputusan.
     # Rollback: seller_exhaustion_enabled=False + restart (1 flag).
     seller_exhaustion_enabled: bool = True
+    # [K210 30/11, Fase-1 plan] exit-ctx snapshot 5 indikator artikel di setiap
+    # posisi open (mfe/vol_ratio/mcap+liq/holders+Δ3/lower_highs/up2) →
+    # logs/regime_exit_context.jsonl, event "open" per BUY sukses. Log-only,
+    # fail-open, NOL gate. Rollback: False + restart.
+    exit_context_enabled: bool = True
 
     # --- [K175 15/11] SHADOW GMGN-BLOCKED (log-only, NOL gate) ---
     # Audit filter ChatGPT 15/11: gate K84 (honeypot/rug/top10>60%/bundler>30%/
