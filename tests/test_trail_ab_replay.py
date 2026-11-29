@@ -139,3 +139,57 @@ def test_freeze_roundtrip(tmp_path):
                    skip=skip, pairs=pairs), open(fp, "w", encoding="utf-8"))
     p2, s2, meta = T.load_freeze(str(fp))
     assert p2 == pairs and s2 == skip and meta["split"] == "2026-10-01"
+
+
+# ---------- [K211 30/11] mode ladder: TP parsial 10/18/30 vs trail murni ----------
+
+LAD_BARS = [
+    # [ts, open, high, low, close, vol] — entry 1.00
+    [T0,            1.00, 1.12, 0.99, 1.08, 10],   # bar1: high 1.12 → rung 10% (1.10) kena
+    [T0 + 14400,    1.08, 1.19, 1.05, 1.15, 10],   # bar2: high 1.19 → rung 18% (1.18) kena
+    [T0 + 28800,    1.15, 1.32, 1.14, 1.30, 10],   # bar3: high 1.32 → rung 30% (1.30) kena; peak 1.32
+    [T0 + 43200,    1.30, 1.31, 1.05, 1.07, 10],   # bar4: low 1.05 < trail-15% lvl 1.122 → sisa exit +5%
+]
+
+
+def test_ladder_semua_rung_kena_dan_sisa_trail():
+    a = T.sim_ladder(LAD_BARS, 1.0, [10, 18, 30], [0.4, 0.3, 0.3], 15.0, -20.0)
+    # bar1 rung 10% (40%), bar2 rung 18% (30%), bar3 rung 30% (30%) → sold=1.0,
+    # tak ada sisa → total = 0.4*10 + 0.3*18 + 0.3*30 = 4.0+5.4+9.0 = 18.4
+    assert abs(a - 18.4) < 1e-6, a
+
+
+def test_ladder_tanpa_rung_persis_envelope_trail_murni():
+    """Beda tunggal: tps=[] harus sama dgn kontrol trail (check-first)."""
+    b_ladder = T.sim_ladder(LAD_BARS, 1.0, [], [], 15.0, -20.0)
+    # trail check-first dari peak=ep: bar1 lvl 0.85 tak kena (low 0.99); peak 1.12;
+    # bar2 lvl 0.952 tak kena; peak 1.19; bar3 lvl 1.0115 tak kena; peak 1.32;
+    # bar4 lvl 1.122 kena (low 1.05) → +12.2%
+    assert abs(b_ladder - 12.2) < 1e-9, b_ladder
+
+
+def test_ladder_sl_kena_setelah_rung_pertama():
+    bars = [
+        [T0,          1.00, 1.12, 0.99, 1.05, 10],  # rung 10% jual 40%
+        [T0 + 14400,  1.05, 1.06, 0.75, 0.80, 10],  # low 0.75 ≤ SL -20% (0.80) → sisa -20%
+    ]
+    # trail 35% = lebih longgar dr SL → trail tak menyala, SL yang fire (beda tunggal jalur)
+    a = T.sim_ladder(bars, 1.0, [10], [0.4], 35.0, -20.0)
+    assert abs(a - (0.4 * 10 + 0.6 * -20.0)) < 1e-6, a
+    # kontrol: trail 15% (lebih ketat dr SL) → trail fire dulu di lvl 0.952 (bar2, peak 1.12)
+    a2 = T.sim_ladder(bars, 1.0, [10], [0.4], 15.0, -20.0)
+    assert abs(a2 - (0.4 * 10 + 0.6 * -4.8)) < 1e-6, a2
+
+
+def test_ladder_tidak_kena_apapun_exit_close_terakhir():
+    bars = [[T0, 1.0, 1.05, 0.95, 1.02, 10], [T0 + 14400, 1.02, 1.06, 0.98, 1.04, 10]]
+    a = T.sim_ladder(bars, 1.0, [10, 18, 30], [0.4, 0.3, 0.3], 15.0, -20.0)
+    assert abs(a - 4.0) < 1e-9, a  # sisa 100% exit di close terakhir +4%
+
+
+def test_arm_ladder_a_vs_b():
+    ra, rb = T.arm(LAD_BARS, 1.0, "ladder",
+                   ([10, 18, 30], [0.4, 0.3, 0.3], 15.0, -20.0),
+                   ([], [], 15.0, -20.0), None, "level")
+    assert ra > rb  # ladder mengunci profit di path naik-lalu-banting ini
+    assert abs(rb - 12.2) < 1e-9

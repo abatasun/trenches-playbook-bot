@@ -89,10 +89,48 @@ def sim_cut(bars, ep, cut_pct, cut_bars, cut_mfe, trail, sl, tp, fill="level"):
     return (bars[-1][4] / ep - 1) * 100.0
 
 
+def sim_ladder(bars, ep, tps, fracs, trail, sl, fill="level", order="check-first"):
+    """MODE ladder (K211 30/11, Fase-2 plan operator): jual fraksi fracs[i] di
+    TP tps[i] (level), sisa digantung trailing trail% dari peak, SL sl% utk
+    sisa. Urutan intra-bar per bar: rung TP (high) → trail (check-first:
+    level dari peak bar SEBELUMNYA) → SL. Return % total terbobot ep.
+    tps kosong = envelope trail+SL murni (kontrol B — beda tunggal dgn A)."""
+    peak = ep
+    done, sold, rung = 0.0, 0.0, 0
+    for b in bars:
+        h, l, c = b[2], b[3], b[4]
+        while rung < len(tps) and h >= ep * (1 + tps[rung] / 100.0):
+            done += fracs[rung] * float(tps[rung])
+            sold += fracs[rung]
+            rung += 1
+        if sold < 1.0 - 1e-9:
+            lvl = peak * (1 - trail / 100.0)
+            hit = (l <= lvl) if fill == "level" else (c < lvl)
+            if hit:
+                ret = ((lvl / ep - 1.0) * 100.0 if fill == "level"
+                       else (c / ep - 1.0) * 100.0)
+                return done + (1.0 - sold) * ret
+            if h > peak:
+                peak = h
+            if sl is not None:
+                slpx = ep * (1 + sl / 100.0)
+                hit = (l <= slpx) if fill == "level" else (c < slpx)
+                if hit:
+                    ret = ((slpx / ep - 1.0) * 100.0 if fill == "level"
+                           else (c / ep - 1.0) * 100.0)
+                    return done + (1.0 - sold) * ret
+    if sold < 1.0 - 1e-9:
+        done += (1.0 - sold) * (bars[-1][4] / ep - 1.0) * 100.0
+    return done
+
+
 def arm(bars, ep, rule, a, b, tp, fill, order="peak-first"):
     if rule == "cutloss":
         return (sim_cut(bars, ep, a[0], a[1], a[2], a[3], a[4], tp, fill),
                 sim_cut(bars, ep, b[0], b[1], b[2], b[3], b[4], tp, fill))
+    if rule == "ladder":
+        return (sim_ladder(bars, ep, a[0], a[1], a[2], a[3], fill),
+                sim_ladder(bars, ep, b[0], b[1], b[2], b[3], fill))
     return (sim(bars, ep, a[0] / 100.0, tp, fill, order),
             sim(bars, ep, b[0] / 100.0, tp, fill, order))
 
@@ -192,7 +230,7 @@ def report(pairs, skip, la, lb, only_cut, rule, a, b, tp, fill, order="peak-firs
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rule", choices=("trail", "cutloss"), default="trail")
+    ap.add_argument("--rule", choices=("trail", "cutloss", "ladder"), default="trail")
     ap.add_argument("--journal", default=os.path.join(ROOT, "logs", "regime_journal.csv"))
     ap.add_argument("--state-glob", default=os.path.join(ROOT, "logs", "regime_state", "*.json"))
     ap.add_argument("--split", default="2026-10-01")
@@ -203,6 +241,10 @@ def main():
     ap.add_argument("--trail", type=float, default=15.0)
     ap.add_argument("--sl", type=float, default=-20.0)
     ap.add_argument("--tp", type=float, default=40.0, help="0 = tanpa cap")
+    ap.add_argument("--ladder-tp", default="10,18,30",
+                    help="rung TP %% — mode ladder (K211)")
+    ap.add_argument("--ladder-frac", default="40,30,30",
+                    help="fraksi jual per rung — mode ladder (dinormalisasi)")
     ap.add_argument("--fill", choices=("level", "close"), default="level")
     ap.add_argument("--order", choices=("peak-first", "check-first"), default="peak-first",
                     help="urutan intra-bar: peak-first=histori (ambigu bar sama), "
@@ -238,13 +280,24 @@ def main():
         a = (ca, x.cut_bars, x.cut_mfe, x.trail, x.sl)
         b = (cb, x.cut_bars, x.cut_mfe, x.trail, x.sl)
         la, lb = (f"cut {ca:.0f}%" if ca else "cut OFF"), (f"cut {cb:.0f}%" if cb else "cut OFF")
+    elif x.rule == "ladder":
+        # [K211] ladder TP parsial A vs envelope trail+SL murni B (beda tunggal).
+        # Default ladder = 10/18/30 dgn fraksi 40/30/30 (rencana Fase-2 operator).
+        tps = [float(v) for v in x.ladder_tp.split(",")]
+        fr = [float(v) for v in x.ladder_frac.split(",")]
+        fr = [f / sum(fr) for f in fr]
+        a = (tps, fr, x.trail, x.sl)
+        b = ([], [], x.trail, x.sl)
+        la = "ladder " + "/".join(f"{t:.0f}%" for t in tps)
+        lb = f"trail {x.trail:.0f}% murni"
     else:
         a = (float(x.retr.split(",")[0]),)
         b = (float(x.retr.split(",")[1]),)
         la, lb = f"trail {a[0]:.0f}%", f"trail {b[0]:.0f}%"
     print(f"rule={x.rule} fill={x.fill} split={x.split} envelope: trail {x.trail:.0f}% SL {x.sl:.0f}% TP {x.tp:.0f}%"
-          + (f" cut_bars={x.cut_bars} cut_mfe={x.cut_mfe:.0f}%" if x.rule == "cutloss" else ""))
-    print(f"order={x.order}" + ("" if x.rule == "trail" else " (cutloss: order peak-first tetap)"))
+          + (f" cut_bars={x.cut_bars} cut_mfe={x.cut_mfe:.0f}%" if x.rule == "cutloss"
+             else (f" rung={x.ladder_tp} frac={x.ladder_frac}" if x.rule == "ladder" else "")))
+    print(f"order={x.order}" + (" (cutloss: order peak-first tetap)" if x.rule == "cutloss" else ""))
     agg = report(pairs, skip, la, lb, x.only_cut, x.rule, a, b, tp, x.fill, x.order)
     if x.json:
         print(json.dumps(dict(agg=agg, skip=skip, n=len(pairs))))
