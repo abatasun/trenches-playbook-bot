@@ -55,15 +55,45 @@ def test_flow_aggregates_and_persists():
 def test_cand_snapshot_and_score():
     M._FLOW["0xabc0000000000000"] = {"ts": time.time() - 600, "buy": 900.0,
                                      "sell": 300.0, "n_sellers": 2,
-                                     "n_buyers": 5}
+                                     "n_buyers": 5, "d_sellers": -1,
+                                     "d_buyers": 2, "cvd": 600.0,
+                                     "cvd_flip": True, "px": 0.001}
     row = M.observe_candidate(_Cfg(), "0xabc0000000000000", "AAA", "B_MOMENTUM",
                               holders_delta=12, vol_ratio=1.2, liq_usd=80_000,
-                              mcap_usd=250_000)
+                              mcap_usd=250_000, live_px=0.001)
     assert row is not None and row["event"] == "cand"
-    assert row["bs_ratio"] == 3.0 and row["has_signal"] is False  # d_sel None (1 sampel)
-    # skor: bs 40 + dhold 15 + vr 10 + liq 10 = 75 (d_sel None = jujur kosong)
-    assert row["se_score"] == 75.0
-    assert M._CAND["0xabc0000000000000"]["score"] == 75.0
+    assert row["bs_ratio"] == 3.0
+    # v2: d_sel -1, d_buy 2, cvd 600>0, cvd_flip True → komponen tsb masuk
+    assert row["has_signal"] is True
+    # skor: bs30+d_sell20+d_hold10+vr10+liq10+cvd10+d_buy5 = 95
+    # (absorb 0 — sell $300 < ABSORB_MIN_SELL_USD $2.000 → jujur kosong)
+    assert row["se_score"] == 95.0
+    assert M._CAND["0xabc0000000000000"]["score"] == 95.0
+
+
+def test_absorption_proxy():
+    # sell besar $5k, harga cuma geser 0.5% → absorption
+    M._FLOW["0xacc0000000000000"] = {"ts": time.time() - 600, "buy": 1200.0,
+                                     "sell": 5000.0, "n_sellers": 3,
+                                     "n_buyers": 4, "px": 0.001}
+    row = M.observe_candidate(_Cfg(), "0xacc0000000000000", "ABS", "C_POSTPUMP",
+                              live_px=0.001005)
+    assert row["absorb"] is True
+    assert row["px_move_pct"] == 0.5
+    assert row["has_signal"] is False  # bs<1.5 → bukan sinyal penuh
+
+
+def test_se_score_v2_components():
+    # komponen v2 diuji satuan: cvd flip doang, tanpa bs
+    s = M.se_score(None, None, None, None, None, cvd=-5, cvd_flip=True)
+    assert s == M._W_CVD
+    s2 = M.se_score(2.0, -1, 5, 1.0, 40_000, cvd=100, delta_buyers=3,
+                    absorb=True)
+    assert s2 == 100.0  # 30+20+10+10+10+10+5+5
+    # cap 100
+    s3 = M.se_score(2.0, -1, 5, 1.0, 40_000, cvd=100, cvd_flip=True,
+                    delta_buyers=3, absorb=True)
+    assert s3 == 100.0
 
 
 def test_disabled_flag_noop():

@@ -37,7 +37,16 @@ PAIR_MAX_AGE_S = 72 * 3600.0
 COST_PCT = 0.9                 # all-in cost — semua fwd_ret NET cost ini
 
 # bobot se_score (hipotesis prereg, diukur bukan divonis)
-_W_BS, _W_DSELL, _W_DHOLD, _W_VR, _W_LIQ = 40.0, 25.0, 15.0, 10.0, 10.0
+# [K208v2 29/11] ditambah CVD/absorption/Δbuyers (ide ChatGPT, gratis dari
+# data yang sama) — TOTAL masih ≤100, semua jendela = per-cycle hourly.
+_W_BS, _W_DSELL, _W_DHOLD, _W_VR, _W_LIQ = 30.0, 20.0, 10.0, 10.0, 10.0
+_W_CVD, _W_ABSORB, _W_DBUY = 10.0, 5.0, 5.0
+
+# proxy absorption: sell_usd cycle ini besar (>= $2.000) TAPI harga live hanya
+# bergerak <= 1% vs cycle lalu → tekanan jual terserap (prereg: indikasi, bukan
+# bukti). Threshold awal = hipotesis, diukur forward.
+ABSORB_MIN_SELL_USD = 2_000.0
+ABSORB_MAX_MOVE_PCT = 1.0
 
 
 def _f(x):
@@ -122,12 +131,24 @@ def observe_flow(trades: list, ts: float | None = None) -> int:
             d_sellers = (int(prev.get("n_sellers") or 0)
                          - int(prevprev.get("n_sellers") or 0)
                          if (prev and prevprev) else None)
+            # [K208v2 29/11] fitur ChatGPT yang gratis dari data yang sama:
+            # d_buyers  = delta wallet pembeli unik antar-cycle
+            # cvd       = buy - sell (USD, cycle ini) — CVD antar-cycle
+            # cvd_sign_flip = CVD negatif → non-negatif (balik arah)
+            d_buyers = (int(prev.get("n_buyers") or 0)
+                        - int(prevprev.get("n_buyers") or 0)
+                        if (prev and prevprev) else None)
             if prev:
                 _FLOW[tok + "|prev"] = prev  # simpan utk delta 2-titik
+            _cvd = round(a["buy"] - a["sell"], 2)
+            _prev_cvd = _f(prev.get("cvd"))
             rec = {"ts": round(now, 1),
                    "buy": round(a["buy"], 2), "sell": round(a["sell"], 2),
                    "n_sellers": len(a["sellers"]), "n_buyers": len(a["buyers"]),
-                   "d_sellers": d_sellers}
+                   "d_sellers": d_sellers, "d_buyers": d_buyers,
+                   "cvd": _cvd,
+                   "cvd_flip": bool(_prev_cvd is not None and _prev_cvd < 0
+                                    and _cvd >= 0)}
             _FLOW[tok] = rec
             row = {"ts": round(now, 1),
                    "iso": time.strftime("%d/%m %H:%M:%S", time.localtime(now)),
@@ -135,7 +156,8 @@ def observe_flow(trades: list, ts: float | None = None) -> int:
                    "buy_usd": rec["buy"], "sell_usd": rec["sell"],
                    "bs_ratio": round(a["buy"] / a["sell"], 3) if a["sell"] > 0 else None,
                    "sellers": len(a["sellers"]), "buyers": len(a["buyers"]),
-                   "delta_sellers": d_sellers}
+                   "delta_sellers": d_sellers, "delta_buyers": d_buyers,
+                   "cvd": _cvd, "cvd_flip": rec["cvd_flip"]}
             _write(row)
             n += 1
         if n:
@@ -145,8 +167,14 @@ def observe_flow(trades: list, ts: float | None = None) -> int:
         return 0
 
 
-def se_score(bs_ratio, delta_sellers, holders_delta, vol_ratio, liq_usd) -> float:
-    """Skor heuristik 0-100 (HIPOTESIS prereg — bukan keputusan, bukan gate)."""
+def se_score(bs_ratio, delta_sellers, holders_delta, vol_ratio, liq_usd,
+             cvd=None, cvd_flip=None, delta_buyers=None, absorb=False) -> float:
+    """Skor heuristik 0-100 (HIPOTESIS prereg — bukan keputusan, bukan gate).
+
+    [K208v2] bobot direvisi dgn CVD/absorption/Δbuyers (ide share ChatGPT):
+    bs 30 + d_sell 20 + d_hold 10 + vr 10 + liq 10 + cvd 10 + absorb 5 +
+    d_buy 5 = 100 max. Semua komponen jujur kosong bila datanya kosong.
+    """
     s = 0.0
     if _f(bs_ratio) is not None and _f(bs_ratio) >= 1.5:
         s += _W_BS
@@ -158,17 +186,25 @@ def se_score(bs_ratio, delta_sellers, holders_delta, vol_ratio, liq_usd) -> floa
         s += _W_VR
     if _f(liq_usd) is not None and _f(liq_usd) >= 30_000:
         s += _W_LIQ
-    return s
+    if cvd_flip or (_f(cvd) is not None and _f(cvd) > 0):
+        s += _W_CVD
+    if absorb:
+        s += _W_ABSORB
+    if delta_buyers is not None and delta_buyers > 0:
+        s += _W_DBUY
+    return min(s, 100.0)
 
 
 def observe_candidate(cfg, token16: str, symbol: str, regime: str,
                       holders_delta=None, vol_ratio=None, liq_usd=None,
                       mcap_usd=None, absorb_bars=None, lower_highs=None,
                       b_quality_fail: bool = False,
+                      live_px=None, px_prev=None,
                       ts: float | None = None) -> dict | None:
     """Snapshot kandidat BUY (event "cand") + pairing forward (event "pair").
 
     Dipanggil di blok BUY SEBELUM gate K84 — snapshot apa adanya, NOL gate.
+    live_px = harga live sekarang (utk proxy absorption vs px_prev cycle lalu).
     Log-only, fail-open.
     """
     try:
@@ -182,13 +218,36 @@ def observe_candidate(cfg, token16: str, symbol: str, regime: str,
         buy, sell = _f(prev.get("buy")), _f(prev.get("sell"))
         bs = round(buy / sell, 3) if (buy and sell and sell > 0) else None
         d_sel = (_f(prev.get("d_sellers")) if fresh else None)
-        score = se_score(bs, d_sel, holders_delta, vol_ratio, liq_usd)
-        sig = bool(bs is not None and bs >= 1.5 and d_sel is not None and d_sel <= 0)
+        # [K208v2] fitur baru dari flow history — jujur kosong bila tak fresh
+        cvd = (_f(prev.get("cvd")) if fresh else None)
+        cvd_flip = (bool(prev.get("cvd_flip")) if fresh else False)
+        d_buy = (_f(prev.get("d_buyers")) if fresh else None)
+        # proxy absorption: perlu sell cycle ini + pergerakan harga antar-cycle.
+        # Harga: prev_px disimpan oleh observe_price/note_entry_price terakhir;
+        # px_now dari argumen live_px (opsional).
+        absorb = False
+        px_move_pct = None
+        _pp = _f(px_prev) or _f(prev.get("px"))
+        if fresh and sell is not None and sell >= ABSORB_MIN_SELL_USD \
+                and _f(live_px) and _pp:
+            try:
+                px_move_pct = abs(_f(live_px) / _pp - 1) * 100
+                absorb = px_move_pct <= ABSORB_MAX_MOVE_PCT
+            except Exception:
+                absorb = False
+        score = se_score(bs, d_sel, holders_delta, vol_ratio, liq_usd,
+                         cvd=cvd, cvd_flip=cvd_flip, delta_buyers=d_buy,
+                         absorb=absorb)
+        sig = bool(bs is not None and bs >= 1.5 and d_sel is not None
+                   and d_sel <= 0 and (cvd is not None and cvd > 0))
         row = {"ts": round(now, 1),
                "iso": time.strftime("%d/%m %H:%M:%S", time.localtime(now)),
                "event": "cand", "token16": tok, "symbol": str(symbol or ""),
                "regime": str(regime or ""),
                "flow_fresh": fresh, "bs_ratio": bs, "delta_sellers": d_sel,
+               "cvd": cvd, "cvd_flip": cvd_flip, "delta_buyers": d_buy,
+               "absorb": absorb, "px_move_pct": (round(px_move_pct, 2)
+                                                 if px_move_pct is not None else None),
                "holders_delta": _f(holders_delta), "vol_ratio": _f(vol_ratio),
                "liq_usd": _f(liq_usd), "mcap_usd": _f(mcap_usd),
                "absorb_bars": _f(absorb_bars), "lower_highs": _f(lower_highs),
@@ -196,7 +255,8 @@ def observe_candidate(cfg, token16: str, symbol: str, regime: str,
                "se_score": score, "has_signal": sig}
         _write(row)
         _CAND[tok] = {"ts": now, "score": score, "signal": sig,
-                      "regime": str(regime or "")}
+                      "regime": str(regime or ""),
+                      "symbol": str(symbol or "")}
         _maybe_pair(tok, now)
         return row
     except Exception:
@@ -205,17 +265,6 @@ def observe_candidate(cfg, token16: str, symbol: str, regime: str,
 
 # ---- pairing forward -------------------------------------------------------
 _CAND: dict = {}  # token16 -> {ts, score, signal, regime}
-
-
-def _last_sellers_before(tok: str, prev_ts) -> int | None:
-    """delta_sellers dua-titik: butuh 2 sampel — kembalikan n_sellers sampel
-    sebelumnya dari history ringkas (cukup akurat utk uji arah)."""
-    try:
-        # simpan sederhana: hanya sampel terakhir sebelum prev tersimpan di
-        # rec "prev_n"; kalau tidak ada → None (jujur kosong)
-        return _FLOW.get(tok + "|prev") and int(_FLOW[tok + "|prev"].get("n_sellers") or 0)
-    except Exception:
-        return None
 
 
 def _maybe_pair(tok: str, now: float) -> None:
@@ -241,11 +290,18 @@ def observe_price(cfg, token16: str, live_px, ts: float | None = None) -> dict |
 
     Entry px = harga cand saat itu (disimpan observer engine memanggil
     observe_candidate dgn ev_price). Return row "pair" bila lengkap.
+    [K208v2] sekalian simpan harga live ke rec flow (px) — bahan proxy
+    absorption cycle berikutnya.
     """
     try:
         if not getattr(cfg, "seller_exhaustion_enabled", False):
             return None
         now = float(ts if ts is not None else time.time())
+        lp = _f(live_px)
+        if lp and lp > 0:
+            _rec = _FLOW.get(str(token16))
+            if _rec is not None:
+                _rec["px"] = lp  # bahan absorption antar-cycle
         c = _CAND.get(str(token16))
         if not c or c.get("paired") or not c.get("await_px"):
             return None

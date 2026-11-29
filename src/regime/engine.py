@@ -3886,9 +3886,15 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                 # dipasangkan dgn harga live sekarang → fwd_ret NET cost (log-only).
                 try:
                     from .seller_exhaustion import observe_price as _sex_pair
-                    _sex_pair(cfg, token[:16],
-                              (getattr(st, "_live_px", None)
-                               or (st.bars_4h[-1][4] if st.bars_4h else None)))
+                    _lp_now = (getattr(st, "_live_px", None)
+                               or (st.bars_4h[-1][4] if st.bars_4h else None))
+                    _sex_pair(cfg, token[:16], _lp_now)
+                    # px utk absorption cycle berikutnya (harga live terakhir)
+                    if _lp_now:
+                        try:
+                            st._k208_px_prev = float(_lp_now)
+                        except Exception:
+                            pass
                 except Exception:
                     pass
                 # K13b: SELL bar-based → ganti harga jurnal dgn harga LIVE asli.
@@ -4142,7 +4148,10 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                                       mcap_usd=getattr(st, "mcap_usd", None),
                                       absorb_bars=ctx.get("absorb_bars"),
                                       lower_highs=ctx.get("lower_high_count"),
-                                      b_quality_fail=False)
+                                      b_quality_fail=False,
+                                      live_px=(getattr(st, "_live_px", None)
+                                               or getattr(ev, "price", None)),
+                                      px_prev=getattr(st, "_k208_px_prev", None))
                             _sex_px(token[:16], getattr(ev, "price", None),
                                     meta.get("symbol", token[:8]))
                         except Exception:
