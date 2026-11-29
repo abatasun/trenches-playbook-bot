@@ -4596,6 +4596,21 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                                      lower_highs=ctx.get("lower_high_count"))
                         except Exception:
                             pass
+                    # [K212 30/11] WHALE TOP-10 DELTA shadow (log-only, nol
+                    # gate) — posisi open dgn top10 dari cache sendiri TTL 6j
+                    # (bukan cache K84 24j); umur snapshot dicatat (K209).
+                    # Reuse posisi open dgn seluruh exit path (K85 live, bar,
+                    # timeout). Rollback: whale_top10_enabled=False + restart.
+                    if getattr(strat, "pos", None) is not None:
+                        try:
+                            from .whale_top10 import observe_top10 as _wt10
+                            _wt10(cfg, token[:16],
+                                  meta.get("symbol", token[:8]), new_regime,
+                                  token_full=token, chain="robinhood",
+                                  open_frac=1.0,
+                                  mfe_pct=getattr(strat.pos, "mfe_pct", None))
+                        except Exception:
+                            pass
                     # [A 07/10] LANE SHADOW C: entry C yang lolos SEMUA gate tidak dieksekusi,
                     # dipindah ke lane shadow (state.shadow_pos + jurnal terpisah).
                     _sh_new = False

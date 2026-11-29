@@ -601,6 +601,11 @@ class RegimeConfig:
     # logs/regime_exit_context.jsonl, event "open" per BUY sukses. Log-only,
     # fail-open, NOL gate. Rollback: False + restart.
     exit_context_enabled: bool = True
+    # [K212 30/11, Fase-3 plan] whale top-10 delta shadow (log-only, nol gate) —
+    # delta top10_holder_rate antar-snapshot (cache TTL 6j, umur dicatat) →
+    # sinyal whale_exit/accumulation utk kajian tiered dynamic SL. Output:
+    # logs/regime_whale_top10.jsonl. NOL efek keputusan. Rollback: False + restart.
+    whale_top10_enabled: bool = True
 
     # --- [K175 15/11] SHADOW GMGN-BLOCKED (log-only, NOL gate) ---
     # Audit filter ChatGPT 15/11: gate K84 (honeypot/rug/top10>60%/bundler>30%/
