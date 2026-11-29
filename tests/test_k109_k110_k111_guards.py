@@ -50,10 +50,11 @@ def test_k109_fomo_gate_blocks_all_regimes():
 def test_k109_config_flags():
     cfg = RegimeConfig()
     assert cfg.night_gate_all_regimes is True
-    assert cfg.fomo_band_all_regimes is True
+    # [K209 30/11] fomo band dimatikan operator di kedua chain (Δholders stale)
+    assert cfg.fomo_band_all_regimes is False
     assert cfg.cutloss_all_regimes is True
     assert "night_gate_all_regimes: bool = True" in CFG
-    assert "fomo_band_all_regimes: bool = True" in CFG
+    assert "fomo_band_all_regimes: bool = False" in CFG
     assert "cutloss_all_regimes: bool = True" in CFG
 
 

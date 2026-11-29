@@ -33,7 +33,7 @@ def test_engine_single_source_of_truth():
     # True); K90 quality & K92 night DIMATIKAN (saklar master di engine.py).
     assert "c_entry_min_mcap: float = 0.0" in cfg        # K89 off
     assert "night_gate_all_regimes: bool = True" in cfg  # K109
-    assert "fomo_band_all_regimes: bool = True" in cfg   # K109
+    assert "fomo_band_all_regimes: bool = False" in cfg  # K109 → [K209 30/11] OFF operator (Δholders stale)
     assert "cutloss_all_regimes: bool = True" in cfg     # K109
     assert "cutloss_enabled: bool = False" in cfg        # K112
     eng = open(r"D:/bots/trenches-playbook-bot/src/regime/engine.py",

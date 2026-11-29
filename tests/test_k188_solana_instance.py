@@ -101,7 +101,7 @@ class TestEngineConstants:
         src = (ROOT / "src" / "regime" / "engine.py").read_text(encoding="utf-8")
         assert "enrich_token(token_addr, _GMGN_CHAIN" in src
         assert "is_pre_migration(token, _GMGN_CHAIN)" in src
-        assert "_fetch_smartmoney_flow(_GMGN_CHAIN)" in src
+        assert "_fetch_smartmoney_flow(_GMGN_CHAIN" in src  # [K208v2] call-site +kwarg raw_out → asersi prefix, bukan literal penuh
         # tidak boleh ada sisa jalur gmgn yang dioper _NET
         assert "enrich_token(token_addr, _NET" not in src
         assert "is_pre_migration(token, _NET)" not in src

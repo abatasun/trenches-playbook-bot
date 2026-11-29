@@ -61,8 +61,11 @@ def test_sell_untouched():
 
 
 def test_config_flag_default_on():
-    """Flag K146 ada & default True (gate menyala saat entry D nyala — pola K136)."""
-    assert RegimeConfig().fomo_band_fail_closed_d is True
+    """Flag K146 ada & default True (gate menyala saat entry D nyala — pola K136).
+
+    [K209 30/11] default dimatikan operator di kedua chain — basis OOS-nya
+    Δholders yang ternyata stale (nilai identik berhari-hari)."""
+    assert RegimeConfig().fomo_band_fail_closed_d is False
 
 
 def test_callsite_wiring_d_only():

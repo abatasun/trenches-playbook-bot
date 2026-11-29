@@ -4448,7 +4448,7 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                     # K37: C fomo-holders gate — [K109] band semua regime
                     # [K146 05/11] fail-closed Δh KOSONG utk D saja (cfg flag;
                     # pola K136: gate menyala saat entry D nyala).
-                    if ev.kind == "BUY":
+                    if ev.kind == "BUY" and getattr(cfg, "fomo_band_enabled", True):
                         gated37 = _apply_c_fomo_gate(
                             ev, ctx.get("holders_delta"),
                             all_regimes=bool(getattr(cfg, "fomo_band_all_regimes", False)),

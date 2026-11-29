@@ -200,7 +200,14 @@ class RegimeConfig:
     # fomo_band_all_regimes   → band Δholders [-100,+100] B/D/A juga (dulu C saja)
     # Rollback per-guard: balikkan flag ke False + restart.
     night_gate_all_regimes: bool = True
-    fomo_band_all_regimes: bool = True
+    # [K209 30/11, keputusan operator] fomo band K37/K44 DIMATIKAN di kedua chain
+    # (RH + SOL) — gate memakan snapshot holders_delta STALE (nilai Δ identik
+    # berhari-hari: NVDA +3221 26-30/11, SPCX +453, dst). Rollback: True + restart.
+    fomo_band_all_regimes: bool = False
+    # [K209 30/11] MASTER SWITCH fomo band (termasuk C_POSTPUMP — flag band di
+    # atas hanya mengatur B/D/A). False = gate fomo no-op TOTAL di chain ini.
+    # Rollback: True + restart.
+    fomo_band_enabled: bool = False
     # [K146 05/11] Fail-closed band fomo utk lane D SAJA: Δholders KOSONG → entry
     # D ditolak (B/C/A tetap fail-open). Bukti kohort dh-kosong eksekusi riil
     # post-K99 (usd riil KOREKSI, split median-ts per lane): D S1 n=57 -$1.090 &
@@ -208,7 +215,9 @@ class RegimeConfig:
     # +$9) & C (n=14, S2 +$358) TIDAK OOS-positif + coverage Δh rendah (B 50%
     # kosong, C 28% post-K109) → tetap fail-open; upgrade menyusul bila coverage
     # holders naik / n cukup. Rollback: fomo_band_fail_closed_d=False + restart.
-    fomo_band_fail_closed_d: bool = True
+    # [K209 30/11] fail-closed D ikut dimatikan — basis OOS-nya Δholders yang
+    # sama-stale-nya (K146). Rollback: True + restart.
+    fomo_band_fail_closed_d: bool = False
     # K45 cut-loss dini (exit -12% bila 2 bar belum +10%) — [K109] True = berlaku
     # juga di B & D (A_EARLY dikecualikan: guard umur<72j + tranching E1-E3 milik A).
     cutloss_all_regimes: bool = True
