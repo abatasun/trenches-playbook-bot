@@ -187,8 +187,8 @@ class RegimeConfig:
     # [K202 28/11, eksperimen operator 3-7 hari] floor DIMATIKAN (False) —
     # ukur hasil tanpa gate floor + tanpa gate dump global (lihat market_dump_
     # gate_enabled). ROLLBACK: True + restart (backup .bak_k202_20261128).
-    mcap_floor_all_regimes: bool = False
-    mcap_floor_usd: float = 500_000.0
+    mcap_floor_all_regimes: bool = True   # [K226 04/12] ON dgn floor 100k — OOS 30d: <100k n=15 WR 0% Σ-45$, kohort 100-500k positif tetap lolos. Rollback: False + restart (K202 eksperimen lama).
+    mcap_floor_usd: float = 100_000.0   # [K226 04/12] 500k→100k: floor RH memotong kohort micro-cap rugi konsisten, bukan $500k K122 lama.
     depth_sizing_enabled: bool = True
     # [K202 28/11, eksperimen operator 3-7 hari] gate dump global (K11(ii),
     # BUY di-pause saat global mcap 24h < MARKET_DUMP_PCT) DIMATIKAN — dievaluasi
@@ -228,7 +228,14 @@ class RegimeConfig:
     # Rollback: cutloss_enabled=True + restart.
     # K112: cut-loss dini K45 dimatikan semua regime (keputusan operator 24/10) —
     # jalur tetap diuji via dataclasses.replace(cutloss_enabled=True).
-    cutloss_enabled: bool = False
+    # [K85 01/12] cutloss_enabled=True LAGI (keputusan operator) — preregister
+    # docs/preregister_k85_floor_cutloss_c_0112.md: replay OOS split-waktu
+    # (n=595 exit RH, pairing anti-lookahead): baseline OOS -$6.235 → cutloss
+    # -$992 (net membaik 84%, maxDD -$9.615→-$5.757 membaik 40%). Risiko D
+    # winner-lambat (alasan K112) dijawab dgn monitoring: kartu /riwayat
+    # menampilkan exit "cut-loss dini" — winner D yang terpotong terlihat
+    # eksplisit, rollback satu flag bila R3+ terbukti terpotong.
+    cutloss_enabled: bool = True
     # [K123 26/10] Guard re-entry C_POSTPUMP: blokir BUY token yg run exit-minus
     # >=2 beruntun & exit terakhir <12j (mirror K11-D). OOS split-waktu (median
     # entry C 12/09): set-terblokir S1 -1.309$ & S2 -392$ (kedua sisi menguntung-
@@ -596,6 +603,32 @@ class RegimeConfig:
     # Output: logs/regime_seller_exhaustion.jsonl. NOL efek keputusan.
     # Rollback: seller_exhaustion_enabled=False + restart (1 flag).
     seller_exhaustion_enabled: bool = True
+    # [K215 30/11] window volume mikro 1m/20m (VR share ChatGPT) per posisi
+    # open — tick K85 round-robin 1 posisi/tick, reuse GT /trades K155 (nol
+    # API baru). Output: logs/regime_vol_windows.jsonl. Log-only, nol gate.
+    # Rollback: vol_windows_enabled=False + restart (1 flag).
+    vol_windows_enabled: bool = True
+    # [K218 01/12] SHADOW GPT-ENTRY (share 6b0e06ac) — would-buy counterfactual
+    # dual-engine A(5)/B(8) akumulasi→buyer-dominance→breakout (prereg
+    # docs/preregister_k218_gpt_entry_0112.md). Nol API baru (baca jsonl K215 +
+    # cache K212 + bars engine). Log-only, NOL gate, exit share tidak diuji
+    # (K211 TOLAK ladder RH, K214 kalah live). Port dari instance SOL 01/12.
+    # Rollback: gpt_entry_shadow_enabled=False + restart (1 flag).
+    gpt_entry_shadow_enabled: bool = True
+    # [K225 01/12] Perluasan coverage: observe dipindah dari loop K85 (3 posisi)
+    # ke loop scan tiered dgn pre-filter murah + pool VR kandidat (FIFO
+    # K225_POOL_CAP) supaya VR mikro terukur di token kandidat, bukan cuma
+    # posisi open. Nol gate, log-only, 1 flag rollback (k225_scan_hook=False).
+    k225_scan_hook: bool = True
+    # [K225 01/12] pre-filter murah di scan loop utk kandidat K218 (semua wajib
+    # lolos: breakout 3-bar, liq >= K225_LIQ_MIN_USD, holders_delta > 0).
+    k225_pool_cap: int = 6
+    k225_liq_min_usd: float = 20_000.0
+    # [K214 30/11] adaptive exit shadow — SL dinamis + emergency exit
+    # distribusi ala share ChatGPT (prereg docs/preregister_k214_adaptive_sl_3011.md).
+    # Log-only, nol gate, semua regime posisi nyata. Output:
+    # logs/regime_adaptive_exit.jsonl. Rollback: False + restart.
+    adaptive_exit_shadow_enabled: bool = True
     # [K210 30/11, Fase-1 plan] exit-ctx snapshot 5 indikator artikel di setiap
     # posisi open (mfe/vol_ratio/mcap+liq/holders+Δ3/lower_highs/up2) →
     # logs/regime_exit_context.jsonl, event "open" per BUY sukses. Log-only,

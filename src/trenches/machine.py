@@ -174,14 +174,19 @@ class PostPumpReclaimMachine:
         if snap.liquidity_usd > 0 and snap.liquidity_usd < self.cfg.dead_liquidity_usd:
             self._transition(MachineState.DEAD, f"liquidity {snap.liquidity_usd:.0f} < {self.cfg.dead_liquidity_usd}")
             if was_active:
-                events.append(Event(EventKind.SELL_FULL, snap.ts, snap.price_usd, msg="DEATH: liquidity gone"))
+                # [FIX 02/12] close_frac wajib 1.0 — dulu default 0.0 membuat
+                # executor menjual 0 unit: posisi jadi zombie tanpa pengelola
+                # (kasus 8GhU9seoX: DEATH drawdown jurnal, unreal -$234 menggantung).
+                events.append(Event(EventKind.SELL_FULL, snap.ts, snap.price_usd,
+                                    close_frac=1.0, msg="DEATH: liquidity gone"))
             return True
         if snap.volume_usd < self.cfg.dead_volume_usd:
             self._dead_bars += 1
             if self._dead_bars >= self.cfg.dead_volume_bars:
                 self._transition(MachineState.DEAD, f"volume collapsed {self._dead_bars}x")
                 if was_active:
-                    events.append(Event(EventKind.SELL_FULL, snap.ts, snap.price_usd, msg="DEATH: volume collapse"))
+                    events.append(Event(EventKind.SELL_FULL, snap.ts, snap.price_usd,
+                                        close_frac=1.0, msg="DEATH: volume collapse"))
                 return True
         else:
             self._dead_bars = 0
@@ -192,7 +197,8 @@ class PostPumpReclaimMachine:
             if dd > self.cfg.max_drawdown_pct:
                 self._transition(MachineState.DEAD, f"price drawdown {dd:.0f}% > {self.cfg.max_drawdown_pct}%")
                 if was_active:
-                    events.append(Event(EventKind.SELL_FULL, snap.ts, snap.price_usd, msg="DEATH: drawdown"))
+                    events.append(Event(EventKind.SELL_FULL, snap.ts, snap.price_usd,
+                                        close_frac=1.0, msg="DEATH: drawdown"))
                 return True
 
         # holder collapse — playbook: "holders exit" = death spiral / distribusi.
@@ -206,7 +212,7 @@ class PostPumpReclaimMachine:
                                  f"holders collapse {drop:.0f}% ({self._peak_holders}->{snap.holders})")
                 if was_active:
                     events.append(Event(EventKind.SELL_FULL, snap.ts, snap.price_usd,
-                                        msg="DEATH: holders collapse"))
+                                        close_frac=1.0, msg="DEATH: holders collapse"))
                 return True
         return False
 

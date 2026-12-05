@@ -1,0 +1,37 @@
+{
+  "token": "B9xKSbD9CjvTdiAQscsTcKzP9e777y64KuWtLiXgaD6c",
+  "state": "PUMPED",
+  "enrichment": {
+    "karne": {
+      "lp_locked": 0,
+      "distribusi": 1,
+      "dev_bersih": 1,
+      "sosial>1w": 1
+    },
+    "info": {
+      "holder_count": 1489,
+      "lp_locked_ratio": 0.0,
+      "dev_creator_status": "creator_close",
+      "dev_launch_count": 1,
+      "cto_flag": 1,
+      "top10_rate": 0.0951
+    }
+  },
+  "entries": [],
+  "avg_entry": 0.0,
+  "baseline_price": 0.00010889979,
+  "peak_price": 0.00054578525,
+  "peak_ts": 1795766400.0,
+  "low_after_peak": Infinity,
+  "no_new_low_streak": 0,
+  "reclaim_level": 0.0,
+  "reclaim_streak": 0,
+  "dead_bars": 0,
+  "dist_bars": 0,
+  "active_bars": 0,
+  "tp_tiers_used": [],
+  "sl_triggered": false,
+  "time_stop_triggered": false,
+  "seeded": true,
+  "ts": 1795780752.7955358
+}

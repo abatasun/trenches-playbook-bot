@@ -2891,6 +2891,16 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
     while True:
         try:
             # 1. kumpulkan open positions dari strategies global K85 registry
+            # [K215 30/11] pilih 1 posisi utk VR mikro 1m/20m tick ini
+            # (round-robin antar SEMUA posisi → 1 call GT per tick, aman
+            # pacing 10s). Log-only, nol gate.
+            _vw_target = None
+            if getattr(cfg, "vol_windows_enabled", False):
+                try:
+                    from .vol_windows import pick_round_robin as _vw_pick
+                    _vw_target = _vw_pick(list(_K85_OPEN.keys()))
+                except Exception:
+                    _vw_target = None
             for token16, entry in list(_K85_OPEN.items()):
                 st, strat, meta = entry.get("st"), entry.get("strat"), entry.get("meta", {})
                 pos = getattr(strat, "pos", None)
@@ -2955,6 +2965,34 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                                 mfe_pct=getattr(pos, "mfe_pct", None))
                 except Exception:
                     pass
+                # [K214 30/11] ADAPTIVE EXIT shadow — SL dinamis + emergency
+                # exit distribusi ala share ChatGPT (preregister_k214). Prasyarat
+                # konteks: vol_ratio/holders_delta dari ctx scan terakhir (di-
+                # cache di st oleh blok ctx evaluasi). Log-only, nol gate.
+                # Rollback: adaptive_exit_shadow_enabled=False + restart.
+                try:
+                    from .adaptive_exit_shadow import observe_tick as _adx_tick
+                    _adx_tick(cfg, token16, meta.get("symbol", token16[:8]),
+                              getattr(st, "strategy_regime", "") or getattr(strat, "regime", "") or "",
+                              live_px, getattr(pos, "price", None),
+                              vol_ratio=getattr(st, "_adx_vol_ratio", None),
+                              holders_delta=getattr(st, "_adx_holders_delta", None),
+                              bars=getattr(pos, "bars", None),
+                              mfe_pct=getattr(pos, "mfe_pct", None))
+                except Exception:
+                    pass
+                # [K215 30/11] VR mikro 1m/20m — round-robin 1 posisi per tick
+                # (pacing GT 10s; tick 90s → 1 call/tick). Log-only, fail-open.
+                # Rollback: vol_windows_enabled=False + restart.
+                if _vw_target == token16:
+                    try:
+                        from .vol_windows import observe_tick as _vw_tick
+                        _vw_tick(cfg, token16, token_full,
+                                 meta.get("symbol", token16[:8]),
+                                 getattr(st, "strategy_regime", "") or getattr(strat, "regime", "") or "",
+                                 chain=getattr(cfg, "network", None))
+                    except Exception:
+                        pass
                 sl = getattr(pos, "sl_px", None)
                 trail = getattr(pos, "trail_pct", None)
                 peak = getattr(pos, "trail_peak", None)
@@ -3126,6 +3164,20 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                                               or (getattr(ev, "ctx", None) or {}).get("mfe_pct")))
                     except Exception:
                         pass
+                    # [K214 30/11] adaptive exit shadow: pasangkan outcome exit
+                    # nyata (jalur K85) dgn trigger SL adaptif yg pernah terpicu.
+                    # Log-only, fail-open.
+                    try:
+                        from .adaptive_exit_shadow import observe_close as _adx_close
+                        _adx_close(cfg, token16, meta.get("symbol", token16[:8]),
+                                   strat.regime or "",
+                                   exit_reason=(getattr(ev, "msg", "") or "")[:60],
+                                   outcome_pct=getattr(ev, "outcome_pct", None),
+                                   usd=getattr(ev, "usd", None),
+                                   mfe_pct=(getattr(ev, "mfe_pct", None)
+                                            or (getattr(ev, "ctx", None) or {}).get("mfe_pct")))
+                    except Exception:
+                        pass
                     # fix 04/10: bersihkan state file DI TITIK EXIT, jangan nunggu cycle
                     # berikutnya. Dulu `strategy_pos` ditulis ulang hanya kalau token itu
                     # masih discan di cycle berikutnya → token yang keluar watchlist
@@ -3159,6 +3211,16 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                              f"🔍 https://dexscreener.com/{cfg.network}/{token_full}")
         except Exception as _e:
             print(f"[{time.strftime('%H:%M')}] [K85] watch error: {str(_e)[:80]} — lanjut")
+        # [K225 01/12] konsumsi kandidat scan: kalau round-robin memilih token
+        # yang BUKAN posisi open (dari pool kandidat K225), fetch VR-nya di sini
+        # (meta kandidat disimpan di vol_windows._CAND_META saat registrasi).
+        # 1 fetch GT/tick — budget pacing tidak berubah.
+        try:
+            if _vw_target and str(_vw_target)[:16] not in _K85_OPEN:
+                from .vol_windows import observe_candidate_tick as _k225_tick
+                _k225_tick(cfg, _vw_target)
+        except Exception:
+            pass
         if stop_event is not None and stop_event.is_set():
             return
         time.sleep(interval)
@@ -3403,6 +3465,7 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
     # K46-speed: tiered scan state
     _cycle_no = 0
     _rot_idx = 0
+    _k225_notified: set = set()   # [K225] token kandidat VR+K218 yang sudah di-print (anti spam log)
     _t_start = time.time()  # K94: umur proses → warmup watchdog starvasi lane D
     print(f"[start] K94 watchdog starvasi lane D aktif "
           f"(warmup {K94_WARMUP_S/3600:.0f}j, cycle>={K94_MIN_CYCLE}, "
@@ -3601,6 +3664,53 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                                  new_regime)
                 except Exception:
                     pass
+
+                # [K225 01/12] K218 SHADOW GPT-ENTRY — hook scan-loop dgn
+                # pre-filter murah. Semua data dari `st` (nol API baru):
+                #   breakout 3-bar (live >= max high 3 closed bar terakhir),
+                #   liq >= k225_liq_min_usd, holders_delta > 0.
+                # Lolos pre-filter → registrasi pool VR K225 (FIFO cap) supaya
+                # VR mikro 1m/20m terukur utk token kandidat, lalu observe()
+                # menilai would-buy (log-only, nol gate).
+                # Rollback: k225_scan_hook=False + restart (observe K218 lama di
+                # loop K85 juga sudah dilepas — flag gpt_entry_shadow_enabled
+                # tetap mematikan seluruh lane).
+                if getattr(cfg, "gpt_entry_shadow_enabled", False) and \
+                        getattr(cfg, "k225_scan_hook", True):
+                    try:
+                        from .gpt_entry_shadow import observe as _k225_obs
+                        from .vol_windows import register_candidate as _k225_reg
+                        _px_last = (getattr(st, "_live_px", None)
+                                    or (st.bars_4h[-1][4] if getattr(st, "bars_4h", None) else None))
+                        _hi3 = (max(b[2] for b in st.bars_4h[-4:-1])
+                                if st.bars_4h and len(st.bars_4h) >= 4 else None)
+                        _breakout = bool(_hi3 and _px_last and _px_last >= _hi3)
+                        _liq = getattr(st, "liquidity_usd", None)
+                        _liq_ok = (_liq is None) or (_liq >= getattr(cfg, "k225_liq_min_usd", 20_000.0))
+                        # [K217b 02/12] holders_delta dihitung langsung dari
+                        # holders_history (rumus sama dgn blok jurnal: hh[-1]-hh[-3]).
+                        # Dulu cuma baca st._adx_holders_delta yang hanya di-set di
+                        # dalam blok `if ev:` — token breakout muda (history kosong)
+                        # selalu None → gate stage B (holders > 0) mati struktural.
+                        _hh = getattr(st, "holders_history", None) or []
+                        _hd = ((_hh[-1] - _hh[-3]) if len(_hh) >= 3
+                               else getattr(st, "_adx_holders_delta", None))
+                        _hd_ok = (_hd is None) or (_hd > 0)
+                        if _breakout and _liq_ok and _hd_ok:
+                            _pool_n = _k225_reg(token[:16], token_full=token,
+                                                symbol=meta.get("symbol", token[:8]),
+                                                regime=new_regime,
+                                                cap=int(getattr(cfg, "k225_pool_cap", 6)))
+                            if token[:16] not in _k225_notified:
+                                _k225_notified.add(token[:16])
+                                print(f"[K225] kandidat VR+K218: {meta.get('symbol', token[:8])} "
+                                      f"(pool {_pool_n}, breakout={_breakout}, liq={_liq}, hd={_hd})")
+                            _k225_obs(cfg, st, token[:16],
+                                      meta.get("symbol", token[:8]),
+                                      _px_last,
+                                      holders_delta=_hd)
+                    except Exception:
+                        pass
 
                 # regime change → handover eksplisit (K4 fix)
                 if token in strategies and strategies[token] is not None and old_regime != new_regime:
@@ -4032,6 +4142,11 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         pri = [b[5] for b in st.bars_4h[-9:-3]]
                         if pri and sum(pri):
                             ctx["vol_ratio"] = round(sum(rec) / len(rec) / (sum(pri) / len(pri)), 2)
+                    # [K214 30/11] cache konteks utk adaptive exit shadow — tick
+                    # K85 jalan di luar scope ctx ini, jadi snapshot terakhir
+                    # di-attach ke st (runtime-only, tak persist — by design).
+                    st._adx_vol_ratio = ctx.get("vol_ratio")
+                    st._adx_holders_delta = ctx.get("holders_delta")
                     ctx.setdefault("mcap_usd", round(st.mcap_usd))
                     # [K165 11/11] liq/mcap ratio (rekomendasi artikel scanner —
                     # preset "Liquidity/Market Cap ≥ 5%"): log-only di entry_ctx,
@@ -4702,6 +4817,20 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                                          usd=getattr(ev, "usd", None),
                                          mfe_pct=(getattr(ev, "mfe_pct", None)
                                                   or (getattr(ev, "ctx", None) or {}).get("mfe_pct")))
+                        except Exception:
+                            pass
+                        # [K214 30/11] adaptive exit shadow: pasangkan outcome
+                        # exit nyata (jalur bar 4h/timeout) dgn trigger SL
+                        # adaptif yg pernah terpicu. Log-only, fail-open.
+                        try:
+                            from .adaptive_exit_shadow import observe_close as _adx_close
+                            _adx_close(cfg, token[:16], meta.get("symbol", token[:8]),
+                                       new_regime or getattr(st, "strategy_regime", "") or "",
+                                       exit_reason=(getattr(ev, "msg", "") or "")[:60],
+                                       outcome_pct=getattr(ev, "outcome_pct", None),
+                                       usd=getattr(ev, "usd", None),
+                                       mfe_pct=(getattr(ev, "mfe_pct", None)
+                                                or (getattr(ev, "ctx", None) or {}).get("mfe_pct")))
                         except Exception:
                             pass
                     # K11(i): catat exit utk cooldown re-entry D (BUKAN lane shadow —

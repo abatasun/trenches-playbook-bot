@@ -35,7 +35,7 @@ def test_engine_single_source_of_truth():
     assert "night_gate_all_regimes: bool = True" in cfg  # K109
     assert "fomo_band_all_regimes: bool = False" in cfg  # K109 → [K209 30/11] OFF operator (Δholders stale)
     assert "cutloss_all_regimes: bool = True" in cfg     # K109
-    assert "cutloss_enabled: bool = False" in cfg        # K112
+    assert "cutloss_enabled: bool = True" in cfg         # K85 01/12 (rollback K112; preregister_k85)
     eng = open(r"D:/bots/trenches-playbook-bot/src/regime/engine.py",
                encoding="utf-8", errors="ignore").read()
     assert "REENTRY_COOLDOWN_S = 0.0" in eng             # K81 off

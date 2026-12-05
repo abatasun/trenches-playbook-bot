@@ -146,12 +146,13 @@ def test_k109_cutloss_not_in_A():
 
 
 def test_k112_cutloss_disabled_default():
-    """K112: cutloss_enabled=False (default) → TANPA cut-loss dini di C, B, D.
-    SL regime + sizing tier K104 yang menjadi jaring risiko (keputusan operator)."""
+    """K85 01/12: cutloss_enabled kembali True (default) → cut-loss dini AKTIF
+    lagi di C/B/D (replay OOS preregister_k85: baseline OOS -$6.235 → -$992).
+    Test K112 lama dibalik sesuai keputusan operator terbaru."""
     cfg = RegimeConfig()
-    assert cfg.cutloss_enabled is False
-    assert "cutloss_enabled: bool = False" in CFG
-    # C: entry lalu turun -12% tanpa +10% → TIDAK ada exit cut-loss
+    assert cfg.cutloss_enabled is True
+    assert "cutloss_enabled: bool = True" in CFG
+    # C: entry lalu turun -12% tanpa +10% → WAJIB ada exit cut-loss dini
     s = PostPumpStrategy(cfg, "0xCk", "C", 1000.0, mcap_usd=200_000_000.0)
     for i in range(12):
         s.on_bar(_bar(i * 100, 1.0, 1.01, 0.99, 1.0))
@@ -162,7 +163,7 @@ def test_k112_cutloss_disabled_default():
     assert s.pos is not None
     cl = s.pos.price * (1 - cfg.c_cutloss_exit_pct / 100)
     ev = s.on_bar(_bar(30_000, cl * 1.005, cl * 1.01, cl * 0.99, cl))
-    assert ev is None or "cut-loss dini" not in ev.msg, ev
+    assert ev is not None and "cut-loss dini" in ev.msg, ev
 
 
 def test_k109_C_still_has_cutloss():

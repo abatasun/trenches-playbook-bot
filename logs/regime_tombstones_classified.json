@@ -1,0 +1,1178 @@
+{
+ "0xe9ed524551451de13b8d3aa9bfb5785e5b07e6ab": {
+  "ts": 1794415644.6274328,
+  "symbol": "0xe9ed52",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x157a752f3446fe891d6e2881006813703fbb3ad9": {
+  "ts": 1794422356.9553149,
+  "symbol": "0x157a75",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x14a64d6f3db9900be9c554d0961f539a16f43f9c": {
+  "ts": 1794423980.0976145,
+  "symbol": "0x14a64d",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x285a9ddf53bef60ebcc55f5752724a30ef7b2d17": {
+  "ts": 1794423992.8747013,
+  "symbol": "0x285a9d",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xe07f395fef11829edfb196d418286301c3c3361e": {
+  "ts": 1794426407.0114675,
+  "symbol": "0xe07f39",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x8e504ef639417562c9a6e310e6d2899c5d203c24": {
+  "ts": 1794426419.7808006,
+  "symbol": "0x8e504e",
+  "reason": "launchpad belum migrasi (bonding curve, tanpa pool DEX)",
+  "reason_src": "backfill"
+ },
+ "0x6effbf4438140222b8a6e7bd0dc3245206946fce": {
+  "ts": 1794437170.7811387,
+  "symbol": "0x6effbf",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x29d3945d0c7e4c78d194a343d3db0e909a0a8a91": {
+  "ts": 1794437861.6636431,
+  "symbol": "0x29d394",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x66e3f409c0bf871b26977a85f7287839748699dd": {
+  "ts": 1794443461.7082036,
+  "symbol": "0x66e3f4",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x52f380a513112428723abf8afed125824e4a1e18": {
+  "ts": 1794448074.8882267,
+  "symbol": "0x52f380",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xdddf7ab756c35b4d0537825497e6932780710241": {
+  "ts": 1794449668.2073784,
+  "symbol": "0xdddf7a",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xddccd4690cc99cf19d2e0bdbcb390d17e913958a": {
+  "ts": 1794469109.9951181,
+  "symbol": "0xddccd4",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x8fd7b08a05e5ff1302c130f746c2970e3da6eb07": {
+  "ts": 1794479256.9164956,
+  "symbol": "0x8fd7b0",
+  "reason": "launchpad belum migrasi (bonding curve, tanpa pool DEX)",
+  "reason_src": "backfill"
+ },
+ "0xf7894d31d569e6330592d346ecfefdf4257f3ec1": {
+  "ts": 1794525858.4218338,
+  "symbol": "0xf7894d",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x63ffd4aa844f4befcee1b4606e467d1d209a926b": {
+  "ts": 1794525953.9324646,
+  "symbol": "0x63ffd4",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xff20a70016ef1c69504a143d157319642b9532cb": {
+  "ts": 1794529082.6252546,
+  "symbol": "0xff20a7",
+  "reason": "launchpad belum migrasi (bonding curve, tanpa pool DEX)",
+  "reason_src": "backfill"
+ },
+ "0xdc453b1405cfe25e2afba8e7f4272b0a00437777": {
+  "ts": 1794539977.5330787,
+  "symbol": "0xdc453b",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x38cdc65b82c66fc206d09192e6b123fdabf21cfe": {
+  "ts": 1794565317.2881675,
+  "symbol": "0x38cdc6",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xfb2bb4bfb97a796abfae750113086b83173b0dcc": {
+  "ts": 1794565615.2670467,
+  "symbol": "0xfb2bb4",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x774b0e022477e83108530a975e9edf26cc4301bf": {
+  "ts": 1794566107.0703382,
+  "symbol": "0x774b0e",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xe7eed5f62d4813073ff38784dc775e723dfc165c": {
+  "ts": 1794606155.3902154,
+  "symbol": "0xe7eed5",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x8dda0f45290ea3be0b1c23be02f9e69e1934875a": {
+  "ts": 1794606703.670733,
+  "symbol": "0x8dda0f",
+  "reason": "launchpad belum migrasi (bonding curve, tanpa pool DEX)",
+  "reason_src": "backfill"
+ },
+ "0x4cf2b1ba1e453a20795371b9b75d2b337c002b07": {
+  "ts": 1794606843.6388996,
+  "symbol": "0x4cf2b1",
+  "reason": "launchpad belum migrasi (bonding curve, tanpa pool DEX)",
+  "reason_src": "backfill"
+ },
+ "0x10025598a06f7d3353441ea6c8a5c4df97faf541": {
+  "ts": 1794610651.7568762,
+  "symbol": "0x100255",
+  "reason": "launchpad belum migrasi (bonding curve, tanpa pool DEX)",
+  "reason_src": "backfill"
+ },
+ "0x4497957bacc03d67012dec81b27faece952b1111": {
+  "ts": 1794620962.4309807,
+  "symbol": "0x449795",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x56f316047b358c0d3c04540ff47ff4373df48ec0": {
+  "ts": 1794620974.4344969,
+  "symbol": "0x56f316",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xd5553a56e4722ffef9ec01a956f4b43b1a149dfa": {
+  "ts": 1794620986.4497488,
+  "symbol": "0xd5553a",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x6245e67affa44a23077f0ea7f981a8dc743a0c47": {
+  "ts": 1794620998.4651127,
+  "symbol": "FRONG[SM]",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x1c1daef0300551adbfbe403e7d567b6c5aff566f": {
+  "ts": 1794626447.529882,
+  "symbol": "HOTDOG",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xf9e990ccb47806ac9268922bd21dc9a91c8e8899": {
+  "ts": 1794628468.0983448,
+  "symbol": "0xf9e990",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x7bae7a90c7328969614b3efbee8c4a9026befea8": {
+  "ts": 1794629730.3885522,
+  "symbol": "0x7bae7a",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x31ced11f076e45da2508da2db4a2f296021a1e21": {
+  "ts": 1794629754.4506614,
+  "symbol": "0x31ced1",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x0ddcab9ae04bda0c87ecc1640636fa11e8e613e8": {
+  "ts": 1794629790.546864,
+  "symbol": "0x0ddcab",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x2fc6de9c65a620f918ca7d1191d3afa495ca2898": {
+  "ts": 1794629826.633045,
+  "symbol": "0x2fc6de",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xb19caebd282047250042932c3749d5f079c6ab07": {
+  "ts": 1794629838.646609,
+  "symbol": "0xb19cae",
+  "reason": "launchpad belum migrasi (bonding curve, tanpa pool DEX)",
+  "reason_src": "backfill"
+ },
+ "0xa41eeaeba92f79b25237d05244e81e528b3f2062": {
+  "ts": 1794629862.7104516,
+  "symbol": "0xa41eea",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x608de3e89a6506b881125f67463623d7eb063fba": {
+  "ts": 1794629898.7834866,
+  "symbol": "0x608de3",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xc928115d65ba633c806ea14ff6d35b9163e0e2b1": {
+  "ts": 1794629934.8744264,
+  "symbol": "0xc92811",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x688d8c004af3c292330fea8af8a594adc8c3b0c8": {
+  "ts": 1794629958.9301553,
+  "symbol": "0x688d8c",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xb406249c7350e6384ce15ec2cd95afd9ebbe7cbb": {
+  "ts": 1794629970.944377,
+  "symbol": "0xb40624",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x8c214b77f7ededa453ebd43df848cc02ecc1b431": {
+  "ts": 1794629982.9583285,
+  "symbol": "0x8c214b",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xdc1ea590c071a688d21abbca82c7bd84080fc243": {
+  "ts": 1794629994.9720776,
+  "symbol": "0xdc1ea5",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x8665f6e7ce1df1abe042d4b044e681be98a62974": {
+  "ts": 1794630031.046816,
+  "symbol": "0x8665f6",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xfeb4e36fa4a2a494ff25ae4a63491e4c584a67ae": {
+  "ts": 1794630067.105217,
+  "symbol": "0xfeb4e3",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x84b3f4a37eead8194f7180ed8aaad43c1b0df537": {
+  "ts": 1794630079.1297421,
+  "symbol": "0x84b3f4",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x8e04549484d0612be8373a0263b11928a5f7681f": {
+  "ts": 1794630091.143268,
+  "symbol": "0x8e0454",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xcc96b01452ae970b1186756ea32c97e4334cd451": {
+  "ts": 1794630103.1547978,
+  "symbol": "0xcc96b0",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x9235265d4e0fe751a9a6d13abcc6ddc9e6838806": {
+  "ts": 1794630115.167159,
+  "symbol": "0x923526",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x39dbed3a2bd333467115de45665cc57f813c4571": {
+  "ts": 1794633813.36306,
+  "symbol": "PONS",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x020bfc650a365f8bb26819deaabf3e21291018b4": {
+  "ts": 1794633825.3684006,
+  "symbol": "CASHCAT",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x29ffc36bcc7d857f325b435533041c3dd9fa26e5": {
+  "ts": 1794633849.4199085,
+  "symbol": "QUANT",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x5173b8ea6923c2d40267890d45c46a3480954773": {
+  "ts": 1794633897.5309827,
+  "symbol": "0x5173b8",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x5173d45a1191ee33cbb7d8c7e65f21b04ed54802": {
+  "ts": 1794633945.6408563,
+  "symbol": "RAM",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x6b1d42927b1a84ec28fa88d4fc6fa7af404966be": {
+  "ts": 1794633957.652872,
+  "symbol": "PAIR",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x7630c95ffad193bf036122294b9a756d962ddcad": {
+  "ts": 1794633969.6668613,
+  "symbol": "VLR",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x9fe1a89c2b5a702dd2f5eb9f783a08e3d6cec737": {
+  "ts": 1794633981.6886597,
+  "symbol": "fable",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xaa07a0e9209e16ac99708c3ec70159c6ef3128a3": {
+  "ts": 1794633993.701833,
+  "symbol": "ORBIO",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xbe98b75361935b18d688409424a869a4c3dc7401": {
+  "ts": 1794634029.792946,
+  "symbol": "NUDES",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xcd1cca2b3d0a11b295c42fe765ea8f895c2d0901": {
+  "ts": 1794634042.8154733,
+  "symbol": "Rabbit",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xd39c5ed5231c86d2df7c86c5825dec3e61d937a8": {
+  "ts": 1794634054.8271775,
+  "symbol": "PICKLES",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xded852de9fe9ba9b6f27f39e8e81cf851a5c79cc": {
+  "ts": 1794634066.840048,
+  "symbol": "ROBINCAT",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xe9ab3214a9b77baebfde2b6d17dec4823599ff6f": {
+  "ts": 1794634078.8516936,
+  "symbol": "HOME",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xf0dbd85e85bd6704b00eedb7c2590559ca12b871": {
+  "ts": 1794634090.8597875,
+  "symbol": "RADIO",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x12d5ee7917ca430073c3a638ee1e6f0648a98a01": {
+  "ts": 1794634102.8696141,
+  "symbol": "FATCOIN",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x1b0e319c6a659f002271b69db8a7df2f911c153e": {
+  "ts": 1794634114.8807738,
+  "symbol": "GME",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x812486eaea648819853f8e372dc9f1516c7868bd": {
+  "ts": 1794634126.8907228,
+  "symbol": "UBIK",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x15d36b6a28d8327abc7afabf0f106ae2c9af5c4d": {
+  "ts": 1794634158.9669232,
+  "symbol": "0x15d36b",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x07ebb29a38fbcb41563817e5e19f2cec619c90d2": {
+  "ts": 1794634173.004633,
+  "symbol": "0x07ebb2",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xb7eaecc89d3e2f9fd597d61726ae824900db8360": {
+  "ts": 1794634209.1226103,
+  "symbol": "0xb7eaec",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x000b2164a76560323163343431db8be550f164b8": {
+  "ts": 1794634221.136092,
+  "symbol": "0x000b21",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xa01bc586cd5f4f253bfab4e44400c52dbc18bc50": {
+  "ts": 1794634233.1553571,
+  "symbol": "0xa01bc5",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x385f4f8ae47651ce5f58f5265395a669f8281e18": {
+  "ts": 1794634245.1678402,
+  "symbol": "0x385f4f",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x05a3d1cd21d0c88145e82600e62e7e496e0f222b": {
+  "ts": 1794634281.276472,
+  "symbol": "0x05a3d1",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x71dff63057274f5d20330c5f18b5922b97660f9c": {
+  "ts": 1794634317.3547053,
+  "symbol": "0x71dff6",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x507b6f349a80114097a67b8b4677367acc15b220": {
+  "ts": 1794634329.3720193,
+  "symbol": "0x507b6f",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xab093def657f15df31b33922a95e047add645b29": {
+  "ts": 1794634341.3852293,
+  "symbol": "0xab093d",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xf7d2a651188ea9f52cc802b3d962eb6c88bfaba3": {
+  "ts": 1794634353.3977673,
+  "symbol": "0xf7d2a6",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x11b70d0243baf75e85ce03201a92b5b7c33beb59": {
+  "ts": 1794634365.408246,
+  "symbol": "0x11b70d",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x8d1612b4b78ebf08cfbf01a04fa270ccbb0509a2": {
+  "ts": 1794634377.4206183,
+  "symbol": "RKST[SM]",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x97216593d3b2769da6f0adeee6fb8e36da4e319f": {
+  "ts": 1794634389.4315996,
+  "symbol": "0x972165",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x7df5daaf80e65dfcc7a1435d9b52bcf2b5753fbe": {
+  "ts": 1794634425.5204444,
+  "symbol": "0x7df5da",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xe1e5f00a9b0255ca4df85b3130ee0f77d15acc2d": {
+  "ts": 1794634461.6105702,
+  "symbol": "0xe1e5f0",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x4a72b9702f991b790788f8afa9e7112541f4e8f8": {
+  "ts": 1794634473.6223013,
+  "symbol": "0x4a72b9",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x7163ae1b5aea2f09ebc609c52b4dcac0a7a4bc2d": {
+  "ts": 1794634485.6321218,
+  "symbol": "0x7163ae",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xd79eb5d4edf7bd843eef5109f1a1ff5c96b17948": {
+  "ts": 1794634497.6451695,
+  "symbol": "0xd79eb5",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x80baa4b3bfac6f4978700df824b1b3d98e889136": {
+  "ts": 1794634509.6564667,
+  "symbol": "0x80baa4",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x3df3644bcf4ce0d993e18c86c3080e53bfea06f1": {
+  "ts": 1794634545.7290616,
+  "symbol": "0x3df364",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x61752da5a4c354ec73646fa2135930a2e59ef94c": {
+  "ts": 1794634581.8170824,
+  "symbol": "0x61752d",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xa43a9b6eedd8204f445237bf72775ed9b1723d45": {
+  "ts": 1794634593.8292677,
+  "symbol": "0xa43a9b",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x3c68382e757193f6ddd12a72dcf0adf93c961769": {
+  "ts": 1794634605.8440602,
+  "symbol": "0x3c6838",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x4eb990547bce4a982432ca88cf5fae7eed1a2d35": {
+  "ts": 1794634617.856779,
+  "symbol": "0x4eb990",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xb83fc6010c8dcf628abe787a161c619fcc543117": {
+  "ts": 1794634629.8733711,
+  "symbol": "0xb83fc6",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x0a8b4763c71ac39101b3b8a97e62da0b81549a4f": {
+  "ts": 1794634665.9695368,
+  "symbol": "0x0a8b47",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xd6fde6a3fc6ab2d83b2be58383944ca1bade1e18": {
+  "ts": 1794634702.099824,
+  "symbol": "0xd6fde6",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x63ee32ac3077d1fbd8a77ebba2a6ed4b8e9c1e18": {
+  "ts": 1794634714.1151779,
+  "symbol": "0x63ee32",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xb6a906d2d95e862cf4fd43b9e30162aee19eed8d": {
+  "ts": 1794634726.1270483,
+  "symbol": "0xb6a906",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x04d6aaa3147b9f5b5db255d3151561c07019bdc6": {
+  "ts": 1794634750.1612043,
+  "symbol": "0x04d6aa",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x1cdb289befdfac8af945a288bcdccc382cb34d32": {
+  "ts": 1794634762.1760564,
+  "symbol": "0x1cdb28",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x4b7d1e5ec6889e63e70d39561edf925095dbed88": {
+  "ts": 1794634798.2787461,
+  "symbol": "0x4b7d1e",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xc4f730335fb9e439ca5552f7b52b8e638c4245b0": {
+  "ts": 1794634834.3658743,
+  "symbol": "0xc4f730",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x48874ad21dbd7512c0edc123232898c6ecf34d7e": {
+  "ts": 1794634858.4183178,
+  "symbol": "0x48874a",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xc0d6457c16cc70d6790dd43521c899c87ce02f35": {
+  "ts": 1794634870.4320245,
+  "symbol": "0xc0d645",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x88ad8ddf1e3898412146a534538d418c6f8a9062": {
+  "ts": 1794634882.4450912,
+  "symbol": "0x88ad8d",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xfc5a5c521c80d8e1d6b5aee6454b8c9483c91bff": {
+  "ts": 1794638568.3987358,
+  "symbol": "0xfc5a5c",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xf5cd1235da2fd37fa948658746b57cef19a8d09e": {
+  "ts": 1794638580.402567,
+  "symbol": "0xf5cd12",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xb2d1fa50508550b3488c0e9860d1f08937a29145": {
+  "ts": 1794638604.4437788,
+  "symbol": "0xb2d1fa",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x98dcc6f9b8298ae1a225b8df1519e7565d45672d": {
+  "ts": 1794638616.4558268,
+  "symbol": "0x98dcc6",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x127cdc74e44e3c60422b7e792ebe480c0f873ed5": {
+  "ts": 1794638652.5606208,
+  "symbol": "0x127cdc",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xea0071a8778fa02c12378e88868255e0e0952be6": {
+  "ts": 1794638688.6562128,
+  "symbol": "0xea0071",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xb1ebb00f7f2ac917f6286536a8e15961fbceb10a": {
+  "ts": 1794638712.7182255,
+  "symbol": "0xb1ebb0",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x9c87b4cfa21266d1638f437c96dbe1012cb81111": {
+  "ts": 1794638724.7302618,
+  "symbol": "0x9c87b4",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xb63d07cef74be747231d601bb2faa6b252c68106": {
+  "ts": 1794638736.7433474,
+  "symbol": "0xb63d07",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x07292f0c46f25ef5ecfdba20935a68718c424a51": {
+  "ts": 1794638772.864768,
+  "symbol": "0x07292f",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xe01ada02fb4d1951cdb8cbb761d509db2ff02c94": {
+  "ts": 1794638808.98669,
+  "symbol": "0xe01ada",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x2eb2849cde7957b86d0dfd4b59e450a9f9d15559": {
+  "ts": 1794638845.0966148,
+  "symbol": "0x2eb284",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x95286bec1b0943d5a0fad60ac048f0c50ec8ccd0": {
+  "ts": 1794638869.1734846,
+  "symbol": "0x95286b",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x30de7ae4c9578d110a97367ede9f7765cdce06ea": {
+  "ts": 1794638905.2650807,
+  "symbol": "0x30de7a",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xb815559286e633a902621c4a5dbf08976092855b": {
+  "ts": 1794638938.0033653,
+  "symbol": "0xb81555",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xedb51558887cc193be97c3163d47306e38966435": {
+  "ts": 1794638966.0357742,
+  "symbol": "0xedb515",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xde36bc5f7e2a2e5e04ddb9dcc7aad819ec354c07": {
+  "ts": 1794638978.049016,
+  "symbol": "0xde36bc",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xb11384a6ac2b3708e3d25a834c8a88687accbcd1": {
+  "ts": 1794638990.0615997,
+  "symbol": "0xb11384",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xfed6b187f6da04e2eae5d3ea89b57129da62b28a": {
+  "ts": 1794639002.0725448,
+  "symbol": "0xfed6b1",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x6104df5db9ee0bd9165ff480db2fa054113796f7": {
+  "ts": 1794639014.0832043,
+  "symbol": "0x6104df",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xbf2f5b48428fc7c6fb13bd7a4848f209f482b9df": {
+  "ts": 1794639041.1168475,
+  "symbol": "0xbf2f5b",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x985ff6b07d77121ebbb4074c35b7a022d61123ad": {
+  "ts": 1794639077.17107,
+  "symbol": "0x985ff6",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x6939c0cb6d8ceaefd5a2824fc2e0bed52d3c8076": {
+  "ts": 1794639101.223099,
+  "symbol": "0x6939c0",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xcd291fa4d3e2eb43e4639625092d31ae10e61111": {
+  "ts": 1794639113.2347608,
+  "symbol": "0xcd291f",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xa5b562d13486735d2a96d6b230489b1f33731440": {
+  "ts": 1794639125.2510533,
+  "symbol": "0xa5b562",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xbd095fb55f55d59f1e16115dabe3b81d5ce035dc": {
+  "ts": 1794639137.263613,
+  "symbol": "0xbd095f",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xbf6bd9aa3e6a5ddac553527dec7e671ac0f41e18": {
+  "ts": 1794639163.8471105,
+  "symbol": "0xbf6bd9",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xc6d0a987c6839d08516bcd27ad89b3bcc8bbaac1": {
+  "ts": 1794639195.8687618,
+  "symbol": "0xc6d0a9",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xd56a6c45941ee8aae31ce6a30bd049e0f7489cbd": {
+  "ts": 1794639223.8832843,
+  "symbol": "0xd56a6c",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xa2b38467e9b60c016d94977ad37f825da4cd3462": {
+  "ts": 1794639235.8956578,
+  "symbol": "0xa2b384",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x000de658153f47f23e92973c8eb1e89762703676": {
+  "ts": 1794639259.9293892,
+  "symbol": "0x000de6",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xb7ff57631b97000d950236ef63bd463da5beba7e": {
+  "ts": 1794639293.876359,
+  "symbol": "0xb7ff57",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xd086f891229cd123aadfcae7c4b40150a80fd9d7": {
+  "ts": 1794639325.8922827,
+  "symbol": "0xd086f8",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xe934e36a439c94017b64a3fece66af12099abf50": {
+  "ts": 1794639349.9863327,
+  "symbol": "0xe934e3",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x75d874378ae31b33ab9e7a40b4dca96134221111": {
+  "ts": 1794639362.0002186,
+  "symbol": "0x75d874",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xe4119a9bfcc86915368502b598bbed4745f7051d": {
+  "ts": 1794639386.0720932,
+  "symbol": "0xe4119a",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xacc8de336f5d2366fa7334383d8fab73499f582a": {
+  "ts": 1794639422.1746385,
+  "symbol": "0xacc8de",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x828c38b9ac8e0933ead14a6c0318d4494e127777": {
+  "ts": 1794646708.6794918,
+  "symbol": "0x828c38",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xab528169dcc80d68837a33b1e2b866bb7d7ee301": {
+  "ts": 1794646732.731968,
+  "symbol": "0xab5281",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x91a2dae9699f0b82540b5886b0d8759c22820ba3": {
+  "ts": 1794646744.7457592,
+  "symbol": "0x91a2da",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x9cb595fbb3601dc0ef80e87921dc4ffd9307aba3": {
+  "ts": 1794646780.8505042,
+  "symbol": "0x9cb595",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x0779369854d3ecdea927206718ffd7730c67b71f": {
+  "ts": 1794646816.942574,
+  "symbol": "0x077936",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x5d102d1e69e77591d486aa4f663b3645151bbdf6": {
+  "ts": 1794646841.0147786,
+  "symbol": "0x5d102d",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xa92768863a55d8a0591709f7f5e594a249d36ea3": {
+  "ts": 1794646865.0741599,
+  "symbol": "0xa92768",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x6249519883b8d7ccf915dfcd6c0442984dae9d24": {
+  "ts": 1794646889.1094878,
+  "symbol": "0x624951",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xedbf91223639800bcd5756815caf908df3b890be": {
+  "ts": 1794646925.195074,
+  "symbol": "0xedbf91",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xee9a89fadf3894fed75bf312f9252f770e287f5a": {
+  "ts": 1794646961.2951238,
+  "symbol": "0xee9a89",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xe02c53d448a62067b2ac10ed70f5bc6c29471386": {
+  "ts": 1794646973.3091693,
+  "symbol": "0xe02c53",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xfa31d04462746aaa24bc7e5626403e09e4b106ec": {
+  "ts": 1794646985.3230636,
+  "symbol": "0xfa31d0",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x302dacc52492095fb054937112a5aac4617ecfb3": {
+  "ts": 1794646997.3365555,
+  "symbol": "0x302dac",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x2153b6e2e40c2d511a383f2536bcb256698f4be2": {
+  "ts": 1794647009.3492491,
+  "symbol": "0x2153b6",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x3458e003f6ed93df0f537b8acac6fbe08e41247f": {
+  "ts": 1794647021.3606234,
+  "symbol": "0x3458e0",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x1da81ca017949efbe07972776580d04592ba9b63": {
+  "ts": 1794647057.4221952,
+  "symbol": "0x1da81c",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xf2ed00e0558a0de8b7336c9fac001a0127422377": {
+  "ts": 1794647093.507728,
+  "symbol": "0xf2ed00",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xaa5751ff3fb61e613993b2eb4eab1fce017081fc": {
+  "ts": 1794647105.5204802,
+  "symbol": "0xaa5751",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xe8729dc9dca85167e06b7e9c66a58b22457c5f30": {
+  "ts": 1794647129.570768,
+  "symbol": "0xe8729d",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xb0788f5f65a9f4c0d8a634c45c391234f46221ab": {
+  "ts": 1794647165.6674376,
+  "symbol": "0xb0788f",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x7325305929cb804d2fc394120622ae73afc804eb": {
+  "ts": 1794647201.7888775,
+  "symbol": "0x732530",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x4da3916d3ae6feece32ec8a2c4856d4abeb41bfd": {
+  "ts": 1794647237.8776476,
+  "symbol": "0x4da391",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xfad17d7cc41d9c9ca4a459da798a4446dd217974": {
+  "ts": 1794647249.8913753,
+  "symbol": "0xfad17d",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xcdae63d95d6dd4f89f6e508c77bd4388b4e5c8ab": {
+  "ts": 1794647261.905079,
+  "symbol": "0xcdae63",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x0441a16767215fe33056a0fb9ce2e4dee842fa8f": {
+  "ts": 1794647273.919928,
+  "symbol": "0x0441a1",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x94641b97010608c3827fb058074889f19868ff33": {
+  "ts": 1794647310.0151005,
+  "symbol": "0x94641b",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x4db7374e966097be94c6680d49156d580f097bbf": {
+  "ts": 1794647346.123827,
+  "symbol": "0x4db737",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x257723230c9cccf6a2df1e7cf67cffcfcf01eeb8": {
+  "ts": 1794647358.1412194,
+  "symbol": "0x257723",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xd0ca71118ca21d674f9018a53026a38a0ab54dbf": {
+  "ts": 1794647370.153434,
+  "symbol": "0xd0ca71",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xc32ab2e562ade6fba6d3d1e3960d49b0957ef645": {
+  "ts": 1794647382.1662428,
+  "symbol": "0xc32ab2",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x238e40b75ae78a1388a14e517d855893e92e58db": {
+  "ts": 1794647394.1781735,
+  "symbol": "0x238e40",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x316fa3ab9a8fd8d7567a823dedecf28d9fee2894": {
+  "ts": 1794647406.1893578,
+  "symbol": "0x316fa3",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x3183d125610725e1b507fc78ae5a16376609495f": {
+  "ts": 1794647442.2771032,
+  "symbol": "0x3183d1",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xa5c8cc9fbe4b41b383edb70348d28dd287c63e18": {
+  "ts": 1794647478.3948014,
+  "symbol": "0xa5c8cc",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x878fbde429e1b21522735ed9dcf25e752a119284": {
+  "ts": 1794647490.4074817,
+  "symbol": "0x878fbd",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x19dcb63c4d2f29a6f077f094a4f858fc790145e1": {
+  "ts": 1794647502.4193478,
+  "symbol": "0x19dcb6",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x109b383a42305dc48855b9b791c202002c6b391f": {
+  "ts": 1794647514.431654,
+  "symbol": "0x109b38",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x4879cd5fe9f57213618435fa2ad19f398326370d": {
+  "ts": 1794647526.4458923,
+  "symbol": "0x4879cd",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x100765a16f42636bd84ee1e86bc5107b84bcdba3": {
+  "ts": 1794647538.4594147,
+  "symbol": "0x100765",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x806ba27b5e1c4c2e989a3757a8def9fe1145ed10": {
+  "ts": 1794647574.5467496,
+  "symbol": "0x806ba2",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x89b76dcdda801f2e456765742c64950eb2a0c93c": {
+  "ts": 1794647610.633289,
+  "symbol": "0x89b76d",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x96003d7d4f6b8d7466ce423fcecc916f7f901c90": {
+  "ts": 1794647622.6452737,
+  "symbol": "0x96003d",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xd421141b9d6afa274572a747e9a3fdd24ba8c400": {
+  "ts": 1794647634.658119,
+  "symbol": "0xd42114",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xbc2283d12b1f2f46c1613ae672e95c55b69ca414": {
+  "ts": 1794647646.6705828,
+  "symbol": "0xbc2283",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xc9675fe679c7d4e1b94416f66d61c96127eb964a": {
+  "ts": 1794647658.6857173,
+  "symbol": "0xc9675f",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x61e0deba0a6bd1d0df92af816739449c861e3cce": {
+  "ts": 1794647694.8065135,
+  "symbol": "0x61e0de",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x8adb88f79c991d572d82144ae6ca8516df2420fc": {
+  "ts": 1794647730.9147003,
+  "symbol": "0x8adb88",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x061732dc141e0a2d37f5fa91cf5343f24064e60f": {
+  "ts": 1794647742.9263535,
+  "symbol": "0x061732",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x000050e18ffa3f8f7ad170eb9cef160eb3ed1111": {
+  "ts": 1794647766.9649935,
+  "symbol": "0x000050",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0xb1da35ddb716a2f66c612d15e6d3ce5b90afb447": {
+  "ts": 1794647778.977794,
+  "symbol": "0xb1da35",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x44082d239727b12a5a3b3edf147b3c7bea80332c": {
+  "ts": 1794647815.0472796,
+  "symbol": "0x44082d",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x72be1277e198d0c476869253cb4e62807e14533c": {
+  "ts": 1794647851.1400363,
+  "symbol": "0x72be12",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x01e6301bc1118be90cc6bc2d1b5c0c44bb883111": {
+  "ts": 1794647875.1989064,
+  "symbol": "0x01e630",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x710a0414dc599112987515ac8d76e0cd28546bc1": {
+  "ts": 1794647899.231265,
+  "symbol": "0x710a04",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x134e52ed8ee01cbb1fb714098b606c57366369fd": {
+  "ts": 1794648222.1859295,
+  "symbol": "0x134e52",
+  "reason": "3x fetch gagal, tanpa posisi",
+  "reason_src": "backfill"
+ },
+ "0x04fabf48975b3e3a6563f582e5cd6ffd61992fff": {
+  "ts": 1794667963.4871016,
+  "symbol": "0x04fabf",
+  "reason": "launchpad belum migrasi (bonding curve, tanpa pool DEX)",
+  "reason_src": "backfill"
+ }
+}

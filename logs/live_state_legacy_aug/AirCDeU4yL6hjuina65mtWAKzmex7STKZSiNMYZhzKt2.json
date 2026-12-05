@@ -1,0 +1,22 @@
+{
+  "token": "AirCDeU4yL6hjuina65mtWAKzmex7STKZSiNMYZhzKt2",
+  "state": "DEAD",
+  "enrichment": null,
+  "entries": [],
+  "avg_entry": 0.0,
+  "baseline_price": 6.7334306e-06,
+  "peak_price": 3.9315611e-05,
+  "peak_ts": 1795640400.0,
+  "low_after_peak": 1.306309e-05,
+  "no_new_low_streak": 0,
+  "reclaim_level": 0.0,
+  "reclaim_streak": 0,
+  "dead_bars": 0,
+  "dist_bars": 0,
+  "active_bars": 0,
+  "tp_tiers_used": [],
+  "sl_triggered": false,
+  "time_stop_triggered": false,
+  "seeded": true,
+  "ts": 1795780705.5204747
+}

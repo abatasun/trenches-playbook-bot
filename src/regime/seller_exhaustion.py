@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """seller_exhaustion.py — K208 (29/11): bayangan Seller Exhaustion & Buyer
 Dominance utk kandidat ENTRY (bukan TP/SL — exit tetap framework eksisting).
+[K209 30/11] PORT ke SOL (clone trenches-solana): modul identik, wiring di
+regime_live_sol — satu stream K28 dipakai bersama. Log-only, nol gate.
 
 Sumber ide: share ChatGPT operator 29/11. Angka di share TIDAK dipakai —
 semua threshold di sini = hipotesis prereg utk diuji FORWARD (lihat
@@ -24,6 +26,7 @@ KONTRAK jsonl (logs/regime_seller_exhaustion.jsonl):
 from __future__ import annotations
 
 import json
+import os
 import time
 from pathlib import Path
 
@@ -211,7 +214,11 @@ def observe_candidate(cfg, token16: str, symbol: str, regime: str,
         if not getattr(cfg, "seller_exhaustion_enabled", False):
             return None
         now = float(ts if ts is not None else time.time())
-        tok = str(token16)
+        # [K209b 30/11] FIX case-mismatch: flow key selalu LOWERCASE (addr.lower()
+        # di observe_flow), cand call-site pakai case asli mint → _FLOW.get(tok)
+        # selalu kosong → fresh=False permanen → 60/100 bobot skor mati +
+        # has_signal mustahil True. Normalisasi kunci di sisi modul.
+        tok = str(token16).lower()
         prev = _FLOW.get(tok) or {}
         prev_ts = _f(prev.get("ts"))
         fresh = bool(prev_ts and now - prev_ts <= FLOW_TTL_S)
@@ -254,9 +261,19 @@ def observe_candidate(cfg, token16: str, symbol: str, regime: str,
                "b_quality_fail": bool(b_quality_fail),
                "se_score": score, "has_signal": sig}
         _write(row)
-        _CAND[tok] = {"ts": now, "score": score, "signal": sig,
+        # [K209c 30/11] FIX pairing-mati: sebelumnya _CAND[tok] di-REPLACE penuh
+        # tiap observasi → c["ts"] selalu now → age di _maybe_pair selalu 0 →
+        # await_px tak pernah ter-set → event "pair" mustahil (bukti RH
+        # produksi: 51 cand, 0 pair). Pertahankan ts & entry_px kandidat
+        # pertama; score/signal/regime/symbol tetap di-refresh. entry_px
+        # berlanjut via note_entry_price() yang dipanggil call-site.
+        _old = _CAND.get(tok) or {}
+        _CAND[tok] = {"ts": _old.get("ts", now), "score": score, "signal": sig,
                       "regime": str(regime or ""),
-                      "symbol": str(symbol or "")}
+                      "symbol": str(symbol or _old.get("symbol") or ""),
+                      "entry_px": _old.get("entry_px"),
+                      "await_px": _old.get("await_px", False),
+                      "paired": _old.get("paired", False)}
         _maybe_pair(tok, now)
         return row
     except Exception:
@@ -264,7 +281,48 @@ def observe_candidate(cfg, token16: str, symbol: str, regime: str,
 
 
 # ---- pairing forward -------------------------------------------------------
-_CAND: dict = {}  # token16 -> {ts, score, signal, regime}
+# [K216 02/12] _CAND kini DIPERSIST ke CAND_PATH (pola _FLOW) — dulu in-memory
+# saja: engine restart menghapus ts/entry_px/flag kandidat yang menunggu pair
+# (window 20-72j) → event "pair" mustahil meski kandidat masih dalam window.
+# Pairing kini tahan restart/crash/reboot. Rollback: hapus 2 fungsi _load/_save
+# + 2 pemanggilannya; perilaku lain tak berubah.
+_CAND: dict = {}  # token16 -> {ts, score, signal, regime, entry_px, await_px, paired}
+CAND_PATH = ROOT / "logs" / "k208_cand_state.json"
+
+
+def _load_cand() -> None:
+    """Muat kandidat dari disk. Kandidat >72j TIDAK dibuang di sini — umur
+    divalidasi ulang di _maybe_pair/observe_price (anti race); yang kadaluarsa
+    hanya tidak pernah dipasangkan dan nanti tertimpa observasi baru."""
+    try:
+        if CAND_PATH.exists():
+            d = json.loads(CAND_PATH.read_text(encoding="utf-8")) or {}
+            for k, v in d.items():
+                if isinstance(v, dict):
+                    _CAND[k] = v
+    except Exception:
+        pass
+
+
+def _save_cand() -> None:
+    try:
+        # buang yang sudah paired (riwayatnya ada di jsonl) & >7j tanpa update
+        now = time.time()
+        keep = {}
+        for k, v in _CAND.items():
+            if v.get("paired"):
+                continue
+            if now - float(v.get("ts") or 0) > 7 * 86400:
+                continue
+            keep[k] = v
+        tmp = CAND_PATH.with_suffix(".tmp")
+        tmp.write_text(json.dumps(keep), encoding="utf-8")
+        os.replace(tmp, CAND_PATH)
+    except Exception:
+        pass
+
+
+_load_cand()
 
 
 def _maybe_pair(tok: str, now: float) -> None:
@@ -281,6 +339,7 @@ def _maybe_pair(tok: str, now: float) -> None:
         age = now - float(c.get("ts") or 0)
         if PAIR_MIN_AGE_S <= age <= PAIR_MAX_AGE_S:
             c["await_px"] = True  # pemanggil konfirmasi dgn observe_price()
+            _save_cand()
     except Exception:
         pass
 
@@ -297,12 +356,15 @@ def observe_price(cfg, token16: str, live_px, ts: float | None = None) -> dict |
         if not getattr(cfg, "seller_exhaustion_enabled", False):
             return None
         now = float(ts if ts is not None else time.time())
+        # [K209b 30/11] FIX case-mismatch: flow & cand key selalu LOWERCASE —
+        # normalisasi di sisi modul biar aman thd case pemanggil mana pun.
+        tok = str(token16).lower()
         lp = _f(live_px)
         if lp and lp > 0:
-            _rec = _FLOW.get(str(token16))
+            _rec = _FLOW.get(tok)
             if _rec is not None:
                 _rec["px"] = lp  # bahan absorption antar-cycle
-        c = _CAND.get(str(token16))
+        c = _CAND.get(tok)
         if not c or c.get("paired") or not c.get("await_px"):
             return None
         lp = _f(live_px)
@@ -324,6 +386,7 @@ def observe_price(cfg, token16: str, live_px, ts: float | None = None) -> dict |
                "fwd_ret_pct": round(fwd, 2),
                "se_score": c.get("score"), "has_signal": c.get("signal")}
         c["paired"] = True
+        _save_cand()
         _write(row)
         return row
     except Exception:
@@ -334,12 +397,13 @@ def note_entry_price(token16: str, price, symbol: str = "",
                      ts: float | None = None) -> None:
     """Simpan harga kandidat saat dicatat (dipakai utk fwd_ret)."""
     try:
-        c = _CAND.get(str(token16))
+        c = _CAND.get(str(token16).lower())  # [K209b] kunci lowercase konsisten
         if c is not None:
             c["entry_px"] = _f(price)
             c["symbol"] = str(symbol or c.get("symbol") or "")
             if ts is not None:
                 c["ts"] = float(ts)
+            _save_cand()
     except Exception:
         pass
 

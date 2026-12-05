@@ -10,3 +10,23 @@
 {"ts": 1788163250.2012768, "day": "2026-08-31", "kind": "kol_call", "token": "0xf73952f150ba91a980992800c344883369599ba3", "trigger_mc": 65527.385, "mc_now": 36904.373, "ath": 182383.01, "drawdown_from_ath_pct": -79.8, "trigger_at": 1788152561}
 {"ts": 1788163250.2012768, "day": "2026-08-31", "kind": "kol_call", "token": "0x47f05ee81bfff2d0e600445cac7515f87f581e18", "trigger_mc": 33785.404, "mc_now": 22180.694, "ath": 105129.59, "drawdown_from_ath_pct": -78.9, "trigger_at": 1788134215}
 {"ts": 1788163250.2012768, "day": "2026-08-31", "kind": "kol_call", "token": "0xf9e9bbd31395d96d3fca4abac1dcbbd1b2ac9985", "trigger_mc": 30473.602000000003, "mc_now": 6353.637299999999, "ath": 90520.904, "drawdown_from_ath_pct": -93.0, "trigger_at": 1788121429}
+{"ts": 1794805028.2208092, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1794874840.9763765, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1794961226.6330528, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1795047609.2979946, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1795134001.4363391, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1795220455.6126547, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1795306850.4170206, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1795393245.6717548, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1795479642.5569925, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1795566008.8393164, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1795652415.9642832, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1795738808.1246178, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1795825233.7210805, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1795911648.1684046, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1795998057.502989, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1796084448.2225015, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1796170802.2148445, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1796257230.7502203, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1796343631.1653872, "kind": "sm_exit_empty", "max_n_sm_sells": 0}
+{"ts": 1796430030.8689091, "kind": "sm_exit_empty", "max_n_sm_sells": 0}

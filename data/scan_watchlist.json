@@ -4,5 +4,38 @@
   "pool": "0x245dbfb9b5f9c3d0d68e24696fd5862ea86b8888",
   "score": 87,
   "added_ts": 1793667695.1811857
+ },
+ "0x1308c9c9d4f3cb3193045e56eb94ec4a9bb58888": {
+  "symbol": "PNTH",
+  "pool": "0x1308c9c9d4f3cb3193045e56eb94ec4a9bb58888",
+  "score": 83,
+  "price_added": 6.8078739e-06,
+  "mcap_added": 6807.87,
+  "added_ts": 1794776465.5565813,
+  "bm_top10_pct": 98.1,
+  "bm_cluster_wallets": 19,
+  "bm_cluster_supply_pct": 100.0
+ },
+ "0xa974cd98418ec26698d7767aa8ae0e76aa3b7777": {
+  "symbol": "GPURR",
+  "pool": "0xa974cd98418ec26698d7767aa8ae0e76aa3b7777",
+  "score": 71,
+  "price_added": 4.1610059e-06,
+  "mcap_added": 4161.01,
+  "added_ts": 1795550473.3140776,
+  "bm_top10_pct": 97.6,
+  "bm_cluster_wallets": 8,
+  "bm_cluster_supply_pct": 92.4
+ },
+ "0x9976338e3a8839542c7ba5c4e1a726eee24c7777": {
+  "symbol": "SWA",
+  "pool": "0x9976338e3a8839542c7ba5c4e1a726eee24c7777",
+  "score": 75,
+  "price_added": 9.2823286e-06,
+  "mcap_added": 9282.33,
+  "added_ts": 1796054456.3625472,
+  "bm_top10_pct": 63.1,
+  "bm_cluster_wallets": 48,
+  "bm_cluster_supply_pct": 78.5
  }
 }

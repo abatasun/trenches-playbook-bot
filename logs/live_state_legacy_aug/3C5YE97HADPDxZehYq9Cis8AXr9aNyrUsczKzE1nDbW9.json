@@ -1,0 +1,43 @@
+{
+  "token": "3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9",
+  "state": "ACTIVE",
+  "enrichment": null,
+  "entries": [
+    2.583995674350944,
+    2.5531176969523846
+  ],
+  "avg_entry": 2.5685566856516644,
+  "baseline_price": 1.554840761174031,
+  "peak_price": 3.1996599223019144,
+  "peak_ts": 1787371200.0,
+  "low_after_peak": 2.1720248265516755,
+  "no_new_low_streak": 8,
+  "reclaim_level": 1.554840761174031,
+  "reclaim_streak": 3,
+  "dead_bars": 0,
+  "dist_bars": 0,
+  "active_bars": 26,
+  "tp_tiers_used": [],
+  "sl_triggered": false,
+  "time_stop_triggered": false,
+  "seeded": true,
+  "ts": 1788164402.7043495,
+  "position": {
+    "cost_usd": 700.0,
+    "units": 267.52155102644,
+    "avg_entry": 2.616611623677439,
+    "entries": [
+      [
+        1,
+        2.583995674350944,
+        400.0
+      ],
+      [
+        2,
+        2.5531176969523846,
+        300.0
+      ]
+    ]
+  },
+  "capital": 300.0
+}
