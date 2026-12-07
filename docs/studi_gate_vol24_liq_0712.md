@@ -44,3 +44,22 @@ kecil, data cacat survivorship 45%. Sesuai pola K242: pasang SHADOW dulu
 .jsonl), kumpulkan data forward bersih ≥ n=30-50 close, baru counterfactual
 sahih & preregister kriteria vonis. Bonus: shadow ini sekalian menambal celah
 infrastruktur (entry_ctx kosong) yang sudah lama jadi debt.
+
+
+## UPDATE 08/12 — variasi operator: gate komposit (vol24>liq AND tx>=300) & sweep tx
+
+Kelompok LOLOS (ratio>1 AND tx>=300): n=57 WR 47% PF 0,41 Σ -$77 — masih kalah
+dari SKIP (PF 1,04). Syarat tx tidak menyelamatkan gate vol24>liq.
+
+**Temuan sampingan yang layak diteliti:** jumlah TX 24h SAJA (tanpa syarat ratio)
+menunjukkan pola monotonic hingga ambang 1000:
+- tx>=300: n=127 WR 52% PF 1,26 Σ +$86
+- tx>=500: n=91 WR 51% PF 1,51 Σ +$92
+- tx>=1000: n=81 WR 54% PF 2,46 Σ +$159 (TRAIN PF 4,02 / OOS PF 1,79 — dua-duanya positif)
+- tx>=2000: n=61 WR 46% PF 0,70 Σ -$27 (inversi di ekor — churn ekstrem justru buruk)
+
+**K caveats (jujur):** (1) survivorship bias sama — 534/686 pasangan tanpa data;
+(2) konsentrasi token: n=81 hanya 14 token, Σ didorong 2 token (0x39dbed3a +$112,
+0x4f5bd1f3 +$71); (3) tx = data hari ini, bukan saat entry; (4) PF 2,46 dgn n
+kecil + konsentrasi = belum cukup untuk gate. Status: KANDIDAT RISET lanjutan
+via shadow point-in-time (catat tx24+vol24+liq tiap BUY), bukan keputusan gate.
