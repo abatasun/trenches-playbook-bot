@@ -57,18 +57,46 @@ with open(ROOT + '/logs/regime_journal.csv', encoding='utf-8', errors='replace')
                 rec = (ts, tok, sym, px, usd, out)
                 if kind == 'BUY' and reg == 'C_POSTPUMP':
                     buy.append(rec)
-                else:
+                elif kind == 'SELL':
+                    # FIX v2b: BUY non-C TIDAK boleh masuk daftar SELL (bug lama:
+                    # branch else menampung semua non-BUY-C, termasuk BUY A_EARLY/
+                    # D_MIGRATED — jadi +$100/out=0 palsu & SELL dobel-pair).
                     sells[tok].append(rec)
 
-# --- pasangkan tiap BUY dgn SELL berikutnya (FIFO per token) ---
+# --- pasangkan tiap SELL ke BUY terakhir sebelum sell (FIFO; 1 SELL = 1 posisi) ---
+# FIX K114-v2 (07/12): tool lama memasangkan tiap BUY -> SELL berikutnya, sehingga
+# 1 SELL bisa terpasang ke beberapa BUY token sama (kasus 0xcc50404b +$475 dihitung
+# 2x). Sekarang: dedupe per (token, sell_ts), keep BUY TERAKHIR sebelum sell
+# (semantik FIFO: SELL menutup posisi entry terakhir).
+# FIX v2c (07/12): 1 BUY C = 1 SELL maksimal (konsumsi). SELL yang sudah memasangkan
+# BUY tidak boleh memasangkan BUY lain (kasus nyata: BUY C 1796518105 di-pair 2x —
+# SELL 1796522314 + SELL D_MIGRATED 1796583621 → +$2.05 & +$5.10 dobel ke posisi sama).
 pairs = []
+n_dup_dropped = 0
 sell_by_tok = {k: sorted(v) for k, v in sells.items()}
-for ts, tok, sym, px, usd, out in buy:
-    nxt = [s for s in sell_by_tok.get(tok, []) if s[0] > ts]
-    if nxt:
-        s = nxt[0]
+for tok in sell_by_tok:
+    buys_tok = sorted([b for b in buy if b[1] == tok])
+    consumed = set()  # BUY ts yang sudah punya SELL
+    for s in sell_by_tok[tok]:
+        cands = [b for b in buys_tok if b[0] < s[0] and b[0] not in consumed]
+        if not cands:
+            continue
+        b = cands[-1]  # BUY C terakhir yang BELUM ditutup = posisi yang ditutup SELL ini
+        consumed.add(b[0])
+        ts, _, sym, px, usd, out = b
         pairs.append(dict(ts=ts, tok=tok, sym=sym, px=px, usd=usd, out=out,
                           sell_ts=s[0], sell_out=s[5], sell_usd=s[4]))
+# safety: buang duplikat (token, sell_ts) sisa (harusnya tak ada setelah mapping di atas)
+seen = set()
+dedup = []
+for p in sorted(pairs, key=lambda x: x['ts']):
+    key = (p['tok'], p['sell_ts'])
+    if key in seen:
+        n_dup_dropped += 1
+        continue
+    seen.add(key)
+    dedup.append(p)
+pairs = dedup
 
 # --- evaluasi K114 dgn bar pre-entry saja ---
 cfg = RegimeConfig(k114_grind_gate=True)
@@ -116,6 +144,7 @@ def seg(rs, oos):
 
 print(f"n evaluasi (BUY C dgn >=10 bar pre-entry + SELL): {n_eval}")
 print(f"BLOK  K114: {len(blocked)}  |  DILANJUTKAN: {len(kept)}")
+print(f"pairing: duplikat (token,sell_ts) dibuang = {n_dup_dropped}")
 print()
 print("Detail trade yang AKAN DIBLOK:")
 for r in blocked:
