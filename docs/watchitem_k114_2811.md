@@ -1,6 +1,8 @@
 # WATCH-ITEM K114 — gate entry C_POSTPUMP mungkin menolak winner (28/11/2026)
 
-## Status: PANTAU — JANGAN ubah gate. Vonis ulang saat n>=20 posisi terblok unik.
+## Status: **DIVONIS ULANG 07/12 → GATE TETAP** (lihat `docs/vonis_k114_rerun_0712.md`).
+Tool v2c (pairing fix) = pembanding otoritatif; re-run mingguan, vonis ulang
+saat n_unik >= 40 ATAU >= 3 winner OOS terblok terpisah.
 
 ## Temuan 28/11 (counterfactual read-only, `tools/_k114_counterfactual.py`)
 - Cohort: 26 BUY C_POSTPUMP (>=10 bar pre-entry + SELL pairing).
