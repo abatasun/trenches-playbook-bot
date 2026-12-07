@@ -79,6 +79,12 @@ class RegimeConfig:
     # Nol efek ke keputusan; analisis: tools/shadow_vr_report.py (n>=20 close).
     # Rollback: shadow_vr_entry_enabled=False + restart.
     shadow_vr_entry_enabled: bool = True
+    # [K243 08/12] SHADOW-VOLLIQ — snapshot vol24/liq/tx24 saat BUY (semua regime),
+    # log-only (NOL gate): append logs/regime_shadow_volliq.jsonl. Latar:
+    # docs/studi_gate_vol24_liq_0712.md (H1 vol>liq operator; H2 tx 500-2000
+    # sweet-spot; H3 churn>=2000 buruk — semua butuh data point-in-time).
+    # Pacing 10 mnt/token, fail-open. Rollback: shadow_volliq_enabled=False + restart.
+    shadow_volliq_enabled: bool = True
     # [K138 04/11] exit-on-flip B→C — posisi warisan B_MOMENTUM di-exit penuh
     # di bar pertama setelah handover ke C (fill = harga observasi). Bukti OOS
     # _probe_bflip_0411.py (n=22): aktual -$1.007 vs +$192 (delta +$1.199),
@@ -296,7 +302,7 @@ class RegimeConfig:
     # (state field `shadow_pos` + logs/regime_shadow_journal.csv) supaya ledger
     # yang dieksekusi bersih (D-only) sementara data C tetap terkumpul.
     # Rollback: set False + restart (satu flag).
-    c_entry_disabled: bool = False  # [K105 24/10 AKTIF lagi, keputusan operator] —
+    c_entry_disabled: bool = True  # [K240 07/12, keputusan operator] — entry C dimatikan.
                                     # entry C nyala kembali dari lane shadow. Bukti
                                     # terkini PF shadow 0,44 (n=14) → RISIKO TETAP;
                                     # mitigasi aktif: K89 mcap>=500k + K90 quality +
@@ -624,6 +630,14 @@ class RegimeConfig:
     # lolos: breakout 3-bar, liq >= K225_LIQ_MIN_USD, holders_delta > 0).
     k225_pool_cap: int = 6
     k225_liq_min_usd: float = 20_000.0
+    # [K241a 07/12] Refresh holders 1x saat kandidat entry C (sebelum strat.on_bar)
+    # bila snapshot >max_age — menyembuhkan holders_delta STALE (K240d: hd=81 beku
+    # 6 event, hd=609 beku 4 hari; akar: fetch hanya saat near-momentum, engine.py
+    # blok holders history). Log-only, NOL gate baru; ctx holders_age_s utk audit.
+    # Prereg: docs/preregister_k241a_holders_refresh_0712.md.
+    # Rollback: c_holders_refresh_enabled=False + restart (1 flag).
+    c_holders_refresh_enabled: bool = True
+    c_holders_refresh_max_age_s: float = 1800.0
     # [K214 30/11] adaptive exit shadow — SL dinamis + emergency exit
     # distribusi ala share ChatGPT (prereg docs/preregister_k214_adaptive_sl_3011.md).
     # Log-only, nol gate, semua regime posisi nyata. Output:

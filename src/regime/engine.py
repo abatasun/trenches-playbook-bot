@@ -95,6 +95,10 @@ EXIT_META_COLS = ("entry_ctx_json", "exit_reason", "entry_usd")
 #                      cycle ±15m, kini cycle 60m → latency bisa ~1-2 jam; kolom ini
 #                      mengukurnya langsung. Kosong = jalur lama/tak terukur (jujur).
 EXIT_LATENCY_COLS = ("exit_trigger_ts", "exit_confirm_ts", "exit_latency_s")
+# [K241a 07/12] Kolom ADITIF umur snapshot holders saat event (detik, di UJUNG):
+# audit staleness K240d butuh ini utk membedakan Δ segar vs Δ beku. Kosong =
+# sebelum K241a / snapshot tanpa umur (jujur kosong).
+HOLDERS_AGE_COLS = ("holders_age_s",)
 _ENTRY_CTX_KEYS = ("mcap_usd", "vol_ratio", "holders_delta", "retrace_pct",
                    "lower_high_count", "absorb_bars", "entry_cost_pct",
                    "est_price_impact_pct", "gate", "gate_dev",
@@ -245,7 +249,8 @@ def _journal_init():
                     (["entry_usd"],                             # [K104 23/10] size posisi
                      "entry_usd"),
                     (["exit_trigger_ts", "exit_confirm_ts", "exit_latency_s"],
-                     "exit_latency_s")]                         # [K163 11/11] exit-latency
+                     "exit_latency_s"),                       # [K163 11/11]
+                    (["holders_age_s"], "holders_age_s")]     # [K241a 07/12] umur snapshot holders
             for _cols, _marker in _mig:
                 try:
                     with open(JOURNAL, encoding="utf-8", errors="ignore") as _f:
@@ -274,7 +279,8 @@ def _journal_init():
                                     "entry_cost_pct", "exit_cost_pct", "bars_to_mfe", "mfe_pct",
                                     "executor_regime",
                                     "holders_at_exit", "liq_ratio_exit", "vol_ratio_exit",
-                                    *ONCHAIN_COLS, *EXIT_META_COLS, *EXIT_LATENCY_COLS])
+                                    *ONCHAIN_COLS, *EXIT_META_COLS, *EXIT_LATENCY_COLS,
+                                    *HOLDERS_AGE_COLS])
 
 
 def estimate_cost_pct(usd: float, liquidity_usd: float | None) -> float:
@@ -1481,7 +1487,9 @@ def _journal_write(token: str, symbol: str, regime: str, ev: Event,
                 # ev.ts_trigger (Event). Kosong = jalur tak terukur (jujur kosong).
                 ev.ctx.get("exit_trigger_ts", "") if ev.ctx else "",
                 ev.ctx.get("exit_confirm_ts", "") if ev.ctx else "",
-                ev.ctx.get("exit_latency_s", "") if ev.ctx else ""]))
+                ev.ctx.get("exit_latency_s", "") if ev.ctx else "",
+                # [K241a 07/12] umur snapshot holders saat event (detik)
+                ctx.get("holders_age_s", "")]))
 
 
 # ---------- [A 07/10] LANE SHADOW C ----------
@@ -1518,6 +1526,8 @@ def _shadow_journal_write(token: str, symbol: str, regime: str, ev: Event,
                 _journal_append_columns(list(EXIT_META_COLS), path=SHADOW_JOURNAL)
             if "exit_latency_s" not in _sh_first:            # [K163 11/11] exit-latency
                 _journal_append_columns(list(EXIT_LATENCY_COLS), path=SHADOW_JOURNAL)
+            if "holders_age_s" not in _sh_first:             # [K241a 07/12]
+                _journal_append_columns(list(HOLDERS_AGE_COLS), path=SHADOW_JOURNAL)
         except Exception:                                    # noqa: BLE001
             pass
         if ev.kind == "SELL" and ev.outcome_pct is not None and cfg is not None:
@@ -1544,7 +1554,9 @@ def _shadow_journal_write(token: str, symbol: str, regime: str, ev: Event,
                 # [K163] exit-latency utk shadow journal (sinkron dgn jurnal utama)
                 (ev.ctx.get("exit_trigger_ts", "") if ev.ctx else ""),
                 (ev.ctx.get("exit_confirm_ts", "") if ev.ctx else ""),
-                (ev.ctx.get("exit_latency_s", "") if ev.ctx else "")]))
+                (ev.ctx.get("exit_latency_s", "") if ev.ctx else ""),
+                # [K241a 07/12] holders_age_s (sinkron dgn jurnal utama)
+                ctx.get("holders_age_s", "")]))
     except Exception as _e:
         print("[shadow] GAGAL tulis jurnal:", type(_e).__name__, str(_e)[:60], flush=True)
 
@@ -2356,6 +2368,8 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
         if h:
             st.holders = h
             st.holders_history = (prev_holders or [])[-11:] + [h]
+            # [K241a 07/12] umur snapshot dicatat (dipakai refresh entry C)
+            st.holders_ts = time.time()
     # launchpad flag: sekali per token (persist di state) — bukan cuma kandidat momentum
     gi = None  # K33b: init agar tidak NameError saat launchpad flag sudah persist
     if not getattr(st, "launchpad", None):
@@ -3963,6 +3977,50 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                              token_full=token, bar_ts=bar.ts)
                 except Exception:
                     pass
+                # [K241a 07/12] Refresh holders 1x utk kandidat entry C saat
+                # snapshot >max_age — akar K240d: holders_delta STALE (fetch
+                # lama hanya jalan saat near-momentum, blok holders history
+                # di fetch_token_state). Log-only, NOL gate baru; umur snapshot
+                # dicatat ke ctx jurnal (holders_age_s). Fail-open: fetch gagal
+                # → history tak diubah, ctx tetap tampil. Nol sleep ekstra
+                # (pacing dijaga sleep akhir iterasi). Prereg:
+                # docs/preregister_k241a_holders_refresh_0712.md.
+                # Rollback: c_holders_refresh_enabled=False + restart.
+                _k241a_age_s = None
+                try:
+                    if (new_regime == "C_POSTPUMP"
+                            and getattr(cfg, "c_holders_refresh_enabled", False)
+                            and getattr(strat, "pos", None) is None):
+                        _hh_age = getattr(st, "holders_ts", None)
+                        _k241a_age_s = ((time.time() - float(_hh_age))
+                                        if _hh_age else None)
+                        if (_k241a_age_s is None
+                                or _k241a_age_s > float(
+                                    getattr(cfg, "c_holders_refresh_max_age_s",
+                                            1800.0))):
+                            _h_new = _fetch_holders(tok_addr(st, ""))
+                            if _h_new:
+                                _hh_old = st.holders_history or []
+                                _hh_dedup = (_hh_old
+                                             and _hh_old[-1] == _h_new
+                                             and _k241a_age_s is not None
+                                             and _k241a_age_s > 1800.0)
+                                if not _hh_dedup:
+                                    st.holders_history = (_hh_old or [])[-11:] + [_h_new]
+                                    st.holders_ts = time.time()
+                                else:
+                                    # nilai identik & basi → cukup catat umur (anti
+                                    # history penuh titik dobel stagnan)
+                                    st.holders_ts = time.time()
+                                st.holders = _h_new
+                                _k241a_age_s = 0.0
+                                print(f"[K241a] {meta.get('symbol', token[:8])}: "
+                                      f"holders refresh -> {_h_new} "
+                                      f"(umur snapshot lama "
+                                      f"{(_hh_age and round((time.time()-float(_hh_age))/60)) or '?'} mnt)")
+                except Exception as _k241a_e:
+                    print(f"[K241a] refresh gagal (fail-open): {str(_k241a_e)[:70]}")
+
                 ev = strat.on_bar(bar)
                 # [C3 10/10] SHADOW on-chain: sampel harga pool dari NODE sebelum
                 # baris jurnal siklus ini ditulis (posisi terbuka / event BUY-SELL)
@@ -4128,6 +4186,15 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                     ctx = dict(getattr(ev, "ctx", {}) or {})
                     if h_delta is not None:
                         ctx["holders_delta"] = h_delta
+                    # [K241a 07/12] umur snapshot holders saat event (audit
+                    # staleness K240d) — holders_ts di-set jalur fetch lama
+                    # & jalur refresh K241a; None/tak ada = kosong (jujur).
+                    try:
+                        _hts = getattr(st, "holders_ts", None)
+                        if _hts:
+                            ctx["holders_age_s"] = int(max(0.0, time.time() - float(_hts)))
+                    except Exception:
+                        pass
                     # [K157 09/11] kondisi pasar global saat event (cache 30m, nol call
                     # ekstra) — kolom aditif jurnal utk analisis B/C vs dump tanpa bias
                     # (usulan #5 operator). None bila fetch gagal (jangan fabricate).
@@ -4675,6 +4742,21 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                                     retrace_pct=(round((1 - getattr(_strat_obj, "bar_close", getattr(ev, "price", 0) or 0) / _strat_obj.peak) * 100, 1)
                                                  if (_strat_obj is not None and getattr(_strat_obj, "peak", 0)) else None),
                                     lower_high_count=getattr(_strat_obj, "lower_high_count", None))
+                            except Exception:
+                                pass
+                        # [K243 08/12] SHADOW-VOLLIQ — snapshot vol24/liq/tx24 point-in-time
+                        # saat BUY (semua regime). LOG-ONLY: logs/regime_shadow_volliq.jsonl.
+                        # Latar: studi_gate_vol24_liq_0712.md — uji H1 vol>liq (operator),
+                        # H2 tx sweet-spot 500-2000, H3 churn ekstrem. Pacing 10 mnt/token,
+                        # fail-open. Rollback: shadow_volliq_enabled=False + restart.
+                        if ev.kind == "BUY":
+                            try:
+                                if getattr(cfg, "shadow_volliq_enabled", False):
+                                    from .shadow_volliq import observe_buy as _svl
+                                    _svl(token[:16], meta.get("symbol", token[:8]),
+                                         ev.regime, token,
+                                         entry_px=getattr(ev, "price", None),
+                                         mcap_usd=ctx.get("mcap_usd"))
                             except Exception:
                                 pass
                         # [ENTRY-BARS 15/10] simpan snapshot bars_4h saat BUY → file per
