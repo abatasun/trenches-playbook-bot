@@ -369,7 +369,14 @@ class RegimeConfig:
     # TIDAK mengubah keputusan trading. Rollback: False + restart (1 flag).
     # Analisis: tools/shadow_exit_report.py (join dgn jurnal, OOS split-waktu).
     shadow_exit_enabled: bool = True
-    shadow_exit_lq_thr: float = 0.60           # liq_now/liq_awal ≤ ini → kandidat keluar
+    # [K244 09/12] 0.60 -> 0.80. Bukti bucket jurnal 438 close split-waktu 50/50
+    # (probe _probe_onchain_comb_0912.py): median liq_ratio_exit WINNER 1.15/1.09
+    # vs LOSER 0.83/0.95 (TRAIN/OOS); kohort liq-kering <0.80 saat exit =
+    # TRAIN n=23 WR 13% PF 0.17 S -$3.089 | OOS n=19 WR 21% PF 0.04 S -$2.801 —
+    # konsisten dua era, ~30-52% dari total damage jurnal. Cutoff 0.80 menangkap
+    # kohort itu; 0.60 (lama) hanya 9 hit live ~netral. Masih LOG-ONLY (shadow).
+    # Rollback: kembalikan 0.60 + restart (1 konstanta).
+    shadow_exit_lq_thr: float = 0.80           # liq_now/liq_awal ≤ ini → kandidat keluar
     shadow_exit_trails: tuple = (6.0, 8.0, 10.0, 12.0)  # [K131 04/11] +6: calon tier besar
     shadow_exit_nomfe_pct: float = 10.0        # bars≥2 & MFE < ini → kandidat keluar
     # [K156 07/11] guard umur TR dgn scope per-trail (bukti replay, bukan teori):
