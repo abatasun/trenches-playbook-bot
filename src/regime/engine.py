@@ -1228,6 +1228,29 @@ def _apply_b_quality_gate(ev: Event, mcap_usd: float | None,
     return ev
 
 
+def _apply_b_mayor_gate(ev: Event, mcap_usd: float | None,
+                        enabled: bool = True,
+                        max_mcap_usd: float = 10_000_000.0) -> Event:
+    """K251 — blok BUY B_MOMENTUM di mid/mayor (mcap >= max_mcap_usd, default
+    $10jt RH). Pure, testable — dipanggil di loop utama tepat setelah
+    _apply_b_quality_gate. Mirror K239 SOL (di sana threshold $50jt).
+    Bukti bedah jurnal RH 28/11-10/12: band 10-50jt TRAIN PF 0.70 Σ-41, OOS
+    PF 0.27 Σ-287 (konsisten 2 sub-periode); 5 token sama di-re-entry berulang
+    dan kelima negative per-token. Fail-open bila mcap None (data belum ada —
+    biar K132/K23 yang memutuskan). Rollback: cfg.b_mayor_entry_disabled=False
+    + restart (pola K128/K129/K239)."""
+    if not enabled or ev.kind != "BUY" or ev.regime != "B_MOMENTUM":
+        return ev
+    if mcap_usd is None:
+        return ev  # fail-open: tanpa data mcap, gate lain yang memutuskan
+    if mcap_usd >= max_mcap_usd:
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg=f"SKIP entry: B mid-cap — mcap ${mcap_usd/1e6:.1f}M >= "
+                         f"${max_mcap_usd/1e6:.0f}M (K251: band 10-50jt PF 0.70/0.27 "
+                         f"TRAIN/OOS, rugi struktural)")
+    return ev
+
+
 # ── K91 fix (28/09) — D_MIGRATED quality gate ─────────────────────────────
 # Analisis faktor 66 close D_MIGRATED (01-18/09, paper):
 #  (a) vol_ratio terbawah 1/3: WR 27%, avg -8,37% → terbawah-tertil monoton
@@ -4367,6 +4390,23 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                                      full_addr=token)
                             except Exception:
                                 pass
+                        # [K251 10/12] gate B mid-cap — mcap >= $10jt diblok
+                        # (mirror K239 SOL; band 10-50jt bobor konsisten 2 sub-
+                        # periode, 5 token sama di-re-entry berulang). Fail-open
+                        # mcap None. Posisi lama exit-only. Rollback: cfg flag
+                        # b_mayor_entry_disabled=False + restart.
+                        if ev.kind == "BUY":
+                            gated_bm = _apply_b_mayor_gate(
+                                ev, st.mcap_usd,
+                                enabled=bool(getattr(cfg, "b_mayor_entry_disabled", False)),
+                                max_mcap_usd=float(getattr(cfg, "b_mayor_mcap_max_usd",
+                                                           10_000_000.0)))
+                            if gated_bm.kind == "NOTE":
+                                ev = gated_bm
+                                is_skip_note = True
+                                _last_note[token] = ev.msg
+                                if strat.pos is not None:
+                                    strat.pos = None
                     # K11(ii) fix: market dump → pause entry baru semua regime
                     # [K202 28/11] gate berflag cfg.market_dump_gate_enabled
                     # (eksperimen operator 3-7 hari). False = BUY lolos apa adanya;

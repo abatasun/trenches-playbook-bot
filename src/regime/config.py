@@ -46,6 +46,17 @@ class RegimeConfig:
                                         # entry B nyala kembali; catatan risiko warisan:
                                         # RKST -100% x3 (K71b), K23 gate vol<1.0 tetap
                                         # jalan; sizing/TP ikut tier K104
+    # [K251 10/12] Gate B mid-cap (mirror K239 SOL): mcap >= $10jt diblok dari
+    # entry B_MOMENTUM. Bukti bedah jurnal 28/11-10/12 (tools/_k250_probe_b_mikro.py
+    # + daftar close per-token): band 10-50jt TRAIN PF 0.70 Σ-41, OOS PF 0.27
+    # Σ-287 — bobor KONSISTEN dua sub-periode; 5 token sama di-re-entry berulang
+    # (0xd0601ce ~16x, 0xb0007d ~12x) dan kelima token negative per-token (dedupe
+    # tidak menyelamatkan). Band 1-10jt & <1jt tetap hidup (OOS +13/+4). Fail-open
+    # bila mcap None (data belum ada — K132/K23 yang memutuskan). Posisi lama
+    # tetap exit-only. Rollback: b_mayor_entry_disabled=False + restart (1 flag,
+    # pola K128/K129/K239-SOL).
+    b_mayor_entry_disabled: bool = True
+    b_mayor_mcap_max_usd: float = 10_000_000.0  # K251: >= $10jt diblok (beda dgn SOL $50jt — bukti band beda)
     # [K128 01/11, keputusan operator] entry A_EARLY DIMATIKAN. Bukti: all-time PF
     # 0,03 (n=4 SELL Σ -$541, worst -$301); POST-gate 6 BUY / 4 SELL -$541 — hanya
     # n kecil tapi arah konsisten & lane A biaya riset besar (tranching 3 tranche).
