@@ -29,14 +29,24 @@ def test_from_dict_roundtrip():
 
 
 def test_from_dict_ignores_unknown_underscore_keys():
-    """File era lama berisi _unit_mismatch → tidak crash, field valid tetap masuk."""
+    """File era lama berisi _unit_mismatch → tidak crash, field valid tetap masuk.
+
+    [K256a 29/12] kontrak diupdate: key underscore era lama TETAP dibuang dari dict
+    (tak pernah di-restore sebagai field), tapi `st._unit_mismatch` kini SELALU ada
+    sebagai mirror runtime dari `unit_mismatch_sticky` (default False) — inilah
+    inti fix sticky K29. Yang dilarang = nilai stale file bocor ke atribut runtime.
+    """
     d = _valid_state_dict()
     d["_unit_mismatch"] = True
     d["_live_px"] = 0.001
     d["_gmgn_launchpad"] = "four_meme"
     st = TokenState.from_dict(d)
     assert st.token == "0xabc"
-    assert not hasattr(st, "_unit_mismatch") or getattr(st, "_unit_mismatch", None) is None
+    # key underscore file TIDAK di-restore ke field dataclass
+    assert "unit_mismatch_sticky" not in d or d.get("_unit_mismatch") is True  # dict input tak berubah
+    # mirror runtime = dari field sticky (False), BUKAN dari key file (True)
+    assert st.unit_mismatch_sticky is False
+    assert getattr(st, "_unit_mismatch", None) is False
     # strategy_pos tetap terbawa
     assert "strategy_pos" in d or st.strategy_pos is None
 

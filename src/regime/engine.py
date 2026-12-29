@@ -481,7 +481,11 @@ def _apply_live_dev_gate(ev: Event, st, max_dev_pct: float = LIVE_BAR_DEV_PCT) -
 # K96 membandingkan harga entry dgn harga token dari SUMBER BEDA (GMGN info,
 # di-cache, 0 call tambahan). Rasio di luar band = satuan/feed salah → blok BUY.
 K96_BAND_LO = 0.25
-K96_BAND_HI = 4.0
+# [K256b 29/12] band atas 4.0 → 1.5 (keputusan operator): jejak historis BUY ber-rasio
+# >1.4: 0x000de6 1.49x (+$50), 1.59x (-$45), AAPL[SM] 2.14x (-$267), 2.15x (-$267).
+# Band 1.5 memblok 3 dari 4 (semua rugi) & menyelamatkan -$579; korban satunya
+# winner $50 tetap lolos (1.49 < 1.5). Rasio > 1.5 = kelas feed kuoter (unit salah).
+K96_BAND_HI = 1.5
 
 
 def _token_px_ref(token_full: str):
@@ -2381,7 +2385,26 @@ def fetch_token_state(cfg: RegimeConfig, token: str, symbol: str,
         st._ghost = True  # penanda utk loop utama: jangan BUY (tanpa harga live valid)
     # K29: token-as-quote → bars dlm satuan BASE pool, bukan token kita.
     # Posisi lama tetap exit-only (unit internal konsisten), BUY baru diblok.
-    st._unit_mismatch = bool(_unit_mismatch) or _ratio_bad
+    # [K256a 29/12] STICKY: flag disimpan di field persist `unit_mismatch_sticky`.
+    # Dulu recompute per-cycle → satu cycle dgn pool-meta gagal (fallback DS, flag
+    # tak ter-set) atau ratio band terlalu lebar → BUY lolos (AAPL -$534 x2).
+    # Sekali mismatch terdeteksi → sticky True; clear hanya setelah 2 cycle
+    # beruntun terdeteksi bersih (anti-flapping). Rollback: unit_mismatch_sticky_off.
+    _cur_bad = bool(_unit_mismatch) or _ratio_bad
+    _prev_sticky = bool(getattr(prev, "unit_mismatch_sticky", False)) if prev is not None else False
+    _prev_streak = int(getattr(prev, "unit_mismatch_clean_streak", 0) or 0) if prev is not None else 0
+    if _cur_bad:
+        st.unit_mismatch_sticky = True
+        st.unit_mismatch_clean_streak = 0
+    elif _prev_sticky:
+        # cycle ini bersih tapi riwayat masih sticky — butuh 2 bersih beruntun
+        st.unit_mismatch_sticky = _prev_streak + 1 < 2
+        st.unit_mismatch_clean_streak = _prev_streak + 1
+    else:
+        st.unit_mismatch_sticky = False
+        st.unit_mismatch_clean_streak = _prev_streak + 1
+    # Atribut runtime dipertahankan (konsumen lama: K9b/K85/exit skip lintas satuan)
+    st._unit_mismatch = st.unit_mismatch_sticky
     # liq history
     st.liq_history = (st.liq_history or [])[-10:] + [liq]
     # holders history (PDF bab 24 #2: holders ↑) — kandidat momentum saja (hemat kuota)

@@ -41,6 +41,10 @@ class TokenState:
     top10: float | None = None
     liq_history: list = field(default_factory=list)  # snapshot liq per cycle
     holders_history: list = field(default_factory=list)  # snapshot holders per cycle
+    # [K241a 07/12] umur snapshot holders terakhir (epoch s) — gate K241a refresh
+    # entry C membaca ini; persist antar cycle via save/load biasa. None = tak ada
+    # snapshot berumur (fail-open: K241a anggap basi → refresh).
+    holders_ts: float | None = None
     strategy_pos: dict | None = None    # posisi terbuka (persist antar restart)
     strategy_regime: str | None = None  # regime saat posisi dibuka
     launchpad: str | None = None        # GMGN launchpad (persist — sekali deteksi)
@@ -62,6 +66,20 @@ class TokenState:
     # Wajib jadi field dataclass: from_dict() memfilter key tak dikenal.
     last_closed_pos: dict | None = None
     last_closed_ts: float | None = None
+
+    # [K256a 29/12] STICKY K29 — unit mismatch PERSIST antar cycle (dulu atribut
+    # runtime `st._unit_mismatch` di-recompute tiap fetch_token_state: satu kali
+    # Gecko pool-meta gagal → fallback DexScreener → flag tak ter-set → BUY lolos
+    # 1 cycle (kasus AAPL[SM] 20/12 & 27/12: -$534). Sekali True → tetap diblok
+    # sampai terdeteksi bersih 2 cycle beruntun (anti-flapping).
+    unit_mismatch_sticky: bool = False
+    unit_mismatch_clean_streak: int = 0
+
+    def __post_init__(self):
+        # [K256a] mirror sticky flag ke atribut runtime lama supaya KONSUMEN lama
+        # (K9b gate, jalur exit skip lintas satuan) tetap bekerja saat state di-load
+        # dari file (jalur fallback fetch-gagal: st = prev, tanpa fetch_token_state).
+        self._unit_mismatch = self.unit_mismatch_sticky
 
     # --- derived helpers (pure) ---
     def age_s(self) -> float | None:

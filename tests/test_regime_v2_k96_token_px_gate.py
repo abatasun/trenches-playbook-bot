@@ -46,8 +46,12 @@ def test_rasio_sesuai_harga_token_lolos():
 # ---------- toleransi normal ----------
 
 def test_deviasi_wajar_lolos():
-    """Bar 4h bisa lebih tua dari harga info → drift 2x masih wajar."""
-    for ratio in (0.5, 0.75, 1.0, 1.8, 3.0):
+    """Bar 4h bisa lebih tua dari harga info → drift moderat masih wajar.
+
+    [K256b 29/12] band atas 4.0 → 1.5 (kasus AAPL 2.15x -$534): rasio <= 1.4
+    dianggap wajar penuh, 1.4-1.5 lolos dgn jejak px_ref, > 1.5 diblok.
+    """
+    for ratio in (0.5, 0.75, 1.0, 1.2, 1.4):
         ev = engine._apply_k96_token_px_gate(_buy(0.4 * ratio), None, px_ref=0.4)
         assert ev.kind == "BUY", f"ratio {ratio} harus lolos"
 
@@ -55,6 +59,15 @@ def test_deviasi_wajar_lolos():
 def test_band_atas_bawah_diblok():
     assert engine._apply_k96_token_px_gate(_buy(0.4 * 4.5), None, px_ref=0.4).kind == "NOTE"
     assert engine._apply_k96_token_px_gate(_buy(0.4 * 0.2), None, px_ref=0.4).kind == "NOTE"
+
+
+def test_band_k256b_1_5_memblok_di_atas():
+    """[K256b] rasio > 1.5 diblok (kelas feed kuoter); 1.49 lolos dgn jejak."""
+    assert engine._apply_k96_token_px_gate(_buy(0.4 * 1.8), None, px_ref=0.4).kind == "NOTE"
+    assert engine._apply_k96_token_px_gate(_buy(0.4 * 3.0), None, px_ref=0.4).kind == "NOTE"
+    out = engine._apply_k96_token_px_gate(_buy(0.4 * 1.49), None, px_ref=0.4)
+    assert out.kind == "BUY"
+    assert "px_ref" in out.msg
 
 
 # ---------- fail-open & non-BUY ----------
@@ -113,10 +126,14 @@ def test_gmgn_px_dua_format():
 # ---------- jejak audit utk entry yg lolos tapi agak jauh ----------
 
 def test_lolos_rasio_jauh_dicatat_di_msg():
-    """Rasio 2x (masih dlm band) → entry lolos TAPI msg diberi jejak px_ref."""
-    ev = engine._apply_k96_token_px_gate(_buy(0.8), None, px_ref=0.4)
+    """Rasio di band jejak (0.7-1.4) → entry lolos TAPI msg diberi jejak px_ref.
+
+    [K256b 29/12] jejak tetap utk rasio 1.4-1.5; > 1.5 kini diblok (test
+    test_band_k256b_1_5_memblok_di_atas). Kasus 2.0x di sini diganti 1.45x.
+    """
+    ev = engine._apply_k96_token_px_gate(_buy(0.4 * 1.45), None, px_ref=0.4)
     assert ev.kind == "BUY"
-    assert "K96 px_ref" in ev.msg and "2.00x" in ev.msg
+    assert "K96 px_ref" in ev.msg and "1.45x" in ev.msg
 
 
 def test_lolos_rasio_dekat_tanpa_jejak():
