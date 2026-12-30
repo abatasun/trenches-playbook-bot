@@ -1,0 +1,72 @@
+{
+  "baseline": {
+    "label": "baseline-OOS",
+    "pools": 111,
+    "total_net": 4046.46,
+    "trades": 20,
+    "wins": 8,
+    "losses": 9,
+    "wr": 0.4,
+    "expectancy": 177.98,
+    "worst_pool": -216.36,
+    "maxdd": -570.18
+  },
+  "candidates": {
+    "absorb10": {
+      "label": "absorb10",
+      "pools": 111,
+      "total_net": 6241.79,
+      "trades": 18,
+      "wins": 8,
+      "losses": 8,
+      "wr": 0.444,
+      "expectancy": 327.13,
+      "worst_pool": -216.36,
+      "maxdd": -608.31
+    },
+    "checklist3": {
+      "label": "checklist3",
+      "pools": 111,
+      "total_net": 4423.14,
+      "trades": 18,
+      "wins": 8,
+      "losses": 7,
+      "wr": 0.444,
+      "expectancy": 219.92,
+      "worst_pool": -216.36,
+      "maxdd": -409.03
+    },
+    "combo": {
+      "label": "combo",
+      "pools": 111,
+      "total_net": 6301.3,
+      "trades": 16,
+      "wins": 8,
+      "losses": 6,
+      "wr": 0.5,
+      "expectancy": 372.6,
+      "worst_pool": -216.36,
+      "maxdd": -334.3
+    }
+  },
+  "verdict": {
+    "absorb10": {
+      "net_ok": true,
+      "exp_ok": true,
+      "worst_ok": true,
+      "verdict": "LOLOS"
+    },
+    "checklist3": {
+      "net_ok": true,
+      "exp_ok": true,
+      "worst_ok": true,
+      "verdict": "LOLOS"
+    },
+    "combo": {
+      "net_ok": true,
+      "exp_ok": true,
+      "worst_ok": true,
+      "verdict": "LOLOS"
+    }
+  }
+}

@@ -33,7 +33,9 @@ class TrenchesConfig:
     retrace_pct: float = 30.0                # turun >= 30% dari peak
 
     # --- Absorption (RETRACING -> ABSORBED) ---
-    absorb_bars: int = 8                     # N poll tanpa new low
+    # [K257b 30/12] 8->10: lolos vonis OOS split-waktu (docs/preregister_k257_retune_3012.md)
+    # — IS net $20.9k vs $3.4k, OOS net $6.3k vs $4.0k, expectancy +109%, MaxDD lebih dangkal.
+    absorb_bars: int = 10                    # N poll tanpa new low
     max_drawdown_pct: float = 70.0           # kalau udah -70% dari peak = bukan dip sehat
     volume_contract_mult: float = 0.6        # volume absorb <= 60% volume saat pump
 
@@ -55,7 +57,9 @@ class TrenchesConfig:
     # --- Risk filter checklist (playbook bab 15) sebelum ENTRY_1 ---
     # Item yang bisa diverifikasi dari OHLCV + liquidity (tanpa wallet data).
     # Entry ditolak jika skor < min_checklist_score.
-    min_checklist_score: int = 2             # dari maks 4 item — playbook: "kalau 2-3 lolos, jangan paksa"
+    # [K257b 30/12] 2->3: lolos vonis OOS split-waktu (prereg K257b) — trade
+    # lebih sedikit tapi expectancy OOS +24%, MaxDD OOS lebih dangkal (-334 vs -570).
+    min_checklist_score: int = 3             # dari maks 4 item — playbook: "kalau 2-3 lolos, jangan paksa"
 
     # --- Wallet layer (playbook bab 9-10 + @bandosei wallet tracking) ---
     # Hanya aktif kalau data tersedia (Birdeye API key). Kalau data None

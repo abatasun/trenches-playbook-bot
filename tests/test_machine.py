@@ -39,7 +39,19 @@ def _reset():
 
 
 def build_machine(cfg: TrenchesConfig | None = None, token: str = "T1") -> PostPumpReclaimMachine:
-    return PostPumpReclaimMachine(token, cfg or TrenchesConfig())
+    return PostPumpReclaimMachine(token, cfg or mech_cfg())
+
+
+def mech_cfg(**kw) -> TrenchesConfig:
+    """[K257b 30/12] Config mekanika utk fixture ini.
+
+    Fixture _healthy() dikalibrasi ke absorb 8 bar + checklist 2. Default
+    produksi BOLEH berubah lewat retune OOS (K257b: absorb 10, score 3) —
+    test mekanika pin nilainya supaya tidak pecah tiap default berganti.
+    """
+    base = dict(absorb_bars=8, min_checklist_score=2)
+    base.update(kw)
+    return TrenchesConfig.from_settings(**base)
 
 
 def healthy_pump_series() -> list[MarketSnapshot]:
@@ -136,7 +148,7 @@ class TestDistribution:
 
     def test_distribution_after_pump_skips_entry(self):
         from trenches.scenarios import s10_distribution_after_pump
-        cfg = TrenchesConfig()
+        cfg = mech_cfg()
         m = build_machine(cfg)
         events = []
         for s in s10_distribution_after_pump():
@@ -147,7 +159,7 @@ class TestDistribution:
 
     def test_distribution_needs_reject_bars(self):
         """Butuh absorb_bars no-new-low + dist_reject_bars bar volume tinggi -> DISTRIBUTING."""
-        cfg = TrenchesConfig.from_settings(dist_reject_bars=2)
+        cfg = mech_cfg(dist_reject_bars=2)
         m = build_machine(cfg)
         series = [
             mk(1.00, 8_000), mk(1.10, 9_000), mk(1.40, 30_000), mk(1.90, 35_000), mk(2.10, 40_000),
@@ -191,7 +203,7 @@ class TestRiskChecklist:
         ]
 
     def test_healthy_passes_checklist(self):
-        cfg = TrenchesConfig.from_settings(min_checklist_score=2)
+        cfg = mech_cfg(min_checklist_score=2)
         m = build_machine(cfg)
         for s in self._healthy():
             m.step(s)
@@ -206,7 +218,7 @@ class TestRiskChecklist:
         tapi di bawah min_liquidity (5000) -> item checklist liquidity gagal.
         min_checklist_score=4 -> butuh SEMUA item, sehingga liq tipis memblokir.
         """
-        cfg = TrenchesConfig.from_settings(min_checklist_score=4)
+        cfg = mech_cfg(min_checklist_score=4)
         m = build_machine(cfg)
         for s in self._healthy():
             m.step(s)
@@ -219,7 +231,7 @@ class TestRiskChecklist:
 
     def test_high_checklist_threshold_blocks(self):
         """min_checklist_score tinggi (4) -> entry butuh semua item lolos."""
-        cfg = TrenchesConfig.from_settings(min_checklist_score=4)
+        cfg = mech_cfg(min_checklist_score=4)
         m = build_machine(cfg)
         for s in self._healthy():
             m.step(s)
@@ -243,7 +255,7 @@ class TestWalletLayer:
 
     def test_wallet_data_none_not_blocked(self):
         """Tanpa data wallet (holders=None) -> gate dilewati, entry tetap jalan."""
-        cfg = TrenchesConfig.from_settings(min_checklist_score=2)
+        cfg = mech_cfg(min_checklist_score=2)
         m = build_machine(cfg)
         for s in self._healthy():
             m.step(s)
@@ -253,7 +265,7 @@ class TestWalletLayer:
 
     def test_low_holders_blocked(self):
         """Data wallet tersedia & holders < min -> HARD BLOCK (tidak entry)."""
-        cfg = TrenchesConfig.from_settings(min_checklist_score=2)
+        cfg = mech_cfg(min_checklist_score=2)
         m = build_machine(cfg)
         for s in self._healthy():
             m.step(s)
@@ -268,7 +280,7 @@ class TestWalletLayer:
 
     def test_high_concentration_blocked(self):
         """top-10 concentration > 50% -> HARD BLOCK."""
-        cfg = TrenchesConfig.from_settings(min_checklist_score=2)
+        cfg = mech_cfg(min_checklist_score=2)
         m = build_machine(cfg)
         for s in self._healthy():
             m.step(s)
@@ -282,7 +294,7 @@ class TestWalletLayer:
 
     def test_good_wallet_not_blocked(self):
         """holders cukup + konsentrasi rendah -> entry jalan."""
-        cfg = TrenchesConfig.from_settings(min_checklist_score=2)
+        cfg = mech_cfg(min_checklist_score=2)
         m = build_machine(cfg)
         for s in self._healthy():
             m.step(s)
@@ -296,7 +308,7 @@ class TestWalletLayer:
 
     def test_holder_collapse_dead(self):
         """Holders turun drastis dari peak saat retrace -> DEAD (bukan dip sehat)."""
-        cfg = TrenchesConfig.from_settings(max_holder_drop_pct=25.0)
+        cfg = mech_cfg(max_holder_drop_pct=25.0)
         m = build_machine(cfg)
         series = [
             mk(1.00, 8_000, holders=100), mk(1.10, 9_000, holders=110),
@@ -311,7 +323,7 @@ class TestWalletLayer:
 
     def test_holder_stable_not_dead(self):
         """Holders stabil saat retrace -> bukan DEAD (tetap lanjut)."""
-        cfg = TrenchesConfig.from_settings(max_holder_drop_pct=25.0)
+        cfg = mech_cfg(max_holder_drop_pct=25.0)
         m = build_machine(cfg)
         series = [
             mk(1.00, 8_000, holders=100), mk(1.10, 9_000, holders=110),
@@ -339,7 +351,7 @@ class TestGmgnSecurity:
 
     def test_no_gmgn_data_not_blocked(self):
         """Tanpa data gmgn (None) -> gate dilewati, entry jalan."""
-        cfg = TrenchesConfig()
+        cfg = mech_cfg()
         m = build_machine(cfg)
         for s in self._healthy():
             m.step(s)
@@ -348,7 +360,7 @@ class TestGmgnSecurity:
         assert len(m._entries) == 1
 
     def test_honeypot_blocked(self):
-        cfg = TrenchesConfig()
+        cfg = mech_cfg()
         m = build_machine(cfg)
         for s in self._healthy():
             m.step(s)
@@ -362,7 +374,7 @@ class TestGmgnSecurity:
         assert any("gmgn=True" in t for t in m.metrics.transitions)
 
     def test_high_rug_ratio_blocked(self):
-        cfg = TrenchesConfig()
+        cfg = mech_cfg()
         m = build_machine(cfg)
         for s in self._healthy():
             m.step(s)
@@ -377,7 +389,7 @@ class TestGmgnSecurity:
 
     def test_clean_security_not_blocked(self):
         """Security bersih (rug kecil, renounced) -> entry jalan."""
-        cfg = TrenchesConfig()
+        cfg = mech_cfg()
         m = build_machine(cfg)
         for s in self._healthy():
             m.step(s)
@@ -415,7 +427,7 @@ class TestRisk:
 
     def test_sl_loop_guard(self):
         # masuk posisi, lalu harga jatuh -40%: SL fire SEKALI
-        cfg = TrenchesConfig.from_settings()
+        cfg = mech_cfg()
         m = build_machine(cfg)
         series = healthy_pump_series()[:24]  # sampe ACTIVE (3 entries)
         for s in series:
@@ -428,7 +440,7 @@ class TestRisk:
         assert m._sl_triggered is True
 
     def test_time_stop(self):
-        cfg = TrenchesConfig.from_settings(max_holding_polls=5)
+        cfg = mech_cfg(max_holding_polls=5)
         m = build_machine(cfg)
         series = healthy_pump_series()[:24]
         for s in series:
@@ -446,7 +458,7 @@ class TestStressExit:
 
     def test_chop_tp_zone_fires_once(self):
         from trenches.scenarios import s7_chop_tp_zone
-        cfg = TrenchesConfig()
+        cfg = mech_cfg()
         m = build_machine(cfg)
         events = []
         for s in s7_chop_tp_zone():
@@ -456,7 +468,7 @@ class TestStressExit:
 
     def test_chop_sl_zone_fires_once(self):
         from trenches.scenarios import s8_chop_sl_zone
-        cfg = TrenchesConfig()
+        cfg = mech_cfg()
         m = build_machine(cfg)
         events = []
         for s in s8_chop_sl_zone():
@@ -467,7 +479,7 @@ class TestStressExit:
 
     def test_tp2_then_crash_sl_remaining(self):
         from trenches.scenarios import s9_tp2_then_crash
-        cfg = TrenchesConfig()
+        cfg = mech_cfg()
         m = build_machine(cfg)
         events = []
         for s in s9_tp2_then_crash():
@@ -489,14 +501,14 @@ class TestPaper:
 
     def test_replay_pump_reclaim_profitable(self):
         from trenches_cli import synthetic_pump_reclaim_fixture
-        cfg = TrenchesConfig.from_settings(capital_usd=1_000.0)
+        cfg = mech_cfg(capital_usd=1_000.0)
         res = replay("FIX", synthetic_pump_reclaim_fixture(), cfg)
         assert res.paper["realized_pnl_usd"] > 0
         assert res.final_state == "EXITED"
 
     def test_replay_death_no_trade(self):
         from trenches_cli import synthetic_death_fixture
-        cfg = TrenchesConfig.from_settings(capital_usd=1_000.0)
+        cfg = mech_cfg(capital_usd=1_000.0)
         res = replay("FIX2", synthetic_death_fixture(), cfg)
         assert res.paper["trade_count"] == 0
         assert res.final_state == "DEAD"

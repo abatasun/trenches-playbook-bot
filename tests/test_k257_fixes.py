@@ -82,7 +82,7 @@ class TestK257VolumeUnit:
 # ──────────────────────────────────────────────
 
 class _HealthySeries:
-    """Pump -> retrace -> absorb -> reclaim, siap entry."""
+    """Pump -> retrace -> absorb (10 bar, default K257b) -> reclaim, siap entry."""
 
     def __init__(self):
         self.ts = 1_700_000_000.0
@@ -99,7 +99,8 @@ class _HealthySeries:
             self.next(1.60, 18_000), self.next(1.42, 12_000), self.next(1.36, 9_000),
             self.next(1.38, 5_000), self.next(1.37, 4_800), self.next(1.39, 4_500),
             self.next(1.38, 4_200), self.next(1.40, 4_000), self.next(1.41, 3_800),
-            self.next(1.39, 3_600), self.next(1.40, 3_400),
+            self.next(1.39, 3_600), self.next(1.40, 3_400), self.next(1.41, 3_300),
+            self.next(1.39, 3_200),
             self.next(1.60, 10_000), self.next(1.62, 10_500), self.next(1.64, 11_000),
         ]:
             m.step(s)
