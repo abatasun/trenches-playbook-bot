@@ -21,7 +21,7 @@ from .config import TrenchesConfig, MachineMetrics
 class MarketSnapshot:
     ts: float              # epoch seconds
     price_usd: float
-    volume_usd: float      # rolling (e.g. 5m) volume
+    volume_usd: float      # volume 1 jam (h1) — [K257] konsisten dgn kalibrasi candle 1h
     liquidity_usd: float
     holders: int | None = None
     top10_concentration: float | None = None
@@ -382,11 +382,26 @@ class PostPumpReclaimMachine:
         """GMGN security hard-stop (docs): discard token kalau trigger.
 
         Data di-supply dari luar (scan) sbg dict di snap.gmgn_security.
-        Field None / dict None -> gate di-lewati (TIDAK block).
+        Field None / dict None -> gate di-lewati (TIDAK block) — GMGN bukan
+        hard-dependency (CLI off / no key = data memang tak tersedia).
+
+        [K257 30/12] FAIL-CLOSED utk data KOTOR: dict ADA tapi ditandai
+        error (query sukses, respons rusak/timeout/API limit) atau field
+        kunci (is_honeypot, rug_ratio, top10) semua kosong -> block entry.
+        Dulu kondisi ini lolos senyap = security gate bocor persis saat
+        data dibutuhkan. Bisa dimatikan via cfg.gmgn_require_data=False.
         """
         g = snap.gmgn_security
         if not g:
-            return False
+            return False  # data hilang total -> fail-open (by design)
+        # data kotor: sumber menandai error ATAU semua field kunci kosong
+        has_key_field = any(
+            g.get(k) is not None
+            for k in ("is_honeypot", "rug_ratio", "sell_tax", "top10_holder_rate",
+                      "renounced_mint", "renounced_freeze"))
+        if self.cfg.gmgn_require_data and (g.get("error") or not has_key_field):
+            reasons.append("gmgn_data_dirty")
+            return True
         blocked = False
         # honeypot
         if g.get("is_honeypot") is True:

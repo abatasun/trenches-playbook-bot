@@ -72,6 +72,7 @@ class PaperExecutor:
         self.trade_count: int = 0
         self.realized_pnl: float = 0.0
         self.total_fees_usd: float = 0.0
+        self.sell_fees_usd: float = 0.0  # [K257] fee+slippage+gas sisi JUAL saja
 
     # ── API ──
 
@@ -85,6 +86,18 @@ class PaperExecutor:
     def equity(self, price: float) -> float:
         val = sum(p.value_usd(price) for p in self.positions.values())
         return self.capital + val
+
+    @property
+    def net_realized_pnl(self) -> float:
+        """[K257 30/12] realized_pnl itu GROSS terhadap biaya SISI JUAL.
+
+        Akuntansi internal: fee+slippage BUY sudah tertanam di cost basis
+        (units berkurang -> avg_entry menggelembung), jadi mengurangkan
+        total_fees_usd penuh = DOUBLE COUNT fee beli. Net yang benar =
+        realized - biaya sisi jual saja — identik dgn delta capital.
+        Laporan profitability WAJIB pakai net ini.
+        """
+        return self.realized_pnl - self.sell_fees_usd
 
     # ── internal ──
 
@@ -123,6 +136,7 @@ class PaperExecutor:
         pnl = usd_gross - cost_basis
         self.realized_pnl += pnl
         self.total_fees_usd += usd_gross - usd_net  # fee + slippage + gas (sudah termasuk di sell_usd)
+        self.sell_fees_usd += usd_gross - usd_net   # [K257] utk net_realized_pnl
 
         pos.units -= units_sell
         pos.cost_usd -= cost_basis
@@ -140,8 +154,12 @@ class PaperExecutor:
             "capital_usd": round(self.capital, 2),
             "positions_value_usd": round(sum(p.value_usd(price) for p in self.positions.values()), 2),
             "equity_usd": round(self.equity(price), 2),
+            # realized_pnl_usd = GROSS terhadap biaya sisi jual. Lihat net.
             "realized_pnl_usd": round(self.realized_pnl, 2),
             "total_fees_usd": round(self.total_fees_usd, 2),
+            # [K257 30/12] NET = gross - biaya sisi jual (= delta capital).
+            # WAJIB dipakai utk evaluasi profitability.
+            "net_realized_pnl_usd": round(self.net_realized_pnl, 2),
             "trade_count": self.trade_count,
             "open_positions": len(self.positions),
         }

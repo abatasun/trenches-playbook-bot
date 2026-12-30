@@ -57,7 +57,13 @@ def _http_json(url: str, timeout: int = 20, headers: Optional[dict] = None) -> d
 # GeckoTerminal
 # ──────────────────────────────────────────────
 def gecko_trending_pools(cfg: TrenchesConfig, network: str = "solana", limit: int = 20) -> list[MarketSnapshot]:
-    """Trending pools Solana -> snapshots (harga, volume h24, liquidity)."""
+    """Trending pools Solana -> snapshots (harga, volume h1, liquidity).
+
+    [K257 30/12] Unit volume WAJIB konsisten dgn threshold machine yang
+    dikalibrasi di candle 1h (data/pools/*.csv): pakai h1, BUKAN h24.
+    Dulu h24 -> gate volume absolut (min_volume_usd, dead_volume_usd)
+    lolos semua dan dead-detection tak pernah nyala di jalur live.
+    """
     url = f"{cfg.geckoterminal_base}/networks/{network}/trending_pools?page=1"
     payload = _http_json(url)
     out: list[MarketSnapshot] = []
@@ -65,7 +71,7 @@ def gecko_trending_pools(cfg: TrenchesConfig, network: str = "solana", limit: in
         a = pool.get("attributes", {})
         price = float(a.get("base_token_price_usd") or 0)
         liq = float(a.get("reserve_in_usd") or 0)
-        vol = float((a.get("volume_usd") or {}).get("h24") or 0)
+        vol = float((a.get("volume_usd") or {}).get("h1") or 0)
         # pool_created_at (ISO8601) -> epoch utk filter umur token
         created = a.get("pool_created_at") or ""
         ts = 0.0
@@ -97,7 +103,7 @@ def gecko_pool_snapshot(cfg: TrenchesConfig, pool_address: str, network: str = "
     return MarketSnapshot(
         ts=0.0,  # pemanggil mengisi ts (time of fetch)
         price_usd=float(a.get("base_token_price_usd") or 0),
-        volume_usd=float((a.get("volume_usd") or {}).get("h24") or 0),
+        volume_usd=float((a.get("volume_usd") or {}).get("h1") or 0),
         liquidity_usd=float(a.get("reserve_in_usd") or 0),
         pool_created_ts=created_ts,
     )

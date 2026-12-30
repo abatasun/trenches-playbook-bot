@@ -16,7 +16,12 @@ class TrenchesConfig:
     network: str = "solana"
     # --- Discovery / proof-of-demand gate (dipakai di state WATCHING) ---
     min_liquidity_usd: float = 5_000.0       # pool reserves minimum
-    min_volume_usd: float = 2_000.0          # rolling volume minimum utk qualify
+    # [K257 30/12] Unit volume WAJIB = volume 1 jam (h1):
+    #   - backtest: 1 kolom candle 1h di data/pools/*.csv
+    #   - live    : GeckoTerminal volume_usd.h1 / DexScreener volume.h1
+    # Dulu live feed h24 -> gate absolut selalu lolos & dead-detect mati.
+    min_volume_usd: float = 2_000.0          # volume 1 jam minimum utk qualify
+    volume_window: str = "h1"                # marker unit (dokumentasi + test)
     max_token_age_s: float = 24 * 3600.0     # gak kejar token terlalu tua (lifecycle pendek)
     min_holders: int = 50                    # dari Birdeye (None = lewati gate holders)
 
@@ -61,13 +66,17 @@ class TrenchesConfig:
 
     # --- GMGN security hard-stop (docs: discard token kalau trigger) ---
     # Data disuplai dari luar (scan/gmgn.py) sbg field di MarketSnapshot —
-    # machine tetap pure. Kalau field None -> gate di-lewati.
+    # machine tetap pure.
+    # [K257 30/12] FAIL-CLOSED utk data KOTOR (query sukses tapi field kunci
+    # kosong): block entry, alih-alih diam-diam lolos. Data hilang total
+    # (CLI off / no key) tetap fail-open — GMGN bukan hard-dependency.
     gmgn_max_rug_ratio: float = 0.3          # rug_ratio > 0.3 = discard
     gmgn_max_sell_tax: float = 0.10          # sell_tax > 0.10 = discard
     gmgn_max_top10_rate: float = 0.6         # top_10_holder_rate > 0.6 = discard
     gmgn_min_smart_degens: int = 0           # smart_degen_count; 0 = nonaktif (jangan wajibkan)
     gmgn_max_bundler_rate: float = 1.0       # bundler_rate; 1.0 = nonaktif (jangan wajibkan)
     gmgn_max_insider_rate: float = 1.0       # rat_trader_rate; 1.0 = nonaktif
+    gmgn_require_data: bool = True           # data ada tapi "error" -> block (fail-closed)
 
     # --- Risk management (ACTIVE) ---
     sl_pct: float = 35.0                     # stop loss dari avg entry (volatilitas memecoin)

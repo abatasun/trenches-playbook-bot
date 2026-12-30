@@ -36,7 +36,8 @@ def evaluate(cfg: TrenchesConfig, pools: list[str]) -> dict:
     for p in pools:
         snaps = load_ohlcv_csv(p)
         res = replay(p.split("/")[-1][:14], snaps, cfg)
-        pnl = res.paper["realized_pnl_usd"]
+        # [K257 30/12] evaluasi wajib NET (gross - fees), bukan gross
+        pnl = res.paper["net_realized_pnl_usd"]
         buys = sum(1 for e in res.events if e.kind.name == "BUY_TRANCHE")
         if buys > 0:
             trades += 1

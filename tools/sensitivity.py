@@ -33,7 +33,8 @@ def outcome_for(scenario: list, cfg: TrenchesConfig) -> Outcome:
     res = replay("S", scenario, cfg)
     buys = sum(1 for e in res.events if e.kind == EventKind.BUY_TRANCHE)
     sells = sum(1 for e in res.events if e.kind not in (EventKind.NOTE, EventKind.BUY_TRANCHE))
-    return Outcome(res.final_state, buys, sells, res.paper["realized_pnl_usd"] > 0)
+    # Outcome pakai NET PnL (gross - fees) — [K257 30/12]
+    return Outcome(res.final_state, buys, sells, res.paper["net_realized_pnl_usd"] > 0)
 
 
 # parameter sweep grid: (nama, default, list variasi)

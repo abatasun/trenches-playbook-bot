@@ -70,7 +70,9 @@ def _ds_pair(pool: str) -> dict:
     d = {
         "token": (pr.get("baseToken") or {}).get("address"),
         "price": float(pr.get("priceUsd") or 0),
-        "volume": float((pr.get("volume") or {}).get("h24") or 0),
+        # [K257 30/12] h1 (bukan h24) — konsisten dgn threshold machine yang
+        # dikalibrasi di candle 1h (data/pools/*.csv).
+        "volume": float((pr.get("volume") or {}).get("h1") or 0),
         "liquidity": float((pr.get("liquidity") or {}).get("usd") or 0),
         "created": (pr.get("pairCreatedAt") or 0) / 1000.0 or None,
     }
@@ -155,7 +157,12 @@ def _wallet_data(cfg: TrenchesConfig, pool: str) -> dict:
 
 
 def _gmgn_data(cfg: TrenchesConfig, pool: str) -> dict | None:
-    """GMGN security. Aktif kalau key ada (env var ATAU config gmgn-cli)."""
+    """GMGN security. Aktif kalau key ada (env var ATAU config gmgn-cli).
+
+    [K257 30/12] Key ADA tapi fetch gagal -> return {"error": ...}, BUKAN
+    None — supaya gate machine fail-closed (block entry), bukan diam-diam
+    lolos. None hanya saat key memang tidak ada (GMGN bukan hard-dependency).
+    """
     gmgn_config = Path.home() / ".config" / "gmgn" / ".env"
     if not os.environ.get("GMGN_API_KEY") and not gmgn_config.exists():
         return None
@@ -163,10 +170,10 @@ def _gmgn_data(cfg: TrenchesConfig, pool: str) -> dict | None:
         token = gecko_pool_token_address(cfg, pool, network=cfg.network)
         _sleep()
         if not token:
-            return None
+            return {"error": "token_address_unavailable"}
         s = gmgn_security(token)
         _sleep()
-        return {
+        d = {
             "is_honeypot": s.is_honeypot,
             "rug_ratio": s.rug_ratio,
             "sell_tax": s.sell_tax,
@@ -177,8 +184,11 @@ def _gmgn_data(cfg: TrenchesConfig, pool: str) -> dict | None:
             "bundler_rate": s.bundler_rate,
             "rat_trader_rate": s.rat_trader_rate,
         }
-    except (DataSourceError, RateLimitError):
-        return None
+        if all(v is None for v in d.values()):
+            d["error"] = "gmgn_all_fields_none"
+        return d
+    except (DataSourceError, RateLimitError) as e:
+        return {"error": f"fetch_failed: {e}"}
 
 
 def _smartmoney_signal(cfg: TrenchesConfig, token_address: str,
@@ -592,7 +602,8 @@ class LivePaperRunner:
                         self._journal(ev.ts, pool, ev.kind.name, ev.price_usd,
                                       self.executor.realized_pnl, ev.close_frac, ev.msg)
                         self._notify(f"🔴 [TRENCHES-{self.cfg.network.upper()}] {ev.kind.name} {pool[:10]} "
-                                     f"{ev.msg} | realized PnL ${self.executor.realized_pnl:+,.2f} | "
+                                     f"{ev.msg} | realized PnL ${self.executor.realized_pnl:+,.2f} "
+                                     f"(net ${self.executor.net_realized_pnl:+,.2f}) | "
                                      f"capital ${self.executor.capital:,.0f}")
 
             if machine.is_terminal:
@@ -731,7 +742,8 @@ class LivePaperRunner:
             eq = self._equity_live()
             print(f"[{time.strftime('%H:%M:%S')}] cycle done | processed={processed}/{len(pool_ids)} "
                   f"| pools={len(self.machines)} | rl={len(self._rate_limited)} "
-                  f"| equity=${eq:,.2f} | pnl=${self.executor.realized_pnl:,.2f}")
+                  f"| equity=${eq:,.2f} | pnl=${self.executor.realized_pnl:,.2f} "
+                  f"(net ${self.executor.net_realized_pnl:,.2f})")
             elapsed = time.time() - cycle_start
             if elapsed < self.interval_s:
                 time.sleep(self.interval_s - elapsed)
