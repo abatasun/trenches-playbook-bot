@@ -64,9 +64,23 @@ class TestK84GmgnGate:
         assert "sell_tax" in out.msg
 
     def test_none_data_fails_open(self, monkeypatch):
-        """GMGN tidak tersedia → gate lewati (fail-open)."""
-        out = self._gate(_Sec(), monkeypatch)  # semua None
+        """GMGN tidak tersedia → gate lewati (fail-open).
+
+        [K259] Semantik baru: all-None = data kotor -> FAIL-CLOSED kalau CLI
+        ON. Skenario fail-open (kondisi lama) sekarang hanya saat layer OFF.
+        """
+        from regime import engine
+        monkeypatch.setattr(engine, "_gmgn_is_available", lambda: False)
+        out = self._gate(_Sec(), monkeypatch)  # semua None + CLI off
         assert out.kind == "BUY"
+
+    def test_none_data_blocks_when_cli_on(self, monkeypatch):
+        """[K259] all-None + CLI ON = data kotor -> block (fail-closed)."""
+        from regime import engine
+        monkeypatch.setattr(engine, "_gmgn_is_available", lambda: True)
+        out = self._gate(_Sec(), monkeypatch)
+        assert out.kind == "NOTE"
+        assert "fail-closed" in out.msg
 
     def test_no_data_passes(self, monkeypatch):
         from regime import engine

@@ -745,10 +745,50 @@ def _exit_unit_net(entry_px, ev_px, bar_px, band: float = 0.0):
 
 _GMGN_CACHE: dict = {}         # token16 -> (ts, GmgnSecurity)
 _GMGN_CACHE_TTL = 24 * 3600.0  # security data jarang berubah — cache 24j
+_GMGN_AVAILABLE: bool | None = None  # [K259] singleton — cek CLI sekali per proses
+
+
+def _gmgn_is_available() -> bool:
+    """[K259 30/12] Apakah gmgn-cli terkonfigurasi di mesin ini.
+
+    Singleton per proses (config jarang berubah mid-run; restart = re-cek).
+    Dipakai membedakan 'layer memang off' (fail-open) vs 'layer on tapi
+    fetch gagal' (fail-closed) — pola K257.
+    """
+    global _GMGN_AVAILABLE
+    if _GMGN_AVAILABLE is None:
+        try:
+            from trenches.gmgn import _gmgn_available
+            _GMGN_AVAILABLE = bool(_gmgn_available())
+        except Exception:
+            _GMGN_AVAILABLE = False
+    return _GMGN_AVAILABLE
+
+
+def _gmgn_dirty(sec) -> bool:
+    """[K259] True = data kotor: raw ber-error ATAU semua field kunci kosong.
+
+    Field kunci = yang dipakai gate (honeypot, rug_ratio, sell_tax, top10).
+    CATATAN RH/EVM: parser gmgn.py memetakan 'renounced_mint' — utk token
+    RH field itu selalu False walau token sehat (renounced:1), jadi TIDAK
+    masuk daftar field kunci (hindari false-block massal).
+    """
+    raw = getattr(sec, "raw", None) or {}
+    if raw.get("error"):
+        return True
+    keys = (getattr(sec, "is_honeypot", None), getattr(sec, "rug_ratio", None),
+            getattr(sec, "sell_tax", None), getattr(sec, "top10_holder_rate", None),
+            getattr(sec, "bundler_rate", None))
+    return all(k is None for k in keys)
 
 
 def _gmgn_security_cached(token_full: str, chain: str = "robinhood"):
-    """K84 — GMGN security dgn cache 24j (hemat kuota CLI)."""
+    """K84 — GMGN security dgn cache 24j (hemat kuota CLI).
+
+    [K259 30/12] Data KOTOR TIDAK di-cache — dulu error sekali = ter-cache
+    24j (entah lolos senyap versi lama, entah nge-block 24j kalau fail-closed
+    buta). Sekarang: dirty -> return tanpa cache -> BUY berikutnya retry.
+    """
     import time as _t
     key = token16_ = token_full[:16]
     rec = _GMGN_CACHE.get(key)
@@ -759,6 +799,8 @@ def _gmgn_security_cached(token_full: str, chain: str = "robinhood"):
         sec = gmgn_security(token_full, chain=chain)
     except Exception:
         return None
+    if _gmgn_dirty(sec):
+        return sec  # tidak masuk cache
     _GMGN_CACHE[key] = (_t.time(), sec)
     return sec
 
@@ -767,13 +809,28 @@ def _apply_gmgn_security_gate(ev: Event, token16: str, token_full: str | None,
                               chain: str = "robinhood") -> Event:
     """K84 — tolak entry bila GMGN security menunjukkan rug-pattern:
     honeypot, rug_ratio tinggi, top10 concentration >60%, bundler >30%.
-    GMGN tidak tersedia / data None = gate LEWATI (fail-open, dgn NOTE)."""
+
+    [K259 30/12] Pola fail-closed K257 (dulu fail-open total):
+    - Layer off (CLI tidak terkonfigurasi) -> gate LEWATI (fail-open, NOTE).
+    - Layer ON tapi data kotor (error / semua field kunci kosong) -> BLOCK.
+      Dulu kondisi ini lolos senyap = security gate bocor persis saat data
+      dibutuhkan. Escape hatch: env GMGN_REQUIRE_DATA=0 -> fail-open penuh.
+    - Data bersih tapi kosong SEBAGIAN -> dinilai field yang ada (ambil yang
+      terbaca; honeypot=False & rug_ratio=0 tetap informatif).
+    """
     if ev.kind != "BUY" or not token_full:
         return ev
     sec = _gmgn_security_cached(token_full, chain)
     if sec is None:
         return ev
     reasons = []
+    # fail-closed utk data kotor — hanya kalau layer memang ON
+    if _gmgn_dirty(sec) and _gmgn_is_available():
+        if os.environ.get("GMGN_REQUIRE_DATA", "1").strip() == "0":
+            return ev
+        return Event(kind="NOTE", price=ev.price, regime=ev.regime,
+                     msg="SKIP entry: K84 GMGN gate — data kotor/error "
+                         "(fail-closed K259; GMGN_REQUIRE_DATA=0 utk fail-open)")
     if sec.is_honeypot:
         reasons.append("honeypot")
     if sec.rug_ratio is not None and sec.rug_ratio > 0.3:
