@@ -1,0 +1,46 @@
+VONIS PREREG (hanya OOS yang menentukan):
+  F2 hd>0
+    F2 hd>0
+    TRAIN: blocked=  -29.42(n=11) rescued_pos= +22.22 kept=  +67.04(n=7) -> GUGUR
+    OOS: blocked=  -75.85(n=10) rescued_pos= +16.25 kept= -119.77(n=11) -> LOLOS
+  F2+ mcap>=100k
+    F2+ mcap>=100k
+    TRAIN: blocked=  -29.42(n=11) rescued_pos= +22.22 kept=  +67.04(n=7) -> GUGUR
+    OOS: blocked=  -79.01(n=13) rescued_pos= +16.25 kept= -116.61(n=8) -> LOLOS
+  F2t hd>=25
+    F2t hd>=25
+    TRAIN: blocked=  -29.42(n=11) rescued_pos= +22.22 kept=  +67.04(n=7) -> GUGUR
+    OOS: blocked=  -97.79(n=16) rescued_pos= +16.25 kept=  -97.83(n=5) -> LOLOS
+
+AUDIT STALENESS holders_delta (C events, token dgn >=2 event):
+  0x41560d 0x41560d: 1 pasang Δ identik: [('04/0402', 'BUY', 14.0, 14.0)]
+  0x4f5bd1 0x4f5bd1: 2 pasang Δ identik: [('01/1728', 'BUY', 329.0, 329.0), ('01/1841', 'SELL', 329.0, 329.0)]
+  0x717d38 0x717d38: 4 pasang Δ identik: [('06/1206', 'BUY', 81.0, 81.0), ('06/1324', 'SELL', 81.0, 81.0), ('06/1440', 'BUY', 81.0, 81.0)]
+  0xa2dc54 0xa2dc54: 1 pasang Δ identik: [('03/1749', 'BUY', 1.0, 1.0)]
+  0xbcc08d 0xbcc08d: 3 pasang Δ identik: [('05/1115', 'BUY', 0.0, 0.0), ('05/1220', 'SELL', 0.0, 0.0), ('06/0748', 'BUY', 0.0, 0.0)]
+  0xc46f6a 0xc46f6a: 1 pasang Δ identik: [('30/0224', 'BUY', 0.0, 0.0)]
+  total token dgn tanda stale: 6
+coverage hd TRAIN: 16/18
+coverage hd OOS: 21/21
+
+C BUY belum ke-pair (open/anti-klimaks): 1
+  0x98fad7 0x98fad7 ts=05/00:08 hd=6.0
+TRAIN: n=19 base=+37.62
+  F2 hd>0     blocked=  -29.42(n=11) rescued= +22.22( 76%) kept=  +67.04(n=8) -> GUGUR
+  F2t hd>=25  blocked=  -29.42(n=11) rescued= +22.22( 76%) kept=  +67.04(n=8) -> GUGUR
+OOS: n=22 base=-247.38
+  F2 hd>0     blocked=  -64.35(n=3) rescued=  +0.00(  0%) kept= -183.03(n=19) -> LOLOS
+      blok: 06/17:45 0x224a79   hd=-2361.0 usd=  -45.22
+      blok: 03/04:45 0x2cd810   hd=-146.0 usd=  -14.05
+      blok: 03/04:45 0x2cd810   hd=-146.0 usd=   -5.08
+  F2t hd>=25  blocked=  -86.29(n=9) rescued=  +0.00(  0%) kept= -161.09(n=13) -> LOLOS
+      blok: 06/17:45 0x224a79   hd=-2361.0 usd=  -45.22
+      blok: 03/16:23 0xa2dc54   hd=1.0 usd=  -16.51
+      blok: 03/04:45 0x2cd810   hd=-146.0 usd=  -14.05
+      blok: 03/04:45 0x2cd810   hd=-146.0 usd=   -5.08
+      blok: 03/12:12 0x41560d   hd=14.0 usd=   -1.88
+      blok: 04/08:10 0x98fad7   hd=6.0 usd=   -1.54
+
+OOS: loser >= $40 yang DILEWATKAN F2 (hd>0 -> gate tak memblok):
+  03/17:51 AMD[SM]    hd=609.0 usd=  -51.76
+  06/12:06 0x717d38   hd=81.0 usd=  -99.11

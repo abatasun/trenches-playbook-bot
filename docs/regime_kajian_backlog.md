@@ -493,6 +493,26 @@
 - **Status**: DITUTUP sementara — menunggu data, bukan menunggu ide.
 - **Status**: DITUTUP sementara — menunggu data, bukan menunggu ide.
 
+### K244 — Vonis floor mcap all-regimes SOL (`mcap_floor_all_regimes=False` hanya di trenches-solana) — PREREGISTER 08/12
+- **Konteks**: floor $500k dimatikan di repo SOL sejak 28/11 (paket eksperimen K202).
+  Vonis K202 07/12 HANYA menutup gate dump global — floor-SOL belum divonis → kajian ini.
+- **Preregister**: `trenches-solana/docs/preregister_k244_floorsol_vonis_0812.md`
+  (kriteria dipatok 08/12 SEBELUM lihat hasil: pertahankan OFF bila sub-floor
+  Σ ≥ +$50 & PF ex-top1 ≥ 1,0 & n SELL ≥ 20; ON-kan ulang bila Σ ≤ -$100 atau
+  WR < 40% & n ≥ 30; zona abu = perpanjang maks 7 hari lalu default ikut RH).
+- **Baseline n 08/12**: 183 BUY post-eksperimen → sub-floor 122 (68 sub-100k +
+  54 di 100-500k), pembanding ≥500k = 61.
+- **Batas vonis**: 21/12/2026 atau n SELL sub-floor ≥ 40 (mana duluan),
+  eksekusi manual dari jurnal (mcap wajib FIFO mcap ENTRY), hasil →
+  `vonis_k244_floorsol_<tanggal>.md`.
+- **UPDATE 08/12 — INTERIM VONIS: ZONA ABU** (`vonis_k244_floorsol_0812.md`):
+  sub-floor n=122 WR 43% Σ +$14 PFx1 0,97 (tetap-OFF ✗, ON ✗). PENTING:
+  komparator ≥500k justru terburuk (-$307, PF 0,60) — counterfactual floor-ON
+  -307$ vs aktual -294$: floor tidak menyelamatkan apa-apa. Perpanjangan
+  TUNGGAL s/d 15/12 (floor tetap OFF); cron one-shot no_agent rerun
+  `k244_vonis.py` 15/12 09:00. Masih abu → default ikut RH (floor ON).
+- **Status**: MENUNGGU VONIS FINAL 15/12.
+
 ## Bukti implementasi 01/09
 - `src/regime/base.py`: OpenPosition + mfe_pct/mfe_bars/entry_cost_pct; _update_mfe
   dipanggil di semua exit-loop; _exit bawa ctx bars_to_mfe/mfe_pct/entry_cost_pct.

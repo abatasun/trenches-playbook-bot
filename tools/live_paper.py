@@ -39,6 +39,14 @@ from trenches.data import (
 )
 from trenches.gmgn import gmgn_security
 
+# [K250 11/12] Recorder fill-forward: ukur biaya realita (harga poll vs harga
+# live saat eksekusi). Log-only — tidak mengubah keputusan mesin.
+try:
+    from tools.fill_forward import record_event as _ff_record, shutdown_all as _ff_shutdown
+except Exception:
+    _ff_record = None
+    _ff_shutdown = None
+
 ROOT = Path(__file__).resolve().parent.parent
 SLEEP_S = 6.0  # antar panggilan API (rate limit ~10/min)
 _LOCK_FH = None  # [K189] pegangan lock single-instance
@@ -560,6 +568,16 @@ class LivePaperRunner:
             for ev in events:
                 if ev.kind != EventKind.NOTE:
                     self.executor.apply(pool, ev)
+                    # [K250] recorder fill-forward: bandingkan harga eksekusi
+                    # paper (ev.price_usd) dengan harga live real-time. Log-only.
+                    if _ff_record is not None and ev.price_usd:
+                        try:
+                            tok_addr = gecko_pool_token_address(
+                                self.cfg, pool, network=self.cfg.network)
+                            _ff_record(self.cfg.network, tok_addr or pool,
+                                       ev.kind.name, ev.ts, ev.price_usd)
+                        except Exception:
+                            pass
                     if ev.kind == EventKind.BUY_TRANCHE:
                         pos_buy = self.executor.positions.get(pool)
                         usd_buy = pos_buy.entries[-1][2] if pos_buy and pos_buy.entries else 0.0
@@ -810,7 +828,12 @@ def main() -> int:
         cfg, interval_s=args.interval, max_pools=args.max_pools,
         telegram_token=args.telegram_token, telegram_chat=args.telegram_chat,
     )
-    runner.run_forever()
+    try:
+        runner.run_forever()
+    finally:
+        # [K250] drain recorder fill-forward sebelum exit (thread non-daemon)
+        if _ff_shutdown is not None:
+            _ff_shutdown()
     return 0
 
 

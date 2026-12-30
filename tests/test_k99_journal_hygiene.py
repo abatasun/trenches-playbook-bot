@@ -121,9 +121,10 @@ def test_kolom_baru_di_ujung_dan_baris_sejajar(tmp_path, monkeypatch):
     monkeypatch.setattr(engine, "_SHADOW_ONCHAIN", None)
     engine._journal_init()
     hdr = _rows(j)[0]
-    assert hdr[-6:-3] == ["entry_ctx_json", "exit_reason", "entry_usd"]  # K104
-    assert hdr[-3:] == ["exit_trigger_ts", "exit_confirm_ts", "exit_latency_s"]  # K163
-    assert hdr[-14:-6] == list(engine.ONCHAIN_COLS)    # blok C3 tidak bergeser (K163 +3 ekor)
+    assert hdr[-7:-4] == ["entry_ctx_json", "exit_reason", "entry_usd"]  # K104
+    assert hdr[-4:-1] == ["exit_trigger_ts", "exit_confirm_ts", "exit_latency_s"]  # K163
+    assert hdr[-1] == "holders_age_s"                  # [K241a] ekor baru
+    assert hdr[-15:-7] == list(engine.ONCHAIN_COLS)    # blok C3 tidak bergeser (K163 +3, K241a +1)
 
     pos = OpenPosition(price=0.001, ts=1.0)
     engine.set_entry_ctx(pos, {"mcap_usd": 123456.0, "retrace_pct": 4.5,
@@ -138,10 +139,10 @@ def test_kolom_baru_di_ujung_dan_baris_sejajar(tmp_path, monkeypatch):
     rows = _rows(j)
     assert all(len(r) == len(rows[0]) for r in rows)   # anti baris ragged
     buy, sell = rows[1], rows[2]
-    assert buy[-3] == "" and buy[-2] == "" and buy[-1] == ""   # BUY: tidak ada label exit
-    assert sell[-1] == ""                              # K104: BUY/SELL tanpa ctx entry_usd
-    assert sell[-5] == L.TP                            # label MESIN (K163: reason di -5)
-    snap = json.loads(sell[-6])
+    assert buy[-4] == "" and buy[-3] == "" and buy[-2] == "" and buy[-1] == ""  # BUY: tidak ada label exit
+    assert sell[-1] == ""                              # K241a: holders_age_s tak diisi test ini
+    assert sell[-6] == L.TP                            # label MESIN (K163: reason di -6)
+    snap = json.loads(sell[-7])
     assert snap["mcap_usd"] == 123456.0 and snap["lower_high_count"] == 2
     # gap label mesin: TP +40% vs realisasi +1,1%
     assert L.label_gap_pp(float(sell[7]), L.nominal_label_pct(sell[8])) == -38.9
@@ -159,7 +160,8 @@ def test_shadow_journal_ikut_punya_kolom_k99(tmp_path, monkeypatch):
     engine._shadow_journal_write("0xabc", "TOK", "C_POSTPUMP", ev,
                                  ctx={"entry_ctx_json": '{"mcap_usd":10.0}'})
     rows = _rows(sp)
-    assert rows[0][-6:-3] == ["entry_ctx_json", "exit_reason", "entry_usd"]
-    assert rows[0][-3:] == ["exit_trigger_ts", "exit_confirm_ts", "exit_latency_s"]
-    assert rows[-1][-5] == L.TP          # prefiks "[SHADOW C] " dibuang sebelum klasifikasi (K163 +3 ekor)
-    assert json.loads(rows[-1][-6])["mcap_usd"] == 10.0
+    assert rows[0][-7:-4] == ["entry_ctx_json", "exit_reason", "entry_usd"]
+    assert rows[0][-4:-1] == ["exit_trigger_ts", "exit_confirm_ts", "exit_latency_s"]
+    assert rows[0][-1] == "holders_age_s"   # [K241a] shadow ikut skema utama
+    assert rows[-1][-6] == L.TP          # prefiks "[SHADOW C] " dibuang sebelum klasifikasi (K163 +3 ekor)
+    assert json.loads(rows[-1][-7])["mcap_usd"] == 10.0

@@ -20,7 +20,7 @@ def test_engine_single_source_of_truth():
     cfg = open(r"D:/bots/trenches-playbook-bot/src/regime/config.py",
                encoding="utf-8", errors="ignore").read()
     assert "b_mom_entry_disabled: bool = False" in cfg   # K105
-    assert "c_entry_disabled: bool = False" in cfg       # K105
+    assert "c_entry_disabled: bool = True" in cfg        # K240 07/12 (operator; OOS K240)
     assert "k68_enabled: bool = True" in cfg             # K107
     assert "early_sl_pct: float = -25.0" in cfg
     assert "c_max_hold_bars: int = 24" in cfg

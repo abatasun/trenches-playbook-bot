@@ -91,7 +91,8 @@ def test_market_gate_sell_passthrough():
 def test_k202_experiment_flags_off():
     from regime.config import RegimeConfig as _C
     cfg = _C()
-    assert getattr(cfg, "mcap_floor_all_regimes", True) is False, \
-        "K202: eksperimen floor OFF — balikkan hanya atas perintah operator"
+    # [K226 04/12] floor ON 100k (operator, OOS 30d) — menyaingi baris lama K202.
+    assert getattr(cfg, "mcap_floor_all_regimes", True) is True, \
+        "K226: floor RH ON $100k — balikkan hanya atas perintah operator"
     assert getattr(cfg, "market_dump_gate_enabled", True) is False, \
         "K202: eksperimen dump-gate OFF — balikkan hanya atas perintah operator"

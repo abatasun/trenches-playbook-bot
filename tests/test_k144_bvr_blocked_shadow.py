@@ -103,7 +103,11 @@ def test_k144_no_gate_effect_engine_side():
     assert "observe_blocked" in blk
     # observe_blocked tidak boleh menimpa ev (nol efek)
     import re
-    seg = blk[blk.index("from .shadow_bvr_blocked"):blk.index("# K11(ii)")]
+    # [K251 10/12] segmen dipotong sebelum blok gate K251 (ev=gated_bm di sana
+    # SAH dari gate B mid-cap, bukan dari shadow K144) — bila K251 tidak ada,
+    # batas lama # K11(ii) dipakai (kompatibel).
+    _end = blk.index("# [K251") if "# [K251" in blk else blk.index("# K11(ii)")
+    seg = blk[blk.index("from .shadow_bvr_blocked"):_end]
     assert not re.search(r"ev\s*=\s*", seg), "K144 tidak boleh menimpa ev"
 
 

@@ -1,0 +1,38 @@
+
+===== SOL =====
+close total 73 | ber-cf n=33 (prereg >=30: YA)
+periode: 30/11 23:30 s/d 10/12 04:51
+  [split waktu utama]
+    TRAIN  (30/11 23:30 s/d 03/12 13:31): n=16 med +3.29 sum -6.80 menang 12/16  -> GUGUR
+    OOS    (sisanya): n=17 med +1.53 sum -4.72 menang 11/17  -> GUGUR
+  [cek silang split 15/15 literal]
+    TRAIN15: n=15 med +2.95 sum -22.65 menang 11/15  -> GUGUR
+    OOS15  : n=15 med +3.17 sum -7.60 menang 9/15  -> GUGUR
+  [sub-kelompok]
+    never-went (MFE<5%): n=22 med +3.81 sum +98.91 menang 20/22  -> OK
+    went-up    (MFE>=5%): n=11 med -2.99 sum -110.43 menang 3/11  -> GUGUR
+  [trigger mix (would_first)]
+    would_sl_weak       32  med +2.81 sum -20.31
+    would_sl_press       1  med +8.79 sum +8.79
+  TOTAL: med +2.95 sum -11.52
+  VONIS prereg (SOL): GUGUR (15/15 literal: GUGUR, went-up konsisten: tidak)
+
+===== RH =====
+close total 148 | ber-cf n=33 (prereg >=30: YA)
+periode: 01/12 11:33 s/d 10/12 04:54
+  [split waktu utama]
+    TRAIN  (01/12 11:33 s/d 04/12 15:34): n=16 med +4.24 sum +69.61 menang 11/16  -> OK
+    OOS    (sisanya): n=17 med +0.72 sum +96.61 menang 9/17  -> OK
+  [cek silang split 15/15 literal]
+    TRAIN15: n=15 med +5.09 sum +70.56 menang 11/15  -> OK
+    OOS15  : n=15 med -0.11 sum +89.10 menang 7/15  -> GUGUR
+  [sub-kelompok]
+    never-went (MFE<5%): n=29 med +3.39 sum +193.06 menang 18/29  -> OK
+    went-up    (MFE>=5%): n=4 med -1.56 sum -26.84 menang 2/4  -> GUGUR
+  [trigger mix (would_first)]
+    would_sl_weak       24  med +2.96 sum +148.12
+    would_sl_press       9  med -0.83 sum +18.10
+  TOTAL: med +1.78 sum +166.22
+  VONIS prereg (RH): LULUS (15/15 literal: GUGUR, went-up konsisten: tidak)
+
+RINGKAS: SOL=GUGUR | RH=LULUS

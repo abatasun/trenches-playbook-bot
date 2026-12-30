@@ -109,10 +109,11 @@ def test_journal_init_migrates_old_header(tmp_path, monkeypatch):
     engine._journal_init()
     rows = list(csv.reader(open(j, encoding="utf-8")))
     # C3+K99+K104: kolom aditif di UJUNG; blok cost/MFE tidak bergeser
-    assert rows[0][-14:-6] == list(engine.ONCHAIN_COLS)
-    assert rows[0][-6:-3] == list(engine.EXIT_META_COLS)
-    assert rows[0][-3:] == list(engine.EXIT_LATENCY_COLS)
-    assert rows[0][-22:-18] == ["entry_cost_pct", "exit_cost_pct", "bars_to_mfe", "mfe_pct"]
+    assert rows[0][-15:-7] == list(engine.ONCHAIN_COLS)
+    assert rows[0][-7:-4] == list(engine.EXIT_META_COLS)
+    assert rows[0][-4:-1] == list(engine.EXIT_LATENCY_COLS)
+    assert rows[0][-1] == "holders_age_s"   # [K241a]
+    assert rows[0][-23:-19] == ["entry_cost_pct", "exit_cost_pct", "bars_to_mfe", "mfe_pct"]
     assert len(rows[1]) == len(rows[0])   # baris lama di-pad
     assert rows[1][2] == "TOK"            # data lama utuh
 
@@ -128,12 +129,13 @@ def test_journal_write_new_columns(tmp_path, monkeypatch):
     engine._journal_write("0xabc123", "TOK", "C_POSTPUMP", ev_buy, ctx={})
     engine._journal_write("0xabc123", "TOK", "C_POSTPUMP", ev, ctx=ev.ctx)
     rows = list(csv.reader(open(j, encoding="utf-8")))
-    assert rows[0][-14:-6] == list(engine.ONCHAIN_COLS)
-    # blok lama tidak bergeser: cost(4) + executor(1) + exit(3) = indeks -17..-9
-    assert rows[2][-22:-14] == ["", "1.2", "2", "15.0", "C_POSTPUMP", "", "", ""]
-    assert rows[2][-14:-6] == [""] * 8
+    assert rows[0][-15:-7] == list(engine.ONCHAIN_COLS)
+    # blok lama tidak bergeser: cost(4) + executor(1) + exit(3) = indeks -18..-10
+    assert rows[2][-23:-15] == ["", "1.2", "2", "15.0", "C_POSTPUMP", "", "", ""]
+    assert rows[2][-15:-7] == [""] * 8
     # K99: baris SELL punya label mesin (dulu hanya string manusia di msg)
-    assert rows[2][-5] == "TP"
-    assert rows[1][-4] == ""              # BUY: exit_reason kosong
+    assert rows[2][-6] == "TP"
+    assert rows[1][-5] == ""              # BUY: exit_reason kosong
     # K163: kolom latency kosong utk bar-exit (jujur kosong)
-    assert rows[2][-3:] == ["", "", ""]
+    assert rows[2][-4:-1] == ["", "", ""]
+    assert rows[2][-1] == ""              # [K241a] holders_age_s kosong di unit test

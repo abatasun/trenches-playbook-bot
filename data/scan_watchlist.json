@@ -37,5 +37,38 @@
   "bm_top10_pct": 63.1,
   "bm_cluster_wallets": 48,
   "bm_cluster_supply_pct": 78.5
+ },
+ "0x46cee840dbb767b9787e7edf746bc264e42c7777": {
+  "symbol": "Astraeus",
+  "pool": "0x46cee840dbb767b9787e7edf746bc264e42c7777",
+  "score": 80,
+  "price_added": 2.5502573e-05,
+  "mcap_added": 25502.57,
+  "added_ts": 1797444059.7441888,
+  "bm_top10_pct": 88.8,
+  "bm_cluster_wallets": 6,
+  "bm_cluster_supply_pct": 75.4
+ },
+ "0xf8c04f62925d0e36ee2008f24be1e4d4010b7777": {
+  "symbol": "apple",
+  "pool": "0xf8c04f62925d0e36ee2008f24be1e4d4010b7777",
+  "score": 76,
+  "price_added": 7.5278082e-06,
+  "mcap_added": 7527.81,
+  "added_ts": 1797793234.9466693,
+  "bm_top10_pct": 79.9,
+  "bm_cluster_wallets": 8,
+  "bm_cluster_supply_pct": 11.2
+ },
+ "0x08c3dfaeb1b7460bf317b9630f4a1719200a7777": {
+  "symbol": "TROIS",
+  "pool": "0x08c3dfaeb1b7460bf317b9630f4a1719200a7777",
+  "score": 84,
+  "price_added": 8.3538842e-06,
+  "mcap_added": 8353.88,
+  "added_ts": 1797919255.688888,
+  "bm_top10_pct": 87.0,
+  "bm_cluster_wallets": 7,
+  "bm_cluster_supply_pct": 69.8
  }
 }

@@ -30,7 +30,8 @@ TOK = "0x7eebda046d3c1234567890abcdef1234567890ab"
 N_ONCHAIN = len(engine.ONCHAIN_COLS)
 N_EXIT_META = len(engine.EXIT_META_COLS)
 N_LATENCY = len(engine.EXIT_LATENCY_COLS)   # [K163]
-N_TAIL = N_ONCHAIN + N_EXIT_META + N_LATENCY
+N_HOLDERS_AGE = len(engine.HOLDERS_AGE_COLS)  # [K241a]
+N_TAIL = N_ONCHAIN + N_EXIT_META + N_LATENCY + N_HOLDERS_AGE
 NCOL = 23 + N_TAIL
 
 
@@ -99,7 +100,8 @@ def test_migrasi_tambah_kolom_onchain_pad_baris_lama(tmp_path, monkeypatch):
     assert len(rows[0]) == NCOL
     assert rows[0][23:23 + N_ONCHAIN] == list(engine.ONCHAIN_COLS)
     assert rows[0][23 + N_ONCHAIN:23 + N_ONCHAIN + len(engine.EXIT_META_COLS)] == list(engine.EXIT_META_COLS)
-    assert rows[0][-3:] == list(engine.EXIT_LATENCY_COLS)
+    assert rows[0][-3 - N_HOLDERS_AGE:-N_HOLDERS_AGE] == list(engine.EXIT_LATENCY_COLS)
+    assert rows[0][-N_HOLDERS_AGE:] == list(engine.HOLDERS_AGE_COLS)
     assert all(len(r) == NCOL for r in rows[1:]), [len(r) for r in rows[1:]]
     assert rows[1][:23] == ROW23.split(",")          # nilai lama utuh
     assert rows[1][23:] == [""] * N_TAIL             # kolom baru kosong
@@ -260,7 +262,7 @@ def test_journal_init_header_lengkap_dan_berisi_pool(tmp_path, monkeypatch):
     monkeypatch.setattr(engine, "JOURNAL", j)
     engine._journal_init()
     r = rows_of(j)
-    assert len(r[0]) == NCOL and r[0][-7] == "onchain_pool" and r[0][-5] == "exit_reason" and r[0][-1] == "exit_latency_s"
+    assert len(r[0]) == NCOL and r[0][-8] == "onchain_pool" and r[0][-6] == "exit_reason" and r[0][-2] == "exit_latency_s" and r[0][-1] == "holders_age_s"
     assert len(r[1]) == NCOL
 
 
@@ -270,6 +272,6 @@ def test_migrasi_7_ke_8_kolom_onchain(tmp_path, monkeypatch):
     monkeypatch.setattr(engine, "JOURNAL", j)
     engine._journal_init()
     r = rows_of(j)
-    assert len(r[0]) == NCOL and r[0][-7] == "onchain_pool" and r[0][-1] == "exit_latency_s"
+    assert len(r[0]) == NCOL and r[0][-8] == "onchain_pool" and r[0][-2] == "exit_latency_s" and r[0][-1] == "holders_age_s"
     assert r[1][29] == "OK" and r[1][30] == ""
-    assert r[1][NCOL - 3:] == ["", "", ""]             # K99+K104: blok exit meta kosong
+    assert r[1][NCOL - 4:] == ["", "", "", ""]          # K99+K104+K241a: blok tail kosong

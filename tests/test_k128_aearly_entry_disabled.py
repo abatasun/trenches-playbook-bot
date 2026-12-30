@@ -61,7 +61,7 @@ def test_k128_config_flag_default_true():
 def test_k128_anti_clobber_k105_flags():
     cfg_txt = (ROOT / "src/regime/config.py").read_text(encoding="utf-8", errors="ignore")
     assert "b_mom_entry_disabled: bool = False" in cfg_txt
-    assert "c_entry_disabled: bool = False" in cfg_txt
+    assert "c_entry_disabled: bool = True" in cfg_txt       # K240 07/12 (operator; OOS K240)
 
 
 if __name__ == "__main__":

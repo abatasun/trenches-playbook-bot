@@ -1,0 +1,2 @@
+﻿COUNT=0
+KID PID=14764 NAME=conhost.exe CMD=\??\C:\WINDOWS\system32\conhost.exe 0x4
