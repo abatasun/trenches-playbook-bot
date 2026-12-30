@@ -82,6 +82,16 @@ class TrenchesConfig:
     gmgn_max_insider_rate: float = 1.0       # rat_trader_rate; 1.0 = nonaktif
     gmgn_require_data: bool = True           # data ada tapi "error" -> block (fail-closed)
 
+    # --- Rugcheck security layer kedua (api.rugcheck.xyz, keyless) [K258 30/12] ---
+    # Melengkapi GMGN: authority/transfer-fee/LP-lock/risk-score dari sumber
+    # berbeda. Solana-only (dict None dari pemanggil utk network lain).
+    # Prinsip sama dgn GMGN: fail-closed utk data kotor, warn TIDAK diblok.
+    rugcheck_max_score: float = 3000.0       # score_normalised > ini = block (3000 ≈ mati; aktifkan via retune prereg)
+    rugcheck_max_transfer_fee_pct: float = 0.10  # sell/transfer tax > 10% = block
+    rugcheck_min_lp_locked_pct: float = 0.0  # LP lock < ini = block; 0 = nonaktif
+    rugcheck_block_levels: tuple = ("danger", "crit")  # risks level -> hard block
+    rugcheck_require_data: bool = True       # data kotor/error -> block (fail-closed)
+
     # --- Risk management (ACTIVE) ---
     sl_pct: float = 35.0                     # stop loss dari avg entry (volatilitas memecoin)
     tp1_pct: float = 40.0                    # TP1: jual 40% posisi

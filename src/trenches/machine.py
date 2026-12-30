@@ -30,6 +30,10 @@ class MarketSnapshot:
     gmgn_security: dict | None = None  # {is_honeypot, rug_ratio, sell_tax, top10_holder_rate,
     #                                   renounced_mint, renounced_freeze, smart_degen_count,
     #                                   bundler_rate, rat_trader_rate}
+    # Rugcheck layer kedua [K258 30/12] — di-supply live_paper (solana-only):
+    # {score_normalised, lp_locked_pct, mint_authority, freeze_authority,
+    #  transfer_fee_pct, risk_levels[]} atau {"error": ...} = data kotor
+    rugcheck: dict | None = None
 
 
 # ──────────────────────────────────────────────
@@ -352,14 +356,16 @@ class PostPumpReclaimMachine:
             score, reasons = self._risk_checklist(snap)
             wallet_blocked = self._wallet_blocked(snap, reasons)
             gmgn_blocked = self._gmgn_blocked(snap, reasons)
+            rugcheck_blocked = self._rugcheck_blocked(snap, reasons)
             self.metrics.notes.append(
                 f"CHECKLIST score={score}/4 ({','.join(reasons) or 'none'})"
                 + (" WALLET-BLOCKED" if wallet_blocked else "")
-                + (" GMGN-BLOCKED" if gmgn_blocked else ""))
-            if wallet_blocked or gmgn_blocked or score < self.cfg.min_checklist_score:
+                + (" GMGN-BLOCKED" if gmgn_blocked else "")
+                + (" RUGCHECK-BLOCKED" if rugcheck_blocked else ""))
+            if wallet_blocked or gmgn_blocked or rugcheck_blocked or score < self.cfg.min_checklist_score:
                 self._transition(MachineState.ABSORBED,
                                  f"risk filter gagal (score {score}/4, wallet={wallet_blocked}, "
-                                 f"gmgn={gmgn_blocked}) — skip entry")
+                                 f"gmgn={gmgn_blocked}, rugcheck={rugcheck_blocked}) — skip entry")
                 return
             self._entry_tranche(1, snap, events)
             self._transition(MachineState.ACTIVE, f"entry 1 — managing TP/SL (checklist {score}/4)")
@@ -435,6 +441,61 @@ class PostPumpReclaimMachine:
                 and g["rat_trader_rate"] > self.cfg.gmgn_max_insider_rate:
             blocked = True
             reasons.append(f"insider={g['rat_trader_rate']:.2f}")
+        return blocked
+
+    def _rugcheck_blocked(self, snap: MarketSnapshot, reasons: list[str]) -> bool:
+        """Rugcheck hard-stop layer kedua [K258 30/12] — api.rugcheck.xyz.
+
+        Prinsip sama dgn GMGN gate:
+        - dict None -> layer nonaktif (network lain / off) -> TIDAK block
+        - dict {"error": ...} ATAU field kunci semua kosong -> FAIL-CLOSED
+          (block) kalau cfg.rugcheck_require_data
+        - warn TIDAK diblok (token sehat punya warn); danger/crit -> block
+        """
+        g = snap.rugcheck
+        if not g:
+            return False  # layer nonaktif (by design)
+        # field "bernilai" = bisa dinilai baik/buruk; list kosong TIDAK dihitung
+        has_key_field = bool(
+            g.get("score_normalised") is not None
+            or g.get("lp_locked_pct") is not None
+            or g.get("mint_authority")
+            or g.get("freeze_authority")
+            or g.get("transfer_fee_pct") is not None
+            or (g.get("risk_levels") or []))
+        if self.cfg.rugcheck_require_data and (g.get("error") or not has_key_field):
+            reasons.append("rugcheck_data_dirty")
+            return True
+        blocked = False
+        # risk levels danger/crit
+        levels = g.get("risk_levels") or []
+        bad = [lv for lv in levels if lv in self.cfg.rugcheck_block_levels]
+        if bad:
+            blocked = True
+            reasons.append(f"rugcheck={'+'.join(bad)}")
+        # score_normalised (tinggi = buruk)
+        sc = g.get("score_normalised")
+        if sc is not None and sc > self.cfg.rugcheck_max_score:
+            blocked = True
+            reasons.append(f"rugcheck_score={sc:.0f}")
+        # mint/freeze authority masih aktif
+        if g.get("mint_authority") is not None:
+            blocked = True
+            reasons.append("mint_authority")
+        if g.get("freeze_authority") is not None:
+            blocked = True
+            reasons.append("freeze_authority")
+        # transfer fee (sell tax ekuivalen Token-2022)
+        tf = g.get("transfer_fee_pct")
+        if tf is not None and tf > self.cfg.rugcheck_max_transfer_fee_pct:
+            blocked = True
+            reasons.append(f"transfer_fee={tf:.2f}")
+        # LP lock minimum
+        lp = g.get("lp_locked_pct")
+        if lp is not None and self.cfg.rugcheck_min_lp_locked_pct > 0 \
+                and lp < self.cfg.rugcheck_min_lp_locked_pct:
+            blocked = True
+            reasons.append(f"lp_lock={lp:.1f}%")
         return blocked
 
     def _risk_checklist(self, snap: MarketSnapshot) -> tuple[int, list[str]]:

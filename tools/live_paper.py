@@ -191,6 +191,29 @@ def _gmgn_data(cfg: TrenchesConfig, pool: str) -> dict | None:
         return {"error": f"fetch_failed: {e}"}
 
 
+def _rugcheck_data(cfg: TrenchesConfig, pool: str) -> dict | None:
+    """Rugcheck security layer kedua [K258 30/12] — SOLANA-only, keyless.
+
+    None = layer nonaktif (network bukan solana). Key ada tapi gagal ->
+    {"error": ...} supaya gate machine fail-closed (pola GMGN K257).
+    """
+    if cfg.network != "solana":
+        return None
+    try:
+        from trenches.rugcheck import rugcheck_report
+        token = gecko_pool_token_address(cfg, pool, network=cfg.network)
+        _sleep()
+        if not token:
+            return {"error": "token_address_unavailable"}
+        rep = rugcheck_report(token)
+        _sleep()
+        if rep is None:
+            return {"error": "rugcheck_fetch_failed"}
+        return rep.to_gate_dict()
+    except (DataSourceError, RateLimitError) as e:
+        return {"error": f"rugcheck_failed: {e}"}
+
+
 def _smartmoney_signal(cfg: TrenchesConfig, token_address: str,
                        cache: dict, feed_ts: float, window_s: int = 3600) -> int | None:
     """Jumlah buy smart money untuk token ini dalam window (default 1 jam).
@@ -501,6 +524,7 @@ class LivePaperRunner:
             if near_entry:
                 wl = _wallet_data(self.cfg, pool)
                 gm = _gmgn_data(self.cfg, pool)
+                rc = _rugcheck_data(self.cfg, pool)  # [K258] layer kedua, solana-only
                 # GMGN enrichment (31/08): KARNE fields yang n/a — TIDAK masuk
                 # MarketSnapshot (dataclass market-data); disimpan di variabel lokal
                 # utk KARNE block + state. Bug 31/08: di-spread ke snapshot → TypeError.
@@ -529,6 +553,8 @@ class LivePaperRunner:
                                   top10_concentration=wl.get("top10_concentration"))
                 if gm:
                     kwargs["gmgn_security"] = gm
+                if rc:
+                    kwargs["rugcheck"] = rc  # [K258] rugcheck layer kedua
                 # Smart money signal (observasional): apakah token ini baru
                 # dibeli smart money? Tidak mengubah keputusan — hanya log utk
                 # evaluasi apakah signal punya nilai prediktif.
