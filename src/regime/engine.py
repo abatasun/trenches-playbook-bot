@@ -3085,6 +3085,19 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                                live_px, getattr(pos, "price", None))
                 except Exception:
                     pass
+                # [K262 31/12] shadow fast-cut "dead-entry": bars>=2 & MFE_live<1%
+                # (kajian exit fase-3: 81/105 NOMFE-loss mfe<1% Σ-$341; OOS split
+                # tanda sama) — COUNTERFACTUAL log-only, NOMFE K134 tetap jalur
+                # exit nyata. Fail-open, rollback: fast_cut_shadow_enabled=False.
+                try:
+                    from .shadow_fastcut import observe_tick as _sfc_tick
+                    _sfc_tick(cfg, token16, meta.get("symbol", token16[:8]),
+                              getattr(st, "strategy_regime", "") or getattr(strat, "regime", "") or "",
+                              live_px, getattr(pos, "price", None),
+                              getattr(pos, "bars", None),
+                              trail_peak=getattr(pos, "trail_peak", None))
+                except Exception:
+                    pass
                 # [K169/K170 11/11] shadow exit overlay lane D: cap lahir-merah
                 # (-5% bila bars>=2 & MFE<2%) & floor trail (entry*0,97 utk
                 # posisi pernah hijau >=+2%) — COUNTERFACTUAL log-only (NOMFE
@@ -3286,6 +3299,17 @@ def _k85_watch_loop(cfg: RegimeConfig, stop_event=None) -> None:
                                     outcome_pct=getattr(ev, "outcome_pct", None),
                                     usd=getattr(ev, "usd", None),
                                     mfe_pct=getattr(ev, "mfe_pct", None))
+                    except Exception:
+                        pass
+                    # [K262 31/12] fast-cut: pasangkan outcome exit nyata dgn
+                    # hit dead-entry yang pernah tercatat (pairing close).
+                    try:
+                        from .shadow_fastcut import observe_close as _sfc_close
+                        _sfc_close(cfg, token16,
+                                   outcome_pct=getattr(ev, "outcome_pct", None),
+                                   usd=getattr(ev, "usd", None),
+                                   exit_reason=(getattr(ev, "msg", "") or "")[:60],
+                                   mfe_pct=getattr(ev, "mfe_pct", None))
                     except Exception:
                         pass
                     # [K169/K170 11/11] overlay D: pasangkan outcome exit nyata

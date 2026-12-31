@@ -74,7 +74,8 @@ class TestWiring:
         # [K204 28/11] hook TP/SL lane-C shadow menambah ~1.300 char lagi
         # → 8500 → 10500.
         # [K215 30/11] hook VR mikro 1m/20m menambah ~500 lagi → 10500 → 11500.
-        seg = src[i:i + 11500]
+        # [K262 31/12] hook fast-cut shadow menambah ~1.500 lagi → 11500 → 13000.
+        seg = src[i:i + 13000]
         assert "nomfe_live_enabled" in seg
         assert "K85 real-time NOMFE" in seg
         # urutan SL -> TP -> NOMFE -> trailing

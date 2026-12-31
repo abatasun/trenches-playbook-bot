@@ -590,6 +590,17 @@ class RegimeConfig:
     # Rollback: shadow_microtp_enabled=False + restart (1 flag).
     shadow_microtp_enabled: bool = True
     shadow_microtp_threshold_pct: float = 2.0
+    # --- [K262 31/12] SHADOW FAST-CUT "dead-entry" (log-only, NOL gate) ---
+    # Latar (kajian exit fase-3, jurnal 30h n=292): 105 NOMFE-loss Σ-$495 dgn
+    # MFE p50 0,6%; 81/105 mfe<1% (Σ-$341, mayoritas rugi 0..-0,5% = drag).
+    # Sim cut flat bars>=2 & MFE<1%: hemat ≈ +$280/30h; OOS split (mid 11/12)
+    # desain n=28 Σ-$212 / blind n=53 Σ-$129 — tanda sama dua sisi.
+    # Instrumen: jalur live K85 ~90s → 1 baris jsonl saat kondisi terpicu
+    # (dedupe/posisi) + baris "close" saat SELL. Kriteria promosi: hemat
+    # bersih >= +$100/30h DAN maks 1 winner >=+5% terblokir (kanon shadow).
+    # Rollback: fast_cut_shadow_enabled=False + restart (1 flag).
+    fast_cut_shadow_enabled: bool = True
+    fast_cut_mfe_pct: float = 1.0
     # --- [K169/K170 11/11] SHADOW EXIT OVERLAY lane D (log-only, NOL gate) ---
     # Latar (jurnal 30h lane D, n=53 SELL): TRAIL n=44 med -2,3% (med MFE 8,8%)
     # — trail 10% ikut turun dari peak rendah; lahir-merah (MFE<2%) n=16 med

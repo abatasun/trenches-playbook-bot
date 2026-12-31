@@ -106,7 +106,8 @@ class TestWiring:
         # [K193 28/11] hook BE-stop shadow menambah ~700 lagi → 7000 → 8500.
         # [K204 28/11] hook TP/SL lane-C shadow menambah ~1.300 lagi → 8500 → 10500.
         # [K215 30/11] hook VR mikro 1m/20m menambah ~500 lagi → 10500 → 11500.
-        segmen = src[i:i + 11500]
+        # [K262 31/12] hook fast-cut shadow menambah ~1.500 lagi → 11500 → 13000.
+        segmen = src[i:i + 13000]
         assert "k85_tp_live_enabled" in segmen
         assert "K85 real-time TP" in segmen
         assert "exit_liq_cap_pct" in segmen
