@@ -259,6 +259,13 @@ class RegimeConfig:
     # kan); R=1 GAGAL OOS (S2 +1.791$) → run_min=2. Kasus pemicu 0x985ff6 6x
     # entry 34j (1W/5L). Rollback: reentry_c_guard=False + restart.
     reentry_c_guard: bool = True
+    # [K260 31/12] Guard re-entry ekor LINTAS-regime: blokir BUY token yg exit
+    # terakhirnya ekor (<= -50%) dalam 72j (mirror K11-D/K123-C, domain semua
+    # regime — kanonis 7/7 korban lane C gap 0,7-11,5j di luar cakupan K11).
+    # OOS split-waktu 31/12 (oos_cooldown_tail_rh.py): design set-terblokir
+    # Σ-$354 (1 WIN +$48), blind Σ-$80 (0 WIN), korelasi +0,839. Kandidat #2
+    # lessons fase-2. Rollback: reentry_tail_guard=False + restart (1 flag).
+    reentry_tail_guard: bool = True
     # [K124 26/10] SOFT GATE RETRACE lane C: retrace <65% → size ×0,5 tier
     # (RESIZE, bukan blok). OOS split 12/09 (usd riil): S1 +2.054$/S2 +2.571$;
     # Sept +5.242$; Okt -617$ (n=12, winner dangkal — diterima). Studi: 23%

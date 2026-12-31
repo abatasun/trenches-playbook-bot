@@ -939,6 +939,44 @@ _C_RECENT_RUNS: dict = {}
 _C_RUN_RESET_S = 24 * 3600.0     # exit >24j sebelumnya = run mulai dari 1 lagi
 
 
+# ── K260 (31/12, OOS split-waktu 31/12 — harness oos_cooldown_tail_rh.py) ────
+# Cooldown re-entry LINTAS-regime pasca-exit EKOR (outcome <= -50%).
+# OOS: desain 31/08-01/12 (n=576) / buta 01/12-30/12 (n=288). Set-terblokir:
+# design 7 SELL Σ-$354 (1 WIN +$48), blind 1 SELL -$80 (0 WIN) — kedua sisi
+# menguntungkan, KORELASI +0,839, cakupan overlap K11 = 0/7 (semua korban
+# lane C_POSTPUMP, gap 0,7-11,5j; K11 hanya melindungi D_MIGRATED). Kandidat
+# #2 dari lessons fase-2 (ekor SL 4x Σ-$634; AAPL[SM] -53% dua kali).
+# Rollback: reentry_tail_guard=False + restart (1 flag).
+TAIL_REENTRY_PCT = -50.0
+TAIL_REENTRY_COOLDOWN_S = 72 * 3600.0
+
+
+def _apply_tail_reentry_gate(ev: Event, token16: str,
+                             pct: float = TAIL_REENTRY_PCT,
+                             cooldown_s: float = TAIL_REENTRY_COOLDOWN_S) -> Event:
+    """K260 — BUY (semua regime) diblok bila exit terakhir token sama adalah
+    EKOR (outcome <= pct, default -50%) dalam cooldown_s terakhir (72j).
+    Pure, testable. Mirror K11/K130/K123; domain lintas-regime (kanonis
+    K260: 7/7 korban lane C). _RECENT_EXITS diisi _record_exit_for_cooldown
+    (dipanggil tiap SELL dijurnal) + restore jurnal saat boot."""
+    if ev.kind != "BUY":
+        return ev
+    rec = _RECENT_EXITS.get(token16)
+    if not rec:
+        return ev
+    ts_exit, out = rec
+    if out > pct:
+        return ev  # bukan ekor → bukan domain K260
+    age = time.time() - ts_exit
+    if age >= cooldown_s:
+        return ev
+    return Event(
+        kind="NOTE", price=ev.price, regime=ev.regime,
+        msg=(f"SKIP entry: K260 re-entry ekor {out:.1f}% <= {pct:.0f}% "
+             f"{age/3600:.1f}j lalu < {cooldown_s/3600:.0f}j — "
+             f"OOS blind -$80 vs design -$354 (oos_cooldown_tail_rh)"))
+
+
 def _c_runs_restore(journal_path: str | None = None):
     """Restore run-minus tracker dari journal (idempotent, urut ts)."""
     try:
@@ -1401,6 +1439,10 @@ def _apply_d_vol_gate(ev: Event, vol_ratio: float | None,
 # (semua-regime mengikuti flag config night_gate_all_regimes).
 C_NIGHT_ENABLED = False
 print("[GATE] K92 C-night %s" % ("AKTIF" if C_NIGHT_ENABLED else "DIMATIKAN (K111 24/10)"))
+print("[GATE] K260 re-entry ekor %s" % (
+    "AKTIF (<= -50% / 72j, lintas-regime)"
+    if getattr(RegimeConfig(), "reentry_tail_guard", False)
+    else "DIMATIKAN (reentry_tail_guard=False)"))
 
 
 def _apply_c_night_gate(ev: Event, all_regimes: bool = False) -> Event:
@@ -3578,6 +3620,44 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
         except Exception as _e3:
             _SHADOW_ONCHAIN = None
             print(f"[C3] shadow on-chain MATI (non-fatal): {type(_e3).__name__}: {str(_e3)[:70]}")
+    # [K260 31/12] restore recent-exits utk guard re-entry ekor (lintas-regime,
+    # <= TAIL_REENTRY_PCT dalam TAIL_REENTRY_COOLDOWN_S). Blok K81-persist lama
+    # digerbangi REENTRY_COOLDOWN_S>0 (off sejak K108) → tak pernah jalan; K260
+    # butuh datanya walau K81 off. Semantik: exit TERAKHIR per token dalam
+    # window (bukan first-hit), lalu saring yang ekor. (Posisi SETELAH init
+    # sampler: test K188 menjaga urutan `if _SOL_NET:` < build_default_sampler
+    # dalam 6k char pertama run_forever.)
+    if getattr(cfg, "reentry_tail_guard", False):
+        try:
+            import csv as _csv260
+            _j260 = ROOT / "logs" / "regime_journal.csv"
+            _cut260 = time.time() - TAIL_REENTRY_COOLDOWN_S - 3600
+            _last260: dict = {}
+            if _j260.exists():
+                with open(_j260, newline="", encoding="utf-8-sig") as _fh260:
+                    for _r260 in _csv260.DictReader(_fh260):
+                        try:
+                            if _r260.get("event_kind") != "SELL":
+                                continue
+                            _ts260 = float(_r260.get("ts") or 0)
+                            if _ts260 < _cut260:
+                                continue
+                            _tok260 = (_r260.get("token") or "")[:16]
+                            if _tok260 and (_tok260 not in _last260
+                                            or _ts260 > _last260[_tok260][0]):
+                                _last260[_tok260] = (
+                                    _ts260, float(_r260.get("outcome_pct") or 0.0))
+                        except (ValueError, TypeError):
+                            continue
+            _n260 = 0
+            for _tok260, (_ts260, _out260) in _last260.items():
+                if _out260 <= TAIL_REENTRY_PCT:
+                    _record_exit_for_cooldown(_tok260, _out260, ts=_ts260)
+                    _n260 += 1
+            print(f"K260-persist: {len(_last260)} exit terakhir di-scan, "
+                  f"{_n260} ekor (<= {TAIL_REENTRY_PCT:.0f}%) di-restore")
+        except Exception as _e260:
+            print(f"K260-persist gagal (non-fatal): {_e260}")
     _discovered: set = set()  # token yang pernah dilihat discovery (anti duplikat)
     # K46-speed: tiered scan state
     _cycle_no = 0
@@ -4557,6 +4637,16 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         gated_c = _apply_cooldown_c_gate(ev, token[:16])
                         if gated_c.kind == "NOTE":
                             ev = gated_c
+                            is_skip_note = True
+                            _last_note[token] = ev.msg
+                            if strat.pos is not None:
+                                strat.pos = None
+                    # [K260 31/12] re-entry ekor lintas-regime (<= -50% dalam 72j)
+                    if (ev.kind == "BUY"
+                            and getattr(cfg, "reentry_tail_guard", False)):
+                        gated_tail = _apply_tail_reentry_gate(ev, token[:16])
+                        if gated_tail.kind == "NOTE":
+                            ev = gated_tail
                             is_skip_note = True
                             _last_note[token] = ev.msg
                             if strat.pos is not None:
