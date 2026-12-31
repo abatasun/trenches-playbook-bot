@@ -103,7 +103,12 @@ _ENTRY_CTX_KEYS = ("mcap_usd", "vol_ratio", "holders_delta", "retrace_pct",
                    "lower_high_count", "absorb_bars", "entry_cost_pct",
                    "est_price_impact_pct", "gate", "gate_dev",
                    "mcap_24h_pct",  # [K157 09/11] usulan #5: kondisi pasar global saat entry
-                   "liq_mcap_ratio")  # [K165 11/11] artikel preset Liq/MCap ≥5% (log-only)
+                   "liq_mcap_ratio",  # [K165 11/11] artikel preset Liq/MCap ≥5% (log-only)
+                   # [K261 31/12] pengayaan snapshot entry fase-2 (log-only, nol API baru):
+                   "token_age_s",      # usia token saat entry (st.age_s; None=jujur kosong)
+                   "liq_usd_entry",    # likuiditas absolut USD saat BUY (st.liquidity_usd)
+                   "liq_usd_exit",     # likuiditas absolut USD saat SELL (mirror holders_at_exit)
+                   "holders_at_entry") # level holders saat BUY (bukan delta)
 _SHADOW_ONCHAIN = None        # di-set di run_forever; None = fitur mati (fail-safe)
 
 
@@ -4407,6 +4412,26 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                                 (st.liquidity_usd or 0) / st.mcap_usd * 100, 2)
                     except Exception:
                         pass
+                    # [K261 31/12] pengayaan snapshot entry utk fase-2 (log-only):
+                    # usia token, liq absolut USD, level holders. Sumber = state
+                    # yang sudah ada (nol API baru); None = jujur kosong (kanon
+                    # entry_ctx_snapshot). Dibaca semua event (BUY+SELL).
+                    try:
+                        _age261 = st.age_s()
+                        if _age261 is not None:
+                            ctx["token_age_s"] = round(float(_age261), 1)
+                    except Exception:
+                        pass
+                    try:
+                        if st.holders is not None:
+                            ctx["holders_at_entry"] = int(st.holders)
+                    except Exception:
+                        pass
+                    try:
+                        if st.liquidity_usd and st.liquidity_usd > 0:
+                            ctx["liq_usd_entry"] = round(float(st.liquidity_usd), 2)
+                    except Exception:
+                        pass
                     # all-in cost estimasi (kajian O2): entry saat BUY, exit saat SELL
                     if ev.kind == "BUY":
                         ec = estimate_cost_pct(
@@ -4440,6 +4465,14 @@ def run_forever(cfg: RegimeConfig | None = None) -> int:
                         lh51 = st.liq_history or []
                         if lh51 and len(lh51) >= 2 and lh51[0]:
                             ctx["liq_ratio_exit"] = round(lh51[-1] / lh51[0], 2)
+                        # [K261 31/12] liq absolut USD saat SELL (mirror
+                        # holders_at_exit) — investigasi ekor: liq drop ke
+                        # berapa USD sebelum harga break.
+                        try:
+                            if st.liquidity_usd and st.liquidity_usd > 0:
+                                ctx["liq_usd_exit"] = round(float(st.liquidity_usd), 2)
+                        except Exception:
+                            pass
                         if ev.ctx.get("bars_to_mfe") is not None:
                             ctx.setdefault("bars_to_mfe", ev.ctx["bars_to_mfe"])
                     # K9 fix: bar 4h stale → tolak entry baru (data tidak sehat)
