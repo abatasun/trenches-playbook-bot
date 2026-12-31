@@ -32,6 +32,9 @@ class _St:
 
 
 def _cfg(**over):
+    # [Retire 31/12] test ini menguji MEKANISME log_gate → log wajib dinyalakan
+    # eksplisit (default live kini False, vonis retire stream-C).
+    over.setdefault("entry_gate_log_enabled", True)
     return dataclasses.replace(RegimeConfig(), **over)
 
 

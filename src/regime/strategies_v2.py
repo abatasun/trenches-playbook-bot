@@ -325,7 +325,8 @@ class PostPumpStrategy(RegimeStrategy):
             # catat apa yang AKAN diblok — tanpa efek ke keputusan. File:
             # logs/regime_k114_shadow.jsonl. Aktif saat gate live = tidak menulis.
             if (not getattr(c, "k114_grind_gate", False)
-                    and getattr(c, "k114_shadow_enabled", True)):
+                    and getattr(c, "k114_shadow_enabled", True)
+                    and getattr(c, "k114_shadow_retired", False) is False):
                 _sh = self._k114_blocked(bar, force=True)
                 if _sh and getattr(self, "_k114_shadow_bar_ts", 0.0) != float(bar.ts):
                     self._k114_shadow_bar_ts = float(bar.ts)

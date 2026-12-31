@@ -284,6 +284,11 @@ class RegimeConfig:
     #       masih under rally-high → blok entry 1 bar.
     # Flag induk k114_grind_gate: False = no-op penuh (rollback 1 flag + restart).
     k114_grind_gate: bool = False
+    # [Retire 31/12] shadow k114 & gate_log K97: vonis final (docs/vonis_k114_rerun_0712.md
+    # "gate tetap") / C8 health-tool sudah jadi konsumen arsip. Log-only tanpa
+    # pertanyaan terbuka = redundant. Rollback: True + restart.
+    k114_shadow_retired: bool = True
+    entry_gate_log_enabled: bool = False
     k114_reject_streak_bars: int = 4      # min rejection dalam window
     k114_window_bars: int = 6             # window sliding rejection (bar 4h)
     k114_dump_close_high_ratio: float = 0.78  # close/high < rasio → dump-bar

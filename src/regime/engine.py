@@ -630,7 +630,8 @@ def _apply_entry_basis_gate(ev: Event, st, cfg, token_full: str | None = None,
             GATE_EPX_LOGGED.clear()
         try:
             from .gate_log import log_gate
-            log_gate(st=st, regime=getattr(ev, "regime", ""), verdict=verdict,
+            if getattr(cfg, "entry_gate_log_enabled", True):
+                log_gate(st=st, regime=getattr(ev, "regime", ""), verdict=verdict,
                      dev_pct=dev, bar_ts=bar_ts, entry_px=ev.price, mkt_px=mkt,
                      bot_pool=bot_pool, pool_seen=seen, pool_hit=1 if hit else 0,
                      liq_usd=liq, enforced=enforce, note=note)
