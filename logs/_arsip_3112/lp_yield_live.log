@@ -1,0 +1,211 @@
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[03:11:41] TICK | px=1417.448861 | equity=$6,096.24 | vsHODL=$+25.94 | fee=+13.24 il=-0.44 
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[03:19:52] fetch gagal — retry cycle berikutnya
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[06:59:54] fetch gagal — retry cycle berikutnya
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[09:48:21] fetch gagal (Gecko+DexScreener) — retry 5 menit
+[09:53:21] TICK | px=1144.831361 | equity=$5,507.39 | vsHODL=$+27.60 | fee=+12.99 il=+23.68 
+[15:53:19] TICK | px=1170.437232 | equity=$5,580.42 | vsHODL=$+45.16 | fee=+12.36 il=-5.20 
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[20:18:17] TICK | px=1230.857503 | equity=$5,743.44 | vsHODL=$+77.31 | fee=+11.04 il=-10.26 
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[20:20:28] TICK | px=1230.857503 | equity=$5,754.49 | vsHODL=$+88.35 | fee=+11.04 il=+0.00 
+[20:20:28] next tick in 6 jam
+[02:20:26] TICK | px=1120.060081 | equity=$5,505.69 | vsHODL=$+79.56 | fee=+11.79 il=+20.59 
+[02:20:26] next tick in 6 jam
+[08:20:24] TICK | px=1337.236492 | equity=$6,014.17 | vsHODL=$+117.62 | fee=+8.53 il=-29.52 
+[08:20:24] next tick in 6 jam
+[14:20:24] TICK | px=1234.837025 | equity=$5,793.20 | vsHODL=$+118.45 | fee=+9.25 il=+8.42 
+[14:20:24] next tick in 6 jam
+[20:20:22] TICK | px=1126.416692 | equity=$5,549.27 | vsHODL=$+109.37 | fee=+10.50 il=+19.58 
+[20:20:22] next tick in 6 jam
+[02:20:20] TICK | px=1167.243630 | equity=$5,656.16 | vsHODL=$+127.82 | fee=+9.70 il=-8.75 
+[02:20:20] next tick in 6 jam
+[08:20:20] TICK | px=1475.156254 | equity=$6,349.96 | vsHODL=$+154.66 | fee=+9.76 il=-17.08 
+[08:20:20] next tick in 6 jam
+[14:20:18] fetch gagal (Gecko+DexScreener) — retry 5 menit
+[14:25:18] TICK | px=1561.140431 | equity=$6,537.90 | vsHODL=$+156.35 | fee=+10.03 il=+8.34 
+[14:25:18] next tick in 6 jam
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[18:22:31] fetch gagal (Gecko+DexScreener) — retry 5 menit
+[18:27:31] TICK | px=1298.288274 | equity=$5,986.21 | vsHODL=$+174.02 | fee=+9.28 il=-8.38 
+[18:27:31] next tick in 6 jam
+[00:27:28] TICK | px=1466.766231 | equity=$6,361.98 | vsHODL=$+184.86 | fee=+10.34 il=-0.50 
+[00:27:29] next tick in 6 jam
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[01:16:33] TICK | px=1375.069846 | equity=$6,186.72 | vsHODL=$+208.21 | fee=+10.42 il=+0.00 
+[01:16:33] next tick in 6 jam
+[07:16:31] TICK | px=1354.662215 | equity=$6,149.24 | vsHODL=$+214.94 | fee=+7.05 il=+0.33 
+[07:16:31] next tick in 6 jam
+[13:16:32] TICK | px=1213.084982 | equity=$5,835.88 | vsHODL=$+208.25 | fee=+5.27 il=+11.97 
+[13:16:32] next tick in 6 jam
+[19:16:30] TICK | px=1295.823813 | equity=$6,027.70 | vsHODL=$+220.85 | fee=+3.49 il=-9.12 
+[19:16:31] next tick in 6 jam
+[01:16:29] TICK | px=1070.132247 | equity=$6,209.21 | vsHODL=$+209.21 | fee=+3.15 il=+40.70 [rebalance #1 @ 1070.132247 (cost $18.00)]
+[01:16:29] next tick in 6 jam
+[07:16:30] TICK | px=1073.382413 | equity=$6,223.19 | vsHODL=$+214.08 | fee=+4.88 il=-43.91 
+[07:16:31] next tick in 6 jam
+[13:16:29] TICK | px=964.368665 | equity=$5,915.63 | vsHODL=$+212.12 | fee=+5.75 il=+7.71 
+[13:16:29] next tick in 6 jam
+[19:16:27] TICK | px=951.007700 | equity=$5,883.01 | vsHODL=$+216.96 | fee=+6.97 il=+2.14 
+[19:16:28] next tick in 6 jam
+[01:16:28] TICK | px=847.495135 | equity=$6,215.80 | vsHODL=$+215.80 | fee=+6.99 il=+26.50 [rebalance #2 @ 847.495135 (cost $18.00)]
+[01:16:29] next tick in 6 jam
+[07:16:27] TICK | px=995.089776 | equity=$6,721.69 | vsHODL=$+199.22 | fee=+4.38 il=-15.40 
+[07:16:27] next tick in 6 jam
+[13:16:25] TICK | px=987.085774 | equity=$6,698.74 | vsHODL=$+204.61 | fee=+3.25 il=-2.13 
+[13:16:26] next tick in 6 jam
+[19:16:27] TICK | px=803.281696 | equity=$6,067.02 | vsHODL=$+223.53 | fee=+2.19 il=-16.73 
+[19:16:27] next tick in 6 jam
+[01:16:25] fetch gagal (Gecko+DexScreener) — retry 5 menit
+[01:21:26] TICK | px=861.960222 | equity=$6,278.14 | vsHODL=$+226.93 | fee=+1.52 il=-1.88 
+[01:21:26] next tick in 6 jam
+[07:21:24] fetch gagal (Gecko+DexScreener) — retry 5 menit
+[07:26:25] TICK | px=859.549247 | equity=$6,271.14 | vsHODL=$+228.47 | fee=+1.47 il=-0.07 
+[07:26:26] next tick in 6 jam
+[13:26:26] TICK | px=796.995540 | equity=$6,048.96 | vsHODL=$+227.73 | fee=+1.85 il=+2.59 
+[13:26:27] next tick in 6 jam
+[19:26:25] TICK | px=904.433518 | equity=$6,430.42 | vsHODL=$+228.87 | fee=+1.67 il=+0.53 
+[19:26:25] next tick in 6 jam
+[01:26:23] TICK | px=925.430096 | equity=$6,503.55 | vsHODL=$+227.67 | fee=+1.59 il=+2.79 
+[01:26:23] next tick in 6 jam
+[07:26:24] fetch gagal (Gecko+DexScreener) — retry 5 menit
+[07:31:25] fetch gagal (Gecko+DexScreener) — retry 5 menit
+[07:36:26] TICK | px=822.857699 | equity=$6,148.11 | vsHODL=$+235.32 | fee=+2.23 il=-5.42 
+[07:36:26] next tick in 6 jam
+[13:36:25] TICK | px=931.430410 | equity=$6,528.08 | vsHODL=$+230.96 | fee=+2.01 il=+6.37 
+[13:36:25] next tick in 6 jam
+[19:36:23] TICK | px=770.883212 | equity=$5,963.51 | vsHODL=$+234.70 | fee=+3.15 il=-0.59 
+[19:36:23] next tick in 6 jam
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[22:35:27] fetch gagal (Gecko+DexScreener) — retry 5 menit
+[22:40:28] SKIP | px=678.340924 | equity=$5,612.51 | vsHODL=$+0.00 | fee=+0.00 il=+0.00 [skip: tick valid terakhir 138m lalu (< 3h) — indikasi proses paralel]
+[22:40:28] next tick in 6 jam
+[04:40:25] SKIP | px=756.435153 | equity=$6,585.19 | vsHODL=$+0.00 | fee=+0.00 il=+0.00 [skip: tick valid terakhir 136m lalu (< 3h) — indikasi proses paralel]
+[04:40:25] next tick in 6 jam
+[10:40:26] SKIP | px=635.430294 | equity=$6,059.84 | vsHODL=$+0.00 | fee=+0.00 il=+0.00 [skip: tick valid terakhir 133m lalu (< 3h) — indikasi proses paralel]
+[10:40:26] next tick in 6 jam
+[16:40:23] fetch gagal (Gecko+DexScreener) — retry 5 menit
+[16:45:23] fetch gagal (Gecko+DexScreener) — retry 5 menit
+[16:50:24] SKIP | px=678.963512 | equity=$6,263.43 | vsHODL=$+0.00 | fee=+0.00 il=+0.00 [skip: tick valid terakhir 141m lalu (< 3h) — indikasi proses paralel]
+[16:50:24] next tick in 6 jam
+[22:50:21] SKIP | px=632.961974 | equity=$6,064.50 | vsHODL=$+0.00 | fee=+0.00 il=+0.00 [skip: tick valid terakhir 138m lalu (< 3h) — indikasi proses paralel]
+[22:50:22] next tick in 6 jam
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[07:15:08] fetch gagal (Gecko+DexScreener) — retry 5 menit
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\lp_yield_live.py", line 43, in <module>
+    raise SystemExit(run_forever())
+                     ~~~~~~~~~~~^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\src\lp_yield\runner.py", line 327, in run_forever
+    time.sleep(300)
+    ~~~~~~~~~~^^^^^
+KeyboardInterrupt
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[07:16:11] fetch gagal (Gecko+DexScreener) — retry 5 menit
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\lp_yield_live.py", line 43, in <module>
+    raise SystemExit(run_forever())
+                     ~~~~~~~~~~~^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\src\lp_yield\runner.py", line 327, in run_forever
+    time.sleep(300)
+    ~~~~~~~~~~^^^^^
+KeyboardInterrupt
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[07:18:17] fetch gagal (Gecko+DexScreener) — retry 5 menit
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\lp_yield_live.py", line 43, in <module>
+    raise SystemExit(run_forever())
+                     ~~~~~~~~~~~^^
+  File "C:\Users\akunp\.cursor\projects\empty-window\trenches-playbook-bot\src\lp_yield\runner.py", line 327, in run_forever
+    time.sleep(300)
+    ~~~~~~~~~~^^^^^
+KeyboardInterrupt
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[19:30:44] TICK | px=602.661554 | equity=$5,923.94 | vsHODL=$+243.30 | fee=+0.28 il=-3.42 
+  [POOL-SCAN] pool NET lain lebih menguntungkan:
+    NET/USDG 0.90% liq=$263,250 vol24=$1,262,250 est share $259.04/hari (aktif: $3.74/hari)
+    NET/USDG 0.90% liq=$119,106 vol24=$263,395 est share $119.42/hari (aktif: $3.74/hari)
+    NET/USDG 0.90% liq=$585,924 vol24=$348,429 est share $10.73/hari (aktif: $3.74/hari)
+  [K35] streak 1/3 (adv 6826%)
+[19:30:47] next tick in 6 jam
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[21:50:16] TICK | px=695.828823 | equity=$6,347.97 | vsHODL=$+252.92 | fee=+1.38 il=-8.24 
+  [POOL-SCAN] pool NET lain lebih menguntungkan:
+    NET/USDG 0.90% liq=$344,706 vol24=$2,309,556 est share $361.69/hari (aktif: $18.57/hari)
+    NET/USDG 0.90% liq=$136,249 vol24=$867,350 est share $343.76/hari (aktif: $18.57/hari)
+    NET/USDG 0.90% liq=$50,868 vol24=$91,915 est share $97.57/hari (aktif: $18.57/hari)
+  [K35] streak 2/3 (adv 1848%)
+[21:50:21] next tick in 6 jam
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[21:53:38] fetch gagal (Gecko+DexScreener) — retry 5 menit
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[13:10:43] fetch gagal (Gecko+DexScreener) — retry 5 menit
+[13:15:45] TICK | px=668.694291 | equity=$6,228.02 | vsHODL=$+253.66 | fee=+0.06 il=-0.69 
+  [POOL-SCAN] pool NET lain lebih menguntungkan:
+    NET/USDG 0.90% liq=$177,409 vol24=$655,444 est share $199.5/hari (aktif: $0.75/hari)
+    NET/USDG 0.90% liq=$199,361 vol24=$504,922 est share $136.77/hari (aktif: $0.75/hari)
+    NET/USDG 0.90% liq=$321,125 vol24=$745,143 est share $125.19/hari (aktif: $0.75/hari)
+[13:15:48] migrate pool → NET/USDG 0.90% (unggul 19850% x3 scan, cost $35.85) — K35
+[13:15:48] next tick in 6 jam
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[07:47:51] TICK | px=801.035294 | equity=$6,785.00 | vsHODL=$+191.27 | fee=+0.19 il=+26.73 
+  [POOL-SCAN] pool NET lain lebih menguntungkan:
+    NET/USDG 0.90% liq=$181,234 vol24=$792,505 est share $236.13/hari (aktif: $2.53/hari)
+    NET/USDG 0.90% liq=$377,352 vol24=$914,621 est share $130.16/hari (aktif: $2.53/hari)
+    NET/USDG 0.90% liq=$236,391 vol24=$501,281 est share $114.51/hari (aktif: $2.53/hari)
+  [K35] streak 1/3 (adv 9233%)
+[07:47:52] next tick in 6 jam
+LP Yield Bot — pool NET/USDG 1.5% | capital $6,000 | capture 30% | rebalance ±20%
+PAPER ONLY. Ctrl+C untuk stop.
+
+[13:10:33] fetch gagal (Gecko+DexScreener) — retry 5 menit
+regime_live + lp_yield_live import OK (py3.14 venv D)

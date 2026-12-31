@@ -1,0 +1,929 @@
+K81-persist: 1 recent-exits di-restore dari journal
+Regime Engine v2 — 49 token | capital $1,000/token
+PAPER ONLY. Ctrl+C untuk stop.
+
+[K85] real-time SL watch loop aktif (interval 180s)
+[start] discovery persisten dimuat: 451 token
+[05:03] scan tiered: fast=14 slow=442 (proses 456)
+[gmgn-cache] HIT token info robinhood:0x6c44cc8102cc1469aa1a24254cdd135ec89d7f67 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x986c2f2f7881cc1767a22919a6543f9ce291e62c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x986c2f2f7881cc1767a22919a6543f9ce291e62c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x62c71cd34a52c30d894419cbcc55db2afa8032ea — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x62c71cd34a52c30d894419cbcc55db2afa8032ea — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf55a7efd4f5597388c2067cc82b4dd491b9d6be6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x285a9ddf53bef60ebcc55f5752724a30ef7b2d17 — 0 call ke GMGN
+[05:06] ℹ️ [C_POSTPUMP] NOTE 0x285a9d @ $0.000565 | SKIP entry: C night gate (K92) — jam malam 05:xx (22-07: n=135 WR 24% avg -9,5% vs siang -0,1%)
+[gmgn-cache] HIT token info robinhood:0x38cdc65b82c66fc206d09192e6b123fdabf21cfe — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x38cdc65b82c66fc206d09192e6b123fdabf21cfe — 0 call ke GMGN
+[05:07] ℹ️ [C_POSTPUMP] NOTE 0x38cdc6 @ $0.000122 | SKIP entry: distribusi terdeteksi (0 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0xbcd819255ca640e49325e5facc22cb6968a0026d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xbcd819255ca640e49325e5facc22cb6968a0026d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x685c00b625cb8ca1e791a17db453dbd189a65981 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x685c00b625cb8ca1e791a17db453dbd189a65981 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xee049979960d5e42b389b941ec45790ca7b6e1f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xee049979960d5e42b389b941ec45790ca7b6e1f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8e41fd25e85e624560fa50ff9f117a02cd30b8b3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8e41fd25e85e624560fa50ff9f117a02cd30b8b3 — 0 call ke GMGN
+[05:10] ... 10/456 token diproses
+[gmgn-cache] HIT token info robinhood:0xb4ebf16f805c3e307242728c1aa3c1ee07e965f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb4ebf16f805c3e307242728c1aa3c1ee07e965f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf2451a31a0ada3aca28c6649623a4e7176081e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf2451a31a0ada3aca28c6649623a4e7176081e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6b5a6e2129ef558b4ea63d651d3e9692665900c3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6b5a6e2129ef558b4ea63d651d3e9692665900c3 — 0 call ke GMGN
+[05:12] GRVL[SM]: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0x39dbed3a2bd333467115de45665cc57f813c4571 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xca9c78dd337a67f6e0077f65f5e9218719d30edf — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5a8625d314fdd298101d87932a784b756a401e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf24f8f6b08fe87cf062e833a732ad7f636064bc8 — 0 call ke GMGN
+[05:15] ℹ️ [C_POSTPUMP] NOTE 0x093af7 @ $0.000588 | SKIP entry: distribusi terdeteksi (3 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0xcdcabf520be369123c36796f9e53680c657f08f0 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xa8211c77ddd23e6b0929442d3d3a5bcb7212271f — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xee5576fa1bcaa380e591d01245f406f3f384eb01 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x39dbed3a2bd333467115de45665cc57f813c4571 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x15d36b6a28d8327abc7afabf0f106ae2c9af5c4d — 0 call ke GMGN
+[05:17] ... 20/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x57c0e45cb534413d1c20a4240955d6bb250bb4f1 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xcebc0cfbc5dd0893a9e3b9d0f75b211ddf5934a0 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd5f1afea47b1a9eab414d2ee740cf1d6d039e725 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe7df71858b078134510b5e6844e502c0839cd524 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x2e8c31162b855a2ffa90f6f8634643ad6f111e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5173b8ea6923c2d40267890d45c46a3480954773 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x18e674231a58c239dc7daedcffe15ec3a24cff5c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xca9c78dd337a67f6e0077f65f5e9218719d30edf — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8ec17c059f250a5c19566c3fc56ee13a343dd283 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe4b8723d202fdd0298b1d7496a86656b2986c532 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x0e0d2c89a5a019fe1cf762e5e33187631dacc21b — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x24d8657e10af588b12de3e102a116f77b9e35ee8 — 0 call ke GMGN
+[05:22] ... 30/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x8226dda5f73619dedc671e09be738fa308da1944 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x07499f3c1b7beedd4e4c635e44983bad4e7ad736 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x385b36ff682ab4c76e7c37a66b96aabc466471d5 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x0f421d05e67b9e25d754e8e685af91b37bff6cef — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5f62c57e5c537887117eef828b7e3ad41c009feb — 0 call ke GMGN
+[05:24] ℹ️ [C_POSTPUMP] NOTE 0x8ea7c6 @ $0.001629 | SKIP entry: distribusi terdeteksi (24 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0xe7e521fea973e2102652260beb0e21618be62d2e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xcb5566e73bee5390c75df834d4727dcecc65fc87 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf8bc08092c06db6148114dcf82af881f1085f92b — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8cf33e3026604bd85677e7bc6e04d256571b6653 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x2e8c31162b855a2ffa90f6f8634643ad6f111e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x77061b45c5e4d440bd681b5f72bd0f4231a6fc04 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5317c0d077d2eeb639448939b930d49c4984b63b — 0 call ke GMGN
+[05:27] ... 40/456 token diproses
+[gmgn-cache] HIT token info robinhood:0xd5f1afea47b1a9eab414d2ee740cf1d6d039e725 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd18528b39da6464b3662c331a52181ecb15b1e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xa5071374ffdfa53b37b5a9686e076e90df3faccc — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x56910d4409f3a0c78c64dd8d0545ff0705389870 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe934e36a439c94017b64a3fece66af12099abf50 — 0 call ke GMGN
+[gmgn-cache] HIT market kline robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4:4h:100 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x85a574f2ff0795685f58d1d7b0d4b51f148ac489 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x27e9d5067596132936427ee311f05b339a50eba6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xbc9e7b1c5c0081f4ae85e71ec95703d3dec9ffad — 0 call ke GMGN
+[05:32] ℹ️ [C_POSTPUMP] NOTE 0xf995af @ $0.001913 | SKIP entry: distribusi terdeteksi (13 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x29ffc36bcc7d857f325b435533041c3dd9fa26e5 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x29ffc36bcc7d857f325b435533041c3dd9fa26e5 — 0 call ke GMGN
+[05:33] ... 50/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x5173d45a1191ee33cbb7d8c7e65f21b04ed54802 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6b1d42927b1a84ec28fa88d4fc6fa7af404966be — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x7630c95ffad193bf036122294b9a756d962ddcad — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x9fe1a89c2b5a702dd2f5eb9f783a08e3d6cec737 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xaa07a0e9209e16ac99708c3ec70159c6ef3128a3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xbe98b75361935b18d688409424a869a4c3dc7401 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x9e7abd3c9139d14e4c86dce0e455aab7a0c2fb3e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xce09140499936f0d3811e27119ecede913441292 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd39c5ed5231c86d2df7c86c5825dec3e61d937a8 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xded852de9fe9ba9b6f27f39e8e81cf851a5c79cc — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe9ab3214a9b77baebfde2b6d17dec4823599ff6f — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf0dbd85e85bd6704b00eedb7c2590559ca12b871 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf0dbd85e85bd6704b00eedb7c2590559ca12b871 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x12d5ee7917ca430073c3a638ee1e6f0648a98a01 — 0 call ke GMGN
+[05:38] ... 60/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x5d9144d2d017386519a7134fcc7f1e4ba22f920c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x1b0e319c6a659f002271b69db8a7df2f911c153e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe81880c1c5054245e036359f5c7be31606e79f56 — 0 call ke GMGN
+[05:39] ℹ️ [C_POSTPUMP] NOTE JINQIAN @ $0.000036 | SKIP entry: distribusi terdeteksi (25 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x812486eaea648819853f8e372dc9f1516c7868bd — 0 call ke GMGN
+[05:40] FAMI: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0xb528a38ea684ed26ea0eee9de5d222da6228c10d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x3ec8a8174129d5cbecef67ee2af8621319c34c03 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xdce5c6317222c5b6e5d963eeac010dfc4da9e6da — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x1c1daef0300551adbfbe403e7d567b6c5aff566f — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xc32b91fe216af1b834db02f33326e983ad8cf201 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x52f380a513112428723abf8afed125824e4a1e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x15d36b6a28d8327abc7afabf0f106ae2c9af5c4d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x07ebb29a38fbcb41563817e5e19f2cec619c90d2 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb7eaecc89d3e2f9fd597d61726ae824900db8360 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x89314dd83f307d7d9bc19ff261888027fa531658 — 0 call ke GMGN
+K81-persist: 1 recent-exits di-restore dari journal
+Regime Engine v2 — 49 token | capital $1,000/token
+PAPER ONLY. Ctrl+C untuk stop.
+
+[K85] real-time SL watch loop aktif (interval 180s)[start] K94 watchdog starvasi lane D aktif (warmup 6j, cycle>=4, cov_min 50%, repeat 24j, window 7h) — 0 proses baru, nempel di cycle
+
+[start] discovery persisten dimuat: 451 token
+[05:44] scan tiered: fast=14 slow=442 (proses 456)
+[05:46] ℹ️ [C_POSTPUMP] NOTE 0x285a9d @ $0.000397 | SKIP entry K89: mcap $381,965 < $500,000 (mcap<$164K WR14% -$16.7K sejak Sept)
+[05:47] ℹ️ [C_POSTPUMP] NOTE 0x38cdc6 @ $0.000130 | SKIP entry: distribusi terdeteksi (0 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0xbcd819255ca640e49325e5facc22cb6968a0026d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xbcd819255ca640e49325e5facc22cb6968a0026d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x685c00b625cb8ca1e791a17db453dbd189a65981 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x685c00b625cb8ca1e791a17db453dbd189a65981 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xee049979960d5e42b389b941ec45790ca7b6e1f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xee049979960d5e42b389b941ec45790ca7b6e1f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8e41fd25e85e624560fa50ff9f117a02cd30b8b3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8e41fd25e85e624560fa50ff9f117a02cd30b8b3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb4ebf16f805c3e307242728c1aa3c1ee07e965f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb4ebf16f805c3e307242728c1aa3c1ee07e965f7 — 0 call ke GMGN
+[05:50] ... 10/456 token diproses
+[gmgn-cache] HIT token info robinhood:0xf2451a31a0ada3aca28c6649623a4e7176081e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf2451a31a0ada3aca28c6649623a4e7176081e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6b5a6e2129ef558b4ea63d651d3e9692665900c3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6b5a6e2129ef558b4ea63d651d3e9692665900c3 — 0 call ke GMGN
+[05:52] GRVL[SM]: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0x5c9a6a0353f1edc67b22f2cdcfe9294f5a889b60 — 0 call ke GMGN
+[05:54] ℹ️ [C_POSTPUMP] NOTE 0x093af7 @ $0.000585 | SKIP entry: distribusi terdeteksi (3 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x39dbed3a2bd333467115de45665cc57f813c4571 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4 — 0 call ke GMGN
+[05:57] ... 20/456 token diproses
+[gmgn-cache] HIT token info robinhood:0xd7321801caae694090694ff55a9323139f043b88 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xca9c78dd337a67f6e0077f65f5e9218719d30edf — 0 call ke GMGN
+[06:04] ... 30/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x0f421d05e67b9e25d754e8e685af91b37bff6cef — 0 call ke GMGN
+[06:05] ℹ️ [C_POSTPUMP] NOTE 0x8ea7c6 @ $0.001644 | SKIP entry: distribusi terdeteksi (24 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0xe7e521fea973e2102652260beb0e21618be62d2e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe7e521fea973e2102652260beb0e21618be62d2e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4 — 0 call ke GMGN
+[gmgn-cache] HIT market kline robinhood:0x2e8c31162b855a2ffa90f6f8634643ad6f111e18:4h:100 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x2e8c31162b855a2ffa90f6f8634643ad6f111e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd5f1afea47b1a9eab414d2ee740cf1d6d039e725 — 0 call ke GMGN
+[06:10] ... 40/456 token diproses
+[gmgn-cache] HIT market kline robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4:4h:100 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4 — 0 call ke GMGN
+[06:14] ℹ️ [C_POSTPUMP] NOTE 0xf995af @ $0.001933 | SKIP entry: distribusi terdeteksi (13 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x29ffc36bcc7d857f325b435533041c3dd9fa26e5 — 0 call ke GMGN
+[06:16] ... 50/456 token diproses
+[06:22] ℹ️ [C_POSTPUMP] NOTE JINQIAN @ $0.000011 | SKIP entry: distribusi terdeteksi (23 lower-highs, bab 13 Type-2)
+[06:22] ... 60/456 token diproses
+[06:22] FAMI: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0x15d36b6a28d8327abc7afabf0f106ae2c9af5c4d — 0 call ke GMGN
+[06:27] ... 70/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x000b2164a76560323163343431db8be550f164b8 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x1f20837daf4f566ba0db16ceb25f879fb411ab1c — 0 call ke GMGN
+[06:34] ... 80/456 token diproses
+[06:36] ℹ️ [C_POSTPUMP] NOTE 0x507b6f @ $0.000348 | SKIP entry: distribusi terdeteksi (16 lower-highs, bab 13 Type-2)
+[06:40] ... 90/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x0f421d05e67b9e25d754e8e685af91b37bff6cef — 0 call ke GMGN
+[06:42] ℹ️ [C_POSTPUMP] NOTE PEZ[SM] @ $0.000265 | SKIP entry: distribusi terdeteksi (22 lower-highs, bab 13 Type-2)
+[06:45] ... 100/456 token diproses
+[06:45] DIDDY[SM]: fetch gagal — skip (1/3)
+[06:47] 0xbc7e5d: fetch gagal — skip (1/3)
+[06:49] 0x319c5b: fetch gagal — skip (1/3)
+[06:51] ... 110/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x3df3644bcf4ce0d993e18c86c3080e53bfea06f1 — 0 call ke GMGN
+[06:57] ... 120/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x9aa0c0ca88e6ae43a3d229afc373c0b9f2b53521 — 0 call ke GMGN
+[06:59] ℹ️ [C_POSTPUMP] NOTE 0x9aa0c0 @ $0.000010 | SKIP entry: distribusi terdeteksi (8 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0xe6864e4630d4d7a0cad2e61f6bc2c0dcad777712 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xab5983fe30f186055095305c862b0e097dab3b52 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe8ffd7e24187f72afb08d75b1bb13088a989a791 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x2e8c31162b855a2ffa90f6f8634643ad6f111e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd111d37ba471fbe1c038976c8c51560bb0ee2335 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x0d11e308e40c15e1181aed4f4bbfc4744e9deeed — 0 call ke GMGN
+[07:01] ℹ️ [C_POSTPUMP] NOTE 0x0d11e3 @ $0.000021 | SKIP entry: distribusi terdeteksi (15 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x905b79845eaea281e4200f206fe7920dad685dd3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xcd16b803ced5fc667bd49b562b7d2406230bc26b — 0 call ke GMGN
+[07:02] ... 130/456 token diproses
+[gmgn-cache] HIT token info robinhood:0xa43a9b6eedd8204f445237bf72775ed9b1723d45 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6a50f139f3ed4c9c7bda0d067c5ed09de1eebbea — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xfb7710bc08fe297d648b2617b8c1e25129d1a2f5 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd07b2001d0713ba95c9b89eef3d6c672cf35e12f — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x1b241f52e1eb8aa9c890c743b2b83fb0729d3537 — 0 call ke GMGN
+[07:04] ℹ️ [C_POSTPUMP] NOTE SHELL[SM] @ $0.009107 | SKIP entry: distribusi terdeteksi (12 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x7a492b0a2d630b94791af846c1842db9e623420c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x54b463e9f765c4fcb18a1be1e6b33d0f6abab401 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x3c68382e757193f6ddd12a72dcf0adf93c961769 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x22d141f768b4dc6108c1e8712b10aca9a5c603dc — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x4eb990547bce4a982432ca88cf5fae7eed1a2d35 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe0fb5d77c627ba9c7950fc0d62d1d96603e7b7c6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xfe51aaf6af1ec2eb9286e0bdc3c9dc39240cb8f5 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb83fc6010c8dcf628abe787a161c619fcc543117 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd5f1afea47b1a9eab414d2ee740cf1d6d039e725 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x1dd500201ffabc04089aa1313b0a6aba668ca178 — 0 call ke GMGN
+[07:08] ... 140/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x980dcf6766fa79f5cf0c4aadb3ab477ff15a9619 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xfbfd4476ae28428556d0f5ea7dfaff60f8051e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xca75082b85bb7bec8325d513f615b16bda260020 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xba527c23903eff094a987197ccd643f2da76e4ff — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xa909dd593195aabfbe1f53e089b2a3a50d8ddcf4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x990fb9d2986458788e3cb71ab4b3ad49213e1e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x351ab2c51e223b28d219fe28cc3956410cc11e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x0a8b4763c71ac39101b3b8a97e62da0b81549a4f — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd6fde6a3fc6ab2d83b2be58383944ca1bade1e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6be1478173ccb95e31d8b22b0b71efde24e2f0c4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6be1478173ccb95e31d8b22b0b71efde24e2f0c4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x63ee32ac3077d1fbd8a77ebba2a6ed4b8e9c1e18 — 0 call ke GMGN
+[07:13] ... 150/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x1a911bb954daa9cb38513423075be74450351e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb8cf4ad387cfd607c66a207cfffc46498aacd9d6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x41080c9d7908ce567efe239042c49d8159a2a3bb — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x10b409f69989bc34e36a5105874f6d64e3eb0bff — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb6a906d2d95e862cf4fd43b9e30162aee19eed8d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xfd204ec4c8d51454a49d5092f3aa7792d4561e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x559b4293e2f372774e1fa6dc0a38a2cef6e04a99 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x88888cc1c17ffcba563f418c61596b3fa2ca2e2c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xa605875d620753f4fb06024b788b2b6552a81e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x1537fee0675e85a9b3f01938a56c9e6ed6941e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe27501d787d647cc82a5b4a7eafd5750386f1b77 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x04d6aaa3147b9f5b5db255d3151561c07019bdc6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x04d6aaa3147b9f5b5db255d3151561c07019bdc6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xee2ddd7128c291b027712eca157b3ff31a55a05a — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x462dff4be800c77a61e69dc2ea6010e4237f674d — 0 call ke GMGN
+[07:19] ... 160/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x5cdf61bef103d9b9fffe2b6edb6aab541ceec1ac — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd25efceb9d690e2a75a8b75e52a7c63cb9a214e0 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6f1a924b217e7bb254605662c4223b604b7e07ff — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xa22723dd32af7ef51e2d2dd76cc509e11a9c8747 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x724a163f0081fa1771590dda9b55edde2c5b823a — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf50cef741082045dc8d15f82e8104f85744b24ea — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xbc18d0b1d039107fc74ea97c333da6323b87723d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x1cdb289befdfac8af945a288bcdccc382cb34d32 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x0aa0b791f870d8c6f7dd310639c61991bb3e5d41 — 0 call ke GMGN
+[07:23] ℹ️ [C_POSTPUMP] NOTE FROTH[SM] @ $0.001782 | SKIP entry: distribusi terdeteksi (3 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x298bcf72f7040d02c6f8d4095bd500690a391c9e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xfad40755de679b262337f8d964d75cac51f8c643 — 0 call ke GMGN
+[07:24] ... 170/456 token diproses
+[gmgn-cache] HIT token info robinhood:0xe96184c99b3a3b89c907ea0753c5fde9e3c572ab — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe96184c99b3a3b89c907ea0753c5fde9e3c572ab — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x4b7d1e5ec6889e63e70d39561edf925095dbed88 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xc4f730335fb9e439ca5552f7b52b8e638c4245b0 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x4ed2692f5e108724a919de5fcbf267f231d5e333 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x0e6d1ebb33f3b8f2d09bacf3b1a1d5c581110c33 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x48874ad21dbd7512c0edc123232898c6ecf34d7e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xc0d6457c16cc70d6790dd43521c899c87ce02f35 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xc0d6457c16cc70d6790dd43521c899c87ce02f35 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x88ad8ddf1e3898412146a534538d418c6f8a9062 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x828c38b9ac8e0933ead14a6c0318d4494e127777 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x828c38b9ac8e0933ead14a6c0318d4494e127777 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x948647a06a6422dceea3711297f82aef68ec641c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xee5576fa1bcaa380e591d01245f406f3f384eb01 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb8aad220341ed8d9558d4aea2d96a677813dcccc — 0 call ke GMGN
+[07:30] ... 180/456 token diproses
+[gmgn-cache] HIT token info robinhood:0xab528169dcc80d68837a33b1e2b866bb7d7ee301 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x4a0e65a3eccec6dbe60ae065f2e7bb85fae35eea — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x4a0e65a3eccec6dbe60ae065f2e7bb85fae35eea — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf7894d31d569e6330592d346ecfefdf4257f3ec1 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x28c5cf814cffca7a96a111c2e699b8ca8e78b304 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x84baff039dfb04bc18801a9a6cc1558f7d84c630 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x657bd0541f2e8f89bdb85bcd91589695ca24b85a — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5078b8a31ea44e9445f71b0ce6d68af63a6d78ef — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb1e9b822b81bbbdab375f7f4d86e44fa04d12b07 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x91a2dae9699f0b82540b5886b0d8759c22820ba3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x50d812299221bc2bdc72ae9f27c5129c1c6c1e18 — 0 call ke GMGN
+[07:34] ... 190/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x941ae714ec6d8130c7b75d67160ca08f1e7d11dd — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x941ae714ec6d8130c7b75d67160ca08f1e7d11dd — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x33e95e548646e674778195a00c995d6213ea977b — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xdc45b71d7203c2e8baafc43a19bca0eb993bb54e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x9b23573b156b52565012f5ce02cdf60afbaa70be — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x9b23573b156b52565012f5ce02cdf60afbaa70be — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb11766322d5958551025597389e1e33ed4df0ba3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x76912652a3ba152f506157f2d1072804ccf7dcd7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd9510867d59b84ff815d349759a64236f996ff4b — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x43b07d15ce533bec5476d70c22a78a1b2b662155 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x43b07d15ce533bec5476d70c22a78a1b2b662155 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x4caf2e6ec0fcbef77314566a9884643512ef8bfc — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x9cb595fbb3601dc0ef80e87921dc4ffd9307aba3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xfd82d8db539b6ace0d50815845133767e24f1e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x0779369854d3ecdea927206718ffd7730c67b71f — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x22eb9f1c5385ed74257da42d8021916c2d837135 — 0 call ke GMGN
+[07:41] ℹ️ [C_POSTPUMP] NOTE SHIT[SM] @ $0.000028 | SKIP entry: distribusi terdeteksi (10 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x2fc7f9e2911f20b2c4660d2aef808aa91bddb3d3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x63ffd4aa844f4befcee1b4606e467d1d209a926b — 0 call ke GMGN
+[07:42] ℹ️ [C_POSTPUMP] NOTE 0x63ffd4 @ $0.000060 | SKIP entry: distribusi terdeteksi (15 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0xe0f9efe76a0d0fb4e63c25a7283f220fc90e2364 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xec262a75e413fafd0df80480274532c79d42da09 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xec262a75e413fafd0df80480274532c79d42da09 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x0d4ed27a906a0774474b200cc5392019facd2a47 — 0 call ke GMGN
+[07:43] ℹ️ [C_POSTPUMP] NOTE 0x0d4ed2 @ $0.000465 | SKIP entry: distribusi terdeteksi (14 lower-highs, bab 13 Type-2)
+[07:43] ... 200/456 token diproses
+[gmgn-cache] HIT token info robinhood:0xafa55843fd89cc3c103e26482e96ed15315a4ba3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x15f3d1ba06aeeb26470bf4995305f58082a20859 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x1615c7761f08be4b52db72ca461a24ac268a2415 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x09305d262c033c16f7c89d3af083c1d834ac036c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x1258af9d5e3f2a31e585711966ac295b64ddf6a5 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x232cdfc415d10b673845d83dc02ba2eabe7e30d1 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xc322305e79337300b59ff48389f8c9a1d9e0de76 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x7c651ee2f3c1c456ac3afc483b834c823649a0e2 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5d102d1e69e77591d486aa4f663b3645151bbdf6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xa92768863a55d8a0591709f7f5e594a249d36ea3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd17c81cb01d44cc6e822936e8f098960001b47d2 — 0 call ke GMGN
+[07:47] ℹ️ [C_POSTPUMP] NOTE 0xd17c81 @ $0.000153 | SKIP entry: distribusi terdeteksi (6 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x1e87e82a4aa577e5449c13e9ec7ba9535016e9b4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x385307be7df9b45f55f8be72e0cf8b36466813ee — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6249519883b8d7ccf915dfcd6c0442984dae9d24 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb911f04a24a9f6234537829290335e623ee71e18 — 0 call ke GMGN
+[07:49] ... 210/456 token diproses
+[gmgn-cache] HIT token info robinhood:0xb827ec080b1bf5002dbf796b0fca9e239409407d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xebd79ceada7a7798ee75727671581dda5a9e88e4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd7321801caae694090694ff55a9323139f043b88 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe9e5cfdca8fbee1f68a7c92d7316331d1aab5fb9 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xef82ddc566653699b89c3afe123559a75aaa2976 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x2aa5bcab85d4a04d2379b2cd11cd47108f7f7d07 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6b1ca8209a695b27835964c00ac398f5d4f87a22 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd9db30bb0d2b8d2eae3826a1372117e058791e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5ba31b25a1aa4b85d4402894602edd3f9c8e3d7a — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5ba31b25a1aa4b85d4402894602edd3f9c8e3d7a — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xedbf91223639800bcd5756815caf908df3b890be — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x21da55fb0aa6af5f27bc3c08d90ee3e83fa73483 — 0 call ke GMGN
+[07:54] ... 220/456 token diproses
+[07:54] PAWSINU[SM]: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0x4d066ab4d924b7b3d01c6ecbfc142efe33aeb7fa — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x954f81c9bdce955619e8533bc5fdd9d0503cf8b4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x204652a8a7a14ff7ab5c3329462e5dae9caff60b — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x7210afea4a4df412e9275a7153d091ce7612a55d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xee9a89fadf3894fed75bf312f9252f770e287f5a — 0 call ke GMGN
+[07:56] ELIZA[SM]: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0xa2eca2db1b65d6f2d14b91e7fb518db5ebc6df50 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd81b8d8388df122caf967f5f15efa93d4b740a12 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xdec8eadbe856d73b32f9117c2cddc757233656aa — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x95b551c94a2457b597e4838457effb4731880411 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8828690b296f2a8eda186a640d1345b250536da2 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xdf0992e440dd0be65bd8439b609d6d4366bf1cb5 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xdf0992e440dd0be65bd8439b609d6d4366bf1cb5 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x00ca30aad368e1cd5dd9736b2c2db1101f30b8d8 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x0a574aae41da077713ba32aa05ca151c8759e2f6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6321652a74d131db483bff0ec88b98b523e283b8 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x1f8831066c9b39077bafd0b92045e6afc6eb1de9 — 0 call ke GMGN
+[08:00] ... 230/456 token diproses
+[gmgn-cache] HIT token info robinhood:0xe02c53d448a62067b2ac10ed70f5bc6c29471386 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x430a8b3664e864962367ece80e44604d1cfba9b0 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x9411673acad2ff68810713cbc04e029c8d636fe6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xceb9a7c4ec7bf0ee14bac1f16c97571bc22db979 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x51377fe2ad6137e323500c9db71bb63b867cecab — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5e55f18453545d0d4314c5106a2d8db934298e95 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x3d40cef9f3186eec44404e3e3429fa0d71486ba3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xed97b68ae1be330963eb161a11beb1cf5fe71ba3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xed97b68ae1be330963eb161a11beb1cf5fe71ba3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xc72b96e0e48ecd4dc75e1e45396e26300bc39681 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf1b266c11f68bc936f218ad20712c4feb3e61e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xbb77b9086caec884e4ad89f7f7b47b45e7233cdc — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xc8488be2e4f430420a364e64f4d8af428b74d903 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x648bf8a42d4546fdb9c840cb6ed78379e80bb0dd — 0 call ke GMGN
+[08:06] SPRAG[SM]: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0xfa31d04462746aaa24bc7e5626403e09e4b106ec — 0 call ke GMGN
+[08:06] ℹ️ [C_POSTPUMP] NOTE 0xfa31d0 @ $0.000377 | SKIP entry: distribusi terdeteksi (7 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0xe73f12d9d81ff6b11c1d0261f440c2ea4c400e18 — 0 call ke GMGN
+[08:07] row[SM]: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0xf39a492d391970410b4ee685bdea448a5bda698a — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x9dba0d61d9936d72a40da17fe017caf126d712d5 — 0 call ke GMGN
+[08:08] ... 240/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x314ad0f11422842d28b4f950a64cd40fafb029fd — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x302dacc52492095fb054937112a5aac4617ecfb3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x39679b59289cce7c7f6e0feacdf39a1e543de751 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x741352fa5eb05642c02fa0658743328e76c1b5cb — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x2153b6e2e40c2d511a383f2536bcb256698f4be2 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x0a8c39fa35f6ecaa2ce3391eec41fb2d59c25cc6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x3458e003f6ed93df0f537b8acac6fbe08e41247f — 0 call ke GMGN
+[08:10] ℹ️ [C_POSTPUMP] NOTE 0x3458e0 @ $0.000161 | SKIP entry: distribusi terdeteksi (3 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x1da81ca017949efbe07972776580d04592ba9b63 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x060a0600abe74166e629f6749de284910ff8d8a3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x1d78878c18d9c3414221c75535cd1b3c41f7f32e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x83a49b808f8d5e02cb2931cd2352988f498e5ba3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x749216618ac66ea41ee4cabf5229d83d74f04586 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x749216618ac66ea41ee4cabf5229d83d74f04586 — 0 call ke GMGN
+[08:13] ... 250/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x0271cc806b4bd0282abf8beb1dcb0e797fec2293 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x40e1a49553ce67058fb33c2fe1446c7e0ee0038f — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xcd0b3b43d8632ce600a13e4519754c138998a93c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xceebf25b318201f1f949be2fabbfcee231737139 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xdb90169c179def9111ad7ae8e23f45cc36a0da7b — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe0cd4e72769e7317891d1e49905878b7b14c67ac — 0 call ke GMGN
+[08:16] ℹ️ [C_POSTPUMP] NOTE 0xe0cd4e @ $0.000005 | SKIP entry: distribusi terdeteksi (6 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x383562778894760d53a247c97686284931bb28cc — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x97af36517a63b4a10a5f93cf15127a6da737cccc — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xa67a3eebf0ae8a935848bb47993b9a6d68751a23 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf2ed00e0558a0de8b7336c9fac001a0127422377 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x7d6088366196bab95b862907b710413b10f714a5 — 0 call ke GMGN
+[08:18] ... 260/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x6457da6fca3c807b7f430770dbbe8ab5a767234a — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd36b68e9f384bd2b94baf49c5e084b3b88fa1e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd5d26bac627e8d9b67517be63dd418acb3a2d8e2 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x968be0c1a394bf1ce239e3b40909ec0f9d4f5583 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x30b8cfbf2ebbe3a172a78bb18ab88edeada0153e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x798549a503d35a03d7b2223cfa60d0750e741e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x520541d03dec790ce51746da2a495dafa62e87f8 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x250f720fafeceedaedf0578ac84aa2d1c2381e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xa241395adcdf456f6dc04d1bc02b18e6f4c4052c — 0 call ke GMGN
+[08:21] ℹ️ [C_POSTPUMP] NOTE 0xa24139 @ $0.000368 | SKIP entry: distribusi terdeteksi (5 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0xaa5751ff3fb61e613993b2eb4eab1fce017081fc — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe8729dc9dca85167e06b7e9c66a58b22457c5f30 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe32169e31a8e477dfd384d2ad179a8ab670324b7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x006d2d9e65f847e8b5f5053c9eb3a7824ec7dfa3 — 0 call ke GMGN
+[08:23] ... 270/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x54dfca823a37df628b573e7caedb2c02e24c13a3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5caf197a5effce69b66d6b7bb4d7d260fcdb8d71 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5caf197a5effce69b66d6b7bb4d7d260fcdb8d71 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x26ee3536441951b00c9bd3af51efd2c3b90d89a6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb0788f5f65a9f4c0d8a634c45c391234f46221ab — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x923c3385cc27275a982bef30acb90f9c26d3444a — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x7325305929cb804d2fc394120622ae73afc804eb — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb01356a005403c38c0fb01bd0aafe51e81ab9b07 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf53914048905a15ce9a74868b9acc61ea5fcdfbd — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6573737871551a9a94d599659939dc4c98801e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xdd6536545ae510f009ce0d91620ab4f09f869aaf — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb6ef1b60750a7f7e3f6b075989d48e9c733dd1da — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb6ef1b60750a7f7e3f6b075989d48e9c733dd1da — 0 call ke GMGN
+[08:28] ℹ️ [C_POSTPUMP] NOTE 0xb6ef1b @ $0.000000 | SKIP entry: distribusi terdeteksi (5 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0xf0b6c137a803aaa5dba0bd3fe785c012d8c77fdc — 0 call ke GMGN
+[08:28] ... 280/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x47c58ffe1390801165acd5b5c36b07c2240690e1 — 0 call ke GMGN
+[08:29] ℹ️ [C_POSTPUMP] NOTE 0x47c58f @ $0.000000 | SKIP entry: distribusi terdeteksi (2 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x28b0ed2365c8c25b4542d06725acb7662bef6edf — 0 call ke GMGN
+[08:29] ℹ️ [C_POSTPUMP] NOTE 0x28b0ed @ $0.000131 | SKIP entry: distribusi terdeteksi (11 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0xdab0e8ce3b999d16898709a6dfc44c953bfc43b1 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x65d09b8dd022a77602ec41659fbbc0ac63e65eb8 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x56f44c67afe7a12087a79a3c15605fafc11ff46d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x4da3916d3ae6feece32ec8a2c4856d4abeb41bfd — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xfad17d7cc41d9c9ca4a459da798a4446dd217974 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6c673ca3d3212ddd1ba355f50631c03a1887c741 — 0 call ke GMGN
+[08:32] 0x61fcfb: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0x3e17c94ba8112380ef81a43fc33b08ca6284fb33 — 0 call ke GMGN
+[08:32] ℹ️ [C_POSTPUMP] NOTE U[SM] @ $0.000164 | SKIP entry: distribusi terdeteksi (15 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0xa32cdb8e84c68eb995c8dc270b528d7c5d6a0f20 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xcfe55dc432292074166227f6aef152259f679ab1 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8f23191a2a697df832acb9fe9fcb7a23e75ca184 — 0 call ke GMGN
+[08:33] ℹ️ [C_POSTPUMP] NOTE 0x8f2319 @ $0.000115 | SKIP entry: distribusi terdeteksi (3 lower-highs, bab 13 Type-2)
+[08:33] ... 290/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x3f5c9ae8f41a1d4a0ffd0fde4cb007c0d2034e22 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xdddf7ab756c35b4d0537825497e6932780710241 — 0 call ke GMGN
+[08:34] 0x00de8b: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0xa554b1a8f352639fa1726a9f6f99d371576b13ed — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xa67b2080b0b9b8f458bef979ee56b706986f31aa — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd5520d9d777a42d85f94834fbea162b17a197cfb — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x715f3014f710d651f292968dfd0e6fd91c9a9cc4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x715f3014f710d651f292968dfd0e6fd91c9a9cc4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x28bff607409535285a5392f0b79516673b6072ac — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x28bff607409535285a5392f0b79516673b6072ac — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe3bf3dd942d5d339abee85c9cd98811dc285f8f6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xc1a0f01dfa14d8c87ff975d4005fbd7cd4688420 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x0338a1b7fa2ae1cd997b541432d01af011754b0e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x0338a1b7fa2ae1cd997b541432d01af011754b0e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x59b85970630dd8b808aad4257b0cdf02a8b22f90 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x84cab63bc87912e71ad199ff14a0ba45de68fef8 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x84cab63bc87912e71ad199ff14a0ba45de68fef8 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xcdae63d95d6dd4f89f6e508c77bd4388b4e5c8ab — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xcdae63d95d6dd4f89f6e508c77bd4388b4e5c8ab — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x739958e366a0509d4c51c1c164c509fff154adee — 0 call ke GMGN
+[08:41] ℹ️ [C_POSTPUMP] NOTE 0x739958 @ $0.000470 | SKIP entry: distribusi terdeteksi (10 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x944d51407e60f7f3e13786b386d36c2926a9ba2e — 0 call ke GMGN
+[08:41] ... 300/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x6b8b8658044a8c7edd57fd57a5ae9d82bd1b92d9 — 0 call ke GMGN
+[08:42] 0xf2fca2: fetch gagal — skip (1/3)
+[08:42] 0x6e1800: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0xe52c003f1a3abe8839447b1674d7bda62047a8b4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x27a0d77264b4bb4bc46f435c63b1f8068cc833d3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb154a72b46c7bcf12064459e4b6b05dd003e7c86 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x0441a16767215fe33056a0fb9ce2e4dee842fa8f — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe93237c50d904957cf27e7b1133b510c669c2e74 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe93237c50d904957cf27e7b1133b510c669c2e74 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x94641b97010608c3827fb058074889f19868ff33 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x4db7374e966097be94c6680d49156d580f097bbf — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x455596ffcacf9e00ef0c7b88d160acc931540f2b — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x257723230c9cccf6a2df1e7cf67cffcfcf01eeb8 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x257723230c9cccf6a2df1e7cf67cffcfcf01eeb8 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xbd9fceaf34ce6fccf225cc17a17bf868924b2480 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x00a6075b0487877eb83687c90d7643c3524a8601 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xfd1a35778d9798f13c6fb97d29c07a5ce3f7fb5e — 0 call ke GMGN
+[08:47] ... 310/456 token diproses
+[gmgn-cache] HIT token info robinhood:0xc6080ea62997b33c8e46360850cb4473913b61f0 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x416d0c4b431cfa33b4a4974e3dfc9f5089137148 — 0 call ke GMGN
+[08:48] ℹ️ [C_POSTPUMP] NOTE ARROWFARM[SM] @ $126.380326 | SKIP entry: distribusi terdeteksi (5 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0xd11b9ada496d74902d87485744cd51b5779e1e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x9b4e217f8759cb758664ac3b0ee730a4d15e7f6a — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x7b630f080807df83908b4ade46ba6396ee66b098 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x42afa2124ca5a2b83898e46b2da9a190995b1e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x42afa2124ca5a2b83898e46b2da9a190995b1e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd0ca71118ca21d674f9018a53026a38a0ab54dbf — 0 call ke GMGN
+[08:50] ℹ️ [C_POSTPUMP] NOTE 0xd0ca71 @ $48.836779 | SKIP entry: distribusi terdeteksi (3 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x56fa3670e19396c4ee8f7775b49ceaede04a84ef — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x60042b65a0c0a90ba75d17879850b6f99d9422eb — 0 call ke GMGN
+[08:51] ℹ️ [C_POSTPUMP] NOTE 0x60042b @ $0.000034 | SKIP entry: distribusi terdeteksi (5 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x1249a3544fbdb3a81763550d3191dc3724f1d3ec — 0 call ke GMGN
+[08:51] ℹ️ [C_POSTPUMP] NOTE FROGE[SM] @ $0.000185 | SKIP entry: distribusi terdeteksi (10 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0xf15aab29c3d22cf2b469d4a9b0c0a72f31ba0711 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x46da405b0e1345a1901cd522958cf7563aa53bfa — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x46da405b0e1345a1901cd522958cf7563aa53bfa — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xc32ab2e562ade6fba6d3d1e3960d49b0957ef645 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x238e40b75ae78a1388a14e517d855893e92e58db — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x3fcd140c68d067c6a71ca328a90fe8d688b81e18 — 0 call ke GMGN
+[08:54] ... 320/456 token diproses
+[gmgn-cache] HIT token info robinhood:0x31ed04432d0707657e3f8378801d8e6c11c7999e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x117cc2133c37b721f49de2a7a74833232b3b4c0c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x93c9c43bb887958c4caa35c2ea9fc626332cc97c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xc00899951d84ee5afb1bf22df1d91d5206457d86 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xba1a2d9783ebe2b76493c5c12eb9813a0e062843 — 0 call ke GMGN
+[08:59] ℹ️ [C_POSTPUMP] NOTE 0xba1a2d @ $0.000232 | SKIP entry: distribusi terdeteksi (1 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x1ef76f3be476e47bf26032ff4a9e26b6ea7edbd2 — 0 call ke GMGN
+[09:00] CLIPPY[SM]: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0x9161cdb8bd4c21375e85c3fe7a5ce74a6ba5da06 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6c7c3113bfa9eef3e716a4912d9b0dc47aefe796 — 0 call ke GMGN
+[09:02] REPOPAD[SM]: fetch gagal — skip (1/3)
+[09:02] ℹ️ [C_POSTPUMP] NOTE 0x316fa3 @ $0.001039 | SKIP entry: distribusi terdeteksi (3 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x5f179deebd0fc2740aadac67fbe47895d70e2b1b — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x14a64d6f3db9900be9c554d0961f539a16f43f9c — 0 call ke GMGN
+[09:04] ℹ️ [C_POSTPUMP] NOTE 0x14a64d @ $0.000218 | SKIP entry: distribusi terdeteksi (2 lower-highs, bab 13 Type-2)
+[09:04] ANYPAIR[SM]: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0x08cc2dad18452344995049f6669b9684f459a2f8 — 0 call ke GMGN
+[09:05] ℹ️ [C_POSTPUMP] NOTE 0x08cc2d @ $0.000136 | SKIP entry K89: mcap $129,099 < $500,000 (mcap<$164K WR14% -$16.7K sejak Sept)
+[09:06] ... 330/456 token diproses
+[gmgn-cache] HIT token info robinhood:0xdee52f2ab639b6942b0d0f0565400b93b7a0fbe5 — 0 call ke GMGN
+[09:07] cycle done | tracked=440/456 | posisi terbuka=0 | next tick 60m
+[09:07] [K28] SM flow: 3 token lulus filter (added 0)
+[09:07] dashboard regenerated
+[10:07] 🔍 [DISCOVERY] token baru 0x9ba4d8 (umur 10.6j) masuk radar → Regime A kandidat
+[10:07] scan tiered: fast=12 slow=445 (proses 160)
+[gmgn-cache] HIT token info robinhood:0x62c71cd34a52c30d894419cbcc55db2afa8032ea — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x62c71cd34a52c30d894419cbcc55db2afa8032ea — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf55a7efd4f5597388c2067cc82b4dd491b9d6be6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x285a9ddf53bef60ebcc55f5752724a30ef7b2d17 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x38cdc65b82c66fc206d09192e6b123fdabf21cfe — 0 call ke GMGN
+[10:09] ℹ️ [C_POSTPUMP] NOTE 0x38cdc6 @ $0.000088 | SKIP entry: distribusi terdeteksi (1 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0xbcd819255ca640e49325e5facc22cb6968a0026d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x685c00b625cb8ca1e791a17db453dbd189a65981 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xee049979960d5e42b389b941ec45790ca7b6e1f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8e41fd25e85e624560fa50ff9f117a02cd30b8b3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb4ebf16f805c3e307242728c1aa3c1ee07e965f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf2451a31a0ada3aca28c6649623a4e7176081e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6b5a6e2129ef558b4ea63d651d3e9692665900c3 — 0 call ke GMGN
+[10:14] GRVL[SM]: fetch gagal — skip (2/3)
+[gmgn-cache] HIT token info robinhood:0x39dbed3a2bd333467115de45665cc57f813c4571 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xca9c78dd337a67f6e0077f65f5e9218719d30edf — 0 call ke GMGN
+[10:16] ... 10/457 token diproses
+[gmgn-cache] HIT token info robinhood:0x5c9a6a0353f1edc67b22f2cdcfe9294f5a889b60 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5a8625d314fdd298101d87932a784b756a401e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf24f8f6b08fe87cf062e833a732ad7f636064bc8 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xcdcabf520be369123c36796f9e53680c657f08f0 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xa8211c77ddd23e6b0929442d3d3a5bcb7212271f — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xee5576fa1bcaa380e591d01245f406f3f384eb01 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x39dbed3a2bd333467115de45665cc57f813c4571 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x15d36b6a28d8327abc7afabf0f106ae2c9af5c4d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x57c0e45cb534413d1c20a4240955d6bb250bb4f1 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xcebc0cfbc5dd0893a9e3b9d0f75b211ddf5934a0 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd5f1afea47b1a9eab414d2ee740cf1d6d039e725 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe7df71858b078134510b5e6844e502c0839cd524 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x2e8c31162b855a2ffa90f6f8634643ad6f111e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5173b8ea6923c2d40267890d45c46a3480954773 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd7321801caae694090694ff55a9323139f043b88 — 0 call ke GMGN
+[10:22] ... 20/457 token diproses
+[gmgn-cache] HIT token info robinhood:0x18e674231a58c239dc7daedcffe15ec3a24cff5c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xca9c78dd337a67f6e0077f65f5e9218719d30edf — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8ec17c059f250a5c19566c3fc56ee13a343dd283 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe4b8723d202fdd0298b1d7496a86656b2986c532 — 0 call ke GMGN
+[10:24] ℹ️ [C_POSTPUMP] NOTE 0x6ad6aa @ $0.000362 | SKIP entry: distribusi terdeteksi (21 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x0e0d2c89a5a019fe1cf762e5e33187631dacc21b — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x24d8657e10af588b12de3e102a116f77b9e35ee8 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8226dda5f73619dedc671e09be738fa308da1944 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x07499f3c1b7beedd4e4c635e44983bad4e7ad736 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x385b36ff682ab4c76e7c37a66b96aabc466471d5 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x0f421d05e67b9e25d754e8e685af91b37bff6cef — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x0f421d05e67b9e25d754e8e685af91b37bff6cef — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5f62c57e5c537887117eef828b7e3ad41c009feb — 0 call ke GMGN
+[10:27] 0xa41b55: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xcb5566e73bee5390c75df834d4727dcecc65fc87 — 0 call ke GMGN
+[10:28] ... 30/457 token diproses
+[gmgn-cache] HIT token info robinhood:0xf8bc08092c06db6148114dcf82af881f1085f92b — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8cf33e3026604bd85677e7bc6e04d256571b6653 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x2e8c31162b855a2ffa90f6f8634643ad6f111e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x77061b45c5e4d440bd681b5f72bd0f4231a6fc04 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5317c0d077d2eeb639448939b930d49c4984b63b — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5317c0d077d2eeb639448939b930d49c4984b63b — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd5f1afea47b1a9eab414d2ee740cf1d6d039e725 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd18528b39da6464b3662c331a52181ecb15b1e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xa5071374ffdfa53b37b5a9686e076e90df3faccc — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x56910d4409f3a0c78c64dd8d0545ff0705389870 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe934e36a439c94017b64a3fece66af12099abf50 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe8ffd7e24187f72afb08d75b1bb13088a989a791 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4 — 0 call ke GMGN
+[10:34] ... 40/457 token diproses
+[gmgn-cache] HIT token info robinhood:0x85a574f2ff0795685f58d1d7b0d4b51f148ac489 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x27e9d5067596132936427ee311f05b339a50eba6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xbc9e7b1c5c0081f4ae85e71ec95703d3dec9ffad — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x29ffc36bcc7d857f325b435533041c3dd9fa26e5 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5173d45a1191ee33cbb7d8c7e65f21b04ed54802 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6b1d42927b1a84ec28fa88d4fc6fa7af404966be — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x7630c95ffad193bf036122294b9a756d962ddcad — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x9fe1a89c2b5a702dd2f5eb9f783a08e3d6cec737 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xaa07a0e9209e16ac99708c3ec70159c6ef3128a3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xbe98b75361935b18d688409424a869a4c3dc7401 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x9e7abd3c9139d14e4c86dce0e455aab7a0c2fb3e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xce09140499936f0d3811e27119ecede913441292 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd39c5ed5231c86d2df7c86c5825dec3e61d937a8 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xded852de9fe9ba9b6f27f39e8e81cf851a5c79cc — 0 call ke GMGN
+[10:39] ... 50/457 token diproses
+[gmgn-cache] HIT token info robinhood:0xe9ab3214a9b77baebfde2b6d17dec4823599ff6f — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf0dbd85e85bd6704b00eedb7c2590559ca12b871 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x12d5ee7917ca430073c3a638ee1e6f0648a98a01 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5d9144d2d017386519a7134fcc7f1e4ba22f920c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x1b0e319c6a659f002271b69db8a7df2f911c153e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe81880c1c5054245e036359f5c7be31606e79f56 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe81880c1c5054245e036359f5c7be31606e79f56 — 0 call ke GMGN
+[10:42] ℹ️ [C_POSTPUMP] NOTE JINQIAN @ $0.000011 | SKIP entry: distribusi terdeteksi (24 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x812486eaea648819853f8e372dc9f1516c7868bd — 0 call ke GMGN
+[10:43] FAMI: fetch gagal — skip (2/3)
+[gmgn-cache] HIT token info robinhood:0xb528a38ea684ed26ea0eee9de5d222da6228c10d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x3ec8a8174129d5cbecef67ee2af8621319c34c03 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xdce5c6317222c5b6e5d963eeac010dfc4da9e6da — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x1c1daef0300551adbfbe403e7d567b6c5aff566f — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xc32b91fe216af1b834db02f33326e983ad8cf201 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x52f380a513112428723abf8afed125824e4a1e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x15d36b6a28d8327abc7afabf0f106ae2c9af5c4d — 0 call ke GMGN
+[10:45] ... 60/457 token diproses
+[gmgn-cache] HIT token info robinhood:0x07ebb29a38fbcb41563817e5e19f2cec619c90d2 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb7eaecc89d3e2f9fd597d61726ae824900db8360 — 0 call ke GMGN
+[10:47] 0x89314d: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0x000b2164a76560323163343431db8be550f164b8 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x000b2164a76560323163343431db8be550f164b8 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xa01bc586cd5f4f253bfab4e44400c52dbc18bc50 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8fcf98e1348d3ddee46cdd15a5c7d9a8d423077d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x7cd3c3c6e7a509421cd956d4bed11acfb935f75d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x10e99ab02cb279a5fec39602391b5130f0d15ec6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x51d1abab4d1e7b50642a25d3f7b2823067ebf9d7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x385f4f8ae47651ce5f58f5265395a669f8281e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x05a3d1cd21d0c88145e82600e62e7e496e0f222b — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5759a852243a56a48853af1d28fd4e0f33747c9b — 0 call ke GMGN
+[10:51] ... 70/457 token diproses
+[gmgn-cache] HIT token info robinhood:0xef67e3064bef1a27e81925ec7132f23e533bd5f6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x4c24e2bd3ad36af26b805bfbe629ea614323e0a0 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xc6e8c393d46b685c2fb2177f759f2b16eb7a7d54 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x12f190a9f9d7d37a250758b26824b97ce941bf54 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x420393b70a34d6aef855ef56e87d4d4161f27c27 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x420393b70a34d6aef855ef56e87d4d4161f27c27 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x1f20837daf4f566ba0db16ceb25f879fb411ab1c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xfa89ed9d12bf74add8253ddfaa426c4d8a0fa603 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x71dff63057274f5d20330c5f18b5922b97660f9c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x507b6f349a80114097a67b8b4677367acc15b220 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xab093def657f15df31b33922a95e047add645b29 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf7d2a651188ea9f52cc802b3d962eb6c88bfaba3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x2f219c706e052dc25372a0c59dcc2afe0cab12f3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x2f219c706e052dc25372a0c59dcc2afe0cab12f3 — 0 call ke GMGN
+[10:57] ... 80/457 token diproses
+[gmgn-cache] HIT token info robinhood:0x8e859dbdfbfd2df6a99870e2871eaa58e8784e05 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe6c6a33935919dc46278121c0596e828691f8d6c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x0000000005aca17e8bd5779fc87e13cb433aed24 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x7ad7b2256ffcf7c6f7c7d95cf238d2ecc2c485e0 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x157a752f3446fe891d6e2881006813703fbb3ad9 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x11b70d0243baf75e85ce03201a92b5b7c33beb59 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x0f421d05e67b9e25d754e8e685af91b37bff6cef — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8d1612b4b78ebf08cfbf01a04fa270ccbb0509a2 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xa3602804e096cb73bd8344afc1ff3f3390b899c5 — 0 call ke GMGN
+[11:00] ℹ️ [C_POSTPUMP] NOTE PEZ[SM] @ $0.000243 | SKIP entry: distribusi terdeteksi (23 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x97216593d3b2769da6f0adeee6fb8e36da4e319f — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x7df5daaf80e65dfcc7a1435d9b52bcf2b5753fbe — 0 call ke GMGN
+[11:01] ... 90/457 token diproses
+[gmgn-cache] HIT token info robinhood:0x4b1c1725fa83d1a3effe48c992c969788cfac32a — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x47366e0f257ac009e82bd46fb74e2fb50826ce98 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe1e5f00a9b0255ca4df85b3130ee0f77d15acc2d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x727e02c785d3dd40148ff0a831aee55990711e18 — 0 call ke GMGN
+[11:03] DIDDY[SM]: fetch gagal — skip (2/3)
+[gmgn-cache] HIT token info robinhood:0xf3239df6f081f7c98bc5ba27fb24eea66cd1d69c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x5ec9cd905ff6695fc8b5943a5e1e83a23b610156 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x942e390b0d316c897336620da42a2f2a340f93ec — 0 call ke GMGN
+[11:04] 0xbc7e5d: fetch gagal — skip (2/3)
+[gmgn-cache] HIT token info robinhood:0x2fd9800fc73368189f88f2c4ec88238dcc31776f — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x2fd9800fc73368189f88f2c4ec88238dcc31776f — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x829b217ad539ccc53b18e53c63873333650e60f9 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x62cd5cd9d354a2a50affe9efa21c8918b9640a5b — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf05bcf94c8c020e43de8927b491c6be8b96777e3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x76ed1e2a8fc3873fcb5c514688ca2fe8a3600b7f — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x86923f96303d656e4aa86d9d42d1e57ad2023fdc — 0 call ke GMGN
+[11:07] 0x319c5b: fetch gagal — skip (2/3)
+[gmgn-cache] HIT token info robinhood:0x4a72b9702f991b790788f8afa9e7112541f4e8f8 — 0 call ke GMGN
+[11:08] ... 100/457 token diproses
+[gmgn-cache] HIT token info robinhood:0x78b96280c3347e0f58a7147b73eb0ec5ffff025d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe2324ff2a59f8ecba8c321c6466e59121c00e795 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xbc9cc4b93a08b2dfba87067a9c53e713db3314ce — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xbc9cc4b93a08b2dfba87067a9c53e713db3314ce — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x7163ae1b5aea2f09ebc609c52b4dcac0a7a4bc2d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x76736c667677dd57812790c81d37eb4c199e7b7e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xc305c433c315ce5a9e6fc750fedae3f6fc66bbc1 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xebb4c5b97e4117e30ec82ce025e6f21dded05436 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x81e770ba8343232b6f200209bf9a2c1430c2dea1 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf7d77243fbd0413a6528edc275b09d31c25cb201 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x25cd2901b6d16cb33185e7667f984dbc35bcf354 — 0 call ke GMGN
+[11:12] ... 110/457 token diproses
+[gmgn-cache] HIT token info robinhood:0xbee455b5cd3a84b03871c779b018e7959be15bab — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd79eb5d4edf7bd843eef5109f1a1ff5c96b17948 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x80baa4b3bfac6f4978700df824b1b3d98e889136 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb97d9e5ad6244d27588fe0a624a8c78e512934ee — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x3df3644bcf4ce0d993e18c86c3080e53bfea06f1 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x61752da5a4c354ec73646fa2135930a2e59ef94c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x61752da5a4c354ec73646fa2135930a2e59ef94c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd479edd55508fd841b9f1d889d30384ab50d34cb — 0 call ke GMGN
+[11:16] ℹ️ [C_POSTPUMP] NOTE 0x9aa0c0 @ $0.000016 | SKIP entry: distribusi terdeteksi (9 lower-highs, bab 13 Type-2)
+[11:17] cycle done | tracked=440/457 | posisi terbuka=0 | next tick 60m
+[11:17] 🔍 [K28] DISCOVERY smart-money MOCHI[SM] net-buy $1,266 (9 SM wallet/6j) masuk radar
+[11:17] 🔍 [K28] DISCOVERY smart-money LOX[SM] net-buy $900 (8 SM wallet/6j) masuk radar
+[11:17] [K28] SM flow: 3 token lulus filter (added 2)
+[11:18] dashboard regenerated
+[12:18] scan tiered: fast=11 slow=448 (proses 160)
+[gmgn-cache] HIT token info robinhood:0xbcd819255ca640e49325e5facc22cb6968a0026d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xbcd819255ca640e49325e5facc22cb6968a0026d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x685c00b625cb8ca1e791a17db453dbd189a65981 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x685c00b625cb8ca1e791a17db453dbd189a65981 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xee049979960d5e42b389b941ec45790ca7b6e1f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xee049979960d5e42b389b941ec45790ca7b6e1f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8e41fd25e85e624560fa50ff9f117a02cd30b8b3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8e41fd25e85e624560fa50ff9f117a02cd30b8b3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb4ebf16f805c3e307242728c1aa3c1ee07e965f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb4ebf16f805c3e307242728c1aa3c1ee07e965f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf2451a31a0ada3aca28c6649623a4e7176081e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf2451a31a0ada3aca28c6649623a4e7176081e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6b5a6e2129ef558b4ea63d651d3e9692665900c3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6b5a6e2129ef558b4ea63d651d3e9692665900c3 — 0 call ke GMGN
+[12:23] 🧹 [K46c] GRVL[SM]: pruned dari universe (3x fetch gagal, tanpa posisi)
+[gmgn-cache] HIT token info robinhood:0x9ba4d84ac1571a0788b2bb7a6412e73529d12dc6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x938c33755ea370764c6b17abb2160436f196392b — 0 call ke GMGN
+[12:24] LOX[SM]: fetch gagal — skip (1/3)
+[12:27] GALX[SM]: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0xa43a9b6eedd8204f445237bf72775ed9b1723d45 — 0 call ke GMGN
+[12:27] ... 10/458 token diproses
+[12:34] ... 20/458 token diproses
+[gmgn-cache] HIT token info robinhood:0x6be1478173ccb95e31d8b22b0b71efde24e2f0c4 — 0 call ke GMGN
+[12:39] ... 30/458 token diproses
+[12:42] QI[SM]: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0xf40766e11ecadc0120288f89aefc7e8591a9f763 — 0 call ke GMGN
+[12:45] ... 40/458 token diproses
+[gmgn-cache] HIT token info robinhood:0x04d6aaa3147b9f5b5db255d3151561c07019bdc6 — 0 call ke GMGN
+[12:51] ... 50/458 token diproses
+[gmgn-cache] HIT token info robinhood:0xc0d6457c16cc70d6790dd43521c899c87ce02f35 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x948647a06a6422dceea3711297f82aef68ec641c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x4a0e65a3eccec6dbe60ae065f2e7bb85fae35eea — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x48dc7cac0c77fdda9ce107ffaa1780930afc24cc — 0 call ke GMGN
+[12:59] ... 60/458 token diproses
+[gmgn-cache] HIT token info robinhood:0x941ae714ec6d8130c7b75d67160ca08f1e7d11dd — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x9b23573b156b52565012f5ce02cdf60afbaa70be — 0 call ke GMGN
+[13:06] ... 70/458 token diproses
+[gmgn-cache] HIT token info robinhood:0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x43b07d15ce533bec5476d70c22a78a1b2b662155 — 0 call ke GMGN
+[13:10] ℹ️ [C_POSTPUMP] NOTE SHIT[SM] @ $0.000028 | SKIP entry: distribusi terdeteksi (11 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0xec262a75e413fafd0df80480274532c79d42da09 — 0 call ke GMGN
+[13:13] 0x15f3d1: fetch gagal — skip (1/3)
+[13:13] ℹ️ [C_POSTPUMP] NOTE POOF[SM] @ $0.000047 | SKIP entry: distribusi terdeteksi (26 lower-highs, bab 13 Type-2)
+[13:15] ... 80/458 token diproses
+[13:16] ℹ️ [C_POSTPUMP] NOTE 0x5d102d @ $0.010016 | SKIP entry: distribusi terdeteksi (17 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0xce6b10ab6059b0404cb88b2c42130cdefa0bf0a1 — 0 call ke GMGN
+[13:21] ... 90/458 token diproses
+[13:25] PAWSINU[SM]: fetch gagal — skip (2/3)
+[13:26] ... 100/458 token diproses
+[13:27] ELIZA[SM]: fetch gagal — skip (2/3)
+[gmgn-cache] HIT token info robinhood:0xdf0992e440dd0be65bd8439b609d6d4366bf1cb5 — 0 call ke GMGN
+[13:33] ... 110/458 token diproses
+[13:34] cycle done | tracked=442/458 | posisi terbuka=0 | next tick 60m
+[13:34] 🔍 [K28] DISCOVERY smart-money EARN[SM] net-buy $579 (2 SM wallet/6j) masuk radar
+[13:34] [K28] SM flow: 5 token lulus filter (added 1)
+[13:34] dashboard regenerated
+[14:34] 🔍 [DISCOVERY] token baru 0x3183d1 (umur 32.3j) masuk radar → Regime A kandidat
+[14:34] scan tiered: fast=11 slow=449 (proses 160)
+[gmgn-cache] HIT token info robinhood:0xbcd819255ca640e49325e5facc22cb6968a0026d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xbcd819255ca640e49325e5facc22cb6968a0026d — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x685c00b625cb8ca1e791a17db453dbd189a65981 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xee049979960d5e42b389b941ec45790ca7b6e1f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xee049979960d5e42b389b941ec45790ca7b6e1f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8e41fd25e85e624560fa50ff9f117a02cd30b8b3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8e41fd25e85e624560fa50ff9f117a02cd30b8b3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb4ebf16f805c3e307242728c1aa3c1ee07e965f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb4ebf16f805c3e307242728c1aa3c1ee07e965f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf2451a31a0ada3aca28c6649623a4e7176081e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf2451a31a0ada3aca28c6649623a4e7176081e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6b5a6e2129ef558b4ea63d651d3e9692665900c3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6b5a6e2129ef558b4ea63d651d3e9692665900c3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x9ba4d84ac1571a0788b2bb7a6412e73529d12dc6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x9ba4d84ac1571a0788b2bb7a6412e73529d12dc6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x938c33755ea370764c6b17abb2160436f196392b — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x938c33755ea370764c6b17abb2160436f196392b — 0 call ke GMGN
+[14:40] LOX[SM]: fetch gagal — skip (2/3)
+[gmgn-cache] HIT token info robinhood:0xf2363c208b1772c3c9db7a3fe84d75bf2881fc20 — 0 call ke GMGN
+[14:43] ... 10/460 token diproses
+[gmgn-cache] HIT token info robinhood:0xed97b68ae1be330963eb161a11beb1cf5fe71ba3 — 0 call ke GMGN
+[14:46] SPRAG[SM]: fetch gagal — skip (2/3)
+[14:47] row[SM]: fetch gagal — skip (2/3)
+[14:49] 0x741352: fetch gagal — skip (1/3)
+[14:52] ... 20/460 token diproses
+[14:55] ℹ️ [C_POSTPUMP] NOTE 0xe0cd4e @ $0.000005 | SKIP entry: distribusi terdeteksi (7 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x383562778894760d53a247c97686284931bb28cc — 0 call ke GMGN
+[14:57] ... 30/460 token diproses
+[15:03] ℹ️ [C_POSTPUMP] NOTE 0xe8729d @ $0.000307 | SKIP entry: distribusi terdeteksi (10 lower-highs, bab 13 Type-2)
+[15:03] ... 40/460 token diproses
+[gmgn-cache] HIT token info robinhood:0x5caf197a5effce69b66d6b7bb4d7d260fcdb8d71 — 0 call ke GMGN
+[15:05] 0x26ee35: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0xdd6536545ae510f009ce0d91620ab4f09f869aaf — 0 call ke GMGN
+[15:09] ... 50/460 token diproses
+[gmgn-cache] HIT token info robinhood:0xb6ef1b60750a7f7e3f6b075989d48e9c733dd1da — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x65d09b8dd022a77602ec41659fbbc0ac63e65eb8 — 0 call ke GMGN
+[15:15] 0x61fcfb: fetch gagal — skip (2/3)
+[15:15] ℹ️ [C_POSTPUMP] NOTE U[SM] @ $0.000171 | SKIP entry: distribusi terdeteksi (16 lower-highs, bab 13 Type-2)
+[15:18] 0x00de8b: fetch gagal — skip (2/3)
+[15:18] ... 60/460 token diproses
+[gmgn-cache] HIT token info robinhood:0x715f3014f710d651f292968dfd0e6fd91c9a9cc4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x84cab63bc87912e71ad199ff14a0ba45de68fef8 — 0 call ke GMGN
+[15:25] 0xf2fca2: fetch gagal — skip (2/3)
+[15:25] 0x6e1800: fetch gagal — skip (2/3)
+[15:26] ... 70/460 token diproses
+[gmgn-cache] HIT token info robinhood:0xe93237c50d904957cf27e7b1133b510c669c2e74 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x257723230c9cccf6a2df1e7cf67cffcfcf01eeb8 — 0 call ke GMGN
+[15:32] DOTTIE[SM]: fetch gagal — skip (1/3)
+[15:33] ... 80/460 token diproses
+[15:34] ℹ️ [C_POSTPUMP] NOTE 0xd0ca71 @ $47.604617 | SKIP entry: distribusi terdeteksi (4 lower-highs, bab 13 Type-2)
+[gmgn-cache] HIT token info robinhood:0x31ed04432d0707657e3f8378801d8e6c11c7999e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x117cc2133c37b721f49de2a7a74833232b3b4c0c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x93c9c43bb887958c4caa35c2ea9fc626332cc97c — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xc00899951d84ee5afb1bf22df1d91d5206457d86 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x1ef76f3be476e47bf26032ff4a9e26b6ea7edbd2 — 0 call ke GMGN
+[15:43] CLIPPY[SM]: fetch gagal — skip (2/3)
+[gmgn-cache] HIT token info robinhood:0x9161cdb8bd4c21375e85c3fe7a5ce74a6ba5da06 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6c7c3113bfa9eef3e716a4912d9b0dc47aefe796 — 0 call ke GMGN
+[15:44] REPOPAD[SM]: fetch gagal — skip (2/3)
+[gmgn-cache] HIT token info robinhood:0x5f179deebd0fc2740aadac67fbe47895d70e2b1b — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x14a64d6f3db9900be9c554d0961f539a16f43f9c — 0 call ke GMGN
+[15:47] ANYPAIR[SM]: fetch gagal — skip (2/3)
+[gmgn-cache] HIT token info robinhood:0x08cc2dad18452344995049f6669b9684f459a2f8 — 0 call ke GMGN
+[15:49] ... 90/460 token diproses
+[15:51] cycle done | tracked=443/460 | posisi terbuka=0 | next tick 60m
+[15:51] ⚠️ [K94] LANE D STARVASI (regime engine hidup tapi D nol)
+• BUY D_MIGRATED 7 hari: 0 (terakhir >7 hari / tak ada)
+• coverage pool_created_ts: 372/447 (83.2%) — ambang 50%
+• kandidat umur>72j (siap jadi D): 350
+Akar masalah lazim: Gecko pool 429 → fallback DexScreener tanpa created (lihat fix K93 di src/regime/engine.py)
+[15:51] dashboard regenerated
+K81-persist: 1 recent-exits di-restore dari journal
+Regime Engine v2 — 49 token | capital $1,000/token
+PAPER ONLY. Ctrl+C untuk stop.
+
+[K85] real-time SL watch loop aktif (interval 180s)[start] K94 watchdog starvasi lane D aktif (warmup 6j, cycle>=4, cov_min 50%, repeat 24j, window 7d) — 0 proses baru, nempel di cycle
+
+[start] discovery persisten dimuat: 455 token
+[16:28] scan tiered: fast=12 slow=448 (proses 460)
+[gmgn-cache] HIT token info robinhood:0xbcd819255ca640e49325e5facc22cb6968a0026d — 0 call ke GMGN
+[16:28] ℹ️ [C_POSTPUMP] NOTE HIVE[SM] @ $0.000009 | SKIP entry K89: mcap $11,515 < $500,000 (mcap<$164K WR14% -$16.7K sejak Sept)
+[gmgn-cache] HIT token info robinhood:0xee049979960d5e42b389b941ec45790ca7b6e1f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x8e41fd25e85e624560fa50ff9f117a02cd30b8b3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xb4ebf16f805c3e307242728c1aa3c1ee07e965f7 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf2451a31a0ada3aca28c6649623a4e7176081e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x6b5a6e2129ef558b4ea63d651d3e9692665900c3 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x9ba4d84ac1571a0788b2bb7a6412e73529d12dc6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x9ba4d84ac1571a0788b2bb7a6412e73529d12dc6 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x938c33755ea370764c6b17abb2160436f196392b — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x938c33755ea370764c6b17abb2160436f196392b — 0 call ke GMGN
+[16:34] LOX[SM]: fetch gagal — skip (1/3)
+[gmgn-cache] HIT token info robinhood:0xf2363c208b1772c3c9db7a3fe84d75bf2881fc20 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xf2363c208b1772c3c9db7a3fe84d75bf2881fc20 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x3183d125610725e1b507fc78ae5a16376609495f — 0 call ke GMGN
+[16:37] ... 10/460 token diproses
+[gmgn-cache] HIT token info robinhood:0xee5576fa1bcaa380e591d01245f406f3f384eb01 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x39dbed3a2bd333467115de45665cc57f813c4571 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd5f1afea47b1a9eab414d2ee740cf1d6d039e725 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x2e8c31162b855a2ffa90f6f8634643ad6f111e18 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xd7321801caae694090694ff55a9323139f043b88 — 0 call ke GMGN
+[16:44] ... 20/460 token diproses
+[gmgn-cache] HIT token info robinhood:0xca9c78dd337a67f6e0077f65f5e9218719d30edf — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe7e521fea973e2102652260beb0e21618be62d2e — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x2e8c31162b855a2ffa90f6f8634643ad6f111e18 — 0 call ke GMGN
+[16:51] ... 30/460 token diproses
+[gmgn-cache] HIT token info robinhood:0xd5f1afea47b1a9eab414d2ee740cf1d6d039e725 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0xe8ffd7e24187f72afb08d75b1bb13088a989a791 — 0 call ke GMGN
+[gmgn-cache] HIT token info robinhood:0x020bfc650a365f8bb26819deaabf3e21291018b4 — 0 call ke GMGN
+[16:56] ℹ️ [C_POSTPUMP] NOTE 0xf995af @ $0.001878 | SKIP entry: distribusi terdeteksi (14 lower-highs, bab 13 Type-2)
+[16:58] PAIR: fetch gagal — skip (1/3)
+[16:58] VLR: fetch gagal — skip (1/3)
+[16:59] fable: fetch gagal — skip (1/3)
+[16:59] ORBIO: fetch gagal — skip (1/3)
+[16:59] NUDES: fetch gagal — skip (1/3)
+[17:00] Rabbit: fetch gagal — skip (1/3)
+[17:00] CACHE: fetch gagal — skip (1/3)
+[17:01] PICKLES: fetch gagal — skip (1/3)
+[17:01] ROBINCAT: fetch gagal — skip (1/3)
+[17:01] HOME: fetch gagal — skip (1/3)
+[17:01] RADIO: fetch gagal — skip (1/3)
+[17:01] FATCOIN: fetch gagal — skip (1/3)
+[17:02] SHRUB: fetch gagal — skip (1/3)
+[17:02] GME: fetch gagal — skip (1/3)
+[17:02] JINQIAN: fetch gagal — skip (1/3)
+[17:03] UBIK: fetch gagal — skip (1/3)
+[17:03] FAMI: fetch gagal — skip (1/3)
+[17:04] ROBLOXIANS: fetch gagal — skip (1/3)

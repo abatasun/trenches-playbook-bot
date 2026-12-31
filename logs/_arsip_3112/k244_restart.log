@@ -1,0 +1,15 @@
+[05.39.27] round-2: bunuh engine elevated via task sementara (pola k241a proven)
+[05.39.27] engine lama tersisa: 0
+[05.39.27] RegimeEngine /run ditembakkan
+[05.55.26] K244 elevated kill START (UAC accepted)
+[05.55.26] schtasks /End RegimeEngine done
+[05.55.26] match regime_live PID=24556
+[05.55.26] match regime_live PID=24040
+[05.55.26] match regime_live PID=23696
+[05.55.26] match regime_live PID=23584
+[05.55.26] killed 23584
+[05.55.26] killed 23696
+[05.55.26] killed 24040
+[05.55.26] killed 24556
+[05.55.26] sisa regime_live: 0
+[05.55.26] K244 elevated kill SELESAI

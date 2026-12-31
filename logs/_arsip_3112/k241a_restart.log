@@ -1,0 +1,14 @@
+[18.38.11] K241a restart START
+[18.38.11] task RegimeEngine ended
+[18.38.11] target PIDs: 5116
+[18.38.11] killed 5116
+[18.38.11] VERIFIKASI OK: engine lama mati
+[18.38.11] task /run ditembakkan
+[18.50.20] round-2: bunuh engine elevated via task sementara
+[18.50.20] engine tersisa setelah elevated-kill: 0
+[18.50.20] RegimeEngine /run ditembakkan lagi
+[18.52.46] round-3: kill 6860+7176 via task sementara
+[18.52.46] GAGAL: masih ada 2 proses
+[18.52.46] RegimeEngine /run ditembakkan (round-3)
+[18.52.46] python baru (<3m): 1
+[18.52.46]   PID 22656 start 12/07/2026 18:53:29

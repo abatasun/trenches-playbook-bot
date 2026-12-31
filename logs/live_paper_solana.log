@@ -24024,3 +24024,458 @@ Ctrl+C untuk stop.
 [18:36:18] cycle done | processed=19/20 | pools=226 | rl=1 | equity=$1,000.00 | pnl=$0.00
   [smartmoney] 21 token dibeli smart money
   [skip] 94N4dQKBH9cw dexscreener: pair 94N4dQKBH9 kosong
+  [skip] 9Hjbk62nuxCy dexscreener: pair 9Hjbk62nux kosong
+[18:51:24] cycle done | processed=19/20 | pools=226 | rl=1 | equity=$1,000.00 | pnl=$0.00
+  [smartmoney] 28 token dibeli smart money
+  [skip] 9Hjbk62nuxCy dexscreener: pair 9Hjbk62nux kosong
+  [skip] 9NLFujwRhgQY dexscreener: pair 9NLFujwRhg kosong
+[19:06:25] cycle done | processed=19/20 | pools=226 | rl=1 | equity=$1,000.00 | pnl=$0.00
+===== live_paper start 2026-12-30 19:15:28 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 26 token dibeli smart money
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+[19:20:12] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 7 token dibeli smart money
+[19:35:19] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 13 token dibeli smart money
+[19:50:18] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 11 token dibeli smart money
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+[20:05:06] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+===== live_paper start 2026-12-30 20:09:35 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 22 token dibeli smart money
+  [skip] 3WP5fg7t9Fpe dexscreener: pair 3WP5fg7t9F kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+[20:14:13] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 19 token dibeli smart money
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[20:29:12] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 18 token dibeli smart money
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[20:44:12] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 21 token dibeli smart money
+[20:59:24] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 17 token dibeli smart money
+[21:14:24] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 27 token dibeli smart money
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[21:29:07] cycle done | processed=20/20 | pools=223 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 27 token dibeli smart money
+[21:44:24] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 23 token dibeli smart money
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+[21:59:18] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 25 token dibeli smart money
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[22:14:06] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 21 token dibeli smart money
+[22:29:24] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 21 token dibeli smart money
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+[22:44:13] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 15 token dibeli smart money
+Traceback (most recent call last):
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 879, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 870, in main
+    runner.run_forever()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 764, in run_forever
+    self._process_pool(pool)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 603, in _process_pool
+    events = machine.step(snap_now)
+  File "D:\bots\trenches-playbook-bot\src\trenches\machine.py", line 145, in step
+    self._try_pump(snap, events)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\bots\trenches-playbook-bot\src\trenches\machine.py", line 268, in _try_pump
+    self._pump_volume_avg = (pre_pump_vol + snap.volume_usd) / 2
+                             ^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'pre_pump_vol' where it is not associated with a value
+===== live_paper start 2026-12-30 23:02:01 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 19 token dibeli smart money
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+[23:06:32] cycle done | processed=20/20 | pools=226 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 25 token dibeli smart money
+[23:21:51] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 18 token dibeli smart money
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[23:36:39] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 26 token dibeli smart money
+  [skip] 3WP5fg7t9Fpe dexscreener: pair 3WP5fg7t9F kosong
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[23:51:03] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 23 token dibeli smart money
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+[00:06:33] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 29 token dibeli smart money
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+[00:21:42] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 24 token dibeli smart money
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+[00:36:45] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 22 token dibeli smart money
+[00:51:51] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 12 token dibeli smart money
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[01:06:27] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 21 token dibeli smart money
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[01:21:46] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 26 token dibeli smart money
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+[01:36:45] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 14 token dibeli smart money
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+Traceback (most recent call last):
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 879, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 870, in main
+    runner.run_forever()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 764, in run_forever
+    self._process_pool(pool)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 603, in _process_pool
+    events = machine.step(snap_now)
+  File "D:\bots\trenches-playbook-bot\src\trenches\machine.py", line 145, in step
+    self._try_pump(snap, events)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\bots\trenches-playbook-bot\src\trenches\machine.py", line 268, in _try_pump
+    self._pump_volume_avg = (pre_pump_vol + snap.volume_usd) / 2
+                             ^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'pre_pump_vol' where it is not associated with a value
+===== live_paper start 2026-12-31 02:02:01 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 21 token dibeli smart money
+  [skip] 3WP5fg7t9Fpe dexscreener: pair 3WP5fg7t9F kosong
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+[02:06:27] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 21 token dibeli smart money
+[02:21:51] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 7 token dibeli smart money
+  [skip] 3WP5fg7t9Fpe dexscreener: pair 3WP5fg7t9F kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+[02:36:39] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 20 token dibeli smart money
+[02:51:51] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 18 token dibeli smart money
+  [skip] 3WP5fg7t9Fpe dexscreener: pair 3WP5fg7t9F kosong
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+[03:06:33] cycle done | processed=20/20 | pools=226 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 24 token dibeli smart money
+  [skip] 3WP5fg7t9Fpe dexscreener: pair 3WP5fg7t9F kosong
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[03:21:21] cycle done | processed=20/20 | pools=226 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 24 token dibeli smart money
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+[03:36:39] cycle done | processed=20/20 | pools=226 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 24 token dibeli smart money
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+[03:51:39] cycle done | processed=20/20 | pools=226 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 23 token dibeli smart money
+[04:06:51] cycle done | processed=20/20 | pools=226 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 10 token dibeli smart money
+[04:21:51] cycle done | processed=20/20 | pools=225 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 12 token dibeli smart money
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+[04:36:39] cycle done | processed=20/20 | pools=226 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 14 token dibeli smart money
+Traceback (most recent call last):
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 879, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 870, in main
+    runner.run_forever()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 764, in run_forever
+    self._process_pool(pool)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 603, in _process_pool
+    events = machine.step(snap_now)
+  File "D:\bots\trenches-playbook-bot\src\trenches\machine.py", line 145, in step
+    self._try_pump(snap, events)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\bots\trenches-playbook-bot\src\trenches\machine.py", line 268, in _try_pump
+    self._pump_volume_avg = (pre_pump_vol + snap.volume_usd) / 2
+                             ^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'pre_pump_vol' where it is not associated with a value
+===== live_paper start 2026-12-31 05:02:02 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 20 token dibeli smart money
+  [skip] 3WP5fg7t9Fpe dexscreener: pair 3WP5fg7t9F kosong
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+[05:06:02] cycle done | processed=20/20 | pools=226 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 20 token dibeli smart money
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+[05:21:39] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 21 token dibeli smart money
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+[05:36:45] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 23 token dibeli smart money
+[05:51:52] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 5 token dibeli smart money
+  [skip] 3WP5fg7t9Fpe dexscreener: pair 3WP5fg7t9F kosong
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+[06:06:34] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 8 token dibeli smart money
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+[06:21:33] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 19 token dibeli smart money
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[06:36:22] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 33 token dibeli smart money
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+[06:51:40] cycle done | processed=20/20 | pools=226 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 30 token dibeli smart money
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[07:06:40] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 21 token dibeli smart money
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+[07:21:46] cycle done | processed=20/20 | pools=226 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 17 token dibeli smart money
+[07:36:51] cycle done | processed=20/20 | pools=226 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 22 token dibeli smart money
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[07:51:40] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 27 token dibeli smart money
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+Traceback (most recent call last):
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 879, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 870, in main
+    runner.run_forever()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 764, in run_forever
+    self._process_pool(pool)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 603, in _process_pool
+    events = machine.step(snap_now)
+  File "D:\bots\trenches-playbook-bot\src\trenches\machine.py", line 145, in step
+    self._try_pump(snap, events)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\bots\trenches-playbook-bot\src\trenches\machine.py", line 268, in _try_pump
+    self._pump_volume_avg = (pre_pump_vol + snap.volume_usd) / 2
+                             ^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'pre_pump_vol' where it is not associated with a value
+===== live_paper start 2026-12-31 08:17:02 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 20 token dibeli smart money
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+[08:21:33] cycle done | processed=20/20 | pools=227 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 21 token dibeli smart money
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+[08:36:33] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 14 token dibeli smart money
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+[08:51:39] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 22 token dibeli smart money
+  [skip] 3WP5fg7t9Fpe dexscreener: pair 3WP5fg7t9F kosong
+[09:06:45] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 12 token dibeli smart money
+  [skip] 3WP5fg7t9Fpe dexscreener: pair 3WP5fg7t9F kosong
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[09:21:34] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 25 token dibeli smart money
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+[09:36:42] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 21 token dibeli smart money
+[09:51:49] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 27 token dibeli smart money
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+[10:06:36] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 18 token dibeli smart money
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+[10:21:31] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 18 token dibeli smart money
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+[10:36:43] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 11 token dibeli smart money
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+[10:51:43] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 14 token dibeli smart money
+[11:06:48] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 26 token dibeli smart money
+Traceback (most recent call last):
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 879, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 870, in main
+    runner.run_forever()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 764, in run_forever
+    self._process_pool(pool)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 603, in _process_pool
+    events = machine.step(snap_now)
+  File "D:\bots\trenches-playbook-bot\src\trenches\machine.py", line 145, in step
+    self._try_pump(snap, events)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\bots\trenches-playbook-bot\src\trenches\machine.py", line 268, in _try_pump
+    self._pump_volume_avg = (pre_pump_vol + snap.volume_usd) / 2
+                             ^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'pre_pump_vol' where it is not associated with a value
+===== live_paper start 2026-12-31 11:32:02 network=solana -> live_paper_solana.log =====
+Live Paper Runner — poll 900.0s | track 20 pool
+Capital: $1,000 | wallet=ON | gmgn=ON
+Track pool = yang sudah di-collect (data/pools/*.csv). Collect baru via tools/collect.py.
+Ctrl+C untuk stop.
+
+  [smartmoney] 18 token dibeli smart money
+[11:36:51] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 16 token dibeli smart money
+  [skip] 3WP5fg7t9Fpe dexscreener: pair 3WP5fg7t9F kosong
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+[11:51:27] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 8 token dibeli smart money
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[12:06:33] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 9 token dibeli smart money
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[12:21:39] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 13 token dibeli smart money
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[12:36:27] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 14 token dibeli smart money
+  [skip] 3WP5fg7t9Fpe dexscreener: pair 3WP5fg7t9F kosong
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+[12:51:22] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 17 token dibeli smart money
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+[13:06:40] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 15 token dibeli smart money
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+[13:21:39] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 13 token dibeli smart money
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[13:36:35] cycle done | processed=20/20 | pools=228 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 21 token dibeli smart money
+  [skip] 4P39ovJUmsM5 dexscreener: pair 4P39ovJUms kosong
+  [skip] 4xrbgvE4jx1M dexscreener: pair 4xrbgvE4jx kosong
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 5SuxbHmCqUtL dexscreener: pair 5SuxbHmCqU kosong
+[13:51:28] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 19 token dibeli smart money
+[14:06:51] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 22 token dibeli smart money
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+[14:21:45] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 17 token dibeli smart money
+[14:36:52] cycle done | processed=20/20 | pools=229 | rl=0 | equity=$1,000.00 | pnl=$0.00 (net $0.00)
+  [smartmoney] 20 token dibeli smart money
+  [skip] 5MNWV4gVRMoa dexscreener: pair 5MNWV4gVRM kosong
+  [skip] 629zSuHyjGnL dexscreener: pair 629zSuHyjG kosong
+Traceback (most recent call last):
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 879, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 870, in main
+    runner.run_forever()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 764, in run_forever
+    self._process_pool(pool)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\bots\trenches-playbook-bot\tools\live_paper.py", line 603, in _process_pool
+    events = machine.step(snap_now)
+  File "D:\bots\trenches-playbook-bot\src\trenches\machine.py", line 145, in step
+    self._try_pump(snap, events)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\bots\trenches-playbook-bot\src\trenches\machine.py", line 268, in _try_pump
+    self._pump_volume_avg = (pre_pump_vol + snap.volume_usd) / 2
+                             ^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'pre_pump_vol' where it is not associated with a value

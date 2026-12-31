@@ -1,0 +1,59 @@
+{
+ "tokens": {
+  "0x0bd7d308f8e1639fab988df18a8011f41eacad73": {
+   "address": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+   "decimals": 18,
+   "extra": {},
+   "name": null,
+   "source": "onchain",
+   "symbol": "WETH",
+   "ts": 1791595841.7664266
+  },
+  "0x7eebda046d451bc7a7d12491eff72a861aa8136e": {
+   "address": "0x7eebda046d451bc7a7d12491eff72a861aa8136e",
+   "decimals": 18,
+   "extra": {},
+   "name": null,
+   "source": "onchain",
+   "symbol": "SWARM",
+   "ts": 1791595844.6864338
+  },
+  "0x89b76dcdda801f2e456765742c64950eb2a0c93c": {
+   "address": "0x89b76dcdda801f2e456765742c64950eb2a0c93c",
+   "decimals": 18,
+   "extra": {},
+   "name": null,
+   "source": "onchain",
+   "symbol": "BORRO",
+   "ts": 1791595845.7658572
+  },
+  "0x96003d7d4f6b8d7466ce423fcecc916f7f901c90": {
+   "address": "0x96003d7d4f6b8d7466ce423fcecc916f7f901c90",
+   "decimals": 18,
+   "extra": {},
+   "name": null,
+   "source": "onchain",
+   "symbol": "TATA",
+   "ts": 1791595845.266034
+  },
+  "0xd421141b9d6afa274572a747e9a3fdd24ba8c400": {
+   "address": "0xd421141b9d6afa274572a747e9a3fdd24ba8c400",
+   "decimals": 18,
+   "extra": {},
+   "name": null,
+   "source": "onchain",
+   "symbol": "CRH",
+   "ts": 1791595819.5103528
+  },
+  "0xdc453b1405cfe25e2afba8e7f4272b0a00437777": {
+   "address": "0xdc453b1405cfe25e2afba8e7f4272b0a00437777",
+   "decimals": 18,
+   "extra": {},
+   "name": null,
+   "source": "onchain",
+   "symbol": "TasQ",
+   "ts": 1791595841.5285826
+  }
+ },
+ "version": 1
+}

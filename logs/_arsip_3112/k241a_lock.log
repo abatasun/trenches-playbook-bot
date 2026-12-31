@@ -1,0 +1,17 @@
+
+=== python processes (semua, dgn creation) ===
+PID=17824 CR=12/07/2026 13:35:45 PARENT=14952 CMD="C:\Users\akunp\AppData\Local\hermes\hermes-agent\venv\Scripts\python.exe" -m hermes_cli.main gateway run
+PID=16980 CR=12/07/2026 13:35:45 PARENT=17824 CMD="C:\Users\akunp\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\python.exe"  -m hermes_cli.main gateway run
+PID=8320 CR=12/07/2026 13:40:02 PARENT=9044 CMD=D:\bots\eth-usdc-base-bot\.venv\Scripts\python.exe  D:\bots\meteora-lp-bot\tg\lp_tg_bot.py 
+PID=8584 CR=12/07/2026 13:40:02 PARENT=8320 CMD=D:\bots\eth-usdc-base-bot\.venv\Scripts\python.exe  D:\bots\meteora-lp-bot\tg\lp_tg_bot.py 
+PID=14712 CR=12/07/2026 13:40:02 PARENT=14900 CMD=python  D:\regime-tg-bot\tg_bot.py 
+PID=14840 CR=12/07/2026 13:40:02 PARENT=14712 CMD="C:\Users\akunp\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\python.exe"   D:\regime-tg-bot\tg_bot.py 
+PID=14940 CR=12/07/2026 17:46:06 PARENT=11052 CMD=
+PID=6528 CR=12/07/2026 17:46:06 PARENT=14940 CMD=
+PID=6860 CR=12/07/2026 17:46:19 PARENT=3656 CMD=
+PID=7176 CR=12/07/2026 17:46:19 PARENT=6860 CMD=
+=== cmd instances ===
+PID=3656 CR=12/07/2026 13:35:13 CMD=
+PID=15516 CR=12/07/2026 13:35:52 CMD="C:\WINDOWS\system32\cmd.exe" /C "C:\Program Files\AMD\CNext\CNext\AMDRSServ.exe"
+PID=9044 CR=12/07/2026 13:40:02 CMD=cmd  /c "D:\bots\eth-usdc-base-bot\.venv\Scripts\python.exe D:\bots\meteora-lp-bot\tg\lp_tg_bot.py >> D:\bots\meteora-lp-bot\tg\lptg_stdout.log 2>&1"
+PID=14900 CR=12/07/2026 13:40:02 CMD=cmd  /c "python D:\regime-tg-bot\tg_bot.py >> D:\regime-tg-bot\tgbot_stdout.log 2>&1"

@@ -1,0 +1,28 @@
+⚠️  SURVIVORSHIP WARNING: data ini hanya pool yang masih terindeks.
+    Token mati tidak ada historisnya -> backtest overstate edge.
+
+Discovery GMGN (tanpa Gecko): 20 token trending...
+  20 pool ditemukan (lewat DexScreener).
+  OK e1Me2gi7PKtx... rows=3 liq=$21,590 -> D:\bots\trenches-playbook-bot\data\pools\e1Me2gi7PKtxQpV254DdTXam5MMWXHm62fAQcBorAgS.csv
+[gmgn-cache] HIT market kline sol:7y2cvbnqzrvr5ruvej9rq73fzefv7ybncysytaepump:1h:1000 — 0 call ke GMGN
+  OK ASo1PdFe7jQW... rows=2 liq=$33,376 -> D:\bots\trenches-playbook-bot\data\pools\ASo1PdFe7jQWLT2vDt4Ry1qwubiTduQHwrwTSD2vV2PS.csv
+  OK GKoXmesnHAit... rows=5 liq=$23,630 -> D:\bots\trenches-playbook-bot\data\pools\GKoXmesnHAitjcfWhESsrGub2uq2CtpPGunhT6XcrVw.csv
+  OK AirCDeU4yL6h... rows=45 liq=$64,201 -> D:\bots\trenches-playbook-bot\data\pools\AirCDeU4yL6hjuina65mtWAKzmex7STKZSiNMYZhzKt2.csv
+  OK B9xKSbD9CjvT... rows=19 liq=$66,036 -> D:\bots\trenches-playbook-bot\data\pools\B9xKSbD9CjvTdiAQscsTcKzP9e777y64KuWtLiXgaD6c.csv
+  OK HJ4AFisW1oo8... rows=10 liq=$24,207 -> D:\bots\trenches-playbook-bot\data\pools\HJ4AFisW1oo8HVmyXL2QjjnAv4Y25NThse2LcpCreqtu.csv
+  OK 9NLFujwRhgQY... rows=148 liq=$87,638 -> D:\bots\trenches-playbook-bot\data\pools\9NLFujwRhgQYXkW2jUkKa1GjVtiBXaty2ad4QrysCkkE.csv
+  OK 3VrhjGEaG6ix... rows=3 liq=$11,887 -> D:\bots\trenches-playbook-bot\data\pools\3VrhjGEaG6ixPT58R3G1riM7ZCGUVSZijLhktnRCz1kv.csv
+  OK Ho1aSG6WGH1F... rows=794 liq=$304,342 -> D:\bots\trenches-playbook-bot\data\pools\Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz.csv
+  OK BvKxG5eSmNvf... rows=2 liq=$22,844 -> D:\bots\trenches-playbook-bot\data\pools\BvKxG5eSmNvfLvh9WTu9ZH7S2gCYPocmP3PgEePbTxJB.csv
+  OK Cn4He1ujAoJ3... rows=2 liq=$11,640 -> D:\bots\trenches-playbook-bot\data\pools\Cn4He1ujAoJ3SxTwy1wX9RGJJ1qQzGH5W34SfHo2ceDv.csv
+  OK DjbLtX1HRGZZ... rows=234 liq=$118,384 -> D:\bots\trenches-playbook-bot\data\pools\DjbLtX1HRGZZrJgJ7CwTX6SN3D7tBLiytkGwomBUwTVB.csv
+  OK Cb7ZRgPLhji3... rows=1000 liq=$333,766 -> D:\bots\trenches-playbook-bot\data\pools\Cb7ZRgPLhji3Th7htXyKEqbXvNjPpeTvckXuWakBUhXu.csv
+  OK 58XqWPXDGp3G... rows=164 liq=$31,522 -> D:\bots\trenches-playbook-bot\data\pools\58XqWPXDGp3GfU9DAFxs8C1GJwTLdHdQhJRofAF5yWTV.csv
+  OK 6h2yPTQ4CaXc... rows=18 liq=$32,922 -> D:\bots\trenches-playbook-bot\data\pools\6h2yPTQ4CaXcUjMYr6B6MkDmLqTzuLkZuh25aT4thrbZ.csv
+  OK FnHWfV49ywCt... rows=90 liq=$66,724 -> D:\bots\trenches-playbook-bot\data\pools\FnHWfV49ywCtGCDTyf34AVN8BiXxcgXUKqLctkrkP1gQ.csv
+  OK 4xrbgvE4jx1M... rows=2 liq=$18,317 -> D:\bots\trenches-playbook-bot\data\pools\4xrbgvE4jx1M2fZYR9qoe183opJ2CEkE8vZb1mm27Pdu.csv
+  OK HMzvsEEmtzHh... rows=1000 liq=$1,343,192 -> D:\bots\trenches-playbook-bot\data\pools\HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3.csv
+  OK HAUVBmNthCFm... rows=740 liq=$143,335 -> D:\bots\trenches-playbook-bot\data\pools\HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8.csv
+  OK 3M9sVgL4u6AT... rows=1000 liq=$168,776 -> D:\bots\trenches-playbook-bot\data\pools\3M9sVgL4u6ATKaiExf3XhQqNfMB6ijvzk3meMcQaen1w.csv
+
+Selesai: 20 pool tersimpan di D:\bots\trenches-playbook-bot\data\pools

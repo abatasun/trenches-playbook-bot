@@ -1,0 +1,6 @@
+[Regime-SOL] Engine v2 starting (24/7) - network=solana
+[Regime-SOL] Mode: PAPER (safety lock - tidak ada order nyata)
+
+[guard] Regime-SOL lain masih jalan (C:\Users\akunp\AppData\Local\trenches\locks\regime_sol.lock) -> exit 3
+[Regime-SOL] Runner berhenti. (exit code 3)
+[Regime-SOL] Instance lain sudah jalan - bat ini keluar, tidak loop.

@@ -1,0 +1,23 @@
+[02.22.09] K243 restart START
+[02.22.09] task RegimeEngine ended
+[02.22.09] target PIDs: 14036,21852
+[02.22.09] kill 14036 GAGAL: Exception calling "Kill" with "0" argument(s): "Access is denied"
+[02.22.09] kill 21852 GAGAL: Exception calling "Kill" with "0" argument(s): "Access is denied"
+[02.22.09] python elevated tersisa: 2
+[02.22.09] task /run ditembakkan
+[02.24.02] round-2: bunuh engine elevated via task sementara (pola k241a proven)
+[02.24.02] engine lama tersisa: 0
+[02.24.02] RegimeEngine /run ditembakkan
+[02.28.34] K243 elevated kill START
+[02.28.34] task RegimeEngine stopped
+[02.28.34] GAGAL: 10 python lama masih hidup
+[02.28.34]   sisa PID=17824 start=12/07/2026 13:35:45
+[02.28.34]   sisa PID=16980 start=12/07/2026 13:35:45
+[02.28.34]   sisa PID=8320 start=12/07/2026 13:40:02
+[02.28.34]   sisa PID=8584 start=12/07/2026 13:40:02
+[02.28.34]   sisa PID=14712 start=12/07/2026 13:40:02
+[02.28.34]   sisa PID=14840 start=12/07/2026 13:40:02
+[02.28.34]   sisa PID=7056 start=12/07/2026 21:42:31
+[02.28.34]   sisa PID=19732 start=12/07/2026 21:42:31
+[02.28.34]   sisa PID=11452 start=12/07/2026 21:42:40
+[02.28.34]   sisa PID=13084 start=12/07/2026 21:42:40

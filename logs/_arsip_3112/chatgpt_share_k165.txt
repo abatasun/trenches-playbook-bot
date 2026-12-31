@@ -1,0 +1,176 @@
+Untuk trading memecoin scalping, saya menyarankan menggunakan kombinasi beberapa tools, bukan hanya satu scanner.
+
+Tujuannya adalah menemukan memecoin yang:
+
+1.   Baru mengalami kenaikan volume dan transaksi. 
+2.   Memiliki liquidity yang cukup untuk entry dan exit cepat. 
+3.   Memiliki buy pressure lebih besar daripada sell pressure. 
+4.   Memiliki pertumbuhan market cap yang sehat. 
+5.   Tidak terindikasi honeypot, rug pull, atau manipulasi volume. 
+6.   Memiliki momentum yang berpotensi menghasilkan profit dalam hitungan menit hingga jam. 
+
+Saya akan memprioritaskan tools yang bisa digunakan untuk membangun sistem scanner otomatis dan nantinya diintegrasikan dengan bot trading.
+
+## 1. Tools terbaik untuk memfilter memecoin
+
+![Image 1: DEX Screener: Real-Time DEX Charts, Alerts & Portfolio](https://images.openai.com/static-rsc-4/rr2UWFSd-3UT3HNZDlc5TsUAJfuRjAf9iwGa9rL7vmLEn5U8g9dLSHWwwmvD7-jUgmw1VgNvb47c7vhSNro2zKRDutwcNeZNLwtRxv05hYbjWxxU5ncRPlL3tM626omqm_EbPhV_EQN7FKNZOOF1ANrYFq24vU_MVhKGT0I-Nrg?purpose=inline)
+
+1. DEX Screener
+
+Rekomendasi utama
+
+*   New Pairs dan Trending. 
+*   Volume, liquidity, market cap. 
+*   Transaksi buy/sell dan price action. 
+*   Mendukung banyak blockchain. 
+
+Bagus sebagai sumber data utama scanner.
+
+![Image 2](https://images.openai.com/static-rsc-4/kIdW9zlcDMU9aWjuSIid76gzu5aQ-916XzMPue49rZesSPQ_n_Gu7bzD0IyPaUwemawyNIVkUYcJ7BekMH2VXw1Y8WdQoily8O7nT8wZUVkvSuBWLbra5WjIxfueTVCghs86m_mT2BAIcHBenX8TRSH-lGlORe2ksyS9gvwgpCk?purpose=inline)
+
+2. GMGN.ai
+
+Smart money tracking
+
+*   Melacak wallet trader yang profitable. 
+*   Memantau aktivitas whale. 
+*   Analisis holder dan transaksi. 
+*   Membantu menemukan token yang mulai diakumulasi. 
+
+![Image 3: Birdeye App - Crypto Trading & Analytics Platform | Birdeye](https://images.openai.com/static-rsc-4/YEJtJYjEcotxJYx3RZ3mnZhJQ1tEIQRvIS_A4CjpUTnrAkO55el0gTnugZt50Of2qv7KQVn3C0X6o8SzQydjgFZ0HiRCkX18g_iaCOn6E9RyqMW41X0HmxJ986j7gRXBt2ra4wmMMPfcVKxL4jNn2Cv_6cd47nua4g8DNGlCfxc?purpose=inline)
+
+3. Birdeye
+
+Analisis momentum
+
+*   Volume dan price movements. 
+*   Smart Money. 
+*   Data token dan wallet. 
+*   API untuk membangun scanner otomatis. 
+
+![Image 4: ICYMI: Access On-Chain DEX Data From CoinGecko API - "The Defiant"](https://images.openai.com/static-rsc-4/6phl2a_84zTHspk4s806fAbXW0UbN7B6x4adsfYlej4HUupmohiYWNWU6WMTjFx4hHewYmdpaehKmzuMlBRjyj8EyMfrOQiJTYXUAyFQT3lFZ15ywIg9YMAIMI56B1oQ5KaT6SvM3IzolWYX9QBQcjsE-K-G8sUTKXxgnRMweqc?purpose=inline)
+
+4. GeckoTerminal
+
+*   New pools. 
+*   Pool liquidity. 
+*   Volume dan transaksi. 
+*   Data historis untuk backtesting. 
+
+![Image 5: Defined.fi Reviews in 2026](https://images.openai.com/static-rsc-4/a1dn7bxPijy5RTMTKTimIvN7fK8_7lFn-XZhFefmgrWfFSnnCSU9BOkr9GmSNrmRTJS3n7E2i7oJt3mFz0wJQEmHW2GF8aZrdywRZ-_YHb37BSXeFucXZL3TBXasBySA-3tPDx1kTv_8zq9NPF2CGKfL2rM2cEJuA319PjXav20?purpose=inline)
+
+5. Defined.fi
+
+*   Token screener. 
+*   Wallet discovery. 
+*   Trending tokens. 
+*   Analisis aktivitas pasar. 
+
+![Image 6](https://www.google.com/s2/favicons?domain=https://memeassist.com&sz=32)
+
+MemeAssist
+
++2
+
+## 2. Tools untuk mendeteksi rug pull
+
+Jangan hanya mencari token dengan volume tinggi. Gunakan pemeriksaan keamanan terpisah.
+
+| Tools | Fungsi |
+| --- | --- |
+| GoPlus | Token security API |
+| Honeypot.is | Pemeriksaan honeypot |
+| RugCheck | Analisis risiko token Solana |
+| Bubblemaps | Melihat konsentrasi dan hubungan wallet |
+
+Link:
+
+## 3. Filter yang saya rekomendasikan untuk scalping
+
+Ini parameter awal untuk diuji melalui backtesting, bukan angka yang sudah terbukti optimal.
+
+Preset: Memecoin Scalping
+
+Starting configuration
+
+| Indikator | Filter awal |
+| --- | --- |
+| Liquidity | ≥ $50.000 |
+| Market cap | $100K–$5M |
+| Volume 5 menit | ≥ $10.000 |
+| Volume 1 jam | ≥ $50.000 |
+| Buy/Sell Volume Ratio | ≥ 1,3 |
+| Buy transactions | Lebih banyak dari sell |
+| Unique buyers | Meningkat |
+| Price change 5m | Positif |
+| Liquidity/Market Cap | ≥ 5% |
+| Slippage | Maksimal 1–2% |
+
+Pemeriksaan tambahan
+
+*   Hindari konsentrasi holder yang terlalu tinggi. 
+*   Hindari wallet developer yang melakukan dump. 
+*   Periksa likuiditas yang benar-benar bisa dieksekusi. 
+*   Hindari token dengan volume tinggi tetapi jumlah pembeli unik rendah. 
+
+## 4. Kombinasi terbaik untuk membangun bot scanner
+
+Menurut saya, kombinasi ini lebih menarik daripada mengandalkan satu aplikasi:
+
+DEX Screener / GeckoTerminal
+
+Menemukan token baru dan perubahan volume
+
+Momentum Scanner
+
+RSI + Buy/Sell Ratio + Volume Ratio + Price Change
+
+GoPlus + Honeypot + Bubblemaps
+
+Memeriksa keamanan dan distribusi holder
+
+Telegram Alert
+
+Mengirim shortlist token yang memenuhi syarat
+
+## 5. Saya ingin menentukan tools paling optimal untuk bot Anda
+
+Ada satu hal penting: blockchain yang digunakan sangat menentukan scanner terbaik.
+
+Blockchain utama
+
+Base
+
+Solana
+
+BNB Chain
+
+Semua chain
+
+Jenis scanner
+
+Mendeteksi token baru otomatis
+
+Mendeteksi token yang mulai breakout
+
+Mendeteksi smart money dan whale
+
+Kombinasi semua metode
+
+Prioritas utama
+
+Kecepatan menemukan entry
+
+Akurasi sinyal dan win rate
+
+Keamanan modal
+
+Seimbang semuanya
+
+Saya bisa lanjutkan sampai menjadi rancangan Memecoin Scalping Scanner yang menghasilkan ranking token berdasarkan peluang entry, bukan sekadar daftar token yang sedang trending.
+
+If you want, I can:
+
+*   Minta konfigurasi scanner khusus blockchain Base, deteksi token baru, prioritaskan kecepatan entry 
+*   Rancang konfigurasi scanner untuk multiscan semua chain dengan kombinasi semua metode dan prioritas seimbang 
+*   Susun konfigurasi scanner deteksi smart money dan whale di Solana dengan fokus akurasi dan win rate

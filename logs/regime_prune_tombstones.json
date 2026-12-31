@@ -1877,5 +1877,15 @@
 "ts": 1798617114.3187513,
 "symbol": "0xf0490a",
 "reason": "3x fetch gagal, tanpa posisi"
+},
+"0x782482d8c2eedadfc971c0802b32b5883ffbf615": {
+"ts": 1798659854.2016056,
+"symbol": "0x782482",
+"reason": "launchpad belum migrasi (bonding curve, tanpa pool DEX)"
+},
+"0xf55474b55a5f8d2a548a2171c8b03bf6aaeff9d8": {
+"ts": 1798679154.6321414,
+"symbol": "0xf55474",
+"reason": "3x fetch gagal, tanpa posisi"
 }
 }
